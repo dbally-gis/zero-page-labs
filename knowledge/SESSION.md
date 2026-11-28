@@ -839,3 +839,41 @@ Daniel requested branded forwarding for the G&A apps. Verified active globeandat
 
 ### 2026-11-28 — Activate G&A support contact
 Daniel confirmed forwarding delivery and authorized switching Orbits, Airwaves and Ham Radio support/privacy pages to support@globeandatlas.com. Updated six app pages and two shared indices; Thumbwords/Chroma Run remain support@zeropagelabs.com. Publication verification in progress.
+
+## 2026-11-28 — Ring Run
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: pending — “Let’s build Ring Run ... using the existing jousting mechanics and the look of that render.”
+Goal: Five short continuous courses with safe/risk ring choice and streak scoring.
+Status: Isolated worktree .tmp/zpl-ring-run at bcdbe95. Westminster Tilt implementation remains in separate westminster-tilt branch9546dd0; reuse its exact gallopBob formula and vertical steering convention with provenance. Existing joust untouched. Generated tournament art and deterministic rules implementation underway. No publication requested.
+
+Ring Run checkpoint: Complete locally; no push/deploy. Entry http://127.0.0.1:5206/experiments/ring-run/. Generated painted field and alpha rider from approved concept using imagegen; asset provenance and reproducible preparation script retained. Catalogue entry, sitemap, cover and share cards prepared. Existing deployment workflow now includes Ring Run rules tests.
+
+Verification: 59 existing Python tests plus new artwork integrity/alpha test passed; combined existing+Ring Node command248tests passed (8Ring Run). Share-card freshness and35-page deep verifier passed. Fresh verifier completed all five courses through normal Chrome UI:110points,9/30rings,30%accuracy,best streak2,one little-ring catch. Verified keyboard/mouse/steer-button input, pause stability, exact side/inset tip agreement, best110 surviving reload, restart clearing course/score/streak,375px no-overflow and empty console warnings/errors. Root checked final IAB build at desktop/mobile, restart scroll returning to tournamenttop14px, and ARIA text updates.
+
+Limits: actual touch-pointer branch and real document-hidden transition were inspected in source but not successfully exercised by browser tools. Physical-phone play and Daniel’s first-person feel verdict remain open. Horse animation uses a single painted gallop pose with body bob, not a multi-frame gait. Independent local-review verdict PASS; no blocking defect.
+Verdict: pending — “Let’s build Ring Run ... using the existing jousting mechanics and the look of that render.”
+S.D.G.: Zero Page Labs players get a short illustrated skill game with meaningful safe-versus-small target choices and an easy replay path.
+Feynman gap: Touch-pointer play, real hidden-tab transition and Daniel’s feel judgment remain unverified; five-course browser completion, persistence and deterministic scoring checks passed.
+
+## Ring Run — idle scoring correction
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: reworked — “I didn’t do anything ... the last few rounds and the player scored well.”
+Observed cause: thirty-gate no-input simulation earned130points/11hits because both choices repeatedly intersected the resting lance’s bob envelope. New upper/lower pair bands alternate outside130±27; no invisible input-activity scoring rule added. Old best score key remains stored but new balancing uses ring-run-best-v2, so inflated old scores are not shown.
+Status:11rules tests and35-page deep verifier pass, including untouched tournament0/30 and deliberately aimed perfect wide/small runs. Browser untouched-course test and fresh source review underway.
+
+Idle correction checkpoint: An untouched normal-browser first course completed with0points,streak0. Fresh source verifier confirmed zero idle tournament and no stationary multiplier chain. Followed its fairness finding by moving small centres inward to36/224 and wide bands72–76/184–188, keeping guaranteed rest-envelope clearance. Added full-compensation regression;12rules tests pass. Final browser and independent recheck underway.
+
+Final correction verified: final-layout browser course untouched0points/6misses. Fresh independent120Hz tournament0points/30misses; fixed-aim sweep can still catch isolated rings (max streak1), so do not claim stationary aim can never score. All60choices reachable; no compensation boundary clipping.12Node tests and35-page deep verification pass. Updated local preview ready; no publication.
+S.D.G.: Ring Run players now earn streaks through steering rather than being rewarded for leaving the controls alone.
+Feynman gap: Idle scoring and target fairness are verified mechanically and in browser; Daniel’s judgment of the revised challenge is pending.
+
+## Ring Run — publication
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push Ring Run ... and verify the live page.”
+Status: Preflight and upstream integration underway. Three Westminster Tilt commits landed since the Ring Run baseline; preserve their game and catalogue entries.

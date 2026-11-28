@@ -921,3 +921,51 @@ Safety: preserve unrelated checkouts; do not change app data practices; do not e
 Substack exposes no external redirect control in its current page settings; use clear moved-page links without deleting the existing pages.
 
 Email split confirmed by Daniel: Orbits, Ham Radio and Airwaves retain dbally@gmail.com. Activate support@zeropagelabs.com for Thumbwords and Chroma Run after delivery verification. G&A-branded email is a separate possibility pending domain ownership check.
+
+## 2026-11-28 — Ring Run
+Goal: A playable five-course ring tournament using Westminster Tilt’s vertical lance steering and gallop bob, with the approved painted tournament render as art direction.
+Surface: experiments/ring-run, catalogue, cover/share image, sitemap. Existing static build. Owner: OpenAI Codex. Local review only; no push or deployment.
+- [x] The player can start a run from the public entry page.
+- [x] The run contains five courses.
+- [x] Each course has six ring gates.
+- [x] Each gate offers a large safe ring.
+- [x] Each gate offers a smaller higher-value ring.
+- [x] A hit requires lance alignment at crossing.
+- [x] One gate awards at most one hit.
+- [x] A miss resets the streak.
+- [x] Arrow keys steer the lance.
+- [x] Mouse movement steers the lance.
+- [x] Touch dragging steers the lance.
+- [x] The visible tip corresponds to the judged aim.
+- [x] Pause freezes course progress.
+- [x] Hidden-tab changes pause play.
+- [x] Restart clears current run results.
+- [x] A completed run reports score and accuracy.
+- [x] Best score survives a reload when storage is available.
+- [x] The knight and targets move independently of the painted background.
+- [x] Desktop browser play reaches a completed run.
+- [x] A 375px browser viewport has no horizontal overflow.
+- [x] Focused rules tests pass.
+- [x] Deep site verification passes.
+- [x] A fresh independent verifier reviews the playable result.
+
+Verification boundary: touch-pointer dragging and document-hidden pause were source-reviewed; physical/emulated-touch and real visibility-transition behavior remain unobserved. Desktop, mouse, keyboard, mobile viewport, steer buttons, pause, completion and persistence were exercised through normal browser UI.
+
+## Ring Run — idle scoring correction
+Daniel reported good scores while leaving the controls alone. Change ring placement, not an invisible input-activity gate.
+- [x] An untouched five-course run scores zero.
+- [x] Each adjacent gate requires a different aiming band.
+- [x] Deliberate aim can catch thirty wide rings.
+- [x] Deliberate aim can catch thirty small rings.
+- [x] Focused rules tests pass.
+- [x] Browser play confirms untouched misses.
+- [x] A fresh verifier reviews the correction.
+
+## Ring Run — publication
+Approved: “Looks good, push Ring Run to Zero Page Labs and verify the live page.”
+- [ ] The release reaches main.
+- [ ] The public fingerprint matches the checked build.
+- [ ] The live artwork loads.
+- [ ] Live controls respond.
+- [ ] An untouched live course scores zero.
+- [ ] The live game fits a375px viewport.

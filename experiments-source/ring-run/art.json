@@ -1,0 +1,24 @@
+{
+  "generator": "OpenAI image generation; two assets derived from approved Ring Run concept",
+  "reference": "exec-936d78c9-e3d1-45e3-bdd5-0e291e5edefa.png",
+  "inputs": [
+    {
+      "file": "exec-10091207-3be6-43e7-b1e3-6acc1652559f.png",
+      "sha256": "32e984e61c8541cfb2b1fb501e665079345d3fba861a1e57f9e4d2c12b8e20f3",
+      "output": "field.webp",
+      "maximum": [
+        2200,
+        900
+      ]
+    },
+    {
+      "file": "exec-9d123650-e314-42ef-a5d1-d1bf71caf4ed.png",
+      "sha256": "e81a86d8203fc0575e6d8ecfb7181c4a70fe27fa5f96f2c255263bbd73e2604a",
+      "output": "rider.webp",
+      "maximum": [
+        1400,
+        800
+      ]
+    }
+  ]
+}

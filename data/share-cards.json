@@ -16,8 +16,8 @@
     "inputs": "4217bfe0c1f738b4bc62e646c3f266ad4043f502442ced687aa1e8c1239b1e6d"
   },
   "experiments": {
-    "image": "342f72727637e3ffe7f686985e0beccf8401ed359a6ec39c2f3f9a2e6f335daf",
-    "inputs": "2e1ee9239aaeeed59d49e18f82e7b20f3f042624b830d6cc3e7050ee1b089dc4"
+    "image": "ab8d457c95944ce09ed87aa5881da7ff4e72d86c2dd88cb8e8a9896af4033ed3",
+    "inputs": "6050e4be5b8180afabe4512b1ada72b448cbc531ea7866bbe32ef963c5df9e87"
   },
   "gridcore": {
     "image": "33073d6599278e89b301aa8e64a9b4f40c1aeac0f1cd2dfa16a7f5cd836eba99",
@@ -62,6 +62,10 @@
   "retro-glitch": {
     "image": "dfece04faecfa2562ba063a24c55d7deb271a7fbb8304d30ffb5863c919267cf",
     "inputs": "0f4c2921d86fc2d304d838902ea0ffd130235bf4be1d7da24ff1f53f3943cd95"
+  },
+  "ring-run": {
+    "image": "c64ff5dbe188b5358907fe3014c71daa1df1481dbfa76d42efbab1a328eb5c91",
+    "inputs": "12dd250e746fb9ee9bde354839d2dc7cd4c1a41df7dce9f72be0088a9fbe4376"
   },
   "thumbwords": {
     "image": "c48982d249038f6e9705bb92e38a4d4ec1ed1266de0b848d032ca7b16d4c6daf",

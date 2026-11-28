@@ -289,6 +289,25 @@
       },
       "note": "SEVEN CASES · REAL MAP SCANS · VERIFIED SOURCES",
       "links": []
+    },
+    {
+      "slug": "ring-run",
+      "title": "Ring Run",
+      "category": "GAMES · TOURNAMENT",
+      "added": "2026-11-28",
+      "status": "prototype",
+      "summary": "Steer a galloping knight’s lance through hanging brass rings. Take the wide ring, brave the little one, and build a streak through five painted tournament courses.",
+      "tagline": "A little nerve. A steady hand.",
+      "cta": "Ride for the rings",
+      "cover": {
+        "src": "/assets/experiment-ring-run.jpg",
+        "alt": "A sunny illustrated tournament field with heraldic pennants, cheering spectators and a distant castle",
+        "width": 960,
+        "height": 640,
+        "label": "Play Ring Run"
+      },
+      "note": "FIVE COURSES · THIRTY CHOICES · ONE STEADY HAND",
+      "links": []
     }
   ]
 }

@@ -9,7 +9,7 @@ timestamp: "2026-11-07T16:31:28.188948-06:00"
 | [context.md](context.md) | domain | 2026-11-16 | Brand, dual goal (Showcase/Credibility + Craft/Playground), and current surface |
 | [SESSION.md](SESSION.md) | log | 2026-11-28 | Seven-case Places That Weren’t publication verified; earlier release handoffs |
 | [DECISIONS.md](DECISIONS.md) | decision | 2026-11-16 | Static architecture, released content, full-book bounded views, one experiments list and build-time share tags |
-| [ERRORS.md](ERRORS.md) | errors | 2026-11-27 | Rendering fixes and Internet Archive leaf-to-reader indexing |
+| [ERRORS.md](ERRORS.md) | errors | 2026-11-28 | Rendering fixes and Internet Archive leaf-to-reader indexing |
 | [domain/content.md](domain/content.md) | domain | 2026-11-25 | Availability and asset provenance; generated Bellona cover |
 | [procedural/deploy_site.md](procedural/deploy_site.md) | procedural | 2026-11-25 | Build, checks, deployment and analytics reporting |
 | [REFLECTIONS.jsonl](REFLECTIONS.jsonl) | reflection | 2026-11-07 | Launch lessons |
@@ -46,3 +46,4 @@ timestamp: "2026-11-07T16:31:28.188948-06:00"
 | [domain/places-that-werent-evidence.md](domain/places-that-werent-evidence.md) | domain | 2026-11-28 | Four map claims, edition distinctions, scan provenance and local QA |
 
 | [procedural/migrate_support.md](procedural/migrate_support.md) | procedural | 2026-11-28 | App route map, published-source differences, Substack migration and email activation |
+| [domain/ring-run.md](domain/ring-run.md) | domain | 2026-11-28 | Ring tournament mechanics, artwork provenance, launch and QA boundaries |

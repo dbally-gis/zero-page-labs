@@ -72,3 +72,10 @@ Graduated-to: domain/map-monsters-evidence.md, original-edition retrieval notes;
 - Fix: Initialize active to California, always apply visibility and aria-current, and preserve active for ordinary anchors. Scroll only for a case identity.
 - Verification: Fresh reload at #atlas shows only California; later #atlas preserves Kong, independently checked.
 - Graduated-to: experiments/places-that-werent/places.mjs.
+
+## 2026-11-28 — Ring Run rewarded untouched play
+Error: A complete no-input run earned130points/11rings; visual playthrough and scoring-unit correctness had not tested whether action was necessary.
+Cause: Wide and small target positions intersected the resting aim130 plus the inherited±27gallop bob.
+Fix: Alternate both choices into upper/lower bands beyond that full envelope, including sway/radii. Keep small-ring centres36/224 far enough from steering limits to permit full bob compensation. Rebalance best records under ring-run-best-v2, preserving old stored data.
+Regression: Untouched thirty-gate simulation must score0; adjacent bands must demand steering; aimed safe/risk tournaments remain perfect-score reachable; each target centre supports full bob/sway compensation.
+Graduated-to: knowledge/domain/ring-run.md. Future skill games need an idle baseline as well as a successful active-play path.

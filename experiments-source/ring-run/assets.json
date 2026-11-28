@@ -1,0 +1,24 @@
+[
+  {
+    "file": "field.webp",
+    "size": [
+      2172,
+      724
+    ],
+    "mode": "RGB",
+    "sha256": "56ea7c87f1787cd45839f43ad752db2e46da60d359987d96203b86db5c950a89"
+  },
+  {
+    "file": "rider.webp",
+    "size": [
+      1400,
+      700
+    ],
+    "mode": "RGBA",
+    "sha256": "f451362eecedaecda8166a1f13b329d81e3bf5011a9826ecbc41de5a035a7848",
+    "alpha_range": [
+      0,
+      255
+    ]
+  }
+]
