@@ -243,6 +243,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-11-27 23:01 — commit: Add Places That Weren’t source-led map atlas | assets/experiment-places-that-werent.jpg,assets/share/experiments.png,assets/share/places-that-werent.png,data/experiments.json,data/share-cards.json
 - 2026-11-28 09:01 — commit: Add Chroma Run privacy and support pages | chroma-run/privacy/index.html,chroma-run/support/index.html,execution/build_site.py,execution/test_automatic_catalog.py
 - 2026-11-28 09:02 — commit: Add Chroma Run privacy and support pages | chroma-run/privacy/index.html,chroma-run/support/index.html,execution/build_site.py,execution/test_automatic_catalog.py,knowledge/SESSION.md
+- 2026-11-28 09:17 — commit: Expand Places That Weren’t with three sourced map cases | data/experiments.json,execution/build_places.py,execution/test_places.py,experiments-source/places-that-werent/README.md,experiments-source/places-that-werent/assets.json
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 
@@ -799,3 +800,7 @@ Handoff-from: OpenAI Codex
 Handoff-type: continuation
 Verdict: kept — “Looks good, push the expanded Places That Weren’t ... and verify the live page.”
 Status: Release approved; preflight passed. Main unchanged since the expansion baseline. Publication and live verification underway.
+
+Publication result: release b17670f77c79fa982cb17583c3304f6edc8cd998 is live. Workflow46159066289 succeeded in1m29s. Public source_commit matches; content_sha256 a55ccf7311c7660021a3e63e8469c800890db18a9cdcb0e2a12bb310146a5c25 matches the checked local build. Live browser verified seven-case navigation, the three new detail and whole-image scans, browser Back, Parime source disclosure, 375px no-overflow and empty console warnings/errors. Publication verification complete.
+S.D.G.: Zero Page Labs visitors can now explore seven source-led historical map cases on the public website.
+Feynman gap: Release identity and public browser behavior are verified; physical-phone touch testing remains unperformed.

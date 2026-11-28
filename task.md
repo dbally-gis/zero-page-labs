@@ -892,9 +892,9 @@ Surface: case data, prepared scans, atlas navigation, catalogue copy. Execution:
 
 ## Expanded atlas — publication
 Publication approved: “Looks good, push the expanded Places That Weren’t to Zero Page Labs and verify the live page.”
-- [ ] The release reaches main.
-- [ ] The public deployment fingerprint matches the release.
-- [ ] The live page offers seven cases.
-- [ ] The three new detail images load publicly.
-- [ ] Live whole-sheet switching works.
-- [ ] The live atlas fits a 375px viewport.
+- [x] The release reaches main.
+- [x] The public deployment fingerprint matches the release.
+- [x] The live page offers seven cases.
+- [x] The three new detail images load publicly.
+- [x] Live whole-sheet switching works.
+- [x] The live atlas fits a 375px viewport.
