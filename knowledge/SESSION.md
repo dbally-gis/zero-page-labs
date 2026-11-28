@@ -245,6 +245,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-11-28 09:02 — commit: Add Chroma Run privacy and support pages | chroma-run/privacy/index.html,chroma-run/support/index.html,execution/build_site.py,execution/test_automatic_catalog.py,knowledge/SESSION.md
 - 2026-11-28 09:17 — commit: Expand Places That Weren’t with three sourced map cases | data/experiments.json,execution/build_places.py,execution/test_places.py,experiments-source/places-that-werent/README.md,experiments-source/places-that-werent/assets.json
 - 2026-11-28 09:34 — commit: Centralize app privacy and support on Zero Page Labs | airwaves/privacy/index.html,airwaves/support/index.html,chroma-run/privacy/index.html,chroma-run/support/index.html,data/site.json
+- 2026-11-28 09:42 — commit: Record verified support migration and pending email setup | knowledge/SESSION.md,knowledge/procedural/migrate_support.md,task.md
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 
@@ -823,3 +824,9 @@ Daniel’s email clarification: Orbits, Airwaves and Ham Radio remain on dbally@
 Status: Website migration verified. Email activation blocked by Namecheap sign-in; login tab retained for handoff. App Store Connect fields and installed app links were not changed; existing URLs work through the preserved old pages.
 S.D.G.: Customers of five apps can reach app-specific help and privacy information at a stable studio address while older app/store links remain usable.
 Feynman gap: Namecheap forwarding and inbox delivery remain unverified; G&A domain ownership is unknown. Substack handoffs require a click rather than an automatic redirect.
+
+### 2026-11-28 — Namecheap forwarder saved
+User returned after sign-in and explicitly authorized support@zeropagelabs.com forwarding to Gmail. Added alias support → dbally@gmail.com in Namecheap Domain → Redirect Email. Navigated away and back; saved row persisted. Advanced DNS Mail Settings shows Email Forwarding selected. No DNS changes were needed. Delivery has not been tested; Thumbwords/Chroma Run public contacts remain on Gmail until receipt is confirmed. Pre-existing SESSION.md edits were preserved.
+
+### 2026-11-28 — Activate the tested support address
+Daniel confirmed “The test email came through” and authorized the public switch. Updating only Thumbwords/Chroma Run support and privacy contacts to support@zeropagelabs.com. Orbits, Airwaves and Ham Radio retain dbally@gmail.com. Shared indices explain the split. Verification and publication in progress.

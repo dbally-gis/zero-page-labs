@@ -910,8 +910,8 @@ Safety: preserve unrelated checkouts; do not change app data practices; do not e
 - [x] Website-hosting disclosures describe Zero Page Labs.
 - [x] Each migrated old Substack URL remains usable.
 - [x] Each migrated old Substack page links to its matching new page.
-- [ ] support@zeropagelabs.com forwards to dbally@gmail.com in Namecheap.
-- [ ] A test message reaches the destination inbox.
+- [x] support@zeropagelabs.com forwards to dbally@gmail.com in Namecheap.
+- [x] A test message reaches the destination inbox. (Daniel confirmed receipt.)
 - [x] Deep site verification passes.
 - [x] Desktop browser renders the support index.
 - [x] Mobile browser has no horizontal overflow on migrated pages.

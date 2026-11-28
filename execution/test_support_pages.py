@@ -23,8 +23,11 @@ class SupportPages(unittest.TestCase):
                     links = Links(); links.feed(text)
                     self.assertIn(f'/{app}/{other}/', links.urls)
                     self.assertIn(f'https://zeropagelabs.com/{app}/{kind}/', text)
-                    self.assertIn('dbally@gmail.com', text)
-                    self.assertTrue(any(url.startswith('mailto:dbally@gmail.com') for url in links.urls))
+                    address = 'support@zeropagelabs.com' if app in ('thumbwords', 'chroma-run') else 'dbally@gmail.com'
+                    self.assertIn(address, text)
+                    self.assertTrue(any(url.startswith('mailto:' + address) for url in links.urls))
+                    other_address = 'dbally@gmail.com' if app in ('thumbwords', 'chroma-run') else 'support@zeropagelabs.com'
+                    self.assertNotIn(other_address, text)
                     self.assertNotIn('globeandatlas.substack.com/p/', text)
                     self.assertNotIn('hosted by Substack', text)
     def test_indices_cover_five_apps(self):
