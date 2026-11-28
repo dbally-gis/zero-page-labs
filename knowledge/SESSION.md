@@ -121,6 +121,34 @@ Status: Committed on branch `claude/showcase-front-door` (worktree `/Users/danie
 S.D.G.: a visitor arriving from a shared link sees a picture of the piece, and one arriving at the home page meets the two strongest pieces first.
 Feynman gap: no share image has been fetched by a real platform (LinkedIn, X, Messages); the tags and images are live but an actual preview is unconfirmed.
 
+## 2026-11-28 The Westminster Tilt: build toward target renders 1 and 2, with steer buttons
+
+Agent: Claude Code CLI
+Handoff-from: Claude Code CLI
+Handoff-type: continuation
+Goal: Daniel: "build toward 1 and 2 with the steer buttons". Target renders are in `.tmp/tilt-target/` (`target_gallop.png`, `target_aim.png`). Worked in the worktree `Git/.tmp/zpl-westminster-tilt` on branch `westminster-tilt`.
+Status:
+- Riders are larger (near 380, far 300) and in view from the trumpet. `NEAR`, `FAR`, `laneX` and `phoneCamX` are now exported from `scene.mjs`. One tilt barrier stays between the riders; the renders put both in one lane, and that was not copied.
+- New down-the-lance close-ups `art/a-<id>.webp` (Codex). `execution/prepare_tilt_art.py` measures each painting's visor slit (p10 darkness in the helm column) and its barrier stripes, places the rail at the TILT line, and shifts the painting so the visor is mid-HELM. Placement goes to `art.aim` in `meta.mjs`; the ring x follows `helmX`.
+- Your lance is drawn in SVG: shaded red-and-white bands running from the lower left to the ring.
+- Steer ▲ Up / ▼ Down buttons on `(pointer: coarse)`: hold to move, release to stop.
+- On phones the view pans with your rider. Knight sprites are exported at 1000 px.
+Tests: `node --test execution/*.mjs` 263/263; `test_tilt.mjs` 21/21, with new geometry, close-up and phone-camera tests. The independent verifier passed all 18 contract items.
+Gotchas:
+- Headless desktop Chrome has a 500 px minimum window width; use a 390 px iframe for a true phone width.
+- `--dump-dom` renders no frames, so `requestAnimationFrame` never fires; shim it.
+- Coarse pointer: `--blink-settings=primaryPointerType=2,availablePointerTypes=2,primaryHoverType=1`.
+Open:
+- No real-phone test (iOS long-press, real touch).
+- Tablet widths 601–860 px: the aim panel may cover the far rider at the meet (true before this change too).
+- The chest band is assumed, not measured.
+- The unhorsed far rider falls in front of the barrier.
+- Not merged to `main`, so not live.
+Verdict: pending — not seen yet
+
+S.D.G.: A visitor sees the charge they came for, two knights big and in view with lances meeting across the tilt, and on a phone can aim with their thumb.
+Feynman gap: Feel on a real phone, and Daniel's judgment of how close the build comes to the two renders, are both unverified.
+
 ## 2026-11-25 The Westminster Tilt, 1511 (jousting history game)
 
 Goal: A playable, sourced joust at the Westminster Tournament of 12–13 Feb 1511, drawn in the manner of the Westminster Roll.

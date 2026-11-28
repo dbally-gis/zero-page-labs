@@ -23,7 +23,7 @@ for (const c of challengers) {
 }
 
 const touch = matchMedia('(pointer: coarse)').matches;
-const steerHint = touch ? 'Drag up and down to steer' : 'Hold ↑ ↓ or move the mouse to steer';
+const steerHint = touch ? 'Hold Steer up or Steer down to move' : 'Hold ↑ ↓ or move the mouse to steer';
 let briefed = false, countTimer;
 
 function startBout(c) {
@@ -43,7 +43,7 @@ function startCourse() {
   aimView = createAimView($('aim-view'), foe.id);
   scene.pose(0);
   $('course-card').hidden = true;
-  $('aim-label').textContent = `${touch ? 'Drag up / down' : '↑ ↓ or mouse'} · put the red ring on his helm`;
+  $('aim-label').textContent = `${touch ? 'Steer' : '↑ ↓ or mouse'} · put the red ring on his helm`;
   aimY = 140; // every course starts with the tip at mid-body
   banner(`Course ${course} of ${COURSES}`);
   // On a phone the Ready/Next buttons sit below the scene; bring the scene back into view
@@ -196,6 +196,14 @@ addEventListener('keydown', (e) => {
   if (e.key === 'ArrowDown') { keyDir = 1; e.preventDefault(); }
 });
 addEventListener('keyup', (e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') keyDir = 0; });
+
+// Steer buttons (shown on touch screens): hold to move the ring, release to stop
+for (const [id, dir] of [['steer-up', -1], ['steer-down', 1]]) {
+  const b = $(id);
+  b.addEventListener('pointerdown', (e) => { e.preventDefault(); keyDir = dir; b.classList.add('held'); try { b.setPointerCapture(e.pointerId); } catch { /* pointer already gone; release still stops it */ } });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, () => { if (keyDir === dir) keyDir = 0; b.classList.remove('held'); });
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+}
 
 $('again').addEventListener('click', () => startBout(foe));
 $('other').addEventListener('click', () => { $('verdict').hidden = true; $('choose').hidden = false; });
