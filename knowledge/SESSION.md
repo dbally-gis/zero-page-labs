@@ -804,3 +804,13 @@ Status: Release approved; preflight passed. Main unchanged since the expansion b
 Publication result: release b17670f77c79fa982cb17583c3304f6edc8cd998 is live. Workflow46159066289 succeeded in1m29s. Public source_commit matches; content_sha256 a55ccf7311c7660021a3e63e8469c800890db18a9cdcb0e2a12bb310146a5c25 matches the checked local build. Live browser verified seven-case navigation, the three new detail and whole-image scans, browser Back, Parime source disclosure, 375px no-overflow and empty console warnings/errors. Publication verification complete.
 S.D.G.: Zero Page Labs visitors can now explore seven source-led historical map cases on the public website.
 Feynman gap: Release identity and public browser behavior are verified; physical-phone touch testing remains unperformed.
+
+## 2026-11-28 — App support migration
+Goal: Centralize five apps’ privacy/support on Zero Page Labs; preserve old links; establish support@zeropagelabs.com forwarding to dbally@gmail.com.
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: pending — “move the privacy and support pages to zero page labs and redirect the old links”
+Status: In progress in isolated worktree .tmp/zpl-support-migration. Namecheap requires login. Substack exposes no external redirect control; preserve old pages with moved-page links. Chroma Run pages already exist on latest main.
+
+Checkpoint: Built 12 routes; 59 Python tests and 34-page deep static verification pass. Browser desktop and ten 375px app routes fit; no console warnings/errors. Independent review passed disclosures/build, flagged unconfigured primary email; resolved by retaining working Gmail until forwarder is verified. Namecheap login remains required.

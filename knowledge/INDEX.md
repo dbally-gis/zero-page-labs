@@ -44,3 +44,5 @@ timestamp: "2026-11-07T16:31:28.188948-06:00"
 | [procedural/rebuild_map_monsters.md](procedural/rebuild_map_monsters.md) | procedural | 2026-11-27 | Checksum-verified source plates, catalogue generation and browser checks |
 
 | [domain/places-that-werent-evidence.md](domain/places-that-werent-evidence.md) | domain | 2026-11-28 | Four map claims, edition distinctions, scan provenance and local QA |
+
+| [procedural/migrate_support.md](procedural/migrate_support.md) | procedural | 2026-11-28 | App route map, published-source differences, Substack migration and email activation |

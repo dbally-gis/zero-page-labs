@@ -898,3 +898,24 @@ Publication approved: “Looks good, push the expanded Places That Weren’t to 
 - [x] The three new detail images load publicly.
 - [x] Live whole-sheet switching works.
 - [x] The live atlas fits a 375px viewport.
+
+## 2026-11-28 — App support migration
+Surface: static support/privacy pages for Orbits, Ham Radio, Airwaves, Thumbwords and Chroma Run.
+Execution: build_site.py, verify_site.py, existing GitHub/Render deployment.
+Safety: preserve unrelated checkouts; do not change app data practices; do not email newsletter subscribers.
+- [ ] Each of the five named apps has a public support page on Zero Page Labs.
+- [ ] Each of the five named apps has a public privacy page on Zero Page Labs.
+- [ ] The support index links to the five named apps.
+- [ ] App privacy disclosures preserve the published data practices.
+- [ ] Website-hosting disclosures describe Zero Page Labs.
+- [ ] Each migrated old Substack URL remains usable.
+- [ ] Each migrated old Substack page links to its matching new page.
+- [ ] support@zeropagelabs.com forwards to dbally@gmail.com in Namecheap.
+- [ ] A test message reaches the destination inbox.
+- [ ] Deep site verification passes.
+- [ ] Desktop browser renders the support index.
+- [ ] Mobile browser has no horizontal overflow on migrated pages.
+- [ ] A fresh verifier reviews the migration against the request.
+- [ ] Production fingerprint matches the verified build.
+
+Substack exposes no external redirect control in its current page settings; use clear moved-page links without deleting the existing pages.

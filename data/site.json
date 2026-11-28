@@ -50,6 +50,18 @@
       "deck": "{count_word} browser experiments: historical atlases, a warship cutaway, and playgrounds for images and words.",
       "alt": "Zero Page Labs experiments, with two featured covers",
       "art": {"kind": "featured"}
-    }
+    },
+    {"path": "/orbits/support/", "share": "home"},
+    {"path": "/orbits/privacy/", "share": "home"},
+    {"path": "/ham-radio/support/", "share": "home"},
+    {"path": "/ham-radio/privacy/", "share": "home"},
+    {"path": "/airwaves/support/", "share": "home"},
+    {"path": "/airwaves/privacy/", "share": "home"},
+    {"path": "/thumbwords/support/", "share": "home"},
+    {"path": "/thumbwords/privacy/", "share": "home"},
+    {"path": "/chroma-run/support/", "share": "home"},
+    {"path": "/chroma-run/privacy/", "share": "home"},
+    {"path": "/support/", "share": "home"},
+    {"path": "/privacy/", "share": "home"}
   ]
 }
