@@ -22,7 +22,7 @@ function floorHTML(f) {
   <li class="floor${a ? ' answered' : ''}" id="floor-${f.floor}" data-id="${esc(f.id)}">
     <div class="room">
       <span class="num" aria-hidden="true">${f.floor}</span>
-      <img src="art/${esc(f.id)}.webp" alt="" loading="lazy" width="800" height="600">
+      <img src="art/${esc(f.id)}.webp" alt="" loading="lazy" width="1000" height="750">
       <span class="illus">Illustration, not a likeness</span>
     </div>
     <div class="card">
