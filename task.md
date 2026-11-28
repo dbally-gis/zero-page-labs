@@ -970,4 +970,8 @@ Targets: `.tmp/tilt-target/target_gallop.png` (the charge) and `target_aim.png` 
 - [x] The page has no horizontal overflow at a 390 px emulated phone.
 - [x] On a phone your rider is at least half in view from the trumpet to the meet, and the challenger is in view at the meet (added after verification; `phoneCamX`).
 
-Verified 2026-11-28 by an independent verifier subagent: all 18 items PASS. Its findings that were fixed after: the phone showed no riders for most of the charge (now a chase camera), the countdown pop spilled sideways on phones, and a stale comment. Its findings left open: the chest band is assumed at 0.52 of the painting's height rather than measured; Knyvet, Courtenay and Neville sit right on the 215 rail limit; the fallen far rider drops in front of the barrier (existing before this change); Henry's and Courtenay's painted lances are red and white like yours.
+Verified 2026-11-28 by an independent verifier subagent: all 18 items PASS. Its findings that were fixed after: the phone showed no riders for most of the charge (now a chase camera), the countdown pop spilled sideways on phones, and a stale comment. Its findings left open: the chest band is assumed at 0.52 of the painting's height rather than measured; Knyvet, Courtenay and Neville sit right on the 215 rail limit.
+- [x] An unhorsed challenger falls behind the tilt barrier, not into your lane (per-lane `drop`: far 30, near 55).
+- [x] An unhorsed you lands in the sand, still in frame.
+- [x] Your lance (brown and cream, PLAYER colours) differs from every challenger's lance in the close-ups and side views.
+- [x] Henry's close-up lance is purple and cream, matching his side view (`LANCE_RECOLOR` in prepare_tilt_art.py).

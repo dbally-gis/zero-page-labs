@@ -27,6 +27,33 @@ VIEW_W, VIEW_H = 1600, 640  # scene viewBox
 AIM_W, AIM_H = 400, 260     # aim viewBox; rules.ZONES: helm 34-96, body 96-172, saddle 172-200, tilt 200+
 AIM_TILT, AIM_RING_X = 200, 200
 AIM_PX = 1200
+# Lances carry the jouster's colours. Two renders came out wrong: your lance matched Courtenay's
+# red and white, and Henry's close-up lance was red, not the purple of his side view. Red stripe
+# pixels inside each band are repainted, keeping their shading. Points are fractions of (W, H);
+# half-width is a fraction of H.
+LANCE_RECOLOR = {
+    "k-player": {"p0": (0.44, 0.348), "p1": (0.93, 0.255), "hw": 0.016, "to": (58, 44, 28)},   # PLAYER trim, dark brown
+    "a-henry": {"p0": (-0.05, -0.05), "p1": (0.31, 0.43), "hw": 0.055, "to": (111, 42, 140)},  # Henry's purple
+}
+
+
+def recolor_lance(rgb: np.ndarray, name: str) -> np.ndarray:
+    spec = LANCE_RECOLOR.get(name)
+    if not spec:
+        return rgb
+    H, W = rgb.shape[:2]
+    yy, xx = np.mgrid[0:H, 0:W]
+    (x0, y0), (x1, y1) = [(a * W, b * H) for a, b in (spec["p0"], spec["p1"])]
+    dx, dy = x1 - x0, y1 - y0
+    t = ((xx - x0) * dx + (yy - y0) * dy) / (dx * dx + dy * dy)
+    dist = np.abs((xx - x0) * dy - (yy - y0) * dx) / np.hypot(dx, dy)
+    r, g, b = (rgb[..., i].astype(float) for i in range(3))
+    red = (r > g + 50) & (r > b + 40) & (g < 120)   # saturated red only; the cream stripes stay cream
+    band = (t >= 0) & (t <= 1) & (dist <= spec["hw"] * H) & red
+    shade = np.clip(r / 170.0, 0.35, 1.4)[..., None]
+    out = rgb.copy()
+    out[band, :3] = np.clip(np.array(spec["to"])[None, None, :] * shade, 0, 255)[band]
+    return out
 
 
 def chroma_key(path: Path) -> np.ndarray:
@@ -67,7 +94,7 @@ def save_webp(arr: np.ndarray, path: Path, width: int, quality: int = 82) -> tup
 
 
 def prepare_knight(src: Path, out: Path, kid: str, facing: str) -> dict:
-    k = chroma_key(src / f"k-{kid}.png")
+    k = recolor_lance(chroma_key(src / f"k-{kid}.png"), f"k-{kid}")
     h = chroma_key(src / f"h-{kid}.png")
     rider = rider_mask(k, h)
     r = k.copy()
@@ -120,7 +147,7 @@ def prepare_aim(src: Path, out: Path, kid: str) -> dict:
     chest are then checked against the HELM and BODY bands.
     """
     img = Image.open(src / f"a-{kid}.png").convert("RGB")
-    a = np.asarray(img).astype(int)
+    a = recolor_lance(np.asarray(img), f"a-{kid}").astype(int)
     H, W = a.shape[:2]
     green = (a[..., 1] > a[..., 0] + 10) & (a[..., 1] > a[..., 2] + 5)
     gfrac = green.mean(axis=1)
