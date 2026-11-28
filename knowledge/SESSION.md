@@ -247,6 +247,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-11-28 09:34 — commit: Centralize app privacy and support on Zero Page Labs | airwaves/privacy/index.html,airwaves/support/index.html,chroma-run/privacy/index.html,chroma-run/support/index.html,data/site.json
 - 2026-11-28 09:42 — commit: Record verified support migration and pending email setup | knowledge/SESSION.md,knowledge/procedural/migrate_support.md,task.md
 - 2026-11-28 09:49 — commit: Activate verified Labs support email for Thumbwords and Chroma Run | chroma-run/privacy/index.html,chroma-run/support/index.html,execution/test_support_pages.py,knowledge/SESSION.md,privacy/index.html
+- 2026-11-28 14:35 — commit: Add Ring Run tournament with active-steering ring courses | .github/workflows/sync-pebble.yml,assets/experiment-ring-run.jpg,assets/share/experiments.png,assets/share/ring-run.png,data/experiments.json
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 
