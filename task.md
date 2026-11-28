@@ -903,19 +903,21 @@ Publication approved: “Looks good, push the expanded Places That Weren’t to 
 Surface: static support/privacy pages for Orbits, Ham Radio, Airwaves, Thumbwords and Chroma Run.
 Execution: build_site.py, verify_site.py, existing GitHub/Render deployment.
 Safety: preserve unrelated checkouts; do not change app data practices; do not email newsletter subscribers.
-- [ ] Each of the five named apps has a public support page on Zero Page Labs.
-- [ ] Each of the five named apps has a public privacy page on Zero Page Labs.
-- [ ] The support index links to the five named apps.
-- [ ] App privacy disclosures preserve the published data practices.
-- [ ] Website-hosting disclosures describe Zero Page Labs.
-- [ ] Each migrated old Substack URL remains usable.
-- [ ] Each migrated old Substack page links to its matching new page.
+- [x] Each of the five named apps has a public support page on Zero Page Labs.
+- [x] Each of the five named apps has a public privacy page on Zero Page Labs.
+- [x] The support index links to the five named apps.
+- [x] App privacy disclosures preserve the published data practices.
+- [x] Website-hosting disclosures describe Zero Page Labs.
+- [x] Each migrated old Substack URL remains usable.
+- [x] Each migrated old Substack page links to its matching new page.
 - [ ] support@zeropagelabs.com forwards to dbally@gmail.com in Namecheap.
 - [ ] A test message reaches the destination inbox.
-- [ ] Deep site verification passes.
-- [ ] Desktop browser renders the support index.
-- [ ] Mobile browser has no horizontal overflow on migrated pages.
-- [ ] A fresh verifier reviews the migration against the request.
-- [ ] Production fingerprint matches the verified build.
+- [x] Deep site verification passes.
+- [x] Desktop browser renders the support index.
+- [x] Mobile browser has no horizontal overflow on migrated pages.
+- [x] A fresh verifier reviews the migration against the request.
+- [x] Production fingerprint matches the verified build.
 
 Substack exposes no external redirect control in its current page settings; use clear moved-page links without deleting the existing pages.
+
+Email split confirmed by Daniel: Orbits, Ham Radio and Airwaves retain dbally@gmail.com. Activate support@zeropagelabs.com for Thumbwords and Chroma Run after delivery verification. G&A-branded email is a separate possibility pending domain ownership check.

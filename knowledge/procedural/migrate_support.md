@@ -27,3 +27,9 @@ Email activation: Namecheap free forwarding is receive-only. Set alias `support`
 - https://globeandatlas.substack.com/p/thumbwords-privacy-policy → https://zeropagelabs.com/thumbwords/privacy/
 - https://globeandatlas.substack.com/p/chroma-run-support → https://zeropagelabs.com/chroma-run/support/
 - https://globeandatlas.substack.com/p/chroma-run-privacy-policy → https://zeropagelabs.com/chroma-run/privacy/
+
+## Learnings — 2026-11-28
+
+Public migration verified for the ten listed routes. Substack regular posts use Continue → Update now with Send via email and the Substack app unchecked. Orbits custom pages use Update → Update now with no delivery option. Prepend the notice via the editor’s native text selection at the first paragraph; retain the existing body and verify the public link afterward.
+
+Daniel confirmed separate email identities: G&A apps (Orbits, Airwaves, Ham Radio) retain dbally@gmail.com; Thumbwords and Chroma Run will use support@zeropagelabs.com after forwarding delivery is tested. Do not do a site-wide email replacement.

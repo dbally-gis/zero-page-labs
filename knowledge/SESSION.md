@@ -244,6 +244,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-11-28 09:01 — commit: Add Chroma Run privacy and support pages | chroma-run/privacy/index.html,chroma-run/support/index.html,execution/build_site.py,execution/test_automatic_catalog.py
 - 2026-11-28 09:02 — commit: Add Chroma Run privacy and support pages | chroma-run/privacy/index.html,chroma-run/support/index.html,execution/build_site.py,execution/test_automatic_catalog.py,knowledge/SESSION.md
 - 2026-11-28 09:17 — commit: Expand Places That Weren’t with three sourced map cases | data/experiments.json,execution/build_places.py,execution/test_places.py,experiments-source/places-that-werent/README.md,experiments-source/places-that-werent/assets.json
+- 2026-11-28 09:34 — commit: Centralize app privacy and support on Zero Page Labs | airwaves/privacy/index.html,airwaves/support/index.html,chroma-run/privacy/index.html,chroma-run/support/index.html,data/site.json
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 
@@ -814,3 +815,11 @@ Verdict: pending — “move the privacy and support pages to zero page labs and
 Status: In progress in isolated worktree .tmp/zpl-support-migration. Namecheap requires login. Substack exposes no external redirect control; preserve old pages with moved-page links. Chroma Run pages already exist on latest main.
 
 Checkpoint: Built 12 routes; 59 Python tests and 34-page deep static verification pass. Browser desktop and ten 375px app routes fit; no console warnings/errors. Independent review passed disclosures/build, flagged unconfigured primary email; resolved by retaining working Gmail until forwarder is verified. Namecheap login remains required.
+
+Publication: source 4af9c3873934ec06107e421572bb40c752c013ee is live. GitHub workflow 46160633451 succeeded. Public fingerprint 8b10634ed6b97f4a9531218d2b96928358f469f7282f04ff590a1df0a80dd2f3 matches the verified build.
+Remote migration: ten Substack pages updated with matching moved-page links, original bodies preserved, no subscriber delivery. Public browser checked each old notice and destination link. This is a manual link, not an HTTP redirect; Substack exposes no external redirect control in inspected settings.
+Browser QA: support hub navigation, desktop rendering, ten live app routes at 375px, correct Gmail mailto links, no horizontal overflow, no console warnings/errors. Independent source reviewer passed; 59 Python tests and 34-page deep verifier passed.
+Daniel’s email clarification: Orbits, Airwaves and Ham Radio remain on dbally@gmail.com. support@zeropagelabs.com is intended for Thumbwords and Chroma Run. Do not change those games’ published Gmail contacts until the Namecheap forwarder is verified and a delivery test succeeds. G&A-branded email was discussed; domain ownership has not been confirmed.
+Status: Website migration verified. Email activation blocked by Namecheap sign-in; login tab retained for handoff. App Store Connect fields and installed app links were not changed; existing URLs work through the preserved old pages.
+S.D.G.: Customers of five apps can reach app-specific help and privacy information at a stable studio address while older app/store links remain usable.
+Feynman gap: Namecheap forwarding and inbox delivery remain unverified; G&A domain ownership is unknown. Substack handoffs require a click rather than an automatic redirect.
