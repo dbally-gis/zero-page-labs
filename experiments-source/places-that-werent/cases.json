@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-27",
+  "checked": "2026-11-28",
   "cases": [
     {
       "id": "california",
@@ -224,6 +224,195 @@
         ]
       ],
       "input_sha256": "8a7d04fceb55e9e6dfa440e17ddf7a01745f54ce9fc9c78f55679b0577d621f0"
+    },
+    {
+      "id": "hy-brasil",
+      "name": "Hy-Brasil, already imaginary",
+      "short": "Hy-Brasil",
+      "date": "1753",
+      "year": 1753,
+      "kind": "A doubted phantom island",
+      "region": "Atlantic · west of Ireland",
+      "maker": "John Green · published by Thomas Jefferys",
+      "title": "Chart of the Atlantic Ocean, with the British, French, & Spanish settlements in North America, and the West Indies: as also on the coast of Africa",
+      "holder": "Norman B. Leventhal Map & Education Center · Richard H. Brown Revolutionary War Map Collection · commonwealth:q524mv61t",
+      "crop": [
+        0.65,
+        0.215,
+        0.845,
+        0.4
+      ],
+      "look": "Find the tiny dotted circle southwest of Ireland, beside the words “Imaginary Isle of O Brazil.” The doubt is printed on the map itself.",
+      "claim": "An island could stay on the map after belief in it weakened.",
+      "story": "For centuries, European charts placed an island called Brasil west of Ireland. Green’s 1753 Atlantic chart preserves the name and a small circular mark, but explicitly calls the island imaginary. This is a record of a questioned tradition, rather than a confident claim that land lay there.",
+      "change": "The name survived in changing forms. The Library of Congress contrasts this imaginary island with a 1769 map labelling a Brasil rock. The Leventhal exhibition traces its passage from mapped island to legend; cartographic doubt appeared long before the name finally disappeared.",
+      "limit": "The 1753 date identifies this chart, not the origin or final removal of Hy-Brasil. Irish folklore is evidence of a story, not a sighting. The scan comes from the Leventhal exhibition’s linked Brown Collection sheet; it is a different copy from the coloured Library of Congress example.",
+      "milestones": [
+        [
+          "1753",
+          "This chart labels O Brazil imaginary."
+        ],
+        [
+          "1769",
+          "Another map labels a Brasil rock."
+        ],
+        [
+          "19th century",
+          "The name outlives belief in an island."
+        ]
+      ],
+      "record": "https://collections.leventhalmap.org/search/commonwealth:q524mv61t",
+      "download": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:q524n6523/full/full/0/default.jpg",
+      "rights": "Public-domain historical map. Scan: Norman B. Leventhal Map & Education Center; courtesy of the Richard H. Brown Revolutionary War Map Collection.",
+      "sources": [
+        [
+          "Map record · Leventhal Map & Education Center",
+          "https://collections.leventhalmap.org/search/commonwealth:q524mv61t"
+        ],
+        [
+          "This sheet, date and historical context · Leventhal exhibition",
+          "https://www.leventhalmap.org/digital-exhibitions/hy-brasil/"
+        ],
+        [
+          "Imaginary island and Brasil rock · Library of Congress",
+          "https://blogs.loc.gov/maps/2020/06/hy-brasil-the-supernatural-island/"
+        ]
+      ],
+      "input_sha256": "974693d987dfdbd943e2e2ea41d6830e60fba8a5ec12de89173233e36999d6f8"
+    },
+    {
+      "id": "sea-of-the-west",
+      "name": "The Sea of the West",
+      "short": "Sea of the West",
+      "date": "1752",
+      "year": 1752,
+      "kind": "A speculative inland sea",
+      "region": "Northwestern North America",
+      "maker": "Philippe Buache · Joseph-Nicolas Delisle",
+      "title": "Carte des nouvelles découvertes au nord de la Mer du Sud",
+      "holder": "David Rumsey Map Collection · 11734.000",
+      "crop": [
+        0.51,
+        0.4,
+        0.88,
+        0.76
+      ],
+      "look": "Read MER ou BAYE de L’OUEST inside the enormous enclosed water body. Narrow entrances connect it to the Pacific; lakes extend the imagined route inland.",
+      "claim": "Real discoveries gave an invented sea credible company.",
+      "story": "Buache and Delisle combine Russian exploration of the North Pacific with a vast Sea of the West and suggested waterways across North America. Their sources included the supposed discoveries of Admiral de Fonte. Detailed routes and careful engraving make evidence and speculation share one authoritative-looking sheet.",
+      "change": "Other mapmakers challenged this geography. The Oregon Historical Society’s account identifies Bellin’s 1766 chart as omitting the mythical sea, then describes Vancouver’s 1792–1794 coastal surveys and their 1798 atlas. These were stages in revision, not one universal deletion.",
+      "limit": "Rumsey dates the printed map to 1752; the 1750 date in its title refers to an academy presentation. The case concerns the vast inland sea drawn here, not the existence of real coastal sounds or the entire history of Northwest Passage exploration.",
+      "milestones": [
+        [
+          "1750",
+          "The map is presented to the academy."
+        ],
+        [
+          "1752",
+          "The printed map shown here."
+        ],
+        [
+          "1766",
+          "Bellin’s chart omits the mythical sea."
+        ]
+      ],
+      "record": "https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~299828~90070892:Carte-Des-Nouvelles-Decouvertes-Au-",
+      "download": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~299828~90070892/full/4000,/0/default.jpg",
+      "rights": "Public-domain original; image credit: David Rumsey Map Collection, David Rumsey Map Center, Stanford University Libraries. Reproduced under the collection’s publication permission.",
+      "sources": [
+        [
+          "1752 map record · David Rumsey Map Collection",
+          "https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~299828~90070892:Carte-Des-Nouvelles-Decouvertes-Au-"
+        ],
+        [
+          "Evidence, criticism and later surveys · Oregon Historical Society",
+          "https://www.oregonencyclopedia.org/articles/cartography_of_oregon_1507_1848/"
+        ],
+        [
+          "Image reuse · David Rumsey Map Collection",
+          "https://www.davidrumsey.com/about/copyright-and-permissions"
+        ]
+      ],
+      "input_sha256": "d4583783e573d1f64d3aed68376db4acbcb3a1a25b2f6f170574230fbdc40ec0",
+      "detail_source": {
+        "download": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~299828~90070892/8772,5315,6364,4784/2000,/0/default.jpg",
+        "input_sha256": "2d21f1200c0d4506b03f54316ab5110438a73a1fd3be769b6d852e7ee0dc5532",
+        "region_pixels": [
+          8772,
+          5315,
+          6364,
+          4784
+        ]
+      }
+    },
+    {
+      "id": "lake-parime",
+      "name": "Lake Parime, beside El Dorado",
+      "short": "Lake Parime",
+      "date": "1748",
+      "year": 1748,
+      "kind": "A fabled inland lake",
+      "region": "Northern South America",
+      "maker": "Jean-Baptiste Bourguignon d’Anville",
+      "title": "Amérique méridionale · collection composite of three sheets",
+      "holder": "David Rumsey Map Collection · 2603.017",
+      "crop": [
+        0.28,
+        0.09,
+        0.61,
+        0.21
+      ],
+      "look": "Find the small enclosed lake labelled Parima, inland from the Guiana coast and north of the Amazon. This is a much smaller lake than the sprawling Parime of earlier maps.",
+      "claim": "A legend could shrink without leaving the map.",
+      "story": "D’Anville retains a named inland lake within a densely drawn network of rivers. Lake Parime belonged to the European geographical tradition surrounding Manoa and El Dorado. Its varying size and position across maps show a claim being reshaped, rather than one fixed mistake copied unchanged.",
+      "change": "Humboldt later questioned the supposed lake and related the story to seasonal inundation. That explanation does not establish one final correction date. Modern researchers have also proposed an ancient lake basin: a hypothesis about past landscapes cannot by itself confirm the lake depicted on an eighteenth-century map.",
+      "limit": "The map is dated 1748; Rumsey catalogues the assembled atlas as 1771. The full supplied image is the collection’s digital composite of three historical sheets. This case does not deny real lakes, seasonal flooding or Indigenous geographical knowledge. Proposed ancient-lake interpretations remain distinct from verification of this mapped Parima.",
+      "milestones": [
+        [
+          "1748",
+          "D’Anville’s dated map retains Parima."
+        ],
+        [
+          "1771",
+          "Catalogue date of the assembled atlas."
+        ],
+        [
+          "Later research",
+          "Flooding and ancient-basin hypotheses differ."
+        ]
+      ],
+      "record": "https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~4428~410017:Composite--Amerique-Meridionale-",
+      "download": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~4428~410017/full/5000,/0/default.jpg",
+      "rights": "Public-domain original; image credit: David Rumsey Map Collection, David Rumsey Map Center, Stanford University Libraries. Reproduced under the collection’s publication permission.",
+      "sources": [
+        [
+          "Map and atlas dates · David Rumsey Map Collection",
+          "https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~4428~410017:Composite--Amerique-Meridionale-"
+        ],
+        [
+          "D’Anville’s Parima · Jörn Seemann, Humboldt Studies, 2020, pp. 89–90",
+          "https://d-nb.info/1248733886/34"
+        ],
+        [
+          "Historical debate and ancient-basin proposal · Pérez-Gómez et al., DLR repository",
+          "https://elib.dlr.de/133510/1/Remote%20Sensing%20Archaeology%20-%20Searching%20for%20Lake%20Parime%20from%20Space-.pdf"
+        ],
+        [
+          "Image reuse · David Rumsey Map Collection",
+          "https://www.davidrumsey.com/about/copyright-and-permissions"
+        ]
+      ],
+      "input_sha256": "a31c806b9c10a0fdfaa2e18c0f9e4b72f9b761453d9373d532c8ad5e65777932",
+      "detail_source": {
+        "download": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~4428~410017/2709,1366,3193,1821/1650,/0/default.jpg",
+        "input_sha256": "206c7ab30fbf5476933494a7fa4e6ca9ffffa315330435385554df2e5af7ed37",
+        "region_pixels": [
+          2709,
+          1366,
+          3193,
+          1821
+        ]
+      }
     }
   ]
 }

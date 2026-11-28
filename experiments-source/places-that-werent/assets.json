@@ -82,5 +82,68 @@
       400,
       220
     ]
+  },
+  "hy-brasil-sheet.webp": {
+    "sha256": "81184c1e3a0e509cb1fa7c34f87853b55154a079d7098b00617ed3ef3de42a7d",
+    "size": [
+      2319,
+      1800
+    ]
+  },
+  "hy-brasil-detail.webp": {
+    "sha256": "5f46d18e06a30d6b3875af67a647b98c18a07bc08eeb1f6e995a0a69ca9a0f3f",
+    "size": [
+      1102,
+      811
+    ]
+  },
+  "hy-brasil-thumb.webp": {
+    "sha256": "43190406547bf6c3d5cbbf69078af62c102a2d78fc0c2d4531fc1abfe1013db8",
+    "size": [
+      400,
+      220
+    ]
+  },
+  "sea-of-the-west-sheet.webp": {
+    "sha256": "65230e11c553bfb2831596044921b895bdca7d4c9067d274a2b01a8ba6277120",
+    "size": [
+      2330,
+      1800
+    ]
+  },
+  "sea-of-the-west-detail.webp": {
+    "sha256": "4819dad4a38b24a3bfc724c32fddb3c171d958180c4f4f50819cc11b571f88d1",
+    "size": [
+      2000,
+      1503
+    ]
+  },
+  "sea-of-the-west-thumb.webp": {
+    "sha256": "2c52ebe509cc302afc7cba06233428485339036855c7b59efb471b6f1e659e87",
+    "size": [
+      400,
+      220
+    ]
+  },
+  "lake-parime-sheet.webp": {
+    "sha256": "d794cd8441473c412992ed655fa03e001d4ddd8c88cf28ff6379d2007d743f71",
+    "size": [
+      1148,
+      1800
+    ]
+  },
+  "lake-parime-detail.webp": {
+    "sha256": "fa309830d69554dc86df5e80104d52197f0e7f3361834ee970434834a07eb46d",
+    "size": [
+      1650,
+      941
+    ]
+  },
+  "lake-parime-thumb.webp": {
+    "sha256": "44f7757f37ea4439ecaca338f8d559ea97aef7db6450e4b84f6cedc6e6b55494",
+    "size": [
+      400,
+      220
+    ]
   }
 }

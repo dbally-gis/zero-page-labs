@@ -25,3 +25,11 @@ Several direct download endpoints returned 403 or an unhelpful thumbnail. The se
 ## QA
 
 Local browser, build and independent review results are recorded in SESSION.md. Published after Daniel’s approval as 4d6d64400e3c88494b61a94f9c492ca04228ceee. Public fingerprint and browser checks passed; see SESSION.md for release evidence.
+
+## 2026-11-28 — Three additional cases
+
+Hy-Brasil uses the native Brown Collection Atlantic sheet linked by the Leventhal exhibition (`commonwealth:q524mv61t`, image `q524n6523`). Exhibition names John Green and 1753; publisher Jefferys is printed in the lower imprint. LOC independently explains the imaginary-island label. The exhibition HTML and IIIF were available; catalogue record showed a human-check interstitial, left untouched.
+
+Sea of the West uses Rumsey 11734.000 (1752), separating the title’s 1750 presentation from publication. Oregon Historical Society supplies the apocryphal-voyage context, Bellin’s 1766 omission, and later Vancouver survey dates. Lake Parime uses Rumsey’s composite 2603.017 (1748; atlas catalogued1771). Seemann 2020, pp.89–90/figure5 identifies Parima on the map. Pérez-Gómez et al. provide the Humboldt/flooding history and a modern ancient-basin proposal; text distinguishes proposal from verification of the mapped lake. No universal correction year asserted.
+
+Native IIIF region requests preserve fine text that becomes soft in Rumsey’s full-image overview renditions. `detail_source` stores the exact region, URL and SHA-256; the builder independently verifies these cached inputs. The collection’s joined sheets are disclosed, without drawing new historical geography.

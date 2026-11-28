@@ -779,3 +779,23 @@ Status: Published and verified. Incorporated upstream 3f7cd06 without discarding
 Checks: 54 Python tests, 5 targeted Node checks, share-card freshness and 22-page deep verification passed after upstream integration. Live browser confirmed California/Frisland/Kong/Terra Australis selection and image loading, Terra Australis whole-sheet/detail switching and four evidence links, browser Back to Kong, no horizontal overflow at 375px, no console warning/error, public catalogue heading/links and Map Monsters companion link. Production verification is complete; original local-only status notes above describe the previous review checkpoint.
 S.D.G.: Visitors can explore the published four-case atlas directly from Map Monsters and the Zero Page Labs catalogue.
 Feynman gap: Production commit, fingerprint and browser flows are verified; physical-device touch testing remains unperformed.
+
+## 2026-11-28 — Expand Places That Weren’t
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: pending — “Can we add more examples ... using real map scans and verified sources?”
+Goal: Expand four cases to seven with Hy-Brasil, Sea of the West and Lake Parime.
+Status: Complete locally; not pushed or deployed. Added three cases with verified institutional/scholarly evidence and archival scans. Fast-forwarded the clean worktree to origin/main (e9ef27f); unrelated upstream changes preserved.
+Validation: 55 Python tests; 2 Places Node tests; 24-page deep site verification; share-card freshness; git diff --check. Fresh independent source/code/crop review passed with no blockers. Browser exercised seven case hashes with loaded images, native Back, final-case return, ordinary #atlas initialization, new whole-sheet/detail views and evidence disclosure. Desktop1440 and mobile375 fit; console warnings/errors empty. Native IIIF regions improve Sea of the West and Parime detail readability; their URLs/checksums are recorded independently.
+Preview: http://127.0.0.1:5202/experiments/places-that-werent/#hy-brasil (dist server remains available).
+Handoff: sources/template generate public HTML and case-ids.mjs. Source cache ignored; public images and asset manifest are tracked inputs to publication. Leventhal catalogue human check was not bypassed; official exhibition supplies attribution/date. Await user publication instruction.
+S.D.G.: Curious map readers can compare seven different ways uncertain geography acquired the authority of printed maps, then inspect the surviving scans and evidence.
+Feynman gap: The expanded edition has not been published or tested on a physical phone; local desktop/mobile browser checks and independent evidence review passed.
+
+## 2026-11-28 — Publish expanded atlas
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push the expanded Places That Weren’t ... and verify the live page.”
+Status: Release approved; preflight passed. Main unchanged since the expansion baseline. Publication and live verification underway.

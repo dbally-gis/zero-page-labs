@@ -871,3 +871,30 @@ Surface: experiments/places-that-werent, experiments-source/places-that-werent, 
 - [x] Live whole-sheet switching works.
 - [x] The public catalogue lists Places That Weren’t.
 - [x] Live Map Monsters links to Places That Weren’t.
+
+## 2026-11-28 — Expand Places That Weren’t
+Surface: case data, prepared scans, atlas navigation, catalogue copy. Execution: build_places.py, build_share_cards.py, build_site.py, verify_site.py. Preserve the four existing hashes. Local preview only; no publication requested.
+- [x] Hy-Brasil has an identified archival scan.
+- [x] Sea of the West has an identified archival scan.
+- [x] Lake Parime has an identified archival scan.
+- [x] Each new case links its historical evidence.
+- [x] Each new case states an evidence limitation.
+- [x] Each new scan has an input checksum.
+- [x] Each new detail shows its named geographical claim.
+- [x] The atlas offers seven cases.
+- [x] The last case returns to California.
+- [x] The existing four case hashes still work.
+- [x] Targeted tests pass.
+- [x] The deep site verifier passes.
+- [x] Desktop browser checks pass.
+- [x] A 375px viewport has no horizontal overflow.
+- [x] A fresh independent review has no unresolved blocker.
+
+## Expanded atlas — publication
+Publication approved: “Looks good, push the expanded Places That Weren’t to Zero Page Labs and verify the live page.”
+- [ ] The release reaches main.
+- [ ] The public deployment fingerprint matches the release.
+- [ ] The live page offers seven cases.
+- [ ] The three new detail images load publicly.
+- [ ] Live whole-sheet switching works.
+- [ ] The live atlas fits a 375px viewport.

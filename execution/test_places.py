@@ -29,18 +29,34 @@ class ScanIntegrityTests(unittest.TestCase):
         for filename, evidence in json.loads((SOURCE / 'assets.json').read_text()).items():
             self.assertEqual(hashlib.sha256((PUBLIC / 'img' / filename).read_bytes()).hexdigest(), evidence['sha256'], filename)
 
-    def test_four_cases_have_identified_scans_and_evidence(self):
+    def test_seven_cases_have_identified_scans_and_evidence(self):
         data = json.loads((SOURCE / 'cases.json').read_text())['cases']
-        self.assertEqual({c['id'] for c in data}, {'california', 'frisland', 'kong', 'terra-australis'})
+        self.assertEqual({c['id'] for c in data}, {'california', 'frisland', 'kong', 'terra-australis', 'hy-brasil', 'sea-of-the-west', 'lake-parime'})
         html = (PUBLIC / 'index.html').read_text()
         for case in data:
             self.assertEqual(len(case['input_sha256']), 64)
+            if 'detail_source' in case:
+                self.assertEqual(len(case['detail_source']['input_sha256']), 64)
+                self.assertEqual(len(case['detail_source']['region_pixels']), 4)
+                self.assertTrue(case['detail_source']['download'].startswith('https://'))
             self.assertTrue(case['holder'])
             self.assertTrue(case['rights'])
             self.assertGreaterEqual(len(case['sources']), 2)
             self.assertIn(f'id="{case["id"]}"', html)
             self.assertTrue(case['limit'])
+            self.assertIn(case['record'], [url for _, url in case['sources']])
             self.assertIn(case['download'].split('://')[0], ['https'])
+
+    def test_navigation_manifest_matches_catalogue(self):
+        cases = json.loads((SOURCE / 'cases.json').read_text())['cases']
+        module = (PUBLIC / 'case-ids.mjs').read_text()
+        ids = json.loads(module.split('export const CASES = ')[1].split(';')[0])
+        self.assertEqual(ids, [case['id'] for case in cases])
+        html = (PUBLIC / 'index.html').read_text()
+        self.assertEqual(html.count('class="case-link"'), len(cases))
+        self.assertEqual(html.count('Return to California'), 1)
+        self.assertIn('7 CASES · 1558–1813', html)
+        self.assertNotIn('{{', html)
 
 
 if __name__ == '__main__':

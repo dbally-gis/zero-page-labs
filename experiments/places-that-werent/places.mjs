@@ -1,4 +1,5 @@
-export const CASES = ['california', 'frisland', 'kong', 'terra-australis'];
+import { CASES } from './case-ids.mjs';
+export { CASES };
 
 export function caseFromHash(hash) {
   const key = hash.replace(/^#/, '');
