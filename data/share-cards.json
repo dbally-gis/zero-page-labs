@@ -16,8 +16,8 @@
     "inputs": "4217bfe0c1f738b4bc62e646c3f266ad4043f502442ced687aa1e8c1239b1e6d"
   },
   "experiments": {
-    "image": "ab8d457c95944ce09ed87aa5881da7ff4e72d86c2dd88cb8e8a9896af4033ed3",
-    "inputs": "6050e4be5b8180afabe4512b1ada72b448cbc531ea7866bbe32ef963c5df9e87"
+    "image": "10c8808e917343c020adbab4af0abbd4cbd658b234b44131aaae8f95d9391a81",
+    "inputs": "929e86be875e54f13f73213de9350e6870948b9dd7402d4f1d89af0abc201e40"
   },
   "gridcore": {
     "image": "33073d6599278e89b301aa8e64a9b4f40c1aeac0f1cd2dfa16a7f5cd836eba99",
@@ -64,8 +64,8 @@
     "inputs": "0f4c2921d86fc2d304d838902ea0ffd130235bf4be1d7da24ff1f53f3943cd95"
   },
   "ring-run": {
-    "image": "c64ff5dbe188b5358907fe3014c71daa1df1481dbfa76d42efbab1a328eb5c91",
-    "inputs": "12dd250e746fb9ee9bde354839d2dc7cd4c1a41df7dce9f72be0088a9fbe4376"
+    "image": "fcd5fe79d36f890c0d366f92684ffb5a13842df33160c06f9fc47275cae706d2",
+    "inputs": "fd0d330c11a44a3bfc168fd82492111d355b37d9a83fc6000ea95aa59da363af"
   },
   "thumbwords": {
     "image": "c48982d249038f6e9705bb92e38a4d4ec1ed1266de0b848d032ca7b16d4c6daf",
@@ -78,5 +78,9 @@
   "watchfaces": {
     "image": "082f21c49a10d8989f67bcbebc726d1a7837aa9337e032f1f60e887f46250a38",
     "inputs": "13cb25aab477043f8a22a37518573d9dc33b461f20c86269182dce9ce07b1092"
+  },
+  "westminster-tilt": {
+    "image": "f6d310528a9a4efa2920a99f2ad352e574ac9bc5bcf761e860d86a056d168bcb",
+    "inputs": "b84ebe20dfe44487525d815967cd62e72c2210f7f1bcbb30bd6f457a6c9c92c7"
   }
 }

@@ -291,6 +291,25 @@
       "links": []
     },
     {
+      "slug": "westminster-tilt",
+      "title": "The Westminster Tilt, 1511",
+      "category": "GAMES · HISTORY",
+      "added": "2026-11-28",
+      "status": "prototype",
+      "summary": "Ride a painted joust against Henry VIII’s challengers. Steer your lance through the gallop and let the herald record the result.",
+      "tagline": "Three courses. One steady lance.",
+      "cta": "Enter the lists",
+      "cover": {
+        "src": "/experiments/westminster-tilt/art/backdrop.webp",
+        "alt": "The illustrated Westminster tiltyard with heraldic pavilions",
+        "width": 1920,
+        "height": 825,
+        "label": "Play Westminster Tilt"
+      },
+      "note": "PAINTED JOUST · SOURCES INCLUDED",
+      "links": []
+    },
+    {
       "slug": "ring-run",
       "title": "Ring Run",
       "category": "GAMES · TOURNAMENT",
