@@ -1017,9 +1017,9 @@ Daniel reported good scores while leaving the controls alone. Change ring placem
 
 ## Ring Run — publication
 Approved: “Looks good, push Ring Run to Zero Page Labs and verify the live page.”
-- [ ] The release reaches main.
-- [ ] The public fingerprint matches the checked build.
-- [ ] The live artwork loads.
-- [ ] Live controls respond.
-- [ ] An untouched live course scores zero.
-- [ ] The live game fits a375px viewport.
+- [x] The release reaches main.
+- [x] The public fingerprint matches the checked build.
+- [x] The live artwork loads.
+- [x] Live controls respond.
+- [x] An untouched live course scores zero.
+- [x] The live game fits a375px viewport.

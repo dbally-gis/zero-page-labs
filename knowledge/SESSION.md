@@ -958,3 +958,9 @@ Handoff-from: OpenAI Codex
 Handoff-type: continuation
 Verdict: kept — “Looks good, push Ring Run ... and verify the live page.”
 Status: Preflight and upstream integration underway. Three Westminster Tilt commits landed since the Ring Run baseline; preserve their game and catalogue entries.
+
+Release prepared: b3ddada4fdd26006494084c674fb2e50a0c71615 pushed to main. Integrated upstream Westminster Tilt0992a13 and retained its three commits. Upstream game lacked catalogue/sitemap registration, which caused the existing strict builder to reject it; registered that existing game using its own backdrop and generated its share image.60Python tests,33Ring/TiltNode tests, share freshness and36-page deep validation pass. Workflow46187268286 running. Expected content fingerprint708015f4fb539eb95825bff709d7361131318296b04f5bc3cd9941db1036b4cb.
+
+Ring Run publication verified: b3ddada4fdd26006494084c674fb2e50a0c71615 is live at https://zeropagelabs.com/experiments/ring-run/. Workflow46187268286 succeeded in1m3s. Public commit and content fingerprint match the checked local build. Live browser: original artwork loaded; untouched course finished0points/0streak with100%course progress; next course, arrow steering, pause and restart respond.375px scrollWidth375; console warnings/errors empty. Reset to ready screen and left public game available.
+S.D.G.: Zero Page Labs visitors can play the published tournament, with streaks requiring active steering.
+Feynman gap: Production identity and live desktop/mobile-viewport flows are verified; physical touchscreen play remains unperformed.
