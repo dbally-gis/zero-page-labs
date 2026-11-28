@@ -96,6 +96,7 @@ button.primary { background: var(--red); color: #f6efdc; border-color: var(--red
 }
 .countdown.pop { animation: pop .7s ease-out; }
 @keyframes pop { from { transform: scale(1.6); opacity: 0; } 30% { opacity: 1; } to { transform: scale(1); } }
+@keyframes pop-sm { from { transform: scale(1.12); opacity: 0; } 30% { opacity: 1; } to { transform: scale(1); } }
 .countdown small { display: block; font: 600 clamp(14px, 2vw, 20px)/1.3 var(--serif); color: var(--ink); text-align: center; margin-top: 10px; }
 
 .lower { display: grid; grid-template-columns: minmax(300px, 520px) 1fr; gap: 36px; align-items: start; }
@@ -136,8 +137,17 @@ button.primary { background: var(--red); color: #f6efdc; border-color: var(--red
   .banner { position: relative; left: auto; top: auto; transform: none; grid-row: 3; white-space: normal; margin: 8px auto 0; max-width: 100%; }
   .overlay, .overlay.small { position: relative; inset: auto; left: auto; top: auto; transform: none; width: 100%; grid-row: 4; backdrop-filter: none; border-top: 1px solid rgba(43,33,23,.3); }
   .countdown { position: static; grid-row: 1; grid-column: 1; font-size: 84px; }
+  /* a gentler pop, and no sideways spill from it on a narrow screen */
+  .countdown.pop { animation-name: pop-sm; }
+  .stage { overflow-x: clip; }
   .countdown small { font-size: 15px; padding: 0 16px; }
   .card { padding: 10px 6px; }
   .note { display: none; }
 }
+/* Steer buttons: touch screens only, under the close-up */
+.steer { display: none; grid-template-columns: 1fr 1fr; gap: 6px; padding-top: 6px; }
+.steer button { font: 600 16px/1 var(--serif); white-space: nowrap; min-height: 46px; border: 1.5px solid var(--ink); border-radius: 6px; background: #f4ecd8; color: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.steer button.held { background: #8c2f22; color: #f4ecd8; }
+@media (pointer: coarse) { .steer { display: grid; } }
+
 @media (prefers-reduced-motion: reduce) { .stroke { animation: none; stroke-dashoffset: 0; } .card { transition: none; } }

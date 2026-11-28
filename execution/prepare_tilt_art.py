@@ -1,7 +1,8 @@
 """Prepare the painted art for experiments/westminster-tilt from imagegen renders.
 
-Inputs (in --src): 01-backdrop.png, c-<id>.png (close-ups), k-<id>.png (knight on
-magenta), h-<id>.png (same horse, rider removed, on magenta, pixel-aligned with k-).
+Inputs (in --src): 01-backdrop.png, c-<id>.png (challenger-card portraits), a-<id>.png
+(down-the-lance aiming close-ups), k-<id>.png (knight on magenta), h-<id>.png (same horse,
+rider removed, on magenta, pixel-aligned with k-).
 Outputs (in --out): webp files plus meta.mjs with the measurements scene.mjs needs.
 
     /Users/danielbally/Git/.venv/bin/python3 execution/prepare_tilt_art.py \
@@ -19,10 +20,13 @@ from PIL import Image
 from scipy import ndimage
 
 KNIGHTS = {"player": "right", "henry": "left", "knyvet": "left", "courtenay": "left", "neville": "left"}
-SPRITE_W = 760       # px; the near knight is ~460 viewBox units wide, ~0.83 px/unit on a 2x phone
+SPRITE_W = 1000      # px; the near knight is ~585 viewBox units wide, ~1.1 px/unit on a 2x desktop
 CLOSEUP_W = 960
 BACKDROP_W = 1920
 VIEW_W, VIEW_H = 1600, 640  # scene viewBox
+AIM_W, AIM_H = 400, 260     # aim viewBox; rules.ZONES: helm 34-96, body 96-172, saddle 172-200, tilt 200+
+AIM_TILT, AIM_RING_X = 200, 200
+AIM_PX = 1200
 
 
 def chroma_key(path: Path) -> np.ndarray:
@@ -109,18 +113,62 @@ def barrier_band(img: Image.Image) -> tuple[float, float]:
     return (rows.min() - rail) / a.shape[0], rows.max() / a.shape[0]
 
 
+def prepare_aim(src: Path, out: Path, kid: str) -> dict:
+    """Place a down-the-lance close-up so its barrier rail starts the TILT band (y 200).
+
+    The painting is scaled to at least cover the 400x260 view; the visor slit and the
+    chest are then checked against the HELM and BODY bands.
+    """
+    img = Image.open(src / f"a-{kid}.png").convert("RGB")
+    a = np.asarray(img).astype(int)
+    H, W = a.shape[:2]
+    green = (a[..., 1] > a[..., 0] + 10) & (a[..., 1] > a[..., 2] + 5)
+    gfrac = green.mean(axis=1)
+    lo = int(H * 0.6)
+    stripes = lo + int(np.argmax(np.convolve(gfrac[lo:] > 0.25, np.ones(5), "same") >= 5))
+    rail = (stripes - round(H * 0.02)) / H              # wooden rail with gold knobs above the stripes
+    lum = a.mean(axis=2)
+    # the visor slit is the darkest thin line in the helm column; a row mean is swamped by shading
+    xs0, xs1 = int(W * 0.41), int(W * 0.53)
+    helm = lum[int(H * 0.15):int(H * 0.36), xs0:xs1]
+    visor = (int(H * 0.15) + int(np.argmin(np.percentile(helm, 10, axis=1)))) / H
+    xs0, xs1 = int(W * 0.36), int(W * 0.58)
+    row = lum[int(visor * H), xs0:xs1]
+    dark = np.where(row < np.percentile(row, 15))[0]
+    cx = (xs0 + float(np.median(dark))) / W
+    dh = max(AIM_H * 1.0, AIM_W / (W / H))
+    y0 = AIM_TILT - rail * dh
+    dw = dh * W / H
+    x0 = min(0.0, max(AIM_W - dw, AIM_RING_X - cx * dw))
+    if y0 > 0 or y0 + dh < AIM_H:
+        dh = max(dh, (AIM_TILT) / rail)                 # grow until the top is covered too
+        y0 = AIM_TILT - rail * dh
+        dw = dh * W / H
+        x0 = min(0.0, max(AIM_W - dw, AIM_RING_X - cx * dw))
+    # nudge down so the visor sits mid-HELM band (65): the top stays covered and the rail moves at most 15 into TILT
+    shift = max(0.0, min(-y0, 65 - (y0 + visor * dh), 15.0))
+    y0 += shift
+    visor_y = y0 + visor * dh
+    chest_y = y0 + 0.52 * dh
+    if not 40 <= visor_y <= 90 or not 96 <= chest_y <= 172:
+        raise SystemExit(f"a-{kid}: visor at {visor_y:.0f} or chest at {chest_y:.0f} misses the HELM/BODY bands")
+    save_webp(a.astype(np.uint8), out / f"a-{kid}.webp", AIM_PX, 80)
+    return {"x": round(x0, 1), "y": round(y0, 1), "w": round(dw, 1), "h": round(dh, 1),
+            "visor": round(visor_y, 1), "rail": round(AIM_TILT + shift, 1), "helmX": round(x0 + cx * dw, 1)}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--src", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     missing = [p for p in ["01-backdrop.png"] + [f"{t}-{k}.png" for k in KNIGHTS for t in "kh"]
-               + [f"c-{k}.png" for k in KNIGHTS if k != "player"] if not (args.src / p).exists()]
+               + [f"{t}-{k}.png" for k in KNIGHTS if k != "player" for t in "ca"] if not (args.src / p).exists()]
     if missing:
         raise SystemExit(f"Missing renders in {args.src}: {', '.join(missing)}")
     args.out.mkdir(parents=True, exist_ok=True)
 
-    meta: dict = {"knights": {}}
+    meta: dict = {"knights": {}, "aim": {}}
     bd = Image.open(args.src / "01-backdrop.png").convert("RGB")
     top, bottom = barrier_band(bd)
     # The backdrop is drawn with preserveAspectRatio slice into the 1600x640 viewBox
@@ -134,6 +182,8 @@ def main() -> None:
             save_webp(np.asarray(Image.open(args.src / f"c-{kid}.png").convert("RGB")), args.out / f"c-{kid}.webp", CLOSEUP_W, 80)
     for kid, facing in KNIGHTS.items():
         meta["knights"][kid] = prepare_knight(args.src, args.out, kid, facing)
+        if kid != "player":
+            meta["aim"][kid] = prepare_aim(args.src, args.out, kid)
 
     (args.out / "meta.mjs").write_text(
         "// Generated by execution/prepare_tilt_art.py; do not edit by hand.\n"

@@ -110,3 +110,44 @@ test('the page cites its sources and carries both honesty notes', () => {
   assert.match(html, /1520/);
   assert.match(html, /never actually scored/);
 });
+
+// Scene and close-up geometry (2026-11-28 target-render pass)
+test('both riders start in view, and each lance reaches the other rider at the meet', async () => {
+  const { NEAR, FAR, MEET, laneX: xAt } = await import('../experiments/westminster-tilt/scene.mjs');
+  const { art } = await import('../experiments/westminster-tilt/art/meta.mjs');
+  const inside = (x, w) => Math.max(0, Math.min(1600, x + w / 2) - Math.max(0, x - w / 2)) / w;
+  assert.ok(NEAR.h >= 360 && FAR.h >= 290, 'riders drawn large');
+  assert.ok(FAR.atMeet < 1040, 'far rider meets left of the desktop aim panel');
+  for (const foe of ['henry', 'knyvet', 'courtenay', 'neville']) {
+    const wn = NEAR.h * art.knights.player.aspect, wf = FAR.h * art.knights[foe].aspect;
+    assert.ok(inside(xAt(NEAR, 0), wn) >= 0.4 && inside(xAt(FAR, 0), wf) >= 0.4, `${foe}: both riders in view at the trumpet`);
+    const nm = xAt(NEAR, MEET), fm = xAt(FAR, MEET);
+    const nTip = nm - wn / 2 + art.knights.player.tip[0] * wn, fTip = fm - wf / 2 + art.knights[foe].tip[0] * wf;
+    assert.ok(nTip > fm - wf / 2 && nTip < fm + wf / 2, `${foe}: your lance reaches him`);
+    assert.ok(fTip > nm - wn / 2 && fTip < nm + wn / 2, `${foe}: his lance reaches you`);
+  }
+});
+
+test('each down-the-lance close-up puts the visor in HELM and the rail at the TILT line', async () => {
+  const { art } = await import('../experiments/westminster-tilt/art/meta.mjs');
+  for (const foe of ['henry', 'knyvet', 'courtenay', 'neville']) {
+    const a = art.aim[foe];
+    assert.ok(a, `${foe}: placement exists`);
+    const helm = ZONES.find((z) => z.id === 'helm');
+    assert.ok(a.visor >= helm.top && a.visor < helm.bottom, `${foe}: visor ${a.visor} in HELM`);
+    assert.ok(a.rail >= 190 && a.rail <= 215, `${foe}: rail ${a.rail} at the tilt line`);
+    assert.ok(a.y <= 0 && a.y + a.h >= 260 && a.x <= 0 && a.x + a.w >= 400, `${foe}: painting covers the view`);
+  }
+});
+
+test('on a phone the view rides with you: you from the trumpet, both riders at the meet', async () => {
+  const { NEAR, FAR, MEET, laneX, phoneCamX, PHONE_VIEW_W } = await import('../experiments/westminster-tilt/scene.mjs');
+  const { art } = await import('../experiments/westminster-tilt/art/meta.mjs');
+  const shown = (x, w, t) => { const v0 = phoneCamX(t), v1 = v0 + PHONE_VIEW_W; return Math.max(0, Math.min(v1, x + w / 2) - Math.max(v0, x - w / 2)) / w; };
+  const wn = NEAR.h * art.knights.player.aspect;
+  for (const t of [0, 0.6, 1.2, 1.8, 2.4, MEET]) assert.ok(shown(laneX(NEAR, t), wn, t) >= 0.5, `you at least half in view at t=${t}`);
+  for (const foe of ['henry', 'knyvet', 'courtenay', 'neville']) {
+    const wf = FAR.h * art.knights[foe].aspect;
+    assert.ok(shown(laneX(FAR, MEET), wf, MEET) >= 0.9, `${foe} in view at the meet`);
+  }
+});

@@ -946,3 +946,28 @@ Surface: `experiments/westminster-tilt/`. Tests: `execution/test_tilt.mjs`. Not 
 - [x] A full bout plays to a verdict at 375 px with touch input.
 - [x] The 375 px page has no horizontal overflow.
 - [x] The browser console shows no errors during a bout.
+
+## 2026-11-28 — The Westminster Tilt: build toward target renders 1 and 2, with steer buttons
+Targets: `.tmp/tilt-target/target_gallop.png` (the charge) and `target_aim.png` (down-the-lance close-up), chosen by Daniel. One tilt barrier stays between the riders (the renders put both in one lane; not copied).
+
+- [x] At t=0 of a charge both riders are on screen in the desktop viewBox (each sprite at least 40% inside 0–1600).
+- [x] The near rider is drawn at least 360 units tall.
+- [x] The far rider is drawn at least 290 units tall.
+- [x] At t=MEET the near lance tip lies inside the far rider's sprite x-range.
+- [x] At t=MEET the far lance tip lies inside the near rider's sprite x-range.
+- [x] At t=MEET the far rider's centre is left of the desktop aim panel (x < 1040).
+- [x] Each of the four challengers has a down-the-lance close-up painting.
+- [x] In each close-up the helm's centre falls in the HELM band (34–96).
+- [x] In each close-up the chest's centre falls in the BODY band (96–172).
+- [x] In each close-up the barrier's top rail falls between y 190 and 215.
+- [x] The close-up draws your lance from the lower-left to the red ring, and the lance follows the ring as it moves.
+- [x] On a coarse pointer, Steer up and Steer down buttons show while the close-up is open.
+- [x] Holding Steer up moves the ring up; releasing stops it.
+- [x] Holding Steer down moves the ring down; releasing stops it.
+- [x] On a fine pointer the steer buttons are hidden.
+- [x] `node execution/test_tilt.mjs` passes.
+- [x] A full bout plays at 1440 px and at a 390 px emulated phone with no console errors.
+- [x] The page has no horizontal overflow at a 390 px emulated phone.
+- [x] On a phone your rider is at least half in view from the trumpet to the meet, and the challenger is in view at the meet (added after verification; `phoneCamX`).
+
+Verified 2026-11-28 by an independent verifier subagent: all 18 items PASS. Its findings that were fixed after: the phone showed no riders for most of the charge (now a chase camera), the countdown pop spilled sideways on phones, and a stale comment. Its findings left open: the chest band is assumed at 0.52 of the painting's height rather than measured; Knyvet, Courtenay and Neville sit right on the 215 rail limit; the fallen far rider drops in front of the barrier (existing before this change); Henry's and Courtenay's painted lances are red and white like yours.
