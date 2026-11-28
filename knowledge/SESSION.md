@@ -138,6 +138,11 @@ Gotchas:
 - Headless desktop Chrome has a 500 px minimum window width; use a 390 px iframe for a true phone width.
 - `--dump-dom` renders no frames, so `requestAnimationFrame` never fires; shim it.
 - Coarse pointer: `--blink-settings=primaryPointerType=2,availablePointerTypes=2,primaryHoverType=1`.
+Follow-up (Daniel: "fix the falling rider and lance colours first"):
+- Falls now use a per-lane `drop`. The challenger tumbles back over his horse's rump behind the barrier (drop 30, was 170 into your lane); you land in the sand in frame (drop 55, was off the bottom).
+- Lances now carry the jouster's colours. Yours is brown and cream (`PLAYER` trim and cloth), in both the drawn close-up lance and `k-player`. Henry's close-up lance is purple and cream, as in his side view.
+- `prepare_tilt_art.py` `LANCE_RECOLOR` repaints only saturated red (g < 120) inside a band along each lance. Cream stripes stay; the source renders are untouched.
+- Checked in renders of both falls and the close-up; tests 263/263.
 Open:
 - No real-phone test (iOS long-press, real touch).
 - Tablet widths 601–860 px: the aim panel may cover the far rider at the meet (true before this change too).
@@ -320,6 +325,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-11-28 09:34 — commit: Centralize app privacy and support on Zero Page Labs | airwaves/privacy/index.html,airwaves/support/index.html,chroma-run/privacy/index.html,chroma-run/support/index.html,data/site.json
 - 2026-11-28 09:42 — commit: Record verified support migration and pending email setup | knowledge/SESSION.md,knowledge/procedural/migrate_support.md,task.md
 - 2026-11-28 09:49 — commit: Activate verified Labs support email for Thumbwords and Chroma Run | chroma-run/privacy/index.html,chroma-run/support/index.html,execution/test_support_pages.py,knowledge/SESSION.md,privacy/index.html
+- 2026-11-28 10:52 — commit: Westminster Tilt: bigger charge, down-the-lance aiming, steer buttons | execution/prepare_tilt_art.py,execution/test_tilt.mjs,experiments/westminster-tilt/art/a-courtenay.webp,experiments/westminster-tilt/art/a-henry.webp,experiments/westminster-tilt/art/a-knyvet.webp
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 

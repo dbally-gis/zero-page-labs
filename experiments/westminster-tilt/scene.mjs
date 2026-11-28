@@ -22,8 +22,8 @@ export function artUrls(ids) {
 export const MEET = 3.0; // seconds from the trumpet to the strike
 // Both riders stand in view from the trumpet; each lance reaches the other rider at MEET,
 // across the one tilt barrier between them (the far rider gallops behind it).
-export const NEAR = { start: 40, atMeet: 520, y: 634, h: 380, dir: 1 };
-export const FAR = { start: 1520, atMeet: 780, y: 482, h: 300, dir: -1 }; // hooves hidden behind the tilt
+export const NEAR = { start: 40, atMeet: 520, y: 634, h: 380, dir: 1, drop: 55 };   // falls into the sand, still in frame
+export const FAR = { start: 1520, atMeet: 780, y: 482, h: 300, dir: -1, drop: 30 }; // hooves hidden behind the tilt; falls behind it
 
 /** A rider's x along the lists at t seconds after the trumpet (accelerating, carrying on past MEET). */
 export function laneX(lane, t) {
@@ -105,7 +105,7 @@ export function createScene(svg, foeId) {
       if (r.fall) {
         const f = Math.min(1, (t - r.fall) / 0.7), back = -lane.dir;
         const [px, py] = k.pivot;
-        k.riderG.setAttribute('transform', `translate(${back * 150 * f} ${170 * f * f}) rotate(${back * 85 * f} ${px} ${py})`);
+        k.riderG.setAttribute('transform', `translate(${back * 150 * f} ${lane.drop * f * f}) rotate(${back * 85 * f} ${px} ${py})`);
       }
     }
   }
@@ -168,10 +168,10 @@ export function createAimView(svg, foeId) {
     el('path', { d: `M 318 ${y0 + 2} V ${y1 - 2}`, stroke: INK, 'stroke-width': 1.5, opacity: 0.6 }, guide);
     el('text', { x: 324, y: (y0 + y1) / 2 + 4, 'font-size': 10, 'font-family': 'ui-monospace, monospace', fill: INK }, guide).textContent = label;
   }
-  // Your lance: painted red-and-white bands, tapering from the vamplate at the lower left to the tip
+  // Your lance, in your colours (PLAYER: brown and cream), tapering from the vamplate at the lower left to the tip
   const lance = el('g', { class: 'lance' }, svg);
   const BASE = [-30, 300], SEG = 9;
-  const bands = Array.from({ length: SEG }, (_, i) => el('path', { fill: i % 2 ? '#efe3c6' : '#a3271c' }, lance));
+  const bands = Array.from({ length: SEG }, (_, i) => el('path', { fill: i % 2 ? '#efe3c6' : '#3a2c1c' }, lance));
   // A round shaft: light along the upper edge, shade along the lower, one soft ink outline
   const grad = el('linearGradient', { id: `lance-shade-${foeId}`, gradientUnits: 'userSpaceOnUse' }, el('defs', {}, svg));
   for (const [o, c, a] of [[0, '#fff6dc', 0.55], [0.35, '#fff6dc', 0], [0.7, '#2b2117', 0.12], [1, '#2b2117', 0.5]]) el('stop', { offset: o, 'stop-color': c, 'stop-opacity': a }, grad);
