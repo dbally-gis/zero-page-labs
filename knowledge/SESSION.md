@@ -246,6 +246,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-11-28 09:17 — commit: Expand Places That Weren’t with three sourced map cases | data/experiments.json,execution/build_places.py,execution/test_places.py,experiments-source/places-that-werent/README.md,experiments-source/places-that-werent/assets.json
 - 2026-11-28 09:34 — commit: Centralize app privacy and support on Zero Page Labs | airwaves/privacy/index.html,airwaves/support/index.html,chroma-run/privacy/index.html,chroma-run/support/index.html,data/site.json
 - 2026-11-28 09:42 — commit: Record verified support migration and pending email setup | knowledge/SESSION.md,knowledge/procedural/migrate_support.md,task.md
+- 2026-11-28 09:49 — commit: Activate verified Labs support email for Thumbwords and Chroma Run | chroma-run/privacy/index.html,chroma-run/support/index.html,execution/test_support_pages.py,knowledge/SESSION.md,privacy/index.html
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 
@@ -830,3 +831,11 @@ User returned after sign-in and explicitly authorized support@zeropagelabs.com f
 
 ### 2026-11-28 — Activate the tested support address
 Daniel confirmed “The test email came through” and authorized the public switch. Updating only Thumbwords/Chroma Run support and privacy contacts to support@zeropagelabs.com. Orbits, Airwaves and Ham Radio retain dbally@gmail.com. Shared indices explain the split. Verification and publication in progress.
+
+Email activation verified: release 5ca82390082a27926a483849c8b6c8fd1a479f5c deployed through workflow 46161848653. Public source commit and content fingerprint match the checked build. Live browser inspected ten app support/privacy routes: Thumbwords and Chroma Run use support@zeropagelabs.com; Orbits, Airwaves and Ham Radio retain dbally@gmail.com. Shared support index visibly explains the split. Four focused tests and 34-page deep verifier passed. Daniel confirmed forwarding delivery before publication.
+
+### 2026-11-28 — Globe & Atlas support forwarding
+Daniel requested branded forwarding for the G&A apps. Verified active globeandatlas.com ownership in Namecheap; existing info alias already forwards to dbally@gmail.com. Added support → dbally@gmail.com and verified the saved row after reload. Advanced DNS Mail Settings has Email Forwarding enabled; no DNS records changed. Intended shared address: support@globeandatlas.com for Orbits, Airwaves and Ham Radio. Delivery remains untested; published pages retain Gmail pending receipt confirmation. Existing info forwarder preserved.
+
+### 2026-11-28 — Activate G&A support contact
+Daniel confirmed forwarding delivery and authorized switching Orbits, Airwaves and Ham Radio support/privacy pages to support@globeandatlas.com. Updated six app pages and two shared indices; Thumbwords/Chroma Run remain support@zeropagelabs.com. Publication verification in progress.

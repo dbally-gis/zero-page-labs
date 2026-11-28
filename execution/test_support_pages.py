@@ -23,10 +23,10 @@ class SupportPages(unittest.TestCase):
                     links = Links(); links.feed(text)
                     self.assertIn(f'/{app}/{other}/', links.urls)
                     self.assertIn(f'https://zeropagelabs.com/{app}/{kind}/', text)
-                    address = 'support@zeropagelabs.com' if app in ('thumbwords', 'chroma-run') else 'dbally@gmail.com'
+                    address = 'support@zeropagelabs.com' if app in ('thumbwords', 'chroma-run') else 'support@globeandatlas.com'
                     self.assertIn(address, text)
                     self.assertTrue(any(url.startswith('mailto:' + address) for url in links.urls))
-                    other_address = 'dbally@gmail.com' if app in ('thumbwords', 'chroma-run') else 'support@zeropagelabs.com'
+                    other_address = 'support@globeandatlas.com' if app in ('thumbwords', 'chroma-run') else 'support@zeropagelabs.com'
                     self.assertNotIn(other_address, text)
                     self.assertNotIn('globeandatlas.substack.com/p/', text)
                     self.assertNotIn('hosted by Substack', text)
