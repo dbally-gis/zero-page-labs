@@ -1145,3 +1145,13 @@ Implemented: Scoped localStorage best record containing a validated completed le
 Verification checkpoint:87focusedNode (12best/24ledger),61Python tests,38page deep verifier/share freshness/diff checks pass. Rootdesktop/375emptybestpanel fits,consoleempty. Fresh independent native tournament70total(50Tilt+0Ring+20Quintain); separate Chrome tab opened before results navigation already showedbest70/target71, proving immediate finish persistence. Resultshighlight/reload retainedbest70; newtab375scrollWidth375. Newrun resetcurrentprogress to0/Tiltfirst while best70 andtarget71 survived. Consoleempty. Recordresultsdesktopreadable; exactmobilecombined+bestpair is source/sharedCSS reviewed, while populatedbestmobile and existingcombinedresultsmobile were exercised separately. Higher/lower/tie/corrupt/failedstorage cases are model/source tested.
 S.D.G.: Returning players have a durable combined tournament score to beat without losing it when they start another run.
 Feynman gap: Native finish persistence, cross-tab visibility, reload and reset verified; production remains unpublished and blocked-storage behavior is model/source verified.
+
+## Tournament best publication — 2026-11-29
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push the tournament personal best ... full live run, reload, and ... new tournament”
+Status: Publisheda85f0a9f9dbb14f390f1e6fa0740d981abd12c0c. Workflow46283060001 succeeded. Public source_commit matches; content_sha256519ef3a6a9235b43eebb85505bfdaa0f2eafac2a90311773bc75574f3223c7da.
+Verification:87focusedNode preflight plus38page/site/sharechecks passed; productionCI passed. Full normal live IAB tournament(no state injection/time manipulation): Westminster2native=>33, Ring5courses40=>20, Quintain5passes30=>20; combined73/300. Before SeeResults, a separate fresh public tab already showedbest73/target74, proving final-event save independent of hub import. Results showedfirstbest73 andcombined73; reloadpreservedboth. Startingnewtournament creatednewid/Tiltfirst/banked0; returninghubandreloadingretainedbest73/target74 withcurrent0.375pxDOMcheck best+combinedpresent,scrollWidth375; screenshotframe didnotcaptureentirepair dueanchor/viewporttiming. Console warnings/errors empty. Viewportrestored; livehubretainedwithnewrun0/best73.
+S.D.G.: Live returning players now keep a combined tournament record to beat after reload or starting over.
+Feynman gap: Live native finish, separate-tab read, reload and new-run persistence verified; higher/tied/lower and blocked-storage paths are model/source tested.

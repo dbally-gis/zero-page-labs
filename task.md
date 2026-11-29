@@ -1249,8 +1249,8 @@ Owner: OpenAI Codex. Shared best module/localStorage; event completion and hub U
 - [x] Fresh independent verification passes.
 
 ## Tournament best publication — 2026-11-29
-- [ ] Personal-best release is pushed to main.
-- [ ] Public release identity matches.
-- [ ] Full live tournament completion saves personal best.
-- [ ] Live reload preserves personal best.
-- [ ] New live tournament preserves personal best.
+- [x] Personal-best release is pushed to main.
+- [x] Public release identity matches.
+- [x] Full live tournament completion saves personal best.
+- [x] Live reload preserves personal best.
+- [x] New live tournament preserves personal best.
