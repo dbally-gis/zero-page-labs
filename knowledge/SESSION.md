@@ -1034,3 +1034,13 @@ Status: Publication authorized; live checks pending. Moved Ring/Quintain control
 Verification:51 focused Node tests, asset hash test,37-page deep site verification, syntax and diff checks pass. Root normal browser short Down click after bullseye scored30. Fresh independent Chrome test: short Down click after edge hit scored20 with CLEAN ESCAPE+10.375px scrollWidth375 for all three; buttons48px, Up left/Down right directly below aim. Independent normal held clicks exercised Ring Run and Westminster in both directions; release removed held state. No source art changed. Independent console warnings/errors empty for all three.667px landscape overflow checks passed for Ring Run and Westminster; Quintain landscape not reliably established.
 S.D.G.: Phone players get matching thumb controls and a prompt duck response across the painted trilogy.
 Feynman gap: Browser mobile viewport and click behavior verified; actual finger dragging and physical touchscreen feel remain untested.
+
+## Trilogy mobile publication — 2026-11-28
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push the mobile control updates for all three games”
+Status: Published fc49a1e47c92a6ca9463be601679fbbc65a1d8cd. Workflow46227712391 succeeded; public source_commit matches release; content_sha25691d77804b7a3249868c5efb728bfd4396068e38e26ad9e56f3e5932d3e8e611c.
+Verification:51 focused Node tests pass;37-page deep site verification and share freshness pass. Public375px controls on Westminster Tilt, Ring Run, Quintain measured48px height, Up left/Down right, directly below aiming view; each scrollWidth375. Public Quintain bullseye then short Down button click scored30, CLEAN ESCAPE+10, painted duck pose visible. Ring Run and Tilt held Up/Down clicks released without held state. Painted scenes rendered in all three.667px landscape scrollWidth667 for each game. Console warnings/errors empty for each game. Viewport restored; live pages retained.
+S.D.G.: Visitors get matching mobile tournament controls with an immediate Quintain duck.
+Feynman gap: Public browser layout, controls and deployment identity verified; physical touchscreen dragging remains untested.

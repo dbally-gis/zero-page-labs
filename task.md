@@ -1111,8 +1111,8 @@ Target: existing three static games. Scripts: build_site.py, verify_site.py, Nod
 - [x] Fresh independent verification reviews the final working tree.
 
 ## Trilogy mobile publication
-- [ ] Approved mobile controls are pushed to main.
-- [ ] Public deployment fingerprint matches release.
-- [ ] Westminster live mobile controls verified.
-- [ ] Ring Run live mobile controls verified.
-- [ ] Quintain live short tap duck verified.
+- [x] Approved mobile controls are pushed to main.
+- [x] Public deployment fingerprint matches release.
+- [x] Westminster live mobile controls verified.
+- [x] Ring Run live mobile controls verified.
+- [x] Quintain live short tap duck verified.
