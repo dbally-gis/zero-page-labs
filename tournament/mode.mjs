@@ -16,7 +16,7 @@ function paint(){
  }
  const start=node('button',run?'Start a new tournament':'Play the tournament','play');start.type='button';if(run)start.classList.add('secondary');
  start.addEventListener('click',()=>{try{const fresh=write(sessionStorage,newTournament(crypto.randomUUID()));location.assign(eventURL(fresh));}catch{body.append(node('p','Could not save the new tournament. Allow browser storage and try again.'));}});body.append(start);
- const rules=node('details');rules.className='scoring-rules';rules.append(node('summary','How tournament points work'),node('p','Westminster Tilt: 6 spear points (three clean helm strikes), or an unhorsing, earns 100. Ring Run: 2,400 game points earns 100. The Quintain: 150 game points earns 100. Other results scale proportionally. Each game rounds to a whole point, from 0 to 100; penalties reduce your original score before conversion.'));body.append(rules);
+ const rules=node('details');rules.className='scoring-rules';rules.append(node('summary','How tournament points work'),node('p','Westminster Tilt: 6 spear points (three clean helm strikes), or an unhorsing, earns 100. Ring Run: 40 game points earns 20 tournament points, 100 earns 50, and 400 earns 100. The Quintain: 150 game points earns 100. Ring Run rewards early progress more generously, then climbs more gradually. Other games scale proportionally. Each game rounds to a whole point, from 0 to 100; penalties reduce your original score before conversion.'));body.append(rules);
  body.append(node('p','Each game contributes up to 100 tournament points, for 300 total. Completed games stay saved in this tab; if you leave midway, restart the current game.','mode-note'));
 }
 paint();window.addEventListener('pageshow',paint);

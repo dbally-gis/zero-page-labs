@@ -1203,3 +1203,27 @@ Owner: OpenAI Codex. Scope: shared ledger/conversion, tournament UI, Westminster
 - [x] Live combined total equals displayed contributions.
 - [x] Live results survive reload.
 - [x] Live375px results fit without overflow.
+
+## Realistic Ring Run weighting — 2026-11-28
+Owner: OpenAI Codex. Shared tournament conversion/UI/tests; no native mechanics change. Local review.
+- [x] Ring40converts20.
+- [x] Ring100converts50.
+- [x] Ring200converts67.
+- [x] Ring400converts100.
+- [x] Ring2400remains capped100.
+- [x] Ring0remains0.
+- [x] Ring conversion never decreases across native0–2400.
+- [x] Westminster conversion remains unchanged.
+- [x] Quintain conversion remains unchanged.
+- [x] Existing v2 raw ledgers remain readable.
+- [x] Combined total equals displayed contributions.
+- [x] Scoring guidance explains the practical Ring Run curve.
+- [x] Native browser Ring Run completion shows converted points.
+- [x]375px scoring UI has no overflow.
+- [x] Focused tests pass.
+- [x] Fresh independent verification passes.
+
+## Practical Ring Run scoring publication — 2026-11-29
+- [ ] Approved curve is pushed to main.
+- [ ] Public release fingerprint matches.
+- [ ] Live scoring guidance shows40=>20 and400=>100.

@@ -2,7 +2,7 @@
 export const KEY='zpl-tournament-v2';
 export const EVENTS=[
  {id:'westminster-tilt',name:'Westminster Tilt',min:-8,max:7,target:6},
- {id:'ring-run',name:'Ring Run',min:0,max:2400,target:2400},
+ {id:'ring-run',name:'Ring Run',min:0,max:2400,target:400,knee:100},
  {id:'quintain',name:'The Quintain',min:0,max:150,target:150}
 ];
 export function newTournament(id){if(typeof id!=='string'||!/^[-a-zA-Z0-9]{8,80}$/.test(id))throw new Error('Invalid tournament id');return {version:2,id,scores:[]};}
@@ -17,6 +17,12 @@ export function contribution(result){
  const event=EVENTS.find(e=>e.id===result.id);
  if(!event)throw new Error('Unknown event');
  if(event.id==='westminster-tilt'&&result.unhorsed)return 100;
+ // A realistic Ring Run earns useful points before streak multipliers take off.
+ if(event.knee){
+  const score=Math.max(0,result.score);
+  const points=score<=event.knee?50*score/event.knee:50+50*(score-event.knee)/(event.target-event.knee);
+  return Math.round(Math.min(100,points));
+ }
  return Math.round(Math.max(0,Math.min(1,result.score/event.target))*100);
 }
 export function total(run){return run.scores.reduce((sum,result)=>sum+contribution(result),0);}

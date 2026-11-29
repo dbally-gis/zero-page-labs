@@ -1111,3 +1111,15 @@ Status: Published48578ed77f85bc20abd0b60d5e4167dc411e931c. Workflow46230095186 s
 Verification:72focusedNode tests and38-page/share checks passed; productionCI succeeded. Full normal live IAB play, no state injection/time manipulation: Westminster3courses native0=>0/100; RingRun5courses native40=>2/100; Quintain5passes native30=>20/100 (bullseye plus80msDowncleanescape onfirstpass, remaining4misses). Total0+2+20=22/300 with original andconverted breakdown. Banked2 survived reload on enteringQuintain. Final22 survived hubreload.375px scrollWidth375, readable results, console warning/error lists empty. Viewport restored; final live resulttab retained.
 S.D.G.: Live tournament players now receive an equal100point scoring opportunity from each game, with transparent conversion.
 Feynman gap: Live complete flow, conversions, sum and persistence verified; player-unhorsing bonus is model/source tested and physical touch remains untested.
+
+## Realistic Ring Run weighting — 2026-11-28
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Push changes”
+Goal: Reward observed modest Ring Run performance meaningfully while retaining100cap and progression for stronger runs.
+Status: Complete locally baselineef92a10. No push/publication. Preview http://127.0.0.1:5207/tournament/#tournament-mode.
+Implemented: Two continuous linear segments0–100raw=>0–50tournament;100–400raw=>50–100;100cap.40=>20,100=>50,200=>67,400=>100. Existing v2rawscores recompute with newcurve without erasure. Westminster/Quintain/nativeRingrules unchanged. Updated scoring guidance and ledger tests. Targets are design hypotheses informed by observed modest/strong native runs, not population percentiles.
+Verification:75focusedNode tests (24ledger),61Python tests,38page deep verifier/share freshness/diff checks pass. Anchor conversions, fullnative-range monotonicity, zeroidleaward, bounds, roundedsum and storedrawrecalculation covered. Root375px expandedguide scrollWidth375, consoleempty. Fresh independent activeRing native five-course run:370raw,20/30rings,67%accuracy,beststreak8,little3=>95/100; precedingWestminster3raw=>50unchanged; banked145/300 correct. Reloadpreservedoriginal+convertedresults.375pxbreakdown/guidefits,scrollWidth375,consoleempty. IndependentPASS; no finalQuintainreplay in focusedcheck (conversion reviewed/tested).
+S.D.G.: Modest Ring Run catches now count meaningfully while stronger runs still have room to improve their tournament contribution.
+Feynman gap: Observed40point and370point runs support the new range; broader player distributions and live deployment remain unverified.
