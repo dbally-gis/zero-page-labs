@@ -28,7 +28,7 @@ export async function renderCard(canvas,data){
  ctx.fillStyle='#263b2a';ctx.fillRect(64,620,1072,230);
  text(ctx,'COMBINED SCORE',600,664,26,'#e7cb87','center','"DM Mono", monospace','400');
  const n=String(data.score),tail=' / 300';ctx.font='600 125px "Cormorant Garamond", Georgia, serif';const nw=ctx.measureText(n).width;ctx.font='500 55px "Cormorant Garamond", Georgia, serif';const tw=ctx.measureText(tail).width;const left=(CARD_WIDTH-nw-tw)/2;
- text(ctx,n,left,780,125,'#fff3d2','left',undefined,'600');text(ctx,tail,left+nw,780,55,'#e7dbb5');
+ text(ctx,n,left,762,125,'#fff3d2','left',undefined,'600');text(ctx,tail,left+nw,762,55,'#e7dbb5');
  text(ctx,`PERSONAL BEST · ${data.best===null?'NOT SAVED':`${data.best} / 300`}`,600,826,36,'#f5e8c4','center','"DM Mono", monospace','400');
  if(data.challenge){
   const {target,outcome,difference}=data.challenge;
