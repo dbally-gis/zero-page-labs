@@ -1195,11 +1195,11 @@ Owner: OpenAI Codex. Scope: shared ledger/conversion, tournament UI, Westminster
 - [x] Fresh independent verification passes.
 
 ## Balanced scoring publication
-- [ ] Balanced scoring release is pushed to main.
-- [ ] Public deployment identity matches release.
-- [ ] Live Westminster completion banks converted points.
-- [ ] Live five-course Ring Run banks converted points.
-- [ ] Live five-pass Quintain banks converted points.
-- [ ] Live combined total equals displayed contributions.
-- [ ] Live results survive reload.
-- [ ] Live375px results fit without overflow.
+- [x] Balanced scoring release is pushed to main.
+- [x] Public deployment identity matches release.
+- [x] Live Westminster completion banks converted points.
+- [x] Live five-course Ring Run banks converted points.
+- [x] Live five-pass Quintain banks converted points.
+- [x] Live combined total equals displayed contributions.
+- [x] Live results survive reload.
+- [x] Live375px results fit without overflow.

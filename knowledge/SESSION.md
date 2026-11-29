@@ -1101,3 +1101,13 @@ Implemented:100point cap pergame,300combined. Westminster6native spear points (t
 Verification:72focusedNode tests (21ledger),61Python tests,38page deep verifier/share freshness/diff checks pass. Tests prove native model perfecttargets6/2400/150 are attainable, equalhalfperformance150, caps, negativefloor, roundedsum, unhorsingbonus, storage metadata and legacyseparation. Independent native complete tournament: opponentearlyunhorsing endedTilt at1raw=>17/100; Ring5courses0=>0/100; Quintain5passes30=>20/100; final37/300 exactsum. Original+convertedbreakdown readable at375px,scrollWidth375,reloadretained37,consoleempty. Rootmobileexpandedrulesguidancefits375. Fixed1spears singular afterreview.
 S.D.G.: Each medieval game now has the same100point share of the tournament result, with visible original scores.
 Feynman gap: Equal caps and native flow verified; playerunhorsingbonus and storagefailure are test/source verified rather than observed live. Public deployment and difficulty-distribution playtesting remain pending.
+
+## Balanced scoring publication — 2026-11-28
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push the balanced tournament scoring ... verify the full live flow”
+Status: Published48578ed77f85bc20abd0b60d5e4167dc411e931c. Workflow46230095186 succeeded. Public source_commit matches; content_sha256f03e59e7e6db2bcd100ecbf7647dd0068bbd8753da0f5ad295e3f424ac1f21c9.
+Verification:72focusedNode tests and38-page/share checks passed; productionCI succeeded. Full normal live IAB play, no state injection/time manipulation: Westminster3courses native0=>0/100; RingRun5courses native40=>2/100; Quintain5passes native30=>20/100 (bullseye plus80msDowncleanescape onfirstpass, remaining4misses). Total0+2+20=22/300 with original andconverted breakdown. Banked2 survived reload on enteringQuintain. Final22 survived hubreload.375px scrollWidth375, readable results, console warning/error lists empty. Viewport restored; final live resulttab retained.
+S.D.G.: Live tournament players now receive an equal100point scoring opportunity from each game, with transparent conversion.
+Feynman gap: Live complete flow, conversions, sum and persistence verified; player-unhorsing bonus is model/source tested and physical touch remains untested.
