@@ -79,3 +79,12 @@ Cause: Wide and small target positions intersected the resting aim130 plus the i
 Fix: Alternate both choices into upper/lower bands beyond that full envelope, including sway/radii. Keep small-ring centres36/224 far enough from steering limits to permit full bob compensation. Rebalance best records under ring-run-best-v2, preserving old stored data.
 Regression: Untouched thirty-gate simulation must score0; adjacent bands must demand steering; aimed safe/risk tournaments remain perfect-score reachable; each target centre supports full bob/sway compensation.
 Graduated-to: knowledge/domain/ring-run.md. Future skill games need an idle baseline as well as a successful active-play path.
+
+## 2026-11-28 — Quintain decorative shield exceeded scored target
+Error: The initial aiming shield silhouette extended beyond the model’s±20point scoring aperture, so a decorative-edge touch could look successful while judging as a miss.
+Cause: The illustration outline was used as the only visible boundary.
+Fix: Added explicit outertargetradius20 and innerbullseyeradius8 matching rules, with marked-target wording. Kept the decorative shield behind those boundaries. Also tuned returning-arm angle175degrees so the painted bag clears the ducked helmet while crossing the upright helmet’s height.
+Verification: Rules tests plus independent rendered/browser checks; do not treat model-unit tests alone as visual hitbox proof.
+Graduated-to: knowledge/domain/quintain.md.
+
+Fresh-review correction: the decorative aiming shield originally used absolute x174–226 within a group already translated200px, displacing it to the right edge. Changed the path to local−26–26 coordinates; scoring circles and shield now share one origin. This was visible in a browser screenshot despite passing rules tests.

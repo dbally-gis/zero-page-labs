@@ -151,3 +151,5 @@ button.primary { background: var(--red); color: #f6efdc; border-color: var(--red
 @media (pointer: coarse) { .steer { display: grid; } }
 
 @media (prefers-reduced-motion: reduce) { .stroke { animation: none; stroke-dashoffset: 0; } .card { transition: none; } }
+
+.trilogy-links{padding:0 0 30px;font:12px/2 Georgia,serif;text-align:center;overflow-wrap:anywhere}.trilogy-links a{color:inherit;text-underline-offset:4px}

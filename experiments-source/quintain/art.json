@@ -1,0 +1,64 @@
+{
+  "generator": "OpenAI image generation; referenced Ring Run v2 rider/carved stand",
+  "inputs": [
+    {
+      "source": "exec-08ef3315-a9c6-42fd-a64c-1a7003f3371b.png",
+      "sha256": "3773c41edfb3ba0925ee4d093f069fecdf66b2fe47ccf7dc8a555e5b0581c414",
+      "output": "duck.webp",
+      "output_sha256": "c14bfea6f7fe5348630b8d93abb3dbe238e28d3aceccdf7a96726e77292df4ba",
+      "maximum": [
+        1600,
+        1100
+      ]
+    },
+    {
+      "source": "exec-7c6f5c1d-e07b-4dcc-9764-35b26b380e96.png",
+      "sha256": "31b07730127b40e189127ea56fde18fb041dd90beab99a711f0abd5b885f8c1d",
+      "output": "arm.webp",
+      "output_sha256": "2c5666aded6d684817027cbbdce98d71bf816c6d4b4a34dab27445676253dd2e",
+      "maximum": [
+        1800,
+        700
+      ]
+    },
+    {
+      "source": "exec-6bc6c9d2-5ed0-4622-9be6-2be3d08d032f.png",
+      "sha256": "350c4cd2f004a2093ea858981c67911db326aa0cf68ba484ca0f606d1270669f",
+      "output": "cover.jpg",
+      "destination": "assets/experiment-quintain.jpg",
+      "maximum": [
+        960,
+        640
+      ],
+      "output_sha256": "24df9b873671f5c7f4668914e6f17cc8695e2b5a1391b2c433074860753858e0"
+    }
+  ],
+  "anchors": {
+    "arm": {
+      "shield": [
+        0.116,
+        0.431
+      ],
+      "pivot": [
+        0.547,
+        0.385
+      ],
+      "bag": [
+        0.942,
+        0.81
+      ],
+      "width": 1800,
+      "height": 600
+    },
+    "duck": {
+      "glove": [
+        0.635,
+        0.46
+      ],
+      "helmet": [
+        0.62,
+        0.37
+      ]
+    }
+  }
+}

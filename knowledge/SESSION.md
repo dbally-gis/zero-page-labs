@@ -997,3 +997,19 @@ Status: Preflight passed. Integrating upstream Westminster Tilt cover/status upd
 Graphics/feedback published and verified:22c466bdabb8230744954953de47b19870039fc6, workflow46224959124 succeeded. Public content fingerprintbdbdf58b9c80f72563307b520d7337a89d1378da1bce9b9de6342d4ee0417eec matchescheckedbuild. Live v2art loaded; normalUIcatch0→10 displayedgreen Ringcaught+10, followedbygreyMISS/noaward;375pxwidth375,consoleempty.
 S.D.G.: Public Ring Run now presents the polished tournament artwork and unmistakable catch feedback.
 Feynman gap: Production identity and desktop/mobile-viewport feedback verified; physical touch remains unperformed.
+
+## 2026-11-28 — The Quintain
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push The Quintain ... with proper art work”
+Goal: Complete the medieval trilogy with a five-pass strike-and-duck arcade game.
+Status: Complete locally in .tmp/zpl-quintain, branchcodex/quintain, baseline73582f9. Publication authorized; production verification pending. Preview: http://127.0.0.1:5207/experiments/quintain/ (local server retained).
+
+Implemented: Same painted field/rider and steering convention as Ring Run. New generated shield/counterweight arm, matched ducking pose and illustrated cover with source/output hashes and rebuild script. Centre20/outer10; stronger hit returns sooner; duck+10/caught−10. Untouched run0, perfect150. Pause/restart/best persistence, five-pass summary, optional sound and trilogy links. Catalogue, sitemap, share cards and CI registered.
+
+Verification:61Python tests,266combinedNode tests (12Quintain),37-page deep site verifier, share freshness and diff checks pass. Fresh independent normal-UI tournament:40points,2shields,2bullseyes,1escape (30point strike+duck;20−10 hit/caught; three untouched misses). Best40 survivedreload; restart reset currentstats. Pause froze time/progress/tip.375px width375, no console warning/error. Corrected decorative shield local-coordinate offset after fresh-review finding; corrected shield surrounds exactr20/r8 score marks. Final review PASS. Root final play again earned30 and captured actual duck/return scene, then reset previewready.
+
+Handoff: Source under experiments/quintain; art provenance in experiments-source/quintain/art.json; preparation execution/prepare_quintain_art.py. Builder quintain_builder owned implementation; separate verifier tested it. Actual touch-pointer dragging and real hidden-tab transitions are source-reviewed only. Bag can brush decorative plume feathers while clearing the lowered helmet. Daniel’s art/motion verdict is the next creative decision.
+S.D.G.: Players can move between three consistent painted medieval games, with this one adding a simple hit-then-duck reflex challenge.
+Feynman gap: Scoring, full browser play and responsive rendering are verified; physical touchscreen feel and Daniel’s creative verdict remain unverified.

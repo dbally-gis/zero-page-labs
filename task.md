@@ -1057,3 +1057,40 @@ Approved: “Looks good, push the updated Ring Run graphics and scoring feedback
 - [x] A live catch displays positive points feedback.
 - [x] A live miss displays the no-points response.
 - [x] Live375px layout has no overflow.
+
+## 2026-11-28 — The Quintain
+Original request: finish the medieval game trilogy with the spinning dummy, consistent art and simple controls. Builder owns source/UI/tests/catalogue. Root owns new painted art. Local review only; no publication.
+- [x] The entry page starts five passes.
+- [x] Arrow keys steer the lance vertically.
+- [x] Mouse movement steers the lance vertically.
+- [x] Touch dragging steers the lance vertically.
+- [x] The shield is judged once at crossing.
+- [x] A bullseye awards20points.
+- [x] An edge hit awards10points.
+- [x] A successful hit triggers the returning counterweight.
+- [x] A miss awards no dodge points.
+- [x] Holding the lance in the duck zone avoids the return.
+- [x] Ducking earns10bonuspoints.
+- [x] A counterweight hit subtracts10points.
+- [x] A stronger strike returns faster.
+- [x] Untouched play earns zero points.
+- [x] The game pauses on interrupted focus.
+- [x] A finished game reports hits and dodges.
+- [x] Replay clears the current score.
+- [x] Best completed score survives reload when storage is available.
+- [x] The scene uses the same painted tournament world as Ring Run.
+- [x] The catalogue links to The Quintain.
+- [x] Node rules tests pass.
+- [x] Browser verification covers desktop.
+- [x] A375px viewport has no horizontal overflow.
+- [x] A fresh independent verifier reviews the result.
+
+Verification boundary: actual touch-pointer dragging and real hidden-tab transition remain source-reviewed, not device-observed. Keyboard, mouse, mobile steer buttons, pause, full tournament, persistence and375px rendering were exercised through normal browser UI.
+
+## Quintain publication
+- [ ] Release is pushed to main.
+- [ ] Public deployment fingerprint matches the release.
+- [ ] Public painted sprites render.
+- [ ] Public strike and duck awards30points.
+- [ ] Public miss leaves score unchanged.
+- [ ] Public375px layout has no overflow.

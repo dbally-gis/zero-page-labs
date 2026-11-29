@@ -17,3 +17,5 @@
 @keyframes score-catch{0%{transform:scale(1)}25%{transform:scale(1.24);text-shadow:0 0 14px #f2cf68}100%{transform:scale(1)}}
 @media(max-width:700px){.tournament[data-result=catch] .ribbon{font-size:15px;padding:5px 12px;max-width:96%}.tournament[data-result=miss] .ribbon{font-size:12px;padding:4px 12px}}
 @media(prefers-reduced-motion:reduce){.score-hit{animation:none;outline:2px solid #b9922c;outline-offset:4px}}
+
+.trilogy-links{padding:0 0 30px;font:12px/2 Georgia,serif;text-align:center;overflow-wrap:anywhere}.trilogy-links a{color:inherit;text-underline-offset:4px}

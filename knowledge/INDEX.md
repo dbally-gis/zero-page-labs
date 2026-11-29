@@ -47,3 +47,5 @@ timestamp: "2026-11-07T16:31:28.188948-06:00"
 
 | [procedural/migrate_support.md](procedural/migrate_support.md) | procedural | 2026-11-28 | App route map, published-source differences, Substack migration and email activation |
 | [domain/ring-run.md](domain/ring-run.md) | domain | 2026-11-28 | Ring tournament mechanics, artwork provenance, launch and QA boundaries |
+
+| [domain/quintain.md](domain/quintain.md) | domain | 2026-11-28 | Five-pass spinning dummy rules, shared art/control conventions and verification |

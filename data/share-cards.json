@@ -16,8 +16,8 @@
     "inputs": "4217bfe0c1f738b4bc62e646c3f266ad4043f502442ced687aa1e8c1239b1e6d"
   },
   "experiments": {
-    "image": "10c8808e917343c020adbab4af0abbd4cbd658b234b44131aaae8f95d9391a81",
-    "inputs": "929e86be875e54f13f73213de9350e6870948b9dd7402d4f1d89af0abc201e40"
+    "image": "dc84c99512d20ec671debb2bd526f1b357eca22c44c4495b8fcd75a445917bec",
+    "inputs": "696a731c4ca707ea8f37a36a498a70b9aaa4b853185c97ea6fbfee8e370cf855"
   },
   "gridcore": {
     "image": "33073d6599278e89b301aa8e64a9b4f40c1aeac0f1cd2dfa16a7f5cd836eba99",
@@ -54,6 +54,10 @@
   "projection": {
     "image": "52f2e6dfb8ce2c2f5a9e39934e774add5daacdf614ac4b72bfafe3c306bf248b",
     "inputs": "3f23cc2fe6b1c4cb0c9d85c2097e4a0879f420b76e175d3f295b2921b90bb3b0"
+  },
+  "quintain": {
+    "image": "bebf8e12a844b0299d3cd940cfa395975060f1a01782e2208b5d6975daf68a85",
+    "inputs": "6f27bb8f7acdfc1820a5c548961cdd9de5881c5e15c2efb55982209fe3685003"
   },
   "rack-lab": {
     "image": "d962b787109aeda66ed530d19b8dc25dfb55342841346358a9418db4825f0600",
