@@ -1,6 +1,8 @@
+import {mountTournament} from '../../tournament/event.mjs';
 import {PASSES,NAMES,newGame,advance,nextPass,passDone,presentation,returnAt,duckNow} from './rules.mjs';
 import {createScene} from './scene.mjs';
 const $=id=>document.getElementById(id),yard=document.querySelector('.tournament'),keys=new Set();
+const tourney=mountTournament('quintain');
 const scene=createScene($('scene'),$('aim-view'));
 let game=newGame(),phase='loading',prior='playing',count=0,last=0,direction=0,pointer=null,heldPointer=null,dragStart=null,assetsReady=false,sound=false,audio=null;
 let best=0;try{best=Number(localStorage.getItem('quintain-best-v1'))||0;}catch{}
@@ -24,7 +26,7 @@ function pause(){if(!['playing','countdown'].includes(phase))return;prior=phase;
 function resume(){phase=prior;clearInput();$('curtain').hidden=true;$('pause').textContent='Pause';$('countdown').hidden=phase!=='countdown';$('aim-view').focus({preventScroll:true});}
 function restart(scroll=false){game=newGame();phase='ready';clearInput();resetFeedback();$('pause').disabled=true;$('pause').textContent='Pause';$('countdown').hidden=true;setCard('A lesson in the lists','Hit. Then get low.','Five passes. Hit the marked target for 10 points, or its centre for 20. Then press ↓ to duck the returning weight for 10 more.','Ride out','Hold ↑ / ↓ or move the mouse in the aiming view. On a phone, drag there or hold the steer buttons. After a hit, press Down to duck immediately.');update();if(scroll)yard.scrollIntoView({block:'start',behavior:'instant'});}
 function finish(){clearInput();$('pause').disabled=true;
- if(game.pass===PASSES-1){phase='finished';const oldBest=best;if(game.score>best){best=game.score;try{localStorage.setItem('quintain-best-v1',String(best));}catch{}}$('best').textContent=best||'—';setCard(game.score>oldBest?'A new personal best':'Training complete',game.dodges===PASSES?'A splendid escape!':game.hits?'Well struck. Ride again?':'Back to the practice yard?',`${game.score} points · ${game.hits} / ${PASSES} shields hit · ${game.bullseyes} ${game.bullseyes===1?'bullseye':'bullseyes'} · ${game.dodges} clean ${game.dodges===1?'escape':'escapes'}.`,'Ride again','A stronger hit earns more, but leaves less time to duck.');}
+ if(game.pass===PASSES-1){phase='finished';const oldBest=best;if(game.score>best){best=game.score;try{localStorage.setItem('quintain-best-v1',String(best));}catch{}}$('best').textContent=best||'—';setCard(game.score>oldBest?'A new personal best':'Training complete',game.dodges===PASSES?'A splendid escape!':game.hits?'Well struck. Ride again?':'Back to the practice yard?',`${game.score} points · ${game.hits} / ${PASSES} shields hit · ${game.bullseyes} ${game.bullseyes===1?'bullseye':'bullseyes'} · ${game.dodges} clean ${game.dodges===1?'escape':'escapes'}.`,'Ride again','A stronger hit earns more, but leaves less time to duck.');tourney.finish(game.score,document.querySelector('.invitation'),[$('start')]);}
  else{phase='between';const result=game.strike.kind==='miss'?'The shield went untouched.':game.events.at(-1).kind==='duck'?'You struck and escaped.':'The counterweight found you.';setCard(`Pass ${game.pass+1} complete`,NAMES[game.pass+1],`${result} ${game.score} points so far.`,'Next pass','Line up the marked target first. After the strike, press Down to duck immediately.');}
  update();
 }

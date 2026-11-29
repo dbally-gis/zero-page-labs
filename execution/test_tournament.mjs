@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {EVENTS,KEY,newTournament,validate,total,eventURL,record,read,write} from '../tournament/state.mjs';
+const id='test-run-1234';
+test('new tournament opens Westminster with unique run identity',()=>{const run=newTournament(id);assert.deepEqual(run.scores,[]);assert.equal(eventURL(run),`/experiments/westminster-tilt/?tournament=${id}`);});
+test('three real game results advance in order and add exactly',()=>{let run=newTournament(id);for(const [i,score]of [4,620,90].entries()){const r=record(run,id,EVENTS[i].id,score);assert.ok(r.accepted);run=r.run;}assert.equal(total(run),714);assert.equal(eventURL(run),'/tournament/#tournament-mode');assert.deepEqual(run.scores.map(e=>e.score),[4,620,90]);});
+test('zero scores still count as completed games',()=>{let run=newTournament(id);for(const event of EVENTS)run=record(run,id,event.id,0).run;assert.equal(run.scores.length,3);assert.equal(total(run),0);});
+test('negative jousting penalties remain part of combined score',()=>{let run=record(newTournament(id),id,EVENTS[0].id,-8).run;run=record(run,id,EVENTS[1].id,10).run;assert.equal(total(run),2);});
+test('out of order events cannot change ledger',()=>{const run=newTournament(id);assert.deepEqual(record(run,id,'quintain',150),{run,accepted:false});assert.equal(run.scores.length,0);});
+test('duplicate completion cannot add or replace points',()=>{const run=record(newTournament(id),id,'westminster-tilt',3).run;assert.deepEqual(record(run,id,'westminster-tilt',9),{run,accepted:false});});
+test('stale run tokens cannot write scores',()=>{const run=newTournament(id);assert.equal(record(run,'another-run-123','westminster-tilt',4).accepted,false);});
+test('invalid score payloads are rejected',()=>{for(const score of [NaN,Infinity,1.5,8,9,10,-9,'4'])assert.throws(()=>record(newTournament(id),id,'westminster-tilt',score));});
+test('corrupt/version-mismatched/out-of-order saved data cannot resume',()=>{for(const value of [null,{}, {...newTournament(id),version:2},{...newTournament(id),scores:[{id:'quintain',score:30}]}])assert.equal(validate(value),null);});
+test('storage roundtrip preserves completed scores and next event',()=>{const data=new Map();const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};let run=newTournament(id);write(storage,record(run,id,'westminster-tilt',5).run);const restored=read(storage);assert.equal(total(restored),5);assert.match(eventURL(restored),/ring-run/);data.set(KEY,'broken');assert.equal(read(storage),null);});
+test('storage errors propagate so UI can show failure instead of losing scores silently',()=>{const storage={getItem(){throw new Error('blocked');},setItem(){throw new Error('quota');}};assert.throws(()=>read(storage),/blocked/);assert.throws(()=>write(storage,newTournament(id)),/quota/);});
+test('new run clears previous ledger without mutating the old result',()=>{const old=record(newTournament(id),id,'westminster-tilt',6).run;const fresh=newTournament('fresh-run-1234');assert.equal(total(fresh),0);assert.equal(total(old),6);assert.equal(fresh.scores.length,0);});

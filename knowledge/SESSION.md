@@ -1067,3 +1067,15 @@ Status: Published c205b8726636fcb2ffcece0343ab5b1c423f79ff. Workflow46228310811 
 Verification:38-page deep verification/share freshness passed; deployment CI tests succeeded. Public browser normal clicks from The Tournament to Westminster Tilt, Ring Run and The Quintain each loaded correct title/path and returned through The Tournament backlink. Public catalogue has3trilogy links; followed one back to hub. Desktop and375px artwork rendered; five images loaded, mobile scrollWidth375, console warnings/errors empty. OG image points to assets/share/tournament.png. Viewport restored; live page retained.
 S.D.G.: Visitors can discover and move between all three medieval games through one painted tournament page.
 Feynman gap: Public identity, artwork, mobile layout and three link roundtrips verified; physical phone review remains outside this browser check.
+
+## Tournament mode — 2026-11-28
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push tournament mode ... verify the full three-game flow”
+Goal: Shared ordered play with actual completion scores and final breakdown.
+Status: Complete locally in codex/quintain, baseline026103b; no push/publication. Preview http://127.0.0.1:5207/tournament/.
+Implemented: Start/resume/results UI and versioned per-tab session ledger under tournament/. Explicit run-id query opt-in; ordered immutable completion hooks in native games. Raw signed scores sum with per-game breakdown, no conversion. Interrupted current event restarts; completed scores persist. Completed event offers next-game link (or results), hides replay controls and disables native restart. Invalid/stale/out-of-order links show a route back to current event. Storage failures show actionable messages; completion save can retry. CI includes12ledger tests. Architecture in DECISIONS.md.
+Verification:63focusedNode tests,61Python tests,38-page deep site verification/share freshness/diff checks pass. Fresh independent normal Chrome FULL tournament: Westminster3, Ring Run0 over5courses, Quintain40 over5passes; final43 with three contributions. Quintain includedbullseye/caught10 plusbullseye/shortDownescape30. Reload preserved43; completed-event revisit did not change it. New run hadnewid/0banked/Tiltfirst; out-oforderQuintain guarded. Canonical standalone hadnoadapter; standalone completion isolation and blocked-storage UI are source/test reviewed. Final375px scrollWidth375, readable results, console empty. Root375px start/overview/reload resume also passed.
+S.D.G.: Players can complete all three medieval games as one continuous tournament and see what each score contributed.
+Feynman gap: Full native browser sequence and persistence verified independently; physical touch and public deployment remain untested.

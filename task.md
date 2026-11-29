@@ -1144,3 +1144,32 @@ Directives: maintain_showcase.md; existing static build/share workflow. Reuse ex
 - [x] Public Ring Run link roundtrip succeeds.
 - [x] Public Quintain link roundtrip succeeds.
 - [x] Public375px page has no horizontal overflow.
+
+## Tournament mode — 2026-11-28
+Owner: OpenAI Codex. Static shared state module under tournament/; completion adapters in the three games. Local review only. No dependency additions.
+- [x] Start tournament opens Westminster Tilt.
+- [x] Completed Westminster score unlocks Ring Run.
+- [x] Completed Ring Run score unlocks The Quintain.
+- [x] Completed Quintain opens combined results.
+- [x] Combined score equals the sum of the three recorded scores.
+- [x] Final results show a separate score for each named game.
+- [x] Completed scores survive a page reload in the same tab.
+- [x] An interrupted game can be restarted without clearing earlier game scores.
+- [x] Duplicate completion does not add points.
+- [x] Out-of-order event URLs do not record a score.
+- [x] Standalone games do not change tournament scores.
+- [x] Starting a new tournament clears previous tournament scores.
+- [x] Storage failure displays an actionable message.
+- [x] New UI fits375px width.
+- [x] Deterministic state tests pass.
+- [x] Native browser play exercises ordered completion.
+- [x] Fresh independent verifier reviews final output.
+
+## Tournament mode publication
+- [ ] Approved mode is pushed to main.
+- [ ] Public fingerprint matches release.
+- [ ] Live normal play completes Westminster.
+- [ ] Live normal play completes five Ring Run courses.
+- [ ] Live normal play completes five Quintain passes.
+- [ ] Live final total equals the three displayed contributions.
+- [ ] Live results survive reload.

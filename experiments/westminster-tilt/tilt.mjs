@@ -1,9 +1,11 @@
+import {mountTournament} from '../../tournament/event.mjs';
 import {
   challengers, COURSES, AIM_HEIGHT, strike, record, newRider, verdict, chequeMarks, gallopBob, opponentAim, describe,
 } from './rules.mjs';
 import { createScene, createAimView, MEET, el, artUrls } from './scene.mjs';
 
 const $ = (id) => document.getElementById(id);
+const tourney=mountTournament('westminster-tilt');
 const stage = $('stage');
 const AIM_OPEN = MEET - 1.8; // the close view opens for the last stretch of the charge
 const END = MEET + 1.6;
@@ -140,6 +142,7 @@ function showVerdict() {
   $('verdict-score').textContent = `Spears: you ${signed(you.score)} · ${foe.motto} ${signed(them.score)}`;
   $('verdict').hidden = false;
   $('again').focus();
+  tourney.finish(you.score,$('verdict'),[$('again'),$('other')]);
 }
 
 function banner(text) { $('banner').textContent = text; $('banner').hidden = !text; }
