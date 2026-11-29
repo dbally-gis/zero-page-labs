@@ -13,13 +13,13 @@ Five courses, six gate pairs per course. One wide ring (10 points) and one small
 
 `rules.mjs` reuses Westminster Tilt revision9546dd0’s exact `gallopBob` formula, aim range0–260 and arrow steering speed220units/second. The original joust lives in the separate `westminster-tilt` branch; this experiment does not alter it or require its unpublished files. Historical combat scoring is intentionally replaced by arcade ring scoring.
 
-`scene.mjs` draws the lance from the rider’s glove to the judged tip position. The side view and down-lance view share the model’s exact target height and bob. Painted field/rider are separate assets; moving stands, rings, spear, foreground and dust are drawn by code. The horse is a single painted galloping pose with body bob, not a multi-frame skeletal animation.
+`scene.mjs` draws the lance from the rider’s glove to the judged tip position. The side view and down-lance view share the model’s exact target height and bob. The measured glove anchor rotates with the painted rider; the code-drawn lance starts at that transformed point. Painted field/rider are separate assets; moving stands, rings, spear, foreground and dust are drawn by code. The horse is a single painted galloping pose with body bob, not a multi-frame skeletal animation.
 
 ## Artwork
 
-Two OpenAI-generated assets derived from Daniel’s selected Ring Run concept (`exec-936d78c9-e3d1-45e3-bdd5-0e291e5edefa.png`). They are original illustrative artwork, not historical scans. `art.json` records generator, source PNG names, input hashes and conversion dimensions. Published assets are local WebP files; the knight retains alpha.
+Three OpenAI-generated replacement assets reference the actual Westminster Tilt rider and backdrop: field-v2.webp, rider-v2.webp and stand-v2.webp. They upgrade the original concept-derived artwork to the joust’s detailed painted treatment. Superseded input records remain in art.json. They are original illustrative artwork, not historical scans. `art.json` records generator, source PNG names, input hashes and conversion dimensions. Published assets are local WebP files; the knight retains alpha.
 
-Rebuild images using `python3 execution/prepare_ring_art.py --source <folder-containing-the-two-recorded-PNGs>`. Original generation folder: `/Users/danielbally/.codex/generated_images/01a21e52-ce5c-7022-b87d-9a23b1ec8bab`. The script verifies hashes before converting and regenerates the catalogue cover. Generated originals are not required to play the committed WebP build.
+Rebuild images using `python3 execution/prepare_ring_art.py --source <folder-containing-the-three-recorded-PNGs>`. Original generation folder: `/Users/danielbally/.codex/generated_images/01a21e52-ce5c-7022-b87d-9a23b1ec8bab`. The script verifies hashes before converting and regenerates the catalogue cover. Generated originals are not required to play the committed WebP build.
 
 ## Verify
 
@@ -30,3 +30,11 @@ Best completed score uses localStorage with guarded reads/writes. Storage refusa
 ## 2026-11-28 — Idle-score balance
 
 Original passive baseline:130points/11of30rings. Both options now alternate between upper and lower bands outside the resting lance’s complete130±27bob envelope. Untouched run is0/30; aimed wide and small targets remain reachable for perfect runs. Best records use ring-run-best-v2 after this rebalance; the earlier stored value is preserved but not compared.
+
+## Feedback
+
+`feedback.mjs` presents actual judged awards, including the current multiplier. Catch-only effects: gold impact burst, floating points, aiming-view check/+points card, green banner and score emphasis. Misses use a grey cross/MISS card and no-points message. Sound is optional; the result remains explicit when muted. Scoring and idle-baseline rules are unchanged.
+
+## 2026-11-28 graphics upgrade
+
+Painted silver armour, feathered helm, lion caparison, tournament pavilion and carved oak/brass ring supports match the detail of Westminster Tilt. Background and prop images are locally served; model-driven chains avoid the upper ring’s opening. Points labels sit beside the hoops. The aiming view reuses a faded painted field behind bevelled brass hoops and a shaded striped lance. Score feedback remains above the art. Game geometry and difficulty are unchanged.

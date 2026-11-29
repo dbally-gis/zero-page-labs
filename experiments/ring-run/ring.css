@@ -7,3 +7,13 @@
 @media(max-width:700px){.masthead h1{font-size:52px}.scoreboard button{font-size:13px;padding:4px 9px;min-height:34px}.scoreboard{font-size:11px}.scoreboard b{font-size:17px}.scoreboard small{font-size:9px}.instruments{padding:12px}.field-notes>.eyebrow{display:none}}
 
 #aim-view:focus{outline:none}#aim-view:focus-visible{box-shadow:0 0 0 3px var(--red)}
+
+/* Judged catches celebrate; misses stay quiet and unmistakably unscored. */
+.tournament[data-result=catch] .ribbon{background:#193e2d;color:#fff0b9;border:3px double #edc75e;font-size:27px;padding:8px 30px;box-shadow:0 3px 18px #2d3a2455}
+.tournament[data-result=miss] .ribbon{background:#ded8c8;color:#514a40;border-color:#8d8472;font-size:19px}
+.tournament[data-result=catch] .aim-panel svg{border-color:#b9922c;box-shadow:0 0 0 4px #e4c46b,0 0 23px #e0bb4f99}
+.tournament[data-result=miss] .aim-panel svg{border-color:#8c8371}
+#score-box{display:inline-block;transform-origin:center}.score-hit{animation:score-catch .65s ease-out}.score-hit b{color:#236235}
+@keyframes score-catch{0%{transform:scale(1)}25%{transform:scale(1.24);text-shadow:0 0 14px #f2cf68}100%{transform:scale(1)}}
+@media(max-width:700px){.tournament[data-result=catch] .ribbon{font-size:15px;padding:5px 12px;max-width:96%}.tournament[data-result=miss] .ribbon{font-size:12px;padding:4px 12px}}
+@media(prefers-reduced-motion:reduce){.score-hit{animation:none;outline:2px solid #b9922c;outline-offset:4px}}

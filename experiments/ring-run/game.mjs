@@ -1,5 +1,6 @@
 import {COURSES,GATES,NAMES,newRun,advance,courseDone,nextCourse,accuracy,multiplier} from './rules.mjs';
 import {createScene} from './scene.mjs';
+import {feedbackFor} from './feedback.mjs';
 const $=id=>document.getElementById(id);
 let run=newRun(),phase='loading',prior='playing',direction=0,pointer=null,heldPointer=null,count=0,last=0,sound=false,audio=null,feedbackUntil=0,assetsReady=false;
 const scene=createScene($('scene'),$('aim-view'));
@@ -13,10 +14,11 @@ function update(){
  $('progress').style.width=`${run.judged.length/GATES*100}%`;
  const next=scene.draw(run,['playing','paused','between','finished'].includes(phase));$('approach').textContent=next?`Next pair · ${next.id+1} / ${GATES}`:'Course clear';
 }
-function begin(){clearInput();$('curtain').hidden=true;phase='countdown';count=2.1;$('countdown').hidden=false;$('pause').disabled=false;$('pause').textContent='Pause';$('feedback').textContent='Wide ring: 10 · Little ring: 30';$('aim-view').focus({preventScroll:true});document.querySelector('.tournament').scrollIntoView({block:'start',behavior:'instant'});}
+function resetFeedback(){document.querySelector('.tournament').removeAttribute('data-result');$('score-box').classList.remove('score-hit');}
+function begin(){resetFeedback();clearInput();$('curtain').hidden=true;phase='countdown';count=2.1;$('countdown').hidden=false;$('pause').disabled=false;$('pause').textContent='Pause';$('feedback').textContent='Wide ring: 10 · Little ring: 30';$('aim-view').focus({preventScroll:true});document.querySelector('.tournament').scrollIntoView({block:'start',behavior:'instant'});}
 function pause(){if(!['playing','countdown'].includes(phase))return;prior=phase;phase='paused';clearInput();$('countdown').hidden=true;$('pause').textContent='Resume';card('Take a breath','The field can wait.','Your course is paused. The clock and rings will stay right here.','Resume ride');}
 function resume(){phase=prior;clearInput();$('curtain').hidden=true;$('pause').textContent='Pause';$('countdown').hidden=phase!=='countdown';$('aim-view').focus({preventScroll:true});}
-function restart(scroll=false){run=newRun();phase='ready';clearInput();$('pause').disabled=true;$('pause').textContent='Pause';$('countdown').hidden=true;$('feedback').textContent='Steer the lance through a ring';card('The lists are open','Ride for the rings.','Five courses. Six pairs in each. Catch the wide ring for 10 points, or the little ring for 30. One catch per pair.','Ride out','Hold ↑ / ↓ or move your mouse in the aiming view. On a phone, drag there or hold the steer buttons.');update();if(scroll)document.querySelector('.tournament').scrollIntoView({block:'start',behavior:'instant'});}
+function restart(scroll=false){resetFeedback();run=newRun();phase='ready';clearInput();$('pause').disabled=true;$('pause').textContent='Pause';$('countdown').hidden=true;$('feedback').textContent='Steer the lance through a ring';card('The lists are open','Ride for the rings.','Five courses. Six pairs in each. Catch the wide ring for 10 points, or the little ring for 30. One catch per pair.','Ride out','Hold ↑ / ↓ or move your mouse in the aiming view. On a phone, drag there or hold the steer buttons.');update();if(scroll)document.querySelector('.tournament').scrollIntoView({block:'start',behavior:'instant'});}
 function finish(){clearInput();$('pause').disabled=true;if(run.course===COURSES-1){phase='finished';const previousBest=best;if(run.score>best){best=run.score;try{localStorage.setItem('ring-run-best-v2',String(best));}catch{}}$('best').textContent=best||'—';card(run.score>previousBest?'A new personal best':'The tournament is complete',run.hits>=24?'A splendid run!':run.hits>=15?'Well ridden!':'Back to the practice field?',`${run.score} points · ${run.hits} / ${COURSES*GATES} rings · ${accuracy(run)}% accuracy. Best streak: ${run.bestStreak}. Little rings: ${run.risky}.`,'Ride again','Try the little rings when you feel steady. Four catches in a row raise the multiplier.');}
  else{phase='between';card(`Course ${run.course+1} complete`,NAMES[run.course+1],`${run.score} points so far. Streak: ${run.streak}. Next: a quicker approach${run.course>=1?' and a little more sway':''}.`,'Next course','Your streak carries into the next course.');}update();}
 $('start').addEventListener('click',()=>{if(!assetsReady){loadArt();return;}if(phase==='paused'){resume();return;}if(phase==='between'){nextCourse(run);begin();return;}run=newRun();begin();});
@@ -37,11 +39,17 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;
  if(phase==='countdown'){count-=dt;const numeral=String(Math.max(1,Math.ceil(count/.7)));if($('countdown').textContent!==numeral)$('countdown').textContent=numeral;if(count<=0){phase='playing';$('countdown').hidden=true;}}
  else if(phase==='playing'){
   const events=advance(run,dt,direction,pointer);
-  for(const event of events){$('feedback').textContent=event.kind==='miss'?'Missed — find your rhythm again':`${event.kind==='risk'?'Little ring!':'Clean catch!'} +${event.points} · ${run.streak} in a row`;feedbackUntil=run.time+1.4;cue(event.kind!=='miss');}
-  if(!events.length&&run.time>feedbackUntil&&$('feedback').textContent!=='Steer the lance through a ring')$('feedback').textContent='Steer the lance through a ring';
+  for(const event of events){
+   const feedback=feedbackFor(event,run.streak);
+   $('feedback').textContent=feedback.message;
+   document.querySelector('.tournament').dataset.result=feedback.tone;
+   if(feedback.hit){$('score-box').classList.remove('score-hit');void $('score-box').offsetWidth;$('score-box').classList.add('score-hit');}
+   feedbackUntil=run.time+1.6;cue(feedback.hit);
+  }
+  if(!events.length&&run.time>feedbackUntil&&$('feedback').textContent!=='Steer the lance through a ring'){$('feedback').textContent='Steer the lance through a ring';resetFeedback();}
   if(courseDone(run))finish();
  }
  update();requestAnimationFrame(frame);
 }
-async function loadArt(){phase='loading';$('start').disabled=true;$('start').textContent='Preparing the field…';try{await Promise.all(['field','rider'].map(name=>new Promise((resolve,reject)=>{const i=new Image();i.onload=resolve;i.onerror=reject;i.src=`art/${name}.webp`;})));assetsReady=true;restart();}catch{phase='error';$('start').textContent='Retry artwork';$('start').disabled=false;$('card-copy').textContent='The artwork could not load. Check your connection and try again.';}}
+async function loadArt(){phase='loading';$('start').disabled=true;$('start').textContent='Preparing the field…';try{await Promise.all(['field-v2','rider-v2','stand-v2'].map(name=>new Promise((resolve,reject)=>{const i=new Image();i.onload=resolve;i.onerror=reject;i.src=`art/${name}.webp`;})));assetsReady=true;restart();}catch{phase='error';$('start').textContent='Retry artwork';$('start').disabled=false;$('card-copy').textContent='The artwork could not load. Check your connection and try again.';}}
 loadArt();requestAnimationFrame(frame);

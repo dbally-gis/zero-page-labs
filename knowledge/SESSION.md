@@ -964,3 +964,32 @@ Release prepared: b3ddada4fdd26006494084c674fb2e50a0c71615 pushed to main. Integ
 Ring Run publication verified: b3ddada4fdd26006494084c674fb2e50a0c71615 is live at https://zeropagelabs.com/experiments/ring-run/. Workflow46187268286 succeeded in1m3s. Public commit and content fingerprint match the checked local build. Live browser: original artwork loaded; untouched course finished0points/0streak with100%course progress; next course, arrow steering, pause and restart respond.375px scrollWidth375; console warnings/errors empty. Reset to ready screen and left public game available.
 S.D.G.: Zero Page Labs visitors can play the published tournament, with streaks requiring active steering.
 Feynman gap: Production identity and live desktop/mobile-viewport flows are verified; physical touchscreen play remains unperformed.
+
+## Ring Run — hit/miss feedback
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: pending — “make it obviously positive when player scores points vs misses target”
+Status: Local feedback implemented: gold impact burst/points, green catch ribbon, aiming-view check/+actualaward, score counter animation. Miss uses grey cross/MISS and explicit no-points wording. No scoring/ring placement changes. Normal browser catch/miss and375px verification underway with fresh verifier. Publication not requested.
+
+Feedback verification complete locally. Fresh verifier normal-UI catch0→10 showed green catchribbon, aiming tick/+10, side-view+10 and score-hit animation. Subsequent miss retained10points and showed grey cross/MISS with no score animation.375px feedback legible,scrollWidth375; consolewarnings/errors empty.14Node tests,36-page deep verifier, sharefreshness and diffcheck pass. No rules/difficulty change; not pushed or deployed.
+S.D.G.: Players can immediately tell a rewarded catch from an unscored miss, including on a muted phone-sized screen.
+Feynman gap: Visual distinction is independently verified; Daniel’s judgment of the celebration’s feel remains pending. Physical touchscreen and audio audition were not part of this feedback check.
+
+## Ring Run — graphics upgrade
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: reworked — “getting good ... update the graphics to be as good as the jousting game”
+Status: Comparing current Westminster Tilt and Ring Run artwork. Preserve the uncommitted, accepted hit/miss feedback work. Upgrade painted rider, tiltyard, ring frames and aiming scene; scoring unchanged. Local preview only.
+
+Graphics upgrade complete locally: three new painted v2assets and generatedrigmetadata, oldunusedfield/riderremoved, cover/shareimage rebuilt. Fresh verifier passed detail comparison to Westminster Tilt, rocking gloveattachment, exact side/insettipheight, clear ringholes/labels/chains, actual10pointcatch/goldfeedback and followingmiss/noaward.375pxreadable/nooverflow; consoleempty.14Nodetests,60Pythontests,36-page deepverification, sharefreshness anddiffchecks pass. Rootcaptured finaldesktopplay andresetnewpreviewready. Existingusergame tab was left untouched; updatedpreviewtabretained. No push/deploy.
+S.D.G.: Ring Run players get a consistent painted tournament world with detailed armour, heraldry and carved targets, while scoring stays easy to read.
+Feynman gap: Visuals and hit alignment are independently verified; Daniel’s judgement of the art and motion is pending, and physical touchscreen play remains unperformed.
+
+## Publish Ring Run graphics and feedback
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push the updated Ring Run graphics and scoring feedback ... and verify the live page.”
+Status: Preflight passed. Integrating upstream Westminster Tilt cover/status update4e799a7, preserving its changes.

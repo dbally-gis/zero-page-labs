@@ -1,3 +1,4 @@
+import {feedbackFor} from '../experiments/ring-run/feedback.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {COURSES,GATES,courseGates,targetY,judge,newRun,advance,gallopBob,multiplier,courseDone,nextCourse,accuracy} from '../experiments/ring-run/rules.mjs';
@@ -49,4 +50,11 @@ test('every ring centre allows full gallop compensation within steering limits',
  for(let c=0;c<COURSES;c++)for(const g of courseGates(c))for(const k of ['safe','risk']){
   assert.ok(g[k].y-g.sway-27>=0);assert.ok(g[k].y+g.sway+27<=260);
  }
+});
+
+test('catch feedback reports the actual multiplied award',()=>{
+ const f=feedbackFor({kind:'risk',points:90},8);assert.equal(f.hit,true);assert.equal(f.points,'+90');assert.match(f.message,/Little ring! \+90/);assert.match(f.message,/8 in a row/);
+});
+test('miss feedback cannot look like a positive award',()=>{
+ const f=feedbackFor({kind:'miss',points:0},0);assert.equal(f.hit,false);assert.equal(f.tone,'miss');assert.equal(f.points,'MISS');assert.match(f.message,/No points/);assert.ok(!f.message.includes('+'));
 });

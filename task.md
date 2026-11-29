@@ -1023,3 +1023,37 @@ Approved: “Looks good, push Ring Run to Zero Page Labs and verify the live pag
 - [x] Live controls respond.
 - [x] An untouched live course scores zero.
 - [x] The live game fits a375px viewport.
+
+## Ring Run — unmistakable hit feedback
+- [x] A catch displays a gold impact burst.
+- [x] A catch displays the points earned beside the aiming view.
+- [x] A catch animates the score counter.
+- [x] A miss has distinct text and styling.
+- [x] Misses do not animate the score counter.
+- [x] Feedback remains readable at375px with sound off.
+- [x] Existing scoring tests pass.
+- [x] Independent review reports no blocking defect.
+Local preview only; publication not requested.
+
+## Ring Run — jousting-quality graphics
+Local visual upgrade, preserving accepted feedback and scoring. References: published Westminster Tilt assets/scene and selected Ring Run render.
+- [x] The rider uses detailed painted armour and heraldry.
+- [x] The ring frames use painted timber and metalwork.
+- [x] The field matches the rider’s painted treatment.
+- [x] The aiming view has illustrated depth.
+- [x] The visible lance remains attached to the glove.
+- [x] Main-view and aiming-view tip positions agree.
+- [x] Gold catch feedback remains visible.
+- [x] Miss feedback remains distinct.
+- [x] A375px viewport has no horizontal overflow.
+- [x] Scoring regressions pass.
+- [x] An independent verifier reviews the result.
+
+## Ring Run graphics/feedback — publication
+Approved: “Looks good, push the updated Ring Run graphics and scoring feedback ... and verify the live page.”
+- [ ] Main contains the approved update.
+- [ ] Public fingerprint matches the checked build.
+- [ ] Live v2 artwork loads.
+- [ ] A live catch displays positive points feedback.
+- [ ] A live miss displays the no-points response.
+- [ ] Live375px layout has no overflow.

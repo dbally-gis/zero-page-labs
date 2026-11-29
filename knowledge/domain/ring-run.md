@@ -16,3 +16,11 @@ Root and fresh verifier checks are recorded in SESSION.md. Physical touch, first
 ## 2026-11-28 — Idle-score balance
 
 Original passive baseline:130points/11of30rings. Both options now alternate between upper and lower bands outside the resting lance’s complete130±27bob envelope. Untouched run is0/30; aimed wide and small targets remain reachable for perfect runs. Best records use ring-run-best-v2 after this rebalance; the earlier stored value is preserved but not compared.
+
+## Hit/miss feedback
+
+Feedback consumes judged events and actual awarded points; presentation never awards points itself. A catch produces gold impact rays/halo and floating points in the side view, a tick/+points card in the aiming view, green scored ribbon and score-counter emphasis. A miss shows grey cross/MISS with explicit no-points text. Effects last1.6course-seconds, so pause freezes the SVG result; restart/new course clear the DOM feedback state. Reduced-motion preference removes burst expansion and score scaling while retaining static positive cues.
+
+## Painted graphics upgrade
+
+Replaced the original field/rider with three v2 imagegen assets, using actual Westminster Tilt art as reference. Metadata generation records measured glove[0.605,0.31] and rider pivot; the lance root follows body translation/rotation, while its tip still uses the exact existing judged aim. A carved stand image replaces flat timber paths. Lower chains route beside the upper ring, and score tags sit to the side rather than covering a hole. Illustrated aim background is faded for legibility; rings/lance have metal/wood shading. Scoring and catch/miss logic are unchanged.

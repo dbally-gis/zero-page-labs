@@ -1,21 +1,34 @@
 [
   {
-    "file": "field.webp",
+    "file": "field-v2.webp",
     "size": [
-      2172,
-      724
+      1774,
+      887
     ],
     "mode": "RGB",
-    "sha256": "56ea7c87f1787cd45839f43ad752db2e46da60d359987d96203b86db5c950a89"
+    "sha256": "e8d33aedf05344ce6b94590a09a55d4492f2755b85b9dbfd2769c5ee1fa9bd58"
   },
   {
-    "file": "rider.webp",
+    "file": "rider-v2.webp",
     "size": [
-      1400,
-      700
+      1560,
+      1008
     ],
     "mode": "RGBA",
-    "sha256": "f451362eecedaecda8166a1f13b329d81e3bf5011a9826ecbc41de5a035a7848",
+    "sha256": "ad5fb16f5bd5d9249525620c089278a403130a568573803d34dc5358f045dae9",
+    "alpha_range": [
+      0,
+      255
+    ]
+  },
+  {
+    "file": "stand-v2.webp",
+    "size": [
+      600,
+      1500
+    ],
+    "mode": "RGBA",
+    "sha256": "5f5086b0cc486da66476f18bdfa16ca1e67993d45209a16de3f066a43db1968d",
     "alpha_range": [
       0,
       255

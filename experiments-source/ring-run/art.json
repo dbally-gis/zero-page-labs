@@ -1,7 +1,39 @@
 {
-  "generator": "OpenAI image generation; two assets derived from approved Ring Run concept",
-  "reference": "exec-936d78c9-e3d1-45e3-bdd5-0e291e5edefa.png",
+  "generator": "OpenAI image generation; painted Tudor upgrade referenced to Westminster Tilt artwork",
+  "reference": [
+    "experiments/westminster-tilt/art/k-player.webp",
+    "experiments/westminster-tilt/art/backdrop.webp"
+  ],
   "inputs": [
+    {
+      "file": "exec-fc40f073-fa9f-47b5-bc0d-a29aa069465e.png",
+      "sha256": "d8f56572cff7675671589d172d9664c54bf9ffaf2ceeae534d45977f20f440f9",
+      "output": "field-v2.webp",
+      "maximum": [
+        2200,
+        1100
+      ]
+    },
+    {
+      "file": "exec-91009e6b-21e8-419d-9fec-e98682abed89.png",
+      "sha256": "0e414e09a1ab408d638bfdacaa4fd4b58105e3b9be08bdb92b21bef92f50e426",
+      "output": "rider-v2.webp",
+      "maximum": [
+        1600,
+        1100
+      ]
+    },
+    {
+      "file": "exec-7d3179fe-a7ac-429c-be72-198d8153b7dd.png",
+      "sha256": "a44d7a30a4705da1404b3b5d8a2afbe4e9ab7efb254eeb4be5728468f1944039",
+      "output": "stand-v2.webp",
+      "maximum": [
+        600,
+        1600
+      ]
+    }
+  ],
+  "previous_inputs": [
     {
       "file": "exec-10091207-3be6-43e7-b1e3-6acc1652559f.png",
       "sha256": "32e984e61c8541cfb2b1fb501e665079345d3fba861a1e57f9e4d2c12b8e20f3",
@@ -20,5 +52,20 @@
         800
       ]
     }
-  ]
+  ],
+  "cover_source": "field-v2.webp",
+  "rider": {
+    "x": 8,
+    "y": 177,
+    "width": 555,
+    "height": 370,
+    "glove": [
+      0.605,
+      0.31
+    ],
+    "pivot": [
+      0.46,
+      0.65
+    ]
+  }
 }
