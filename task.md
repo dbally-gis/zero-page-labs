@@ -1173,3 +1173,33 @@ Owner: OpenAI Codex. Static shared state module under tournament/; completion ad
 - [x] Live normal play completes five Quintain passes.
 - [x] Live final total equals the three displayed contributions.
 - [x] Live results survive reload.
+
+## Equal tournament scoring — 2026-11-28
+Owner: OpenAI Codex. Scope: shared ledger/conversion, tournament UI, Westminster completion metadata, focused tests. Local review only.
+- [x] Westminster contribution is bounded0–100.
+- [x] Ring Run contribution is bounded0–100.
+- [x] Quintain contribution is bounded0–100.
+- [x] Three perfect contributions total300.
+- [x] Three half-score contributions total150.
+- [x] A Westminster unhorsing earns100 even in an early-ending bout.
+- [x] Negative raw Westminster scores without unhorsing contribute0.
+- [x] Breakdown shows native scores.
+- [x] Breakdown shows tournament points out of100.
+- [x] Total equals the sum of displayed rounded contributions.
+- [x] Old raw-score sessions remain stored separately.
+- [x] Reload preserves new scoring metadata.
+- [x] Scoring rules are explained on the tournament page.
+- [x] Native browser flow shows converted scores.
+- [x]375px layout has no overflow.
+- [x] Focused tests pass.
+- [x] Fresh independent verification passes.
+
+## Balanced scoring publication
+- [ ] Balanced scoring release is pushed to main.
+- [ ] Public deployment identity matches release.
+- [ ] Live Westminster completion banks converted points.
+- [ ] Live five-course Ring Run banks converted points.
+- [ ] Live five-pass Quintain banks converted points.
+- [ ] Live combined total equals displayed contributions.
+- [ ] Live results survive reload.
+- [ ] Live375px results fit without overflow.

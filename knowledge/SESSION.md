@@ -1089,3 +1089,15 @@ Status: Published82a20c626bba6dc5411a0ed11877fc8452da99eb. Workflow46229185494 s
 Verification: Full normal IAB browser tournament on public origin, no state injection/time manipulation. Westminster3courses scored3; continueRingRun showed3banked and retained it after reload. RingRun5courses scored40 (wide10/little30,2of30rings); nextQuintain showed43banked. Quintain5passes scored30 (firstbullseye20 +80msDownkeycleanescape10; remaining4misses). Final breakdown Westminster3 +Ring40 +Quintain30 =73. Reload preserved73.375px scrollWidth375, readable results, console warning/error lists empty. Viewport restored; live result tab retained.63focusedNode preflight,38page/share checks passed; productionCI succeeded.
 S.D.G.: Players can complete the live medieval trilogy as one tournament with a verified combined score.
 Feynman gap: Live complete sequence, score arithmetic and reload persistence verified through normal browser play; physical touchscreen play remains untested.
+
+## Equal tournament scoring — 2026-11-28
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push the balanced tournament scoring”
+Goal: Each game offers100 tournament points, combined300, retain native results.
+Status: Complete locally baseline7cd2f6c. No push/publication. Preview http://127.0.0.1:5207/tournament/#tournament-mode.
+Implemented:100point cap pergame,300combined. Westminster6native spear points (three clean helm strikes) or playerunhorsing earns100; Ring2400/Quintain150 normalize to100. Round eachgame beforetotal; negative native points floor0 unless unhorsing overrides by native merit. Original score and tournament contribution both displayed. Version2ledger stores explicitunhorsing metadata; version1raw sessions untouched/separate with new-run notice. Existing game rules and best records untouched. Architecture supersession documented in DECISIONS.md.
+Verification:72focusedNode tests (21ledger),61Python tests,38page deep verifier/share freshness/diff checks pass. Tests prove native model perfecttargets6/2400/150 are attainable, equalhalfperformance150, caps, negativefloor, roundedsum, unhorsingbonus, storage metadata and legacyseparation. Independent native complete tournament: opponentearlyunhorsing endedTilt at1raw=>17/100; Ring5courses0=>0/100; Quintain5passes30=>20/100; final37/300 exactsum. Original+convertedbreakdown readable at375px,scrollWidth375,reloadretained37,consoleempty. Rootmobileexpandedrulesguidancefits375. Fixed1spears singular afterreview.
+S.D.G.: Each medieval game now has the same100point share of the tournament result, with visible original scores.
+Feynman gap: Equal caps and native flow verified; playerunhorsingbonus and storagefailure are test/source verified rather than observed live. Public deployment and difficulty-distribution playtesting remain pending.

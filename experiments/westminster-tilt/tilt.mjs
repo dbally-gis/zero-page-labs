@@ -142,7 +142,7 @@ function showVerdict() {
   $('verdict-score').textContent = `Spears: you ${signed(you.score)} · ${foe.motto} ${signed(them.score)}`;
   $('verdict').hidden = false;
   $('again').focus();
-  tourney.finish(you.score,$('verdict'),[$('again'),$('other')]);
+  tourney.finish(you.score,$('verdict'),[$('again'),$('other')],{unhorsed:you.unhorsings>0});
 }
 
 function banner(text) { $('banner').textContent = text; $('banner').hidden = !text; }
