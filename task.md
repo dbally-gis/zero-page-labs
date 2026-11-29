@@ -1302,10 +1302,10 @@ Scope: shared score invitations, ordered trilogy, completed comparison. Local im
 
 
 ## Challenge publication — 2026-11-29
-- [ ] Approved release is pushed to main.
-- [ ] Production fingerprint matches the release.
-- [ ] Live invitation retains the shared target on acceptance.
-- [ ] A full live trilogy retains the challenge target.
-- [ ] Final live comparison matches the combined total.
-- [ ] Native iPhone sharing opens with the updated payload.
-- [ ] Cancelling mobile sharing leaves download usable.
+- [x] Approved release is pushed to main.
+- [x] Production fingerprint matches the release.
+- [x] Live invitation retains the shared target on acceptance.
+- [x] A full live trilogy retains the challenge target.
+- [x] Final live comparison matches the combined total.
+- [x] Native iPhone sharing opens with the updated payload.
+- [x] Cancelling mobile sharing leaves download usable.
