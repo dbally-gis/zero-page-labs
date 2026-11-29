@@ -62,6 +62,18 @@
     {"path": "/chroma-run/support/", "share": "home"},
     {"path": "/chroma-run/privacy/", "share": "home"},
     {"path": "/support/", "share": "home"},
-    {"path": "/privacy/", "share": "home"}
+    {"path": "/privacy/", "share": "home"},
+    {
+      "path": "/tournament/",
+      "share": "tournament",
+      "eyebrow": "THE MEDIEVAL GAME TRILOGY",
+      "title": "The Tournament",
+      "deck": "One painted yard. Three tests of nerve.",
+      "alt": "The Tournament: Westminster Tilt, Ring Run and The Quintain",
+      "art": {
+        "kind": "cover",
+        "src": "/assets/experiment-quintain.jpg"
+      }
+    }
   ]
 }

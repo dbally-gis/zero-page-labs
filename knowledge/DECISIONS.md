@@ -58,3 +58,6 @@ Separate introduction visibility from the selected view. Overview draws all mapp
 - **Decision:** the watchfaces share image uses two fixed copies (`assets/share-watch-one.png`, `-two.png`), not catalog files.
 - **Why:** catalog image names change when the hourly sync runs. A share image tied to them would go stale and fail the unattended build, which has no browser to rebuild it.
 - **Decision:** the visitor counter is wired for GoatCounter and stays off until `analytics.goatcounter` in `data/site.json` holds a site code. Daniel has not chosen a provider; GoatCounter is Claude Code's suggestion.
+
+## 2026-11-28 — Tournament collection page
+Use /tournament/ as a static collection front door rather than registering a fourth experiment/game. The catalogue keeps the three actual games; each card links to the collection, and each game's trilogy navigation returns to it. Reuse the published painted field, rider and covers; no new art provenance or game rules. Add the root directory to the public build allowlist and catalogue build fixture together. Share metadata lives in data/site.json with a generated tournament share card.

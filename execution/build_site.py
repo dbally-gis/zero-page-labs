@@ -17,7 +17,7 @@ def build() -> None:
     output.mkdir()
     for file in ('index.html', 'style.css', 'robots.txt', 'sitemap.xml', '404.html', 'privacy.html'):
         shutil.copyfile(ROOT / file, output / file)
-    for directory in ('assets', 'src', 'thumbwords', 'watchfaces', 'gridcore', 'experiments', 'chroma-run', 'orbits', 'ham-radio', 'airwaves', 'support', 'privacy'):
+    for directory in ('assets', 'src', 'thumbwords', 'watchfaces', 'gridcore', 'experiments', 'chroma-run', 'orbits', 'ham-radio', 'airwaves', 'support', 'privacy', 'tournament'):
         shutil.copytree(ROOT / directory, output / directory)
     faces = json.loads((ROOT / 'data/watchfaces.json').read_text())
     if not faces:

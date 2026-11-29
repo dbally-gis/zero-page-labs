@@ -101,7 +101,7 @@ class SyncTests(unittest.TestCase):
         entries,_=discovery.parse_page(html([app(),app(B,'New Face')]),1)
         with TemporaryDirectory(dir=REPO/'.tmp') as temp:
             root=Path(temp)
-            for directory in ('assets','src','thumbwords','watchfaces','gridcore','data','experiments','chroma-run','orbits','ham-radio','airwaves','support','privacy'):
+            for directory in ('assets','src','thumbwords','watchfaces','gridcore','data','experiments','chroma-run','orbits','ham-radio','airwaves','support','privacy','tournament'):
                 shutil.copytree(REPO/directory,root/directory)
             shutil.copytree(REPO/'experiments-source',root/'experiments-source',ignore=shutil.ignore_patterns('node_modules'))
             for name in ('index.html','style.css','robots.txt','sitemap.xml','404.html','privacy.html'):

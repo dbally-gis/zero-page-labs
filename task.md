@@ -1116,3 +1116,31 @@ Target: existing three static games. Scripts: build_site.py, verify_site.py, Nod
 - [x] Westminster live mobile controls verified.
 - [x] Ring Run live mobile controls verified.
 - [x] Quintain live short tap duck verified.
+
+## Shared tournament page — 2026-11-28
+Owner: OpenAI Codex. Output: tournament/index.html and tournament.css.
+Directives: maintain_showcase.md; existing static build/share workflow. Reuse existing painted assets; no dependencies. Local review before publication.
+- [x] Tournament page links to Westminster Tilt.
+- [x] Tournament page links to Ring Run.
+- [x] Tournament page links to The Quintain.
+- [x] Each challenge has a distinct description.
+- [x] Page explains shared mobile controls.
+- [x] Page uses the trilogy's existing painted artwork.
+- [x] Westminster Tilt links back to the tournament page.
+- [x] Ring Run links back to the tournament page.
+- [x] The Quintain links back to the tournament page.
+- [x] Experiments catalogue provides a route to the tournament page.
+- [x] Share metadata is registered.
+- [x] Site deep verification passes.
+- [x] Desktop browser layout is verified.
+- [x]375px browser layout has no horizontal overflow.
+- [x] Fresh verifier reviews final output.
+
+## Tournament publication
+- [ ] Tournament release is pushed to main.
+- [ ] Public deployment fingerprint matches release.
+- [ ] Public tournament artwork renders.
+- [ ] Public Westminster link roundtrip succeeds.
+- [ ] Public Ring Run link roundtrip succeeds.
+- [ ] Public Quintain link roundtrip succeeds.
+- [ ] Public375px page has no horizontal overflow.

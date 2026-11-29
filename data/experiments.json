@@ -307,7 +307,12 @@
         "label": "Play Westminster Tilt"
       },
       "note": "PAINTED JOUST · SOURCES INCLUDED",
-      "links": []
+      "links": [
+        {
+          "label": "The tournament trilogy ↗",
+          "href": "/tournament/"
+        }
+      ]
     },
     {
       "slug": "ring-run",
@@ -326,7 +331,12 @@
         "label": "Play Ring Run"
       },
       "note": "FIVE COURSES · THIRTY CHOICES · ONE STEADY HAND",
-      "links": []
+      "links": [
+        {
+          "label": "The tournament trilogy ↗",
+          "href": "/tournament/"
+        }
+      ]
     },
     {
       "slug": "quintain",
@@ -345,7 +355,12 @@
         "label": "Play The Quintain"
       },
       "note": "FIVE PASSES · STRIKE THEN DUCK · THE TOURNAMENT TRILOGY",
-      "links": []
+      "links": [
+        {
+          "label": "The tournament trilogy ↗",
+          "href": "/tournament/"
+        }
+      ]
     }
   ]
 }

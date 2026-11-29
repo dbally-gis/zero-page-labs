@@ -75,6 +75,10 @@
     "image": "c48982d249038f6e9705bb92e38a4d4ec1ed1266de0b848d032ca7b16d4c6daf",
     "inputs": "4c5916326fe7b08a40f2449aaffc0acf80fcf16fbbded236f6144d34edd8c33a"
   },
+  "tournament": {
+    "image": "b07ce4471521f4c2230fbe68fc3464c306cb2315597a042bb8d4d4499f701aed",
+    "inputs": "0981fc149f35c58984a0676122535ac90e522a215a83f6cf8bc86f143a62d1a4"
+  },
   "unveil": {
     "image": "b8484b463ea1441777c7c703bf0b86d15bd1d29e12adc685b3046a7bd90110a2",
     "inputs": "ed0322f95949de8f7c04b86b6230b8a70447d21e4ef73088fd4ad2bca894b8eb"

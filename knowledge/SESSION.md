@@ -1044,3 +1044,16 @@ Status: Published fc49a1e47c92a6ca9463be601679fbbc65a1d8cd. Workflow46227712391 
 Verification:51 focused Node tests pass;37-page deep site verification and share freshness pass. Public375px controls on Westminster Tilt, Ring Run, Quintain measured48px height, Up left/Down right, directly below aiming view; each scrollWidth375. Public Quintain bullseye then short Down button click scored30, CLEAN ESCAPE+10, painted duck pose visible. Ring Run and Tilt held Up/Down clicks released without held state. Painted scenes rendered in all three.667px landscape scrollWidth667 for each game. Console warnings/errors empty for each game. Viewport restored; live pages retained.
 S.D.G.: Visitors get matching mobile tournament controls with an immediate Quintain duck.
 Feynman gap: Public browser layout, controls and deployment identity verified; physical touchscreen dragging remains untested.
+
+## Shared tournament page — 2026-11-28
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push The Tournament page”
+Goal: A clear front door to the medieval trilogy, with shared artwork, three game choices and controls.
+Status: Complete locally at /tournament/ in codex/quintain, baseline87ce4ec. Preview http://127.0.0.1:5207/tournament/. No push/publication.
+Implemented: Painted field/rider panorama, three existing game covers and distinct play links; shared mobile/desktop controls guide, accurate Quintain instant-duck instructions; catalogue routes and backlinks in the three games. Root build allowlist, sitemap and generated1200x630 share card registered. Collection is a root page, not a fourth game. Architecture note in DECISIONS.md.
+Verification:61Python tests pass,38-page deep verifier/share freshness/diff checks pass. Updated catalogue test fixture to include new root directory. Independent normal Chrome desktop/375px review PASS: all three game/backlink roundtrips, five images loaded, readable stacked choices, scrollWidth375, console empty. Corrected missing space at mobile-hidden line break after reviewer finding.
+Handoff: Review local page before publication. No gameplay changes. Existing art reused without editing raster assets.
+S.D.G.: Players can discover and choose among the three painted medieval challenges from one shared programme.
+Feynman gap: Local desktop/mobile viewport and navigation verified independently; public deployment and Daniel’s visual verdict remain pending.
