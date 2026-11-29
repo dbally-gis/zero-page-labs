@@ -1051,9 +1051,9 @@ Local visual upgrade, preserving accepted feedback and scoring. References: publ
 
 ## Ring Run graphics/feedback — publication
 Approved: “Looks good, push the updated Ring Run graphics and scoring feedback ... and verify the live page.”
-- [ ] Main contains the approved update.
-- [ ] Public fingerprint matches the checked build.
-- [ ] Live v2 artwork loads.
-- [ ] A live catch displays positive points feedback.
-- [ ] A live miss displays the no-points response.
-- [ ] Live375px layout has no overflow.
+- [x] Main contains the approved update.
+- [x] Public fingerprint matches the checked build.
+- [x] Live v2 artwork loads.
+- [x] A live catch displays positive points feedback.
+- [x] A live miss displays the no-points response.
+- [x] Live375px layout has no overflow.
