@@ -1254,3 +1254,32 @@ Owner: OpenAI Codex. Shared best module/localStorage; event completion and hub U
 - [x] Full live tournament completion saves personal best.
 - [x] Live reload preserves personal best.
 - [x] New live tournament preserves personal best.
+
+## Tournament results card — 2026-11-29
+Owner: OpenAI Codex. Source: tournament/results-card.mjs plus hub mount/CSS. Reuse published paintings; no dependencies. Local review only.
+- [x] Only completed tournaments offer a results card.
+- [x] Card shows Westminster native score.
+- [x] Card shows Ring Run native score.
+- [x] Card shows Quintain native score.
+- [x] Card shows each game's tournament contribution.
+- [x] Card total equals the three contributions.
+- [x] Card shows the saved personal best.
+- [x] Unavailable best is labelled honestly.
+- [x] Card reuses the trilogy's painted artwork.
+- [x] Download produces a1200×1500PNG.
+- [x] File-share control appears only when supported.
+- [x] Cancelled native sharing leaves download usable.
+- [x] Artwork failure offers a retry.
+- [x] Card generation does not change tournament scores.
+- [x]375px preview has no horizontal overflow.
+- [x] Exported image is visually inspected.
+- [x] Focused tests pass.
+- [x] Fresh independent verification passes.
+
+## Results-card publication — 2026-11-29
+- [ ] Approved results-card release is pushed to main.
+- [ ] Public deployment fingerprint matches release.
+- [ ] Live completed-run preview matches real game scores.
+- [ ] Live preview shows saved personal best.
+- [ ] Live downloadedPNG decodes at1200×1500.
+- [ ] DownloadedPNG visually matches live results.

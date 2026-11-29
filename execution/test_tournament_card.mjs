@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {newTournament,record,EVENTS,total} from '../tournament/state.mjs';
+import {cardData,CARD_WIDTH,CARD_HEIGHT} from '../tournament/results-card.mjs';
+const run=(id,scores)=>{let r=newTournament(id);for(const [i,s]of scores.entries())r=record(r,id,EVENTS[i].id,s).run;return r;};
+test('only completed valid tournaments can produce a card',()=>{for(const r of [null,{},newTournament('not-complete-run'),run('two-event-run',[6,40])])assert.throws(()=>cardData(r,null));});
+test('card uses real native scores and current tournament conversion',()=>{const r=run('finished-card-run',[6,40,30]);const best={version:1,run:run('best-card-run',[6,400,150]),previous:null};const data=cardData(r,best);assert.deepEqual(data.rows,[{name:'Westminster Tilt',raw:'6 spear points',points:100},{name:'Ring Run',raw:'40 game points',points:20},{name:'The Quintain',raw:'30 game points',points:20}]);assert.equal(data.score,140);assert.equal(data.score,data.rows.reduce((s,r)=>s+r.points,0));assert.equal(data.best,300);});
+test('missing or corrupt best is labelled unavailable, never invented',()=>{const r=run('finished-card-run',[0,0,0]);assert.equal(cardData(r,null).best,null);assert.equal(cardData(r,{version:9}).best,null);assert.equal(cardData(r,{version:1,run:newTournament('not-complete-run'),previous:null}).best,null);});
+test('zero is a valid completed total and saved personal best',()=>{const r=run('zero-card-run',[0,0,0]);const data=cardData(r,{version:1,run:r,previous:null});assert.equal(data.score,0);assert.equal(data.best,0);});
+test('card snapshot leaves tournament and personal best untouched',()=>{const r=run('finished-card-run',[3,370,30]),best={version:1,run:r,previous:null},before=JSON.stringify({r,best});const data=cardData(r,best);assert.equal(data.score,165);assert.equal(data.best,165);assert.equal(JSON.stringify({r,best}),before);r.scores[1].score=0;assert.equal(data.rows[1].points,95);assert.equal(data.score,165);});
+test('card retains negative native score while correctly flooring its contribution',()=>{const data=cardData(run('penalty-card-run',[-8,40,30]),null);assert.equal(data.rows[0].raw,'-8 spear points');assert.equal(data.rows[0].points,0);assert.equal(data.score,40);});
+test('portrait export dimensions are suitable for sharing',()=>{assert.equal(CARD_WIDTH,1200);assert.equal(CARD_HEIGHT,1500);});

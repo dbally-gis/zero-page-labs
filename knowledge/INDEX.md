@@ -7,11 +7,11 @@ timestamp: "2026-11-07T16:31:28.188948-06:00"
 | File | Type | Date | Summary |
 |---|---|---|---|
 | [context.md](context.md) | domain | 2026-11-16 | Brand, dual goal (Showcase/Credibility + Craft/Playground), and current surface |
-| [SESSION.md](SESSION.md) | log | 2026-11-29 | Tournament personal best local verification; earlier releases |
-| [DECISIONS.md](DECISIONS.md) | decision | 2026-11-29 | Tournament personal best, practical curve, equal caps and ordered ledger |
+| [SESSION.md](SESSION.md) | log | 2026-11-29 | Tournament results card local verification; earlier releases |
+| [DECISIONS.md](DECISIONS.md) | decision | 2026-11-29 | Results image export, personal best, practical scoring and ordered ledger |
 | [ERRORS.md](ERRORS.md) | errors | 2026-11-28 | Quintain duck input latency, rendering fixes and scan indexing |
 | [domain/content.md](domain/content.md) | domain | 2026-11-25 | Availability and asset provenance; generated Bellona cover |
-| [procedural/deploy_site.md](procedural/deploy_site.md) | procedural | 2026-11-29 | Build, deployment, analytics and best-record timing verification |
+| [procedural/deploy_site.md](procedural/deploy_site.md) | procedural | 2026-11-29 | Build, deployment, analytics, best timing and PNG export verification |
 | [REFLECTIONS.jsonl](REFLECTIONS.jsonl) | reflection | 2026-11-07 | Launch lessons |
 | [archive/launch-and-catalog-20261107.md](archive/launch-and-catalog-20261107.md) | archive | 2026-11-07 | Launch, imagery, catalog and Gridcore checkpoints |
 | [domain/deps.md](domain/deps.md) | domain | 2026-11-27 | Catalog, Maritime renderer and tested Map Monsters Pillow dependency |

@@ -1,3 +1,4 @@
+import {mountResultsCard} from './results-card.mjs';
 import {BEST_KEY,readBest,updateBest,bestMessage} from './best.mjs';
 import {EVENTS,read,write,newTournament,total,eventURL,contribution,rawLabel} from './state.mjs';
 const host=document.getElementById('tournament-mode');
@@ -22,6 +23,7 @@ function paint(){
   const list=node('ol');list.className='tournament-ledger';for(const [i,event]of EVENTS.entries()){
    const result=run.scores[i];const row=node('li');const name=node('span',event.name);if(result)name.append(node('small',rawLabel(result),'raw-score'));row.append(name,node('strong',result?`${contribution(result)} / 100`:i===run.scores.length?'Up next':'To come'));list.append(row);
   }body.append(list);
+  if(done)mountResultsCard(body,run,best);
   if(!done){const resume=node('a',`Continue to ${EVENTS[run.scores.length].name} →`,'play');resume.href=eventURL(run);body.append(resume);}
  }
  const start=node('button',run?'Start a new tournament':'Play the tournament','play');start.type='button';if(run)start.classList.add('secondary');

@@ -1155,3 +1155,15 @@ Status: Publisheda85f0a9f9dbb14f390f1e6fa0740d981abd12c0c. Workflow46283060001 s
 Verification:87focusedNode preflight plus38page/site/sharechecks passed; productionCI passed. Full normal live IAB tournament(no state injection/time manipulation): Westminster2native=>33, Ring5courses40=>20, Quintain5passes30=>20; combined73/300. Before SeeResults, a separate fresh public tab already showedbest73/target74, proving final-event save independent of hub import. Results showedfirstbest73 andcombined73; reloadpreservedboth. Startingnewtournament creatednewid/Tiltfirst/banked0; returninghubandreloadingretainedbest73/target74 withcurrent0.375pxDOMcheck best+combinedpresent,scrollWidth375; screenshotframe didnotcaptureentirepair dueanchor/viewporttiming. Console warnings/errors empty. Viewportrestored; livehubretainedwithnewrun0/best73.
 S.D.G.: Live returning players now keep a combined tournament record to beat after reload or starting over.
 Feynman gap: Live native finish, separate-tab read, reload and new-run persistence verified; higher/tied/lower and blocked-storage paths are model/source tested.
+
+## Tournament results card — 2026-11-29
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push the tournament results card”
+Goal: Export an attractive, accurate image of a completed tournament.
+Status: Complete locally baseline29bd117. Preview http://127.0.0.1:5207/tournament/. No push/publication.
+Implemented: Browser-native1200×1500portraitPNG with published field/rider/three cover paintings, three native andconverted scores, combinedtotal andsavedpersonalbest. Validated completed-only immutable score snapshot; unavailablebest labelledNOTSAVED. Optionalpreview, alwaysdownload, capabilitycheckednativefileshare usingpreparedFile within clickgesture. Asset/exportfailure offersretry; optionalwebfonts fall back withoutblocking. Enlargedrawscore/PBlabels afterfullsizeinspection. CIincludes7cardtests.
+Verification:94focusedNode,61Python,38page deep verifier/share freshness/diff checks pass. RootdownloadedexplicitQAfixture140/best300 andinspectedfullPNG. Temporaryfixtureexcludedfromrebuiltpublicdist. Independent fullnative tournament:raw0/0/30=>0/0/20,total20,best70. Preview/alttext/exportmatch; reloadretainedcompletion. ActualfinalPNG /Users/danielbally/Downloads/the-tournament-20 (1).png copiedto .tmp/tournament-results-native.png;PNG1200×1500,1,442,273bytes; rootvisuallyinspectedfinalfile.375pxscrollWidth375,previewfits295.5×368.875,fullwidthbuttons. NativeSharecontrolvisible;recipientsharingnotattempted. Cancel/failurebranches source-reviewed. Noappconsoleerrors; oneunrelatedchrome-extension maybeTrackTabRedirectChain log. FreshreviewPASS.
+S.D.G.: Players can keep and share an illustrated record of their tournament performance and personal best.
+Feynman gap: Nativecompletion-to-PNGdownload and mobile preview verified; actual share-sheet delivery/cancellation and public deployment remain untested.
