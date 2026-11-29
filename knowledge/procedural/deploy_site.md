@@ -37,3 +37,6 @@ Build injects `/src/analytics.js` into generated HTML after experiment packaging
 Reports: Pages and screens for popularity, Traffic acquisition for sources, Realtime to check collection. Counts begin at activation, omit visitors declining consent or blocking Analytics, and cannot recover historical traffic.
 
 Dashboard: https://analytics.google.com/analytics/web/#/a417473277p565868648/reports/intelligenthome
+
+## Learnings — 2026-11-29 Tournament best save timing
+To distinguish the final-game save hook from the results page’s completed-session import, finish The Quintain in tournament mode and open a separate same-origin tournament tab before clicking See tournament results. The second tab must already show the completed personal best. Then check the result highlight, reload persistence and starting a new tournament without clearing the best. Higher/lower/tie/zero/corrupt/quota cases have focused deterministic tests in execution/test_tournament_best.mjs; they do not substitute for checking the actual finish hook. Local and public origins have separate browser records.

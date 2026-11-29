@@ -1133,3 +1133,15 @@ Status: Published13b2d7f3917af9c18ce7f3bd063f2feebc738ed1. Workflow46265561378 s
 Verification:75focusedNode,38page deep site/sharefreshness/diff preflight passed; productionCI passed. Live normal browser scoring details show40=>20,100=>50,400=>100. Console warnings/errors empty; livepage retained. Native370=>95 active play was independently verified locally before push; no new full live tournament performed for this publication-only request.
 S.D.G.: Live Ring Run results now earn meaningful tournament points at modest and stronger performance levels.
 Feynman gap: Published identity and guidance verified; broader player-distribution calibration remains unmeasured.
+
+## Tournament personal best — 2026-11-29
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push the tournament personal best”
+Goal: Give returning tournament players a durable combined score to beat.
+Status: Complete locally baseline2b8fc30. Preview http://127.0.0.1:5207/tournament/#tournament-mode. Independent review PASS; no push/publication.
+Implemented: Scoped localStorage best record containing a validated completed ledger and prior best. Save after third-event session commit, with completed-session import/retry on hub. First/new/matched record feedback, original-score-independent combined target, same-origin other-tab refresh. Starting a new run leaves record intact. Best storage failure cannot block normal tournament completion. CI includes newbesttests.
+Verification checkpoint:87focusedNode (12best/24ledger),61Python tests,38page deep verifier/share freshness/diff checks pass. Rootdesktop/375emptybestpanel fits,consoleempty. Fresh independent native tournament70total(50Tilt+0Ring+20Quintain); separate Chrome tab opened before results navigation already showedbest70/target71, proving immediate finish persistence. Resultshighlight/reload retainedbest70; newtab375scrollWidth375. Newrun resetcurrentprogress to0/Tiltfirst while best70 andtarget71 survived. Consoleempty. Recordresultsdesktopreadable; exactmobilecombined+bestpair is source/sharedCSS reviewed, while populatedbestmobile and existingcombinedresultsmobile were exercised separately. Higher/lower/tie/corrupt/failedstorage cases are model/source tested.
+S.D.G.: Returning players have a durable combined tournament score to beat without losing it when they start another run.
+Feynman gap: Native finish persistence, cross-tab visibility, reload and reset verified; production remains unpublished and blocked-storage behavior is model/source verified.

@@ -1227,3 +1227,30 @@ Owner: OpenAI Codex. Shared tournament conversion/UI/tests; no native mechanics 
 - [x] Approved curve is pushed to main.
 - [x] Public release fingerprint matches.
 - [x] Live scoring guidance shows40=>20 and400=>100.
+
+## Tournament personal best — 2026-11-29
+Owner: OpenAI Codex. Shared best module/localStorage; event completion and hub UI. Local review only.
+- [x] Only a valid three-game completion can set a best.
+- [x] A first completed score of0 can set a best.
+- [x] A higher completed score replaces the best.
+- [x] A lower completed score cannot replace the best.
+- [x] A tied completed score cannot replace the best.
+- [x] Best survives a new tournament.
+- [x] Best survives page reload.
+- [x] Best survives a separate tab on the same origin.
+- [x] Third-game finish saves best before results navigation.
+- [x] Results show a new-record highlight for the record-setting run.
+- [x] Results show the saved best beside the combined score.
+- [x] An already-completed valid current run can establish the initial best.
+- [x] Corrupt best data is ignored safely.
+- [x] Failed best saving does not block tournament results.
+- [x]375px best/results UI has no overflow.
+- [x] Focused tests pass.
+- [x] Fresh independent verification passes.
+
+## Tournament best publication — 2026-11-29
+- [ ] Personal-best release is pushed to main.
+- [ ] Public release identity matches.
+- [ ] Full live tournament completion saves personal best.
+- [ ] Live reload preserves personal best.
+- [ ] New live tournament preserves personal best.

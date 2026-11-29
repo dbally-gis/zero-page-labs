@@ -1,3 +1,4 @@
+import {updateBest} from './best.mjs';
 import {EVENTS,read,write,record,total,eventURL,contribution,rawLabel} from './state.mjs';
 function node(tag,text){const e=document.createElement(tag);if(text)e.textContent=text;return e;}
 function nextLink(run){const next=EVENTS[run.scores.length];const a=node('a',next?`Continue to ${next.name} →`:'See tournament results →');a.href=eventURL(run);a.className='tourney-next';return a;}
@@ -24,6 +25,7 @@ export function mountTournament(eventId){
    run=write(sessionStorage,result.run);active=false;
    const panel=node('div');panel.className='tourney-result';panel.setAttribute('role','status');
    panel.append(node('p',`${event.name}: ${contribution(run.scores.at(-1))} / 100 tournament points (${rawLabel(run.scores.at(-1))}). Total: ${total(run)} / 300.`),nextLink(run));container.append(panel);
+   if(run.scores.length===3){try{updateBest(localStorage,run);}catch{panel.append(node('p','Tournament complete. Your personal best could not be saved; open results to try again.'));}}
    for(const control of controls)control.hidden=true;
    const restart=document.getElementById('restart');if(restart)restart.disabled=true;
    text.textContent=`${run.scores.length} of 3 complete · ${total(run)} / 300 tournament points`;
