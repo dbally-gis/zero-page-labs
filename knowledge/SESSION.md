@@ -1204,3 +1204,17 @@ Verification: 49 focused tournament tests and61Python tests pass at release;319N
 Native mobile verification: Reconnected actual iPhone via Mirroring, reused genuine completed raw3/0/0=>50. Reloaded public release. Updated card Share sheet visibly shows “1 Link and 1 Image”, zeropagelabs.com. Dismissed it; PNG download prompt appeared for the-tournament-50.png; accepted Download and Safari showed completed download indicator. Standalone Share challenge link opened native sheet titled “The Tournament — beat my score”; Copy action, pasted into Safari address field without submitting, visibly included challenge invitation text plus exact target50/rulespractical-v1 URL. Cancelled address edit. Page Copy challenge link produced exact canonical URL alone, visibly checked in Safari address field. Phone became in-use after attempting to navigate that copied link; stopped phone interaction. Desktop browser independently exercised the full challenge invitation-to-results flow. No recipient selected, no message sent.
 S.D.G.: Friends can follow a shared result into the live trilogy and see an accurate comparison against the score they were challenged to beat.
 Feynman gap: Full live native game flow, reload, iOS share-sheet payloads, URL copy and post-cancel download initiation verified; actual recipient delivery and latest downloaded phone file reopening were not exercised.
+
+
+## Results-card challenge outcome — 2026-11-29
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push the updated challenge results card”
+Goal: Make the exported painted image explain the challenge result without relying on accompanying text.
+Status: Complete locally; uncommitted and unpublished.
+
+Implemented: Results-card snapshot now carries accepted target, outcome and absolute difference independently of PB and outgoing challenge URL. Challenge-only parchment panel states target and beaten/matched/fell short; compact three-score rows preserve1200×1500 export. Ordinary cards keep previous geometry. Alt text includes target/outcome/difference.
+Verification:321Node tests pass, including51tournament/best/card/challenge tests;38-page deep verifier/diff checks pass. Independent creator-verifier PASS. Explicit local sample140/best300 tested targets100(beaten40),140(matched0),200(short60), plus ordinary sample. Preview alt text correct for each;390px scrollWidth390 with351px canvases; console empty; copy-link action still succeeds. Actual matched PNG downloaded /Users/danielbally/Downloads/the-tournament-140 (1).png; decoded1200×1500,1,431,776bytes; copied .tmp/tournament-challenge-card.png and visually inspected full-size. Target/outcome labels fit; game rows/PB/total remain readable. Temporary fixture removed by final public rebuild. Edge0/300 cases and unchanged inputs covered by tests.
+S.D.G.: Shared result images now tell friends which score was challenged and how the player finished against it.
+Feynman gap: Local sample preview and downloaded PNG verified; updated artwork has not been published or checked through native mobile sharing.

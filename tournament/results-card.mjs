@@ -5,8 +5,9 @@ export const CARD_WIDTH=1200,CARD_HEIGHT=1500;
 const ASSETS={field:'/experiments/ring-run/art/field-v2.webp',rider:'/experiments/ring-run/art/rider-v2.webp',tilt:'/assets/experiment-westminster-tilt.jpg',rings:'/assets/experiment-ring-run.jpg',dummy:'/assets/experiment-quintain.jpg'};
 export function cardData(run,best){
  const clean=validate(run);if(!clean||clean.scores.length!==3)throw new Error('Finish all three games before making a results card.');
- const saved=validateBest(best);
- return {score:total(clean),best:saved?total(saved.run):null,rows:clean.scores.map((entry,i)=>({name:EVENTS[i].name,raw:rawLabel(entry),points:contribution(entry)}))};
+ const saved=validateBest(best),score=total(clean);
+ const challenge=clean.challenge===undefined?null:{target:clean.challenge,outcome:score>clean.challenge?'beaten':score===clean.challenge?'matched':'fell short',difference:Math.abs(score-clean.challenge)};
+ return {score,challenge,best:saved?total(saved.run):null,rows:clean.scores.map((entry,i)=>({name:EVENTS[i].name,raw:rawLabel(entry),points:contribution(entry)}))};
 }
 function picture(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('Artwork could not load.'));img.src=src;});}
 function cover(ctx,img,x,y,w,h){const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight);const sw=w/scale,sh=h/scale;ctx.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,x,y,w,h);}
@@ -29,11 +30,19 @@ export async function renderCard(canvas,data){
  const n=String(data.score),tail=' / 300';ctx.font='600 125px "Cormorant Garamond", Georgia, serif';const nw=ctx.measureText(n).width;ctx.font='500 55px "Cormorant Garamond", Georgia, serif';const tw=ctx.measureText(tail).width;const left=(CARD_WIDTH-nw-tw)/2;
  text(ctx,n,left,780,125,'#fff3d2','left',undefined,'600');text(ctx,tail,left+nw,780,55,'#e7dbb5');
  text(ctx,`PERSONAL BEST · ${data.best===null?'NOT SAVED':`${data.best} / 300`}`,600,826,36,'#f5e8c4','center','"DM Mono", monospace','400');
+ if(data.challenge){
+  const {target,outcome,difference}=data.challenge;
+  ctx.fillStyle='#e8d9ad';ctx.fillRect(64,866,1072,106);
+  text(ctx,`CHALLENGE TARGET · ${target} / 300`,600,902,27,'#263b2a','center','"DM Mono", monospace','400');
+  const result=outcome==='matched'?'CHALLENGE MATCHED · LEVEL WITH THE TARGET':outcome==='beaten'?`CHALLENGE BEATEN · ${difference} POINT${difference===1?'':'S'} ABOVE`:`FELL SHORT · ${difference} POINT${difference===1?'':'S'} BELOW`;
+  text(ctx,result,600,947,32,'#793322','center','"DM Mono", monospace','400');
+ }
  for(const [i,row]of data.rows.entries()){
-  const y=886+i*150;cover(ctx,covers[i],80,y+10,168,112);
-  text(ctx,row.name,280,y+48,40);text(ctx,row.raw,280,y+90,32,'#626244');
-  text(ctx,`${row.points} / 100`,1118,y+70,46,'#793322','right',undefined,'600');
-  line(ctx,80,y+136,1120,y+136);
+  const compact=Boolean(data.challenge),y=(compact?986:886)+i*(compact?116:150);
+  cover(ctx,covers[i],80,y+(compact?4:10),168,compact?90:112);
+  text(ctx,row.name,280,y+(compact?36:48),40);text(ctx,row.raw,280,y+(compact?76:90),32,'#626244');
+  text(ctx,`${row.points} / 100`,1118,y+(compact?59:70),46,'#793322','right',undefined,'600');
+  line(ctx,80,y+(compact?106:136),1120,y+(compact?106:136));
  }
  text(ctx,'zeropagelabs.com/tournament',600,1403,24,'#263b2a','center');
  text(ctx,'THREE GAMES. ONE TOURNAMENT.',600,1440,15,'#6e5937','center','"DM Mono", monospace','400');
@@ -43,7 +52,7 @@ function element(tag,value,cls){const e=document.createElement(tag);if(value)e.t
 export function mountResultsCard(container,run,best){
  const data=cardData(run,best),section=element('section',null,'results-card');section.setAttribute('aria-label','Share your tournament results');
  const details=element('details'),summary=element('summary','Your tournament results card');details.append(summary);
- const canvas=element('canvas');canvas.hidden=true;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',`Tournament results: ${data.rows.map(r=>`${r.name} ${r.points} out of 100 (${r.raw})`).join('; ')}. Combined ${data.score} out of 300. Personal best ${data.best===null?'not saved':`${data.best} out of 300`}.`);details.append(canvas);
+ const canvas=element('canvas');canvas.hidden=true;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',`Tournament results: ${data.rows.map(r=>`${r.name} ${r.points} out of 100 (${r.raw})`).join('; ')}. Combined ${data.score} out of 300. Personal best ${data.best===null?'not saved':`${data.best} out of 300`}.${data.challenge?` Challenge target ${data.challenge.target} out of 300. Challenge ${data.challenge.outcome}. Difference ${data.challenge.difference} points.`:''}`);details.append(canvas);
  const status=element('p','Preparing your painted card…','card-status');status.setAttribute('role','status');
  const actions=element('div',null,'card-actions'),download=element('button','Download results PNG');download.type='button';download.disabled=true;actions.append(download);
  const invitation=element('div',null,'challenge-link');

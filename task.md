@@ -1309,3 +1309,28 @@ Scope: shared score invitations, ordered trilogy, completed comparison. Local im
 - [x] Final live comparison matches the combined total.
 - [x] Native iPhone sharing opens with the updated payload.
 - [x] Cancelling mobile sharing leaves download usable.
+
+
+## Results-card challenge outcome — 2026-11-29
+Local change only; retain 1200×1500 painted export.
+- [x] Challenge cards show the accepted target.
+- [x] A higher combined score is labelled beaten.
+- [x] An equal combined score is labelled matched.
+- [x] A lower combined score is labelled fell short.
+- [x] Challenge cards show the correct point difference.
+- [x] Ordinary cards omit the challenge panel.
+- [x] Card accessibility text includes challenge outcome.
+- [x] Preview and PNG use the same challenge data.
+- [x] Native scores remain unchanged.
+- [x] Saved personal best remains independent.
+- [x] Exported PNG is visually inspected.
+- [x] Focused tests pass.
+- [x] Independent review passes.
+
+
+## Challenge-card publication — 2026-11-29
+- [ ] Release is pushed to main.
+- [ ] Public fingerprint matches release.
+- [ ] Live completed challenge preview shows target and outcome.
+- [ ] Downloaded live PNG includes correct challenge data.
+- [ ] Native iPhone sharing opens with the updated card.

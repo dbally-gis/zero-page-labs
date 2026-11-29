@@ -86,3 +86,7 @@ Prepare image/assets/fonts before enabling export so native navigator.share can 
 
 ## 2026-11-29 — Score-only tournament invitations
 Challenge URLs carry a bounded combined target plus the practical-v1 rules identifier. They do not carry a friend's full ledger, personal best, identity, or run token. Invitations require explicit acceptance before replacing current progress. The optional target lives inside the validated session ledger so event saves retain it; it never enters scoring arithmetic. Existing runs remain compatible. Perfect 300-point invitations ask players to match the maximum. Share card text includes the challenge URL; standalone link sharing and a copy/select fallback cover recipients whose apps omit PNG captions. Links are informal score challenges, not authenticated records.
+
+
+## 2026-11-29 — Challenge context inside result images
+Cards snapshot the accepted run target alongside combined score and independently saved personal best. A challenge-only panel states target, outcome and point difference. Compact score rows make room within the existing1200×1500 portrait; ordinary cards retain their previous geometry. The outgoing invitation continues to challenge the player's own combined score, rather than their prior opponent's target.
