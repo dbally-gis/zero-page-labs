@@ -1079,3 +1079,13 @@ Implemented: Start/resume/results UI and versioned per-tab session ledger under 
 Verification:63focusedNode tests,61Python tests,38-page deep site verification/share freshness/diff checks pass. Fresh independent normal Chrome FULL tournament: Westminster3, Ring Run0 over5courses, Quintain40 over5passes; final43 with three contributions. Quintain includedbullseye/caught10 plusbullseye/shortDownescape30. Reload preserved43; completed-event revisit did not change it. New run hadnewid/0banked/Tiltfirst; out-oforderQuintain guarded. Canonical standalone hadnoadapter; standalone completion isolation and blocked-storage UI are source/test reviewed. Final375px scrollWidth375, readable results, console empty. Root375px start/overview/reload resume also passed.
 S.D.G.: Players can complete all three medieval games as one continuous tournament and see what each score contributed.
 Feynman gap: Full native browser sequence and persistence verified independently; physical touch and public deployment remain untested.
+
+## Tournament mode publication — 2026-11-28
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push tournament mode ... verify the full three-game flow”
+Status: Published82a20c626bba6dc5411a0ed11877fc8452da99eb. Workflow46229185494 succeeded. Public deployment source_commit matches; content_sha25634edb91801f3db655b750ccc23da86d3b0d0f847a3af7a0c3f839c5c51ea542d.
+Verification: Full normal IAB browser tournament on public origin, no state injection/time manipulation. Westminster3courses scored3; continueRingRun showed3banked and retained it after reload. RingRun5courses scored40 (wide10/little30,2of30rings); nextQuintain showed43banked. Quintain5passes scored30 (firstbullseye20 +80msDownkeycleanescape10; remaining4misses). Final breakdown Westminster3 +Ring40 +Quintain30 =73. Reload preserved73.375px scrollWidth375, readable results, console warning/error lists empty. Viewport restored; live result tab retained.63focusedNode preflight,38page/share checks passed; productionCI succeeded.
+S.D.G.: Players can complete the live medieval trilogy as one tournament with a verified combined score.
+Feynman gap: Live complete sequence, score arithmetic and reload persistence verified through normal browser play; physical touchscreen play remains untested.

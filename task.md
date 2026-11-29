@@ -1166,10 +1166,10 @@ Owner: OpenAI Codex. Static shared state module under tournament/; completion ad
 - [x] Fresh independent verifier reviews final output.
 
 ## Tournament mode publication
-- [ ] Approved mode is pushed to main.
-- [ ] Public fingerprint matches release.
-- [ ] Live normal play completes Westminster.
-- [ ] Live normal play completes five Ring Run courses.
-- [ ] Live normal play completes five Quintain passes.
-- [ ] Live final total equals the three displayed contributions.
-- [ ] Live results survive reload.
+- [x] Approved mode is pushed to main.
+- [x] Public fingerprint matches release.
+- [x] Live normal play completes Westminster.
+- [x] Live normal play completes five Ring Run courses.
+- [x] Live normal play completes five Quintain passes.
+- [x] Live final total equals the three displayed contributions.
+- [x] Live results survive reload.
