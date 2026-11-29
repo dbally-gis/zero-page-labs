@@ -153,3 +153,6 @@ button.primary { background: var(--red); color: #f6efdc; border-color: var(--red
 @media (prefers-reduced-motion: reduce) { .stroke { animation: none; stroke-dashoffset: 0; } .card { transition: none; } }
 
 .trilogy-links{padding:0 0 30px;font:12px/2 Georgia,serif;text-align:center;overflow-wrap:anywhere}.trilogy-links a{color:inherit;text-underline-offset:4px}
+
+.steer button{min-height:48px}
+@media(max-width:700px){.steer{display:grid}.ctl-keys{display:none}.ctl-touch{display:inline}.aim{width:min(100%,400px);transform:none!important;margin:6px auto;justify-self:center;grid-row:2}.stage #scene{grid-row:1}}

@@ -88,3 +88,10 @@ Verification: Rules tests plus independent rendered/browser checks; do not treat
 Graduated-to: knowledge/domain/quintain.md.
 
 Fresh-review correction: the decorative aiming shield originally used absolute x174–226 within a group already translated200px, displacing it to the right edge. Changed the path to local−26–26 coordinates; scoring circles and shield now share one origin. This was visible in a browser screenshot despite passing rules tests.
+
+## 2026-11-28 — Quintain duck latency and short taps
+Error: Down after impact took aiming travel time; a very brief tap could be missed between animation frames.
+Cause: The return used220units/second lance motion and sampled held direction only in requestAnimationFrame.
+Fix: During successful return, pointerdown/keydown calls duckNow immediately. Held Down also resolves directly to the duck position. Before impact,220units/second aiming remains.
+Verification: Short normal browser button click earned30points; focused tests cover tap without a frame, late response on five passes, unchanged aiming speed and idle0.
+Graduated-to: knowledge/domain/quintain.md.

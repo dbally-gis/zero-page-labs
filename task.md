@@ -1094,3 +1094,25 @@ Verification boundary: actual touch-pointer dragging and real hidden-tab transit
 - [x] Public strike and duck awards30points.
 - [x] Public miss leaves score unchanged.
 - [x] Public375px layout has no overflow.
+
+## Trilogy mobile controls — 2026-11-28
+Owner: OpenAI Codex. Local changes only; no new publication requested.
+Target: existing three static games. Scripts: build_site.py, verify_site.py, Node rules tests.
+- [x] Up is left of Down in Westminster Tilt.
+- [x] Up is left of Down in Ring Run.
+- [x] Up is left of Down in The Quintain.
+- [x] Each game's steer buttons appear directly below its aiming view on mobile.
+- [x] Each game's steer buttons have minimum48px height.
+- [x] Quintain Down during a return reaches the duck pose on the next frame.
+- [x] Quintain aiming speed before impact remains220units/second.
+- [x] An untouched Quintain pass earns zero points.
+- [x] Mobile375px layouts have no horizontal overflow for the three named games.
+- [x] Focused automated checks pass.
+- [x] Fresh independent verification reviews the final working tree.
+
+## Trilogy mobile publication
+- [ ] Approved mobile controls are pushed to main.
+- [ ] Public deployment fingerprint matches release.
+- [ ] Westminster live mobile controls verified.
+- [ ] Ring Run live mobile controls verified.
+- [ ] Quintain live short tap duck verified.

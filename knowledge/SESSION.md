@@ -1023,3 +1023,14 @@ Status: Published release3ca7c76e1d411d9b0ac2a4e1cfbcd9916f7ec9fb. Workflow46226
 Verification:61Python and266Node tests pass; deep37-page verification and share freshness pass. Public normal browser strike+duck scored30 with visible lowered painted rider, spinning shield and green CLEAN ESCAPE. Untouched second pass retained30 with MISS/no points.375px viewport scrollWidth375, console warnings/errors empty. Public arm, duck, cover, shared field and rider bytes exactly match local SHA256. Live tab reset ready. No physical touchscreen test.
 S.D.G.: Visitors can play the complete painted medieval trilogy on Zero Page Labs.
 Feynman gap: Live artwork, scoring and responsive layout verified; physical touchscreen feel remains untested.
+
+## Trilogy mobile controls — 2026-11-28
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push the mobile control updates for all three games”
+Goal: Consistent thumb controls across Westminster Tilt, Ring Run and The Quintain.
+Status: Publication authorized; live checks pending. Moved Ring/Quintain controls directly under aim;48px Up-left/Down-right. Tilt mobile aim is full width with48px controls. Quintain Down ducks immediately on press during return; preserves220units/sec aiming. Brief press between frames caught by browser test, fixed by registering at pointerdown/keydown rather than only animation sampling.
+Verification:51 focused Node tests, asset hash test,37-page deep site verification, syntax and diff checks pass. Root normal browser short Down click after bullseye scored30. Fresh independent Chrome test: short Down click after edge hit scored20 with CLEAN ESCAPE+10.375px scrollWidth375 for all three; buttons48px, Up left/Down right directly below aim. Independent normal held clicks exercised Ring Run and Westminster in both directions; release removed held state. No source art changed. Independent console warnings/errors empty for all three.667px landscape overflow checks passed for Ring Run and Westminster; Quintain landscape not reliably established.
+S.D.G.: Phone players get matching thumb controls and a prompt duck response across the painted trilogy.
+Feynman gap: Browser mobile viewport and click behavior verified; actual finger dragging and physical touchscreen feel remain untested.

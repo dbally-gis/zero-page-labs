@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {PASSES,STRIKE_TIME,DUCK_AIM,newGame,targetY,strikeResult,advance,nextPass,returnAt,passDone,gallopBob,presentation} from '../experiments/quintain/rules.mjs';
+import {PASSES,STRIKE_TIME,DUCK_AIM,newGame,targetY,strikeResult,advance,nextPass,returnAt,passDone,gallopBob,presentation,duckNow} from '../experiments/quintain/rules.mjs';
 const aligned=(g)=>targetY(g.pass,STRIKE_TIME)-gallopBob(STRIKE_TIME,g.pass*.6);
 test('bullseye, edge and miss have separate awards',()=>{
  const y=targetY(0,3);assert.equal(strikeResult(0,y).points,20);assert.equal(strikeResult(0,y+15).points,10);assert.equal(strikeResult(0,y+21).points,0);
@@ -16,3 +16,9 @@ test('keyboard strike and return are invariant to frame partitioning',()=>{const
 test('return is physically reachable from every bullseye with arrow steering',()=>{for(let p=0;p<PASSES;p++){const g=newGame();g.pass=p;const aim=aligned(g);advance(g,3,0,aim);assert.ok((DUCK_AIM-aim)/220<g.strike.delay-.15);advance(g,g.strike.delay+.01,1);assert.equal(g.events.at(-1).kind,'duck');}});
 test('invalid inputs and premature next pass are rejected',()=>{const g=newGame();assert.equal(nextPass(g),false);assert.throws(()=>advance(g,-1),RangeError);assert.throws(()=>targetY(5,0),RangeError);});
 test('feedback distinguishes an earned escape from a counterweight hit',()=>{assert.match(presentation({kind:'duck'}).label,/\+10/);assert.equal(presentation({kind:'caught'}).tone,'miss');assert.match(presentation({kind:'miss'}).label,/No points/);});
+
+test('Down ducks on the next frame even near the return deadline',()=>{for(let pass=0;pass<PASSES;pass++){const g=newGame();g.pass=pass;advance(g,3,0,aligned(g));advance(g,g.strike.delay-.08);advance(g,.016,1);assert.ok(g.aim>=DUCK_AIM);advance(g,.08);assert.equal(g.events.at(-1).kind,'duck');}});
+test('Down keeps normal aiming speed before impact',()=>{const g=newGame();advance(g,.1,1);assert.equal(g.aim,152);});
+test('pressing Down without striking does not award a dodge',()=>{const g=newGame();advance(g,3);advance(g,1,1);assert.equal(g.score,0);assert.equal(g.dodges,0);});
+
+test('a Down tap between frames ducks immediately without holding',()=>{const g=newGame();assert.equal(duckNow(g),false);advance(g,3,0,aligned(g));assert.equal(duckNow(g),true);assert.equal(g.aim,260);advance(g,1.11);assert.equal(g.score,30);});

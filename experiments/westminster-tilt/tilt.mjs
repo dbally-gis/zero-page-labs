@@ -22,8 +22,8 @@ for (const c of challengers) {
   $('cards').append(b);
 }
 
-const touch = matchMedia('(pointer: coarse)').matches;
-const steerHint = touch ? 'Hold Steer up or Steer down to move' : 'Hold ↑ ↓ or move the mouse to steer';
+const mobileControls = () => matchMedia('(pointer: coarse), (max-width:700px)').matches;
+const steerHint = () => mobileControls() ? 'Hold Up or Down, or drag to move' : 'Hold ↑ ↓ or move the mouse to steer';
 let briefed = false, countTimer;
 
 function startBout(c) {
@@ -43,7 +43,7 @@ function startCourse() {
   aimView = createAimView($('aim-view'), foe.id);
   scene.pose(0);
   $('course-card').hidden = true;
-  $('aim-label').textContent = `${touch ? 'Steer' : '↑ ↓ or mouse'} · put the red ring on his helm`;
+  $('aim-label').textContent = `${mobileControls() ? 'Up / Down or drag' : '↑ ↓ or mouse'} · put the red ring on his helm`;
   aimY = 140; // every course starts with the tip at mid-body
   banner(`Course ${course} of ${COURSES}`);
   // On a phone the Ready/Next buttons sit below the scene; bring the scene back into view
@@ -58,7 +58,7 @@ function countdown(steps, done) {
   clearTimeout(countTimer);
   const show = (i) => {
     if (i === steps.length) { box.hidden = true; done(); return; }
-    box.innerHTML = `<div>${steps[i]}<small>${steerHint} the red ring</small></div>`;
+    box.innerHTML = `<div>${steps[i]}<small>${steerHint()} the red ring</small></div>`;
     box.hidden = false;
     box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
     countTimer = setTimeout(() => show(i + 1), 700);
@@ -178,19 +178,22 @@ function aimFromPointer(e) {
   if (!r.height) return;
   aimY = Math.max(0, Math.min(AIM_HEIGHT, ((e.clientY - r.top) / r.height) * AIM_HEIGHT));
 }
+const aimControl = $('aim-view');
 let dragFrom = null;
-stage.addEventListener('pointermove', (e) => {
+aimControl.addEventListener('pointermove', (e) => {
   if (e.pointerType === 'mouse') aimFromPointer(e);
   else if (dragFrom) {
     const r = $('aim-view').getBoundingClientRect();
     aimY = Math.max(0, Math.min(AIM_HEIGHT, dragFrom.aim + ((e.clientY - dragFrom.y) / (r.height || 260)) * AIM_HEIGHT));
   }
 });
-stage.addEventListener('pointerdown', (e) => {
-  if (e.pointerType !== 'mouse' && !e.target.closest('button')) dragFrom = { y: e.clientY, aim: aimY };
+aimControl.addEventListener('pointerdown', (e) => {
+  e.preventDefault();aimControl.setPointerCapture(e.pointerId);
+  if (e.pointerType !== 'mouse') dragFrom = { y: e.clientY, aim: aimY };
+  else aimFromPointer(e);
 });
-for (const ev of ['pointerup', 'pointercancel']) stage.addEventListener(ev, () => { dragFrom = null; });
-stage.addEventListener('touchmove', (e) => { if (dragFrom) e.preventDefault(); }, { passive: false });
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) aimControl.addEventListener(ev, () => { dragFrom = null; });
+aimControl.addEventListener('touchmove', (e) => { if (dragFrom) e.preventDefault(); }, { passive: false });
 addEventListener('keydown', (e) => {
   if (e.key === 'ArrowUp') { keyDir = -1; e.preventDefault(); }
   if (e.key === 'ArrowDown') { keyDir = 1; e.preventDefault(); }

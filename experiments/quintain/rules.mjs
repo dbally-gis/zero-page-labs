@@ -23,6 +23,10 @@ export function stage(game) {
   if(game.strike.kind==='miss')return 'miss';
   return game.returned?'clear':'return';
 }
+export function duckNow(game) {
+  if(stage(game)!=='return')return false;
+  game.aim=AIM_HEIGHT;return true;
+}
 export function isDucking(game) {return game.aim>=DUCK_AIM;}
 export function passDone(game) {
   const end=returnAt(game);
@@ -31,7 +35,8 @@ export function passDone(game) {
 export function advance(game,dt,direction=0,pointer=null) {
   if(!Number.isFinite(dt)||dt<0||!Number.isFinite(direction)||(pointer!==null&&!Number.isFinite(pointer)))throw new RangeError('Invalid input');
   const start=game.time,base=game.aim;
-  const aimAt=time=>pointer===null?clamp(base+direction*220*(time-start)):clamp(pointer);
+  // Down becomes a direct duck command after a successful strike.
+  const aimAt=time=>pointer!==null?clamp(pointer):direction>0&&time>STRIKE_TIME&&game.strike&&game.strike.kind!=='miss'?AIM_HEIGHT:clamp(base+direction*220*(time-start));
   game.time+=dt;game.aim=aimAt(game.time);
   const fresh=[];
   if(!game.strike && start<=STRIKE_TIME && game.time>=STRIKE_TIME) {
@@ -41,6 +46,7 @@ export function advance(game,dt,direction=0,pointer=null) {
     if(event.kind!=='miss'){game.hits++;if(event.kind==='bullseye')game.bullseyes++;}
     game.score+=event.points;fresh.push(event);game.events.push(event);
   }
+  game.aim=aimAt(game.time);
   const back=returnAt(game);
   if(back!==null&&!game.returned&&start<=back&&game.time>=back) {
     game.returned=true;
