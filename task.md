@@ -1224,6 +1224,6 @@ Owner: OpenAI Codex. Shared tournament conversion/UI/tests; no native mechanics 
 - [x] Fresh independent verification passes.
 
 ## Practical Ring Run scoring publication — 2026-11-29
-- [ ] Approved curve is pushed to main.
-- [ ] Public release fingerprint matches.
-- [ ] Live scoring guidance shows40=>20 and400=>100.
+- [x] Approved curve is pushed to main.
+- [x] Public release fingerprint matches.
+- [x] Live scoring guidance shows40=>20 and400=>100.

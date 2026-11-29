@@ -1123,3 +1123,13 @@ Implemented: Two continuous linear segments0–100raw=>0–50tournament;100–40
 Verification:75focusedNode tests (24ledger),61Python tests,38page deep verifier/share freshness/diff checks pass. Anchor conversions, fullnative-range monotonicity, zeroidleaward, bounds, roundedsum and storedrawrecalculation covered. Root375px expandedguide scrollWidth375, consoleempty. Fresh independent activeRing native five-course run:370raw,20/30rings,67%accuracy,beststreak8,little3=>95/100; precedingWestminster3raw=>50unchanged; banked145/300 correct. Reloadpreservedoriginal+convertedresults.375pxbreakdown/guidefits,scrollWidth375,consoleempty. IndependentPASS; no finalQuintainreplay in focusedcheck (conversion reviewed/tested).
 S.D.G.: Modest Ring Run catches now count meaningfully while stronger runs still have room to improve their tournament contribution.
 Feynman gap: Observed40point and370point runs support the new range; broader player distributions and live deployment remain unverified.
+
+## Practical Ring Run scoring publication — 2026-11-29
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Push changes”
+Status: Published13b2d7f3917af9c18ce7f3bd063f2feebc738ed1. Workflow46265561378 succeeded. Public source_commit matches; content_sha2566c42d109d2e23e0ef1312d027399a773d6f783977c98aecf1b5c58450cb4501f.
+Verification:75focusedNode,38page deep site/sharefreshness/diff preflight passed; productionCI passed. Live normal browser scoring details show40=>20,100=>50,400=>100. Console warnings/errors empty; livepage retained. Native370=>95 active play was independently verified locally before push; no new full live tournament performed for this publication-only request.
+S.D.G.: Live Ring Run results now earn meaningful tournament points at modest and stronger performance levels.
+Feynman gap: Published identity and guidance verified; broader player-distribution calibration remains unmeasured.
