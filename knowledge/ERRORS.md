@@ -95,3 +95,10 @@ Cause: The return used220units/second lance motion and sampled held direction on
 Fix: During successful return, pointerdown/keydown calls duckNow immediately. Held Down also resolves directly to the duck position. Before impact,220units/second aiming remains.
 Verification: Short normal browser button click earned30points; focused tests cover tap without a frame, late response on five passes, unchanged aiming speed and idle0.
 Graduated-to: knowledge/domain/quintain.md.
+
+
+## 2026-11-29 — Old-style score numeral descenders touch personal-best label
+Error: Real exported card at total50 revealed the Cormorant Garamond5descender crossing the PBlabel. A140sample had not exposed it.
+Cause: Numberbaseline780 and PBbaseline826 left insufficient space for old-style numeral descenders.
+Fix: Raise number and /300baseline18px to762 while preserving PBlabel and panel bounds.
+Graduated-to: Results-card canvas layout; verify a descender-bearing score such as50 when adjusting numeric typography.

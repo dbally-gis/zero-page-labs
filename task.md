@@ -1329,8 +1329,10 @@ Local change only; retain 1200×1500 painted export.
 
 
 ## Challenge-card publication — 2026-11-29
-- [ ] Release is pushed to main.
-- [ ] Public fingerprint matches release.
-- [ ] Live completed challenge preview shows target and outcome.
-- [ ] Downloaded live PNG includes correct challenge data.
+- [x] Release is pushed to main.
+- [x] Public fingerprint matches release.
+- [x] Live completed challenge preview shows target and outcome.
+- [x] Downloaded live PNG includes correct challenge data.
 - [ ] Native iPhone sharing opens with the updated card.
+
+Native iPhone sharing remains blocked: Mirroring repeatedly timed out after user locked phone; new mobile target300run has Westminster50 banked, not complete.

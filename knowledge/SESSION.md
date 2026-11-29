@@ -1218,3 +1218,18 @@ Implemented: Results-card snapshot now carries accepted target, outcome and abso
 Verification:321Node tests pass, including51tournament/best/card/challenge tests;38-page deep verifier/diff checks pass. Independent creator-verifier PASS. Explicit local sample140/best300 tested targets100(beaten40),140(matched0),200(short60), plus ordinary sample. Preview alt text correct for each;390px scrollWidth390 with351px canvases; console empty; copy-link action still succeeds. Actual matched PNG downloaded /Users/danielbally/Downloads/the-tournament-140 (1).png; decoded1200×1500,1,431,776bytes; copied .tmp/tournament-challenge-card.png and visually inspected full-size. Target/outcome labels fit; game rows/PB/total remain readable. Temporary fixture removed by final public rebuild. Edge0/300 cases and unchanged inputs covered by tests.
 S.D.G.: Shared result images now tell friends which score was challenged and how the player finished against it.
 Feynman gap: Local sample preview and downloaded PNG verified; updated artwork has not been published or checked through native mobile sharing.
+
+
+## Challenge-card publication — 2026-11-29
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push the updated challenge results card”
+Status: Publisheda347f788b9532614dd592cf45cd87a01e22cbc6d, workflow46294269571success, publiccontent775c67a6a52d09aabe7e4dc9eaf192c39e267e66df0e55c2ab8d792135002986. Follow-up8f2a4a3 corrects score/PBspacing; awaiting final verification.
+Checkpoint: IAB genuine completed runs reload correctly:73target50/beaten23,20target20/matched0,20target50/short30;best100. Downloadmonitor IAB repeatedly stalls/times out and no fresh PNG appears, so used independent Chrome normal native full tournament:raw3/0/0=>50+0+0,total50,target300,short250,firstbest50. Chrome Downloadsaved /Users/danielbally/Downloads/the-tournament-50.png,1200×1500,1,430,040bytes; real PNG visually inspected. Its old-style5descender overlapped PBlabel; raised combined score/tailbaseline18px, rechecked15tests/site/diff and pushed8f2a4a3.
+Mobile blocker: userlockedphone on request. Mirroring connected intermittently; genuine new challenge target300 completedWestminsterraw3=>50, but disconnected at continuation. Reconnect then timed out. Native Share for this updated card remains unverified.
+
+Final status: Production8f2a4a3e18cb72b622cb9508049f24109d4b8540, workflow46296148174success; publiccontent80592e2ca1dd3f3cc1c4231d48cb3db1719b3c8ddfe9e828af8a0c35b411e29b. Corrected live Chrome run reloaded; actual download /Users/danielbally/Downloads/the-tournament-50 (1).png decoded1200×1500,1,429,244bytes, copied .tmp/challenge-card-live-chrome-final.png. Full-size visual inspection confirms target300/short250,total50/PB50 and clear numeral/PBspacing. No appconsoleerrors. Chrome real result tab retained. No scores injected.
+Mobile sharing: Unverified for updated card. Multiple Mirroring retries ended in connection interruptions/timeouts despite user lock; last explicit UI “Timed Out ... timed out connecting”. Stop retrying until external connectivity changes. Existing phone session has partial real challenge300run, Westminsterraw3=>50, at ContinueRingRun. Prior release's share-sheet check does not establish updated image verification.
+S.D.G.: Published result images now carry the accepted challenge and outcome accurately alongside real game totals and browser records.
+Feynman gap: Live previews and real downloaded corrected PNG verified; native mobile sharing remains blocked by Mirroring connectivity, with no recipient send attempted.

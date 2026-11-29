@@ -44,3 +44,7 @@ To distinguish the final-game save hook from the results page’s completed-sess
 ## Learnings — 2026-11-29 Tournament results PNG verification
 Finish a real tournament, expand Your tournament results card, compare preview/accessible description to score breakdown and personal best, then click Download results PNG. Decode the actual file and inspect at full1200×1500size; a canvas preview alone does not prove export. File-share capability is runtime-dependent; do not send a test result to recipients. Cancellation/error fallback can be source-reviewed when no safe share-sheet test is available.
 CUA download monitoring may time out even though the browser saved the file (observed normal Chrome export). Use bounded wait/path timeouts; inspect the actual downloaded artifact rather than treating monitor timeout as an app failure. Generated QAfixtures and exports stay in .tmp; rebuild beforefinaldeepverification to exclude temporary fixtureHTML fromdist.
+
+
+### 2026-11-29 — Results PNG verification fallback
+IAB download monitoring can stall or time out without producing a fresh file. Check actual download timestamps and contents; never substitute an older similarly named PNG. Chrome native download worked for a fresh normal live trilogy run and yielded the corrected challenge image. Browser ledgers are profile-specific, so a new profile needs a real completed run. Native mobile share verification remains separate from desktop export and mobile-width layout.
