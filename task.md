@@ -1137,10 +1137,10 @@ Directives: maintain_showcase.md; existing static build/share workflow. Reuse ex
 - [x] Fresh verifier reviews final output.
 
 ## Tournament publication
-- [ ] Tournament release is pushed to main.
-- [ ] Public deployment fingerprint matches release.
-- [ ] Public tournament artwork renders.
-- [ ] Public Westminster link roundtrip succeeds.
-- [ ] Public Ring Run link roundtrip succeeds.
-- [ ] Public Quintain link roundtrip succeeds.
-- [ ] Public375px page has no horizontal overflow.
+- [x] Tournament release is pushed to main.
+- [x] Public deployment fingerprint matches release.
+- [x] Public tournament artwork renders.
+- [x] Public Westminster link roundtrip succeeds.
+- [x] Public Ring Run link roundtrip succeeds.
+- [x] Public Quintain link roundtrip succeeds.
+- [x] Public375px page has no horizontal overflow.

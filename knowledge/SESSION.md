@@ -1057,3 +1057,13 @@ Verification:61Python tests pass,38-page deep verifier/share freshness/diff chec
 Handoff: Review local page before publication. No gameplay changes. Existing art reused without editing raster assets.
 S.D.G.: Players can discover and choose among the three painted medieval challenges from one shared programme.
 Feynman gap: Local desktop/mobile viewport and navigation verified independently; public deployment and Daniel’s visual verdict remain pending.
+
+## Tournament publication — 2026-11-28
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push The Tournament page”
+Status: Published c205b8726636fcb2ffcece0343ab5b1c423f79ff. Workflow46228310811 succeeded. Public source_commit matches; content_sha256b3583cb18444b7fb12095ade8466c2c4003df20d855c5eabed0cac7f707911f0.
+Verification:38-page deep verification/share freshness passed; deployment CI tests succeeded. Public browser normal clicks from The Tournament to Westminster Tilt, Ring Run and The Quintain each loaded correct title/path and returned through The Tournament backlink. Public catalogue has3trilogy links; followed one back to hub. Desktop and375px artwork rendered; five images loaded, mobile scrollWidth375, console warnings/errors empty. OG image points to assets/share/tournament.png. Viewport restored; live page retained.
+S.D.G.: Visitors can discover and move between all three medieval games through one painted tournament page.
+Feynman gap: Public identity, artwork, mobile layout and three link roundtrips verified; physical phone review remains outside this browser check.
