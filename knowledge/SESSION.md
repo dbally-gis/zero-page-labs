@@ -1178,3 +1178,17 @@ Status: Published 0dc2aac10ee4a2fa12727f49ce83fb6248a74701. Workflow 46287749448
 Verification: 94 focused Node tests, 38-page deep site verifier, share freshness and diff preflight passed; production CI passed. Reloaded an existing genuinely completed live tournament (no score injection, no new trilogy replay): Westminster raw 0 => 0; Ring raw 40 => 20; Quintain raw 30 => 20; combined 40/300; independently saved personal best 100/300. Expanded live preview and accessible description match the ledger. Download button produced /Users/danielbally/Downloads/the-tournament-40.png; decoded PNG 1200×1500, 1,442,604 bytes. Copied to .tmp/tournament-results-live.png and visually inspected full image: matching paintings, native scores, contributions, combined score and personal best. Live console warnings/errors empty. Live results tab retained.
 S.D.G.: Tournament players can download an accurate painted record showing their performance beside the browser-saved score to beat.
 Feynman gap: Public preview and actual PNG verified with real completed scores; native share-sheet recipient delivery and cancellation were not exercised.
+
+
+## Tournament challenge links — 2026-11-29
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push the tournament challenge links”
+Goal: Share a combined score invitation that leads through the trilogy.
+Status: Complete locally, uncommitted and unpublished. Preserve native scores and browser personal best; never auto-replace a run from an incoming URL.
+
+Checkpoint: Added versioned canonical score-only URL, optional validated session challenge target, explicit landing acceptance, per-event target, final beaten/matched/short feedback, PNG-share text+URL, standalone link sharing and copy/select fallback. No new dependencies. Local only.
+Verification: Final 319-test Node suite passes, including 49 tournament tests (6 new challenge tests); 38-page deep site verification and diff checks pass; independent source/model review PASS. Browser: accepted target100 opens Westminster with unique token; reload preserves target; overview shows target100/required101 with correct first-event resume link. Explicit non-storage sample140/best300 fixture shows canonical target140 and copy-success feedback. 390px sharing form and invitation DOM width/scrollWidth390; painted controls visually inspected. Browser console empty. Temporary sample fixture removed by final public build. Target survival through all three event records, PB independence, malformed/duplicate/versioned parameters, and final comparisons are model tested; no new complete native trilogy or current mixed file+URL native share attempt.
+S.D.G.: Players can invite friends into the same three-event tournament with a clear combined score to beat.
+Feynman gap: Local invitation/accept/resume/copy/layout verified; publication and current native share-sheet payload delivery remain unverified.

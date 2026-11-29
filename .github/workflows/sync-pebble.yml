@@ -43,7 +43,7 @@ jobs:
       - name: Discover and synchronize published watchfaces
         run: python3 execution/sync_catalog.py --refresh
       - name: Test browser experiment logic
-        run: node --test execution/test_experiments.mjs execution/test_maritime.mjs execution/test_maritime_combat.mjs execution/test_ring_run.mjs execution/test_quintain.mjs execution/test_tournament.mjs execution/test_tournament_best.mjs execution/test_tournament_card.mjs
+        run: node --test execution/test_experiments.mjs execution/test_maritime.mjs execution/test_maritime_combat.mjs execution/test_ring_run.mjs execution/test_quintain.mjs execution/test_tournament.mjs execution/test_tournament_best.mjs execution/test_tournament_card.mjs execution/test_tournament_challenge.mjs
       - name: Validate refreshed site
         run: |
           python3 execution/build_site.py

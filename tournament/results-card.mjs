@@ -1,3 +1,4 @@
+import {challengeURL} from './challenge.mjs';
 import {EVENTS,validate,total,contribution,rawLabel} from './state.mjs';
 import {validateBest} from './best.mjs';
 export const CARD_WIDTH=1200,CARD_HEIGHT=1500;
@@ -45,13 +46,19 @@ export function mountResultsCard(container,run,best){
  const canvas=element('canvas');canvas.hidden=true;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',`Tournament results: ${data.rows.map(r=>`${r.name} ${r.points} out of 100 (${r.raw})`).join('; ')}. Combined ${data.score} out of 300. Personal best ${data.best===null?'not saved':`${data.best} out of 300`}.`);details.append(canvas);
  const status=element('p','Preparing your painted card…','card-status');status.setAttribute('role','status');
  const actions=element('div',null,'card-actions'),download=element('button','Download results PNG');download.type='button';download.disabled=true;actions.append(download);
- section.append(details,actions,status);container.append(section);let file=null,share=null;
+ const invitation=element('div',null,'challenge-link');
+ const label=element('label','Challenge friends to beat your score');const input=element('input');input.type='url';input.readOnly=true;input.value=challengeURL(data.score);label.append(input);
+ const copy=element('button','Copy challenge link');copy.type='button';
+ copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(input.value);status.textContent='Challenge link copied. Send it to a friend!';}catch{input.focus();input.select();status.textContent='Select and copy the challenge link above.';}});
+ invitation.append(label,copy);
+ if(typeof navigator.share==='function'){const linkShare=element('button','Share challenge link');linkShare.type='button';linkShare.addEventListener('click',async()=>{try{await navigator.share({title:'The Tournament — beat my score',text:`Can you beat my ${data.score}/300 across all three games?`,url:input.value});status.textContent='Challenge link shared.';}catch(error){status.textContent=error?.name==='AbortError'?'Sharing cancelled. Your card is still ready to download.':'Copy the challenge link above to share it.';}});invitation.append(linkShare);}
+ section.append(details,actions,invitation,status);container.append(section);let file=null,share=null;
  download.addEventListener('click',()=>{if(!file)return;const url=URL.createObjectURL(file),a=element('a');a.href=url;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);status.textContent='Your results image is ready to share.';});
  async function prepare(){
   download.disabled=true;status.textContent='Preparing your painted card…';
   try{file=await renderCard(canvas,data);canvas.hidden=false;download.disabled=false;
    let canShare=false;try{canShare=typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[file]});}catch{}
-   if(canShare&&!share){share=element('button','Share results card');share.type='button';actions.prepend(share);share.addEventListener('click',async()=>{try{await navigator.share({files:[file],title:'The Tournament — results',text:`I scored ${data.score}/300 in The Tournament at Zero Page Labs.`});status.textContent='Results card shared.';}catch(error){status.textContent=error?.name==='AbortError'?'Sharing cancelled. Your card is still ready to download.':'Sharing is unavailable here. Download the image instead.';}});}
+   if(canShare&&!share){share=element('button','Share results card');share.type='button';actions.prepend(share);share.addEventListener('click',async()=>{try{await navigator.share({files:[file],title:'The Tournament — results',text:`I scored ${data.score}/300 in The Tournament. Can you beat it? Play all three games: ${challengeURL(data.score)}`,url:challengeURL(data.score)});status.textContent='Results card shared.';}catch(error){status.textContent=error?.name==='AbortError'?'Sharing cancelled. Your card is still ready to download.':'Sharing is unavailable here. Download the image instead.';}});}
    status.textContent='Save the image to share your tournament result.';
   }catch{status.textContent='Your card could not be prepared. Check your connection and try again.';const retry=element('button','Try card again');retry.type='button';retry.addEventListener('click',()=>{retry.remove();prepare();});actions.append(retry);}
  }

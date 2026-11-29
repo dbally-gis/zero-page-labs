@@ -1283,3 +1283,29 @@ Owner: OpenAI Codex. Source: tournament/results-card.mjs plus hub mount/CSS. Reu
 - [x] Live preview shows saved personal best.
 - [x] Live downloadedPNG decodes at1200×1500.
 - [x] DownloadedPNG visually matches live results.
+
+
+## Tournament challenge links — 2026-11-29
+Scope: shared score invitations, ordered trilogy, completed comparison. Local implementation; no publication requested.
+- [x] Shared results include a canonical challenge URL.
+- [x] A copy-link fallback is available.
+- [x] A valid challenge landing shows its target.
+- [x] Accepting a challenge starts Westminster Tilt.
+- [x] Accepting a challenge requires an explicit click before replacing a run.
+- [x] The target survives event recording and reload.
+- [x] Completed results distinguish beaten, tied, and lower totals.
+- [x] Invalid targets are ignored.
+- [x] Existing personal best remains independent of the target.
+- [x] Mobile layout fits at 390px.
+- [x] Focused tests pass.
+- [x] Independent review passes.
+
+
+## Challenge publication — 2026-11-29
+- [ ] Approved release is pushed to main.
+- [ ] Production fingerprint matches the release.
+- [ ] Live invitation retains the shared target on acceptance.
+- [ ] A full live trilogy retains the challenge target.
+- [ ] Final live comparison matches the combined total.
+- [ ] Native iPhone sharing opens with the updated payload.
+- [ ] Cancelling mobile sharing leaves download usable.

@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readChallenge,challengeURL,challengeMessage} from '../tournament/challenge.mjs';
+import {newTournament,record,EVENTS,read,write,total} from '../tournament/state.mjs';
+import {updateBest} from '../tournament/best.mjs';
+const storage=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)};};
+test('public invitations round trip every valid combined score',()=>{for(let n=0;n<=300;n++){const url=new URL(challengeURL(n));assert.equal(url.origin,'https://zeropagelabs.com');assert.equal(url.pathname,'/tournament/');assert.equal(readChallenge(url.search),n);}});
+test('malformed, duplicate and old rule targets are ignored',()=>{for(const q of ['','?challenge=1','?challenge=-1&rules=practical-v1','?challenge=301&rules=practical-v1','?challenge=1.5&rules=practical-v1','?challenge=01&rules=practical-v1','?challenge=1e2&rules=practical-v1','?challenge=20&rules=old','?challenge=20&challenge=40&rules=practical-v1','?challenge=20&rules=practical-v1&rules=old','?challenge=%3Cscript%3E&rules=practical-v1'])assert.equal(readChallenge(q),null,q);});
+test('target persists through saves and all three event records',()=>{const s=storage();let r=write(s,newTournament('challenge-run',100));for(const [i,score]of [6,40,30].entries()){r=write(s,record(read(s),'challenge-run',EVENTS[i].id,score).run);assert.equal(r.challenge,100);}assert.equal(total(r),140);assert.equal(read(s).challenge,100);});
+test('challenge targets never enter the combined score or personal best',()=>{const s=storage();let r=newTournament('challenge-run',300);for(const [i,score]of [0,0,0].entries())r=record(r,r.id,EVENTS[i].id,score).run;assert.equal(total(r),0);assert.equal(total(updateBest(s,r).best.run),0);});
+test('invalid stored targets cannot become active runs',()=>{for(const n of [-1,301,1.5,'100',null])assert.throws(()=>newTournament('challenge-run',n));assert.deepEqual(newTournament('ordinary-run'),{version:2,id:'ordinary-run',scores:[]});});
+test('challenge results distinguish beaten, matched, lower and perfect',()=>{assert.match(challengeMessage(100,140),/beaten.*40/);assert.match(challengeMessage(100,100),/matched/);assert.match(challengeMessage(100,50),/50 points short/);assert.match(challengeMessage(300,300),/perfect match/);});

@@ -15,7 +15,7 @@ export function mountTournament(eventId){
  if(event?.id!==eventId){text.textContent='This event is already recorded or is not next in your tournament.';bar.append(nextLink(run));return {finish:()=>false};}
  active=true;
  const title=node('strong',`Tournament · ${run.scores.length+1} of 3 · ${event.name}`);
- text.append(title,document.createTextNode(`${total(run)} / 300 tournament points banked · Finish this game to continue.`));
+ text.append(title,document.createTextNode(`${total(run)} / 300 tournament points banked${run.challenge===undefined?'':` · Challenge target: ${run.challenge} / 300`} · Finish this game to continue.`));
  return {finish(score,container,controls=[],details={}){
   if(!active)return false;
   try{

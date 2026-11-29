@@ -1,3 +1,4 @@
+import {validTarget} from './challenge.mjs';
 // Pure tournament ledger. Each completed event contributes exactly once.
 export const KEY='zpl-tournament-v2';
 export const EVENTS=[
@@ -5,10 +6,10 @@ export const EVENTS=[
  {id:'ring-run',name:'Ring Run',min:0,max:2400,target:400,knee:100},
  {id:'quintain',name:'The Quintain',min:0,max:150,target:150}
 ];
-export function newTournament(id){if(typeof id!=='string'||!/^[-a-zA-Z0-9]{8,80}$/.test(id))throw new Error('Invalid tournament id');return {version:2,id,scores:[]};}
+export function newTournament(id,challenge){if(typeof id!=='string'||!/^[-a-zA-Z0-9]{8,80}$/.test(id))throw new Error('Invalid tournament id');if(challenge!==undefined&&!validTarget(challenge))throw new Error('Invalid challenge target');return {version:2,id,scores:[],...(challenge===undefined?{}:{challenge})};}
 export function validate(value){
  if(!value||value.version!==2||!Array.isArray(value.scores)||value.scores.length>3)return null;
- try{const run=newTournament(value.id);for(const [i,entry] of value.scores.entries()){
+ try{const run=newTournament(value.id,value.challenge);for(const [i,entry] of value.scores.entries()){
   const event=EVENTS[i];if(entry?.id!==event.id||!Number.isInteger(entry.score)||entry.score<event.min||entry.score>event.max||typeof entry.unhorsed!=='boolean'||(entry.unhorsed&&i!==0))return null;
   run.scores.push({id:event.id,score:entry.score,unhorsed:entry.unhorsed===true});
  }return run;}catch{return null;}
