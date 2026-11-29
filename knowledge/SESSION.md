@@ -1167,3 +1167,14 @@ Implemented: Browser-native1200×1500portraitPNG with published field/rider/thre
 Verification:94focusedNode,61Python,38page deep verifier/share freshness/diff checks pass. RootdownloadedexplicitQAfixture140/best300 andinspectedfullPNG. Temporaryfixtureexcludedfromrebuiltpublicdist. Independent fullnative tournament:raw0/0/30=>0/0/20,total20,best70. Preview/alttext/exportmatch; reloadretainedcompletion. ActualfinalPNG /Users/danielbally/Downloads/the-tournament-20 (1).png copiedto .tmp/tournament-results-native.png;PNG1200×1500,1,442,273bytes; rootvisuallyinspectedfinalfile.375pxscrollWidth375,previewfits295.5×368.875,fullwidthbuttons. NativeSharecontrolvisible;recipientsharingnotattempted. Cancel/failurebranches source-reviewed. Noappconsoleerrors; oneunrelatedchrome-extension maybeTrackTabRedirectChain log. FreshreviewPASS.
 S.D.G.: Players can keep and share an illustrated record of their tournament performance and personal best.
 Feynman gap: Nativecompletion-to-PNGdownload and mobile preview verified; actual share-sheet delivery/cancellation and public deployment remain untested.
+
+
+## Results-card publication — 2026-11-29
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push the tournament results card”
+Status: Published 0dc2aac10ee4a2fa12727f49ce83fb6248a74701. Workflow 46287749448 succeeded. Production source_commit matches; content_sha256 f6c27fa1fac07291dbd547dff647fbcada918600827e3e9813c86ac43a9276b9.
+Verification: 94 focused Node tests, 38-page deep site verifier, share freshness and diff preflight passed; production CI passed. Reloaded an existing genuinely completed live tournament (no score injection, no new trilogy replay): Westminster raw 0 => 0; Ring raw 40 => 20; Quintain raw 30 => 20; combined 40/300; independently saved personal best 100/300. Expanded live preview and accessible description match the ledger. Download button produced /Users/danielbally/Downloads/the-tournament-40.png; decoded PNG 1200×1500, 1,442,604 bytes. Copied to .tmp/tournament-results-live.png and visually inspected full image: matching paintings, native scores, contributions, combined score and personal best. Live console warnings/errors empty. Live results tab retained.
+S.D.G.: Tournament players can download an accurate painted record showing their performance beside the browser-saved score to beat.
+Feynman gap: Public preview and actual PNG verified with real completed scores; native share-sheet recipient delivery and cancellation were not exercised.

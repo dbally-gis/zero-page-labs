@@ -1277,9 +1277,9 @@ Owner: OpenAI Codex. Source: tournament/results-card.mjs plus hub mount/CSS. Reu
 - [x] Fresh independent verification passes.
 
 ## Results-card publication — 2026-11-29
-- [ ] Approved results-card release is pushed to main.
-- [ ] Public deployment fingerprint matches release.
-- [ ] Live completed-run preview matches real game scores.
-- [ ] Live preview shows saved personal best.
-- [ ] Live downloadedPNG decodes at1200×1500.
-- [ ] DownloadedPNG visually matches live results.
+- [x] Approved results-card release is pushed to main.
+- [x] Public deployment fingerprint matches release.
+- [x] Live completed-run preview matches real game scores.
+- [x] Live preview shows saved personal best.
+- [x] Live downloadedPNG decodes at1200×1500.
+- [x] DownloadedPNG visually matches live results.
