@@ -1088,9 +1088,9 @@ Original request: finish the medieval game trilogy with the spinning dummy, cons
 Verification boundary: actual touch-pointer dragging and real hidden-tab transition remain source-reviewed, not device-observed. Keyboard, mouse, mobile steer buttons, pause, full tournament, persistence and375px rendering were exercised through normal browser UI.
 
 ## Quintain publication
-- [ ] Release is pushed to main.
-- [ ] Public deployment fingerprint matches the release.
-- [ ] Public painted sprites render.
-- [ ] Public strike and duck awards30points.
-- [ ] Public miss leaves score unchanged.
-- [ ] Public375px layout has no overflow.
+- [x] Release is pushed to main.
+- [x] Public deployment fingerprint matches the release.
+- [x] Public painted sprites render.
+- [x] Public strike and duck awards30points.
+- [x] Public miss leaves score unchanged.
+- [x] Public375px layout has no overflow.

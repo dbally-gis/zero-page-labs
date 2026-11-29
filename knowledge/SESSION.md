@@ -1013,3 +1013,13 @@ Verification:61Python tests,266combinedNode tests (12Quintain),37-page deep site
 Handoff: Source under experiments/quintain; art provenance in experiments-source/quintain/art.json; preparation execution/prepare_quintain_art.py. Builder quintain_builder owned implementation; separate verifier tested it. Actual touch-pointer dragging and real hidden-tab transitions are source-reviewed only. Bag can brush decorative plume feathers while clearing the lowered helmet. Daniel’s art/motion verdict is the next creative decision.
 S.D.G.: Players can move between three consistent painted medieval games, with this one adding a simple hit-then-duck reflex challenge.
 Feynman gap: Scoring, full browser play and responsive rendering are verified; physical touchscreen feel and Daniel’s creative verdict remain unverified.
+
+## Quintain publication — 2026-11-28
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: kept — “Looks good, push The Quintain ... with proper art work”
+Status: Published release3ca7c76e1d411d9b0ac2a4e1cfbcd9916f7ec9fb. Workflow46226605011 succeeded. Public deployment source_commit matches; content_sha2562138dc9c5bb4a17c017fc4bc0898fa16f4bb5685482067c777414c7e75040d9a.
+Verification:61Python and266Node tests pass; deep37-page verification and share freshness pass. Public normal browser strike+duck scored30 with visible lowered painted rider, spinning shield and green CLEAN ESCAPE. Untouched second pass retained30 with MISS/no points.375px viewport scrollWidth375, console warnings/errors empty. Public arm, duck, cover, shared field and rider bytes exactly match local SHA256. Live tab reset ready. No physical touchscreen test.
+S.D.G.: Visitors can play the complete painted medieval trilogy on Zero Page Labs.
+Feynman gap: Live artwork, scoring and responsive layout verified; physical touchscreen feel remains untested.
