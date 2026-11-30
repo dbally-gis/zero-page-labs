@@ -1,12 +1,21 @@
 {
   "source": "https://apps.repebble.com/apps/dev/daniel-bally_e8468a0ff28edd5791d1bced",
-  "observedAt": "2026-11-23",
+  "observedAt": "2026-11-30",
   "pagination": {
     "loadedPages": 3,
-    "entries": 52,
+    "entries": 53,
     "reachedBottom": true
   },
   "entries": [
+    {
+      "name": "Dayline: Linear Time",
+      "url": "https://apps.repebble.com/dayline-linear-time_62b87f28d7f04aa48a1f7bef",
+      "category": "Faces",
+      "description": "See how much of today has passed at a glance. Dayline divides the day into 48 half-hour segments and marks your current interval.\n\nChoose Single Line for the whole day in one row, Four Chapters for larger blocks grouped by six hours, or Day Rail for a vertical timeline with time left until midnight.\n\nIn Pebble settings, customize the background, text, elapsed time, current interval and time ahead. Monochrome models distinguish progress by shape and offer an invert switch. An optional date has three formats.",
+      "thumbnail": "https://assets.repebble.com/screenshots/62b87f28d7f04aa48a1f7bef/basalt/ffebfde7-0105-46d9-8530-c039df6ed427.png",
+      "release_version": "1.0.0",
+      "time2_preview": "https://assets.repebble.com/screenshots/62b87f28d7f04aa48a1f7bef/emery/f7248a50-c6cf-4a89-a060-2939b8b15863.png"
+    },
     {
       "name": "Shadow Type",
       "url": "https://apps.repebble.com/shadow-type_ec6182efc936432f8dfae472",
