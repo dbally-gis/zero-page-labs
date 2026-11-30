@@ -230,6 +230,27 @@ export function createScene(canvas,{comparison=false}={}) {
       if(h.kind==='tree'){
         fallingTree=new T.Group();fallingTree.position.set(OBSTACLE_X,0,-7);hazardWorld.add(fallingTree);branch(fallingTree,13,.37,0,6.5,0);
         for(let i=0;i<7;i++){branch(fallingTree,3,.09,(i%2?1:-1)*.6,6+i*.85,(i%3-1)*.6,.65);tuft(fallingTree,(i%2?1:-1)*1.4,7+i*.65,(i%3-1)*1.5,2);}
+      }else if(h.kind==='road'){
+        const object=h.road;
+        roadDebris=new T.Group();roadDebris.position.set(object.x,.112,-object.y);hazardWorld.add(roadDebris);
+        if(object.type==='pothole'){
+          const rim=new T.Mesh(new T.CircleGeometry(1,11),mat(0x1d2527));
+          rim.rotation.x=-Math.PI/2;rim.scale.set(object.halfX*1.2,object.halfY*1.2,1);rim.position.y=.014;roadDebris.add(rim);
+          const base=new T.Mesh(new T.CircleGeometry(1,9),mat(0x0b1215));
+          base.rotation.x=-Math.PI/2;base.scale.set(object.halfX,object.halfY,1);base.position.y=.02;roadDebris.add(base);
+        }else if(object.type==='construction'){
+          const orange=mat(0xdb622a),white=mat(0xf8e7bc);
+          for(const z of [-.5,.5]){
+            const cone=new T.Mesh(new T.ConeGeometry(.3,.84,12),orange);cone.rotation.z=Math.PI*.42;cone.position.set(.05,.25,z);roadDebris.add(cone);
+            box(.26,.10,.31,white,roadDebris,.13,.25,z);
+          }
+          box(1.45,.12,.27,mat(0xa58768),roadDebris,-.35,.12,.08);
+        }else{
+          const darkRubber=mat(0x252d31),cardboard=mat(0xa97a51);
+          const tireChunk=new T.Mesh(new T.TorusGeometry(.36,.13,9,20,Math.PI*1.45),darkRubber);
+          tireChunk.rotation.set(Math.PI/2,.1,.75);tireChunk.position.set(-.12,.14,-.3);roadDebris.add(tireChunk);
+          box(.58,.35,.49,cardboard,roadDebris,.28,.18,.38).rotation.y=.36;
+        }
       }else if(h.kind==='debris'){
         roadDebris=new T.Group();roadDebris.position.set(OBSTACLE_X,.15,2);hazardWorld.add(roadDebris);
         for(let i=0;i<9;i++){const m=branch(roadDebris,1.6+i%3,.08+(i%3)*.04,(i%3-1)*1.4,.15,(i%4-1.5)*.8,Math.PI/2);m.rotation.z=i*.8;if(i%2===0)tuft(roadDebris,(i%3-1)*1.4,.3,(i%4-1.5)*.8,.7);}
@@ -256,7 +277,7 @@ export function createScene(canvas,{comparison=false}={}) {
   const worldScenery=createEnvironmentScenery(T,scene);
   let mode='grip',surface='snow',carKey='compact',focus=new T.Vector3(),initial=true;
   function setup(m,s,c){worldScenery.clear();setHazard(null);setLesson();mode=m;surface=s;carKey=c;paint(m,s);setCourse(m);setCar(c);clearTracks();initial=true;ghost.visible=m==='catch';}
-  function draw(state,{arrows=true,gate=0,comparisonView=null,hazard=null,environment=null,braking=false,impact=null}={}){
+  function draw(state,{arrows=true,gate=0,comparisonView=null,hazard=null,environment=null,driverView=false,braking=false,impact=null}={}){
     const width=canvas.clientWidth,height=canvas.clientHeight;
     if(canvas.width!==Math.round(width*renderer.getPixelRatio())||canvas.height!==Math.round(height*renderer.getPixelRatio())){renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();}
     ground.position.set(state.x,0,-state.y);baseTexture.offset.set(state.x/10,state.y/10);
@@ -272,13 +293,13 @@ export function createScene(canvas,{comparison=false}={}) {
     if(lampMaterials){lampMaterials.head.emissive.setHex(0xffedb6);lampMaterials.head.emissiveIntensity=hazard?(hazard.lights==='off'?0:hazard.lights==='high'?1.8:.8):.15;lampMaterials.tail.emissive.setHex(0xff1608);lampMaterials.tail.emissiveIntensity=braking?2:hazard?.lights==='off'?0:.55;}
     scene.children.forEach(o=>{if(o.userData.lotFixture)o.visible=!hazard&&!environment;});
     cones.visible=!hazard&&!environment;gates.visible=!hazard&&!environment;lessonMarkers.visible=!hazard&&!environment;
+    const isDriver=hazard||environment?(hazard??environment).camera!=='outside':driverView&&!comparisonView;
     if(hazard||environment){
-      const h=hazard??{...environment,kind:'environment'},isDriver=h.camera!=='outside',dense=h.density==='dense',high=h.lights==='high';
+      const h=hazard??{...environment,kind:'environment'},dense=h.density==='dense',high=h.lights==='high';
       scene.fog=new T.Fog(h.kind==='fog'?0xb9c6c5:0xb8cbd1,h.kind==='fog'?(high?1:dense?4:15):80,h.kind==='fog'?(high?(dense?24:55):dense?48:130):230);
       renderer.setClearColor(environment?environmentDefinition(environment.id).sky:h.kind==='fog'?0xb9c6c5:0xb8cbd1);camera.fov=isDriver?2*Math.atan(Math.tan(70*Math.PI/360)/Math.max(1,camera.aspect))*180/Math.PI:45;camera.near=.12;camera.updateProjectionMatrix();
       vehicle.visible=!isDriver;
-      if(isDriver){camera.position.set(state.x+.25*Math.cos(state.heading),alt+(carKey==='pickup'?1.8:1.35),-state.y-.25*Math.sin(state.heading));camera.lookAt(camera.position.x+28*Math.cos(state.heading),camera.position.y-2.4,-state.y-28*Math.sin(state.heading));}
-      else{camera.position.set(state.x-9*Math.cos(state.heading),alt+4,-state.y+9*Math.sin(state.heading)+1);camera.lookAt(state.x+6*Math.cos(state.heading),alt+.9,-state.y-6*Math.sin(state.heading));}
+      if(!isDriver){camera.position.set(state.x-9*Math.cos(state.heading),alt+4,-state.y+9*Math.sin(state.heading)+1);camera.lookAt(state.x+6*Math.cos(state.heading),alt+.9,-state.y-6*Math.sin(state.heading));}
       if(signalCue)signalCue.visible=Math.hypot(38-state.x,-2-state.y)<(h.lights==='high'?(h.density==='dense'?20:50):h.lights==='off'?(h.density==='dense'?32:70):h.density==='dense'?45:95);
       tailLights.forEach(m=>m.emissiveIntensity=h.leadSpeed<2.7?3:.35);if(leadCar){leadCar.position.x=h.leadX;leadCar.position.z=h.kind==='glare'?-h.cutY:2;}
       if(fallingTree)fallingTree.rotation.x=h.revealed?Math.min(Math.PI/2,(h.time-h.revealTime)*.8):0;
@@ -286,7 +307,14 @@ export function createScene(canvas,{comparison=false}={}) {
       if(squirrel){squirrel.visible=h.revealed&&Math.abs(h.animalY)<10;squirrel.position.set(h.wildlife.x,.05,-h.animalY);squirrel.position.y+=Math.abs(Math.sin(h.time*20))*.05;}
       if(waterMesh){const p=waterMesh.geometry.attributes.position,amplitude=Math.min(h.depth*.0254*.04,.02);for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*.8+h.time*1.3)*Math.cos(p.getY(i)*.7-h.time)*amplitude);p.needsUpdate=true;waterMesh.geometry.computeVertexNormals();}
       waterRipples.forEach((r,i)=>{r.position.z=h.current==='moving'?((i%5-2)*3-h.time*.9+900)%18-9:(i%5-2)*3+Math.sin(h.time+i)*.04;});
-    }else{vehicle.visible=true;scene.fog=new T.Fog(0xc6d5db,145,330);renderer.setClearColor(0xb9cbd1);if(camera.fov!==39||camera.near!==.5){camera.fov=39;camera.near=.5;camera.updateProjectionMatrix();}}
+    }else{vehicle.visible=!isDriver;scene.fog=new T.Fog(0xc6d5db,145,330);renderer.setClearColor(0xb9cbd1);if(!isDriver&&(camera.fov!==39||camera.near!==.5)){camera.fov=39;camera.near=.5;camera.updateProjectionMatrix();}}
+    if(isDriver){
+      const forwardX=Math.cos(state.heading),forwardZ=-Math.sin(state.heading);
+      const fov=2*Math.atan(Math.tan(70*Math.PI/360)/Math.max(1,camera.aspect))*180/Math.PI;
+      if(camera.fov!==fov||camera.near!==.12){camera.fov=fov;camera.near=.12;camera.updateProjectionMatrix();}
+      camera.position.set(state.x+.25*forwardX,alt+(carKey==='pickup'?1.8:1.35),-state.y+.25*forwardZ);
+      camera.lookAt(camera.position.x+28*forwardX,camera.position.y-2.4,camera.position.z+28*forwardZ);
+    }
     atmosphere.update(camera,{environment,hazard});
     const night=hazard?.kind==='rain'&&hazard.weather==='night';hemi.intensity=night?.12:.65;scene.environment=night?null:daylightEnvironment;sun.intensity=night?.12:hazard?.kind==='rain'?1.1:2.8;if(['rain','glare'].includes(hazard?.kind)){scene.fog=new T.Fog(night?0x172632:hazard.kind==='rain'?0x899da8:0xe4c99d,12,hazard.kind==='rain'?75:125);renderer.setClearColor(night?0x172632:0x899da8);renderer.toneMappingExposure=night?.55:.9;}
     const lightingRun=hazard??environment,lampsOn=!!lightingRun&&lightingRun.lights!=='off',nightDriving=lightingRun?.kind==='rain'&&lightingRun.weather==='night';

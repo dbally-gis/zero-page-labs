@@ -98,7 +98,7 @@ export function stopMetrics(run) {
     total:Math.max(0,run.x),early:(run.brakeAt??0)<0};
 }
 
-export function mountBrakingLab() {
+export function mountBrakingLab({onFreeDrive}={}) {
   const $=id=>document.getElementById('brake-'+id);
   const dialog=$('lab'), canvas=$('lane'), ctx=canvas.getContext('2d');
   const ending=createRunEnding($('stage'));
@@ -204,6 +204,7 @@ export function mountBrakingLab() {
     if(!$('next').hidden)actions.push(['Next lesson',()=>$('next').click()]);
     if(!$('compare').hidden&&!$('compare').disabled&&!replay)actions.push(['Compare stops',()=>begin(true)]);
     actions.push(['Try again',()=>begin(replay)],['Review result',()=>$('results').scrollIntoView({block:'nearest'})]);
+    if(onFreeDrive)actions.push(['Free drive',()=>{dialog.close();onFreeDrive();}]);
     ending.show(title,detail,actions);
   }
   function complete(){

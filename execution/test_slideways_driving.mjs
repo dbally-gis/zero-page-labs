@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,waterContact,STOP_LINE} from '../experiments/slideways/hazard-driving.mjs';
+import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,waterContact,STOP_LINE,roadHazardPlan} from '../experiments/slideways/hazard-driving.mjs';
 import {step,CARS,configuredVehicle} from '../experiments/slideways/physics.mjs';
 const dt=1/120;
 function run(opts,control){const h=createHazardDrive(opts),s=h.start();while(!h.result&&h.time<36){advanceHazardTraffic(h,dt);const u=control(s,h);step(s,hazardCommand(h,u,s),configuredVehicle(h.vehicle==='pickup'?'pickup':'compact'),'dry','allseason',dt,{tractionControl:true});waterForces(h,s,dt);observeHazardDrive(h,s,u,dt);}return {h,s};}
@@ -23,3 +23,20 @@ test('braking before reveal is anticipation, not zero-time reflex',()=>{const h=
 test('throttle applied after reveal then released records the release',()=>{const h=createHazardDrive({kind:'wildlife'}),s={...h.start(),x:h.wildlife.triggerX};h.time=2;observeHazardDrive(h,s,{throttle:0,brake:0},dt);h.time=2.3;observeHazardDrive(h,s,{throttle:.5,brake:0},dt);h.time=2.8;observeHazardDrive(h,s,{throttle:0,brake:0},dt);assert.ok(Math.abs(h.reaction-.8)<1e-8);});
 
 test('driving stylesheet remains CSS rather than an overwritten script',()=>{const css=readFileSync(new URL('../experiments/slideways/slideways.css',import.meta.url),'utf8');assert.ok(css.startsWith('@import url('));assert.ok(!css.includes("import {createHazardDrive"));assert.ok(css.includes('.navigation-card.overview'));});
+
+test('road hazards vary by seed and repeat reliably on retry',()=>{
+  const seeds=Array.from({length:32},(_,i)=>i);
+  assert.deepEqual(new Set(seeds.map(seed=>roadHazardPlan(seed).type)),new Set(['construction','pothole','cargo']));
+  for(const seed of seeds)assert.deepEqual(createHazardDrive({kind:'road',seed}).road,roadHazardPlan(seed));
+});
+
+test('road hazard stopping rewards clearance and reports distinct contact',()=>{
+  const {h}=run({kind:'road'},s=>({throttle:0,steer:0,brake:s.x>-9?.5:0}));
+  assert.equal(h.result.passed,true);
+  for(const type of ['construction','pothole','cargo']){
+    const seed=Array.from({length:32},(_,i)=>i).find(i=>roadHazardPlan(i).type===type);
+    const {h}=run({kind:'road',seed},()=>({throttle:.3,steer:0,brake:0}));
+    assert.equal(h.result.passed,false);
+    assert.equal(h.result.effect,type==='pothole'?null:'impact');
+  }
+});

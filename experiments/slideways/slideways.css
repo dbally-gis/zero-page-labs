@@ -155,3 +155,24 @@ body.driving-session .app .scenario-menu{display:flex;align-items:center;justify
   .app .controls{gap:8px}
   .app .controls .segments button{min-height:44px}
 }
+
+.driver-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.driver-main,.driver-side{min-width:0}
+.driver-side{display:none;border:1px solid #c5cfbf;border-radius:8px;background:#faf6e9;overscroll-behavior:contain}
+.driver-workspace:has(.driver-side > section:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(290px,32%)}
+.driver-side:has(> section:not([hidden])){display:block;max-height:min(72svh,670px);overflow:auto}
+.app .driver-side > section{margin:0;padding:14px;border:0}
+.driver-side .library-heading h2,.driver-side .guided-heading h2{font-size:25px;margin:4px 0 12px}
+.driver-side #scenario-cards{grid-template-columns:1fr;gap:7px}
+.driver-side .scenario-card{min-height:0;padding:10px;gap:4px}
+.driver-side .scenario-card strong{font-size:22px}
+.driver-side .scenario-filters{gap:4px;margin-top:8px}
+.driver-side .scenario-filters button{min-height:35px;padding:5px 8px;font-size:12px}
+.driver-side .guided-heading,.driver-side .guided-actions{flex-wrap:wrap}
+.driver-side .guided-toolbar{flex-wrap:wrap}
+.driver-side #guided-select,.driver-side #hazard-kind{max-width:100%}
+body.library-open .driver-side > :not(#scenario-library){display:none!important}
+@media(max-width:800px){
+  .driver-workspace:has(.driver-side > section:not([hidden])){grid-template-columns:minmax(0,1fr)}
+  .driver-side:has(> section:not([hidden])){position:fixed;z-index:40;right:8px;top:132px;width:min(350px,84vw);max-height:calc(100dvh - 142px);box-shadow:0 8px 28px #1c33374a}
+}

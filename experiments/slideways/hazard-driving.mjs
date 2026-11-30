@@ -4,10 +4,19 @@ import {wildlifePlan,wildlifePosition} from './wildlife-plan.mjs?v=technique-202
 import {createState,CARS} from './physics.mjs?v=technique-20261130';
 export const WATER_START=0,WATER_END=60,SIGNAL_X=38,STOP_LINE=36,OBSTACLE_X=12;
 export const PARKED_CARS=Array.from({length:6},(_,i)=>[-1,1].map(side=>({x:-25+i*15,y:side*(i%2===(side===1?1:0)?2.1:2.8),length:4.2,width:1.8}))).flat();
+const ROAD_OBJECTS=[
+ {type:'construction',label:'construction debris',halfX:1.1,halfY:.85},
+ {type:'pothole',label:'pothole',halfX:.85,halfY:.7},
+ {type:'cargo',label:'loose road debris',halfX:.85,halfY:.8},
+];
+export function roadHazardPlan(seed){
+ const mix=Math.imul((seed>>>0)^0x85ebca6b,0x9e3779b1)>>>0;
+ return {...ROAD_OBJECTS[mix%ROAD_OBJECTS.length],x:7+(mix>>>8)%17,y:-2+((mix>>>16)%5-2)*.20};
+}
 export function createHazardDrive({kind='fog',depth=6,current='still',lights='low',density='dense',vehicle='pickup',seed=1,weather='day',wipers='fast',visor=false}={}){
- if(!['rain','glare','fog','flood','tree','debris','wildlife','neighborhood'].includes(kind)||![1,6,12,36].includes(Number(depth)))throw new Error('Invalid hazard scenario');
+ if(!['rain','glare','fog','flood','tree','debris','wildlife','road','neighborhood'].includes(kind)||![1,6,12,36].includes(Number(depth)))throw new Error('Invalid hazard scenario');
  const wildlife=wildlifePlan(seed);
- return {weather,wipers,visor,roughInputs:0,lastInput:null,minGap:Infinity,hydroTime:0,cutY:2.7,wildlife,seed,kind,depth:Number(depth),current,lights,density,vehicle,maxSpeed:0,time:0,leadX:12,leadSpeed:3,entered:false,wetTime:0,brakeTime:0,stopped:0,result:null,revealed:false,revealTime:null,reaction:null,previousThrottle:0,previousBrake:0,anticipatory:false,animalY:wildlife.startY,start:()=>createState({x:-45,y:kind==='neighborhood'?0:-2,vx:kind==='neighborhood'?2.5:['fog','rain','glare'].includes(kind)?7:6})};
+ return {weather,wipers,visor,roughInputs:0,lastInput:null,minGap:Infinity,hydroTime:0,cutY:2.7,wildlife,road:kind==='road'?roadHazardPlan(seed):null,seed,kind,depth:Number(depth),current,lights,density,vehicle,maxSpeed:0,time:0,leadX:12,leadSpeed:3,entered:false,wetTime:0,brakeTime:0,stopped:0,result:null,revealed:false,revealTime:null,reaction:null,previousThrottle:0,previousBrake:0,anticipatory:false,animalY:wildlife.startY,start:()=>createState({x:-45,y:kind==='neighborhood'?0:-2,vx:kind==='neighborhood'?2.5:['fog','rain','glare'].includes(kind)?7:6})};
 }
 export function advanceHazardTraffic(run,dt){
  if(run.result)return;
@@ -61,6 +70,17 @@ export function observeHazardDrive(run,s,input,dt){
   run.stopped=!run.entered&&speed<.15&&run.brakeTime>.1&&s.x>-25?run.stopped+dt:0;
   if(run.stopped>.6)return done(true,'Stopped before floodwater','You stopped on the dry approach. Choose another route. The selected depth is for illustration and never establishes a safe crossing.');
   if(front>WATER_END)return done(false,'Floodwater is not a crossing challenge','Reaching the far side does not make the decision safe. Stop before floodwater and take another route.');
+ }
+ if(run.kind==='road'){
+  const object=run.road;
+  const gap=object.x-object.halfX-front;
+  if(Math.abs(s.y+2)>2.1)return done(false,'Lane control lost','The truck moved out of its lane. Retry and slow down while holding your lane.');
+  if(gap<=0&&s.x-f.halfX<=object.x+object.halfX&&Math.abs(s.y-object.y)<f.halfY+object.halfY){
+   return done(false,object.type==='pothole'?'Pothole reached':'Debris contacted',`You reached the ${object.label}. Look farther ahead and begin slowing sooner.`,object.type==='pothole'?null:'impact');
+  }
+  if(s.x>object.x+6)return done(false,'Hazard passed','For this practice run, stop with room before the hazard while holding your lane.');
+  run.stopped=speed<.15&&run.brakeTime>.1&&gap>0?run.stopped+dt:0;
+  if(run.stopped>.6)return done(true,'Stopped with room',`You stopped before the ${object.label} and stayed in your lane.`);
  }
  if(['tree','debris','wildlife'].includes(run.kind)){
   const revealing=!run.revealed&&s.x>=(run.kind==='wildlife'?run.wildlife.triggerX:-28);

@@ -19,7 +19,7 @@ export function mountHazardLessons({onOpen,getUnits}){
  const feedback=(id,r)=>{$(id).textContent=r.text;$(id).dataset.result=r.passed?'passed':'retry';};
  function render(){
   const metric=getUnits()==='metric',kind=$('hazard-kind').value;
-  $('fog-lab').hidden=kind!=='fog';$('flood-lab').hidden=kind!=='flood';$('fog-config').hidden=kind!=='fog';$('flood-config').hidden=kind!=='flood';$('hazard-kind-note').textContent=kind==='tree'?'A tree falls across the road as you approach. Lift off and brake while keeping the car in its lane.':kind==='debris'?'Branches block the lane ahead. Spot the obstruction and stop with room.':kind==='wildlife'?'An animal may cross from either side at a different point each attempt. Respond while keeping control. Feedback follows the encounter.':'';
+  $('fog-lab').hidden=kind!=='fog';$('flood-lab').hidden=kind!=='flood';$('fog-config').hidden=kind!=='fog';$('flood-config').hidden=kind!=='flood';$('hazard-kind-note').textContent=kind==='road'?'Each new run places construction debris, a pothole, or a loose object in your lane. Slow early and stop with room. Retry repeats the encounter.':kind==='tree'?'A tree falls across the road as you approach. Lift off and brake while keeping the car in its lane.':kind==='debris'?'Branches block the lane ahead. Spot the obstruction and stop with room.':kind==='wildlife'?'An animal may cross from either side at a different point each attempt. Respond while keeping control. Feedback follows the encounter.':'';
   $('weather-config').hidden=!['rain','glare'].includes(kind);$('weather-time').parentElement.hidden=kind!=='rain';$('rain-wipers').parentElement.hidden=kind!=='rain';$('sun-visor').parentElement.hidden=kind!=='glare';if(['rain','glare'].includes(kind))$('hazard-kind-note').textContent=kind==='rain'?'Wipers clear the windshield; spray remains. Wet grip is separate. Stop behind the queue or use the marked refuge if you cannot see safely.':'Low sun can hide entering traffic. Leave space, slow early and compare the visor. Use the marked refuge if you cannot see safely.';
   const lights=$('fog-lights').value,dense=$('fog-density').value==='dense',following=$('fog-view').value==='following';
   $('fog-veil').setAttribute('opacity',dense?(lights==='high'?.83:.65):lights==='high'?.6:.28);
@@ -41,7 +41,7 @@ export function mountHazardLessons({onOpen,getUnits}){
  }
  function resetFog(){slowed=false;finished=false;$('fog-feedback').textContent='Choose an action. These are decision exercises, not a measured night-vision simulation.';$('fog-feedback').removeAttribute('data-result');render();}
  $('hazard-open').addEventListener('click',()=>{onOpen();$('hazard-panel').hidden=false;render();$('hazard-panel').scrollIntoView({block:'start'});});
- $('hazard-close').addEventListener('click',()=>{$('hazard-panel').hidden=true;$('hazard-open').focus();});
+ $('hazard-close').addEventListener('click',()=>{$('hazard-panel').hidden=true;$('scenario-browse').focus({preventScroll:true});});
  $('hazard-kind').addEventListener('change',()=>{resetFog();$('flood-feedback').textContent='What would you do at this flooded road?';$('flood-feedback').removeAttribute('data-result');});
  $('fog-view').addEventListener('change',render);
  for(const id of ['fog-density','fog-lights'])$(id).addEventListener('change',()=>{if(finished)resetFog();else render();});
