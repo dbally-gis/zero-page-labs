@@ -44,12 +44,13 @@ def content_errors(output: Path, root: Path | None = None) -> list[str]:
     sitemap = (output / 'sitemap.xml').read_text()
     for item in experiments:
         if f'href="{item["href"]}"' not in home: errors.append(f'Home page does not link {item["href"]}')
-        if listing.count(f'class="button" href="{item["href"]}"') != 1: errors.append(f'Experiments page must show {item["href"]} exactly once')
+        if listing.count(f'class="experiment-tile-link" href="{item["href"]}"') != 1: errors.append(f'Experiments page must show {item["href"]} exactly once')
         if f'{site["origin"]}{item["href"]}</loc>' not in sitemap: errors.append(f'Sitemap omits {item["href"]}')
-    numbers = re.findall(r'<div class="eyebrow">(\d\d) / ', listing)
+    numbers = re.findall(r'<span class="experiment-tile-number">(\d\d)</span>', listing)
     expected = [f'{item["number"]:02d}' for item in site_content.newest_first(experiments)]
     if numbers != expected: errors.append(f'Experiment numbers {numbers} differ from the list {expected}')
-    if listing.count('class="experiment-meta ') != len(experiments): errors.append('An experiment card has no date and status line')
+    if listing.count('class="experiment-tile-meta ') != len(experiments): errors.append('An experiment tile has no date and status line')
+    if listing.count('class="experiment-tile-tagline"') != len(experiments): errors.append('An experiment tile has no tagline')
     featured = sum(1 for item in experiments if item.get('featured'))
     if home.count('<article class="experiment-card">') != featured: errors.append('Home page featured cards differ from the list')
     recorded = json.loads((root / 'data/share-cards.json').read_text()) if (root / 'data/share-cards.json').is_file() else {}

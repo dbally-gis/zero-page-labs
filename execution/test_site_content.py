@@ -80,8 +80,19 @@ class ExperimentListTests(unittest.TestCase):
     def test_listing_shows_every_experiment_newest_first(self):
         loaded = self.load([experiment('a', '2026-11-07'), experiment('b', '2026-11-09', featured=True)])
         html = site_content.cards_html(loaded)
-        self.assertLess(html.index('05 / CATEGORY'), html.index('04 / CATEGORY'))
-        self.assertEqual(html.count('<article class="experiment-card">'), 2)
+        self.assertLess(html.index('experiment-tile-number">05<'), html.index('experiment-tile-number">04<'))
+        self.assertEqual(html.count('<article class="experiment-tile">'), 2)
+
+    def test_tile_is_one_link_with_tagline_and_links_outside_it(self):
+        loaded = self.load([experiment('a', '2026-11-07', featured=True, status='prototype',
+                                       links=[{'label': 'Get STL', 'href': '/x.stl', 'download': True}])])
+        html = site_content.tile_html(loaded[0])
+        link = html[html.index('<a class="experiment-tile-link"'):html.index('</a>') + 4]
+        self.assertEqual(link.count('<a '), 1)
+        self.assertIn('experiment-tile-tagline', link)
+        self.assertIn('04</span> · PROTOTYPE · <time datetime="2026-11-07">NOV 7, 2026</time>', link)
+        self.assertNotIn('/x.stl', link)
+        self.assertIn('href="/x.stl" download>Get STL</a>', html)
 
     def test_card_shows_status_and_date(self):
         loaded = self.load([experiment('a', '2026-11-07', featured=True, status='prototype', status_note='INVITE-ONLY DEMO')])

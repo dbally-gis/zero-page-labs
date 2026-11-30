@@ -112,9 +112,35 @@ def card_html(item: dict) -> str:
     return ''.join(parts)
 
 
+def tile_html(item: dict) -> str:
+    """A compact tile for /experiments/: cover, number, title and tagline, all one link.
+
+    Secondary links (source code, downloads) sit under the tile, outside its link."""
+    cover = item['cover']
+    href = escape(item['href'], quote=True)
+    status = '' if item['status'] == 'live' else f' · {STATUSES[item["status"]]}'
+    parts = [
+        f'<article class="experiment-tile"><a class="experiment-tile-link" href="{href}">'
+        f'<span class="experiment-tile-cover"><img src="{escape(cover["src"], quote=True)}" alt="{escape(cover["alt"], quote=True)}"'
+        f' width="{int(cover["width"])}" height="{int(cover["height"])}" loading="lazy"></span>'
+        f'<span class="experiment-tile-copy"><span class="experiment-tile-meta experiment-meta-{item["status"]}">'
+        f'<span class="experiment-tile-number">{item["number"]:02d}</span>{escape(status)} · <time datetime="{item["added"]}">{display_date(item["added"])}</time></span>'
+        f'<span class="experiment-tile-title">{escape(item["title"])}</span>'
+        f'<span class="experiment-tile-tagline">{escape(item["tagline"])}</span></span></a>',
+    ]
+    links = item.get('links', [])
+    if links:
+        items = ''.join(
+            f'<a href="{escape(link["href"], quote=True)}"{" download" if link.get("download") else ""}>{escape(link["label"])}</a>'
+            for link in links)
+        parts.append(f'<div class="experiment-tile-links">{items}</div>')
+    parts.append('</article>')
+    return ''.join(parts)
+
+
 def cards_html(experiments: list[dict]) -> str:
-    """Every experiment, newest first, for /experiments/."""
-    return '\n'.join(card_html(item) for item in newest_first(experiments))
+    """Every experiment, newest first, as compact tiles for /experiments/."""
+    return '\n'.join(tile_html(item) for item in newest_first(experiments))
 
 
 def home_html(experiments: list[dict]) -> str:

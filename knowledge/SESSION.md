@@ -328,6 +328,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-11-28 10:52 — commit: Westminster Tilt: bigger charge, down-the-lance aiming, steer buttons | execution/prepare_tilt_art.py,execution/test_tilt.mjs,experiments/westminster-tilt/art/a-courtenay.webp,experiments/westminster-tilt/art/a-henry.webp,experiments/westminster-tilt/art/a-knyvet.webp
 
 - 2026-11-28 14:35 — commit: Add Ring Run tournament with active-steering ring courses | .github/workflows/sync-pebble.yml,assets/experiment-ring-run.jpg,assets/share/experiments.png,assets/share/ring-run.png,data/experiments.json
+- 2026-11-29 21:00 — commit: Show experiments as compact neal.fun-style tiles | execution/site_content.py,execution/test_site_content.py,execution/verify_site.py,experiments/index.html,style.css
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 
