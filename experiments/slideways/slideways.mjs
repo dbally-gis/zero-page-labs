@@ -1,3 +1,4 @@
+import {mountBrakingLab} from './braking-lab.mjs?v=brake-ghost-20261130';
 import {stepSubdivision} from './subdivision-layout.mjs?v=technique-20261130';
 import {createTraffic,advanceTraffic,trafficContact} from './traffic.mjs?v=technique-20261130';
 import {drivingMetrics} from './driving-coach.mjs?v=technique-20261130';
@@ -8,7 +9,7 @@ import {LEARNING_TRUCK,driveModeName,driveModeHint} from './vehicle-profile.mjs?
 import {renderFloodView} from './flood-view.mjs?v=technique-20261130';
 import {createDrivingAudio} from './audio.mjs?v=technique-20261130';
 import {createPedalKeys} from './driving-keys.mjs?v=technique-20261130';
-import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=technique-20261130';
+import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=braking-20261130';
 import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale} from './hazard-driving.mjs?v=technique-20261130';
 import {mountHazardLessons} from './hazards.mjs?v=technique-20261130';
 import {LESSONS,createLesson,observeLesson,lessonExampleInput} from './lessons.mjs?v=technique-20261130';
@@ -228,7 +229,7 @@ function releaseDrivingKeys(){keys.clear();pedalKeys.clear();keyboardSteering=fa
 $('scene').addEventListener('pointerdown',()=>document.querySelector('.playground').focus({preventScroll:true}));
 $('driving-options').addEventListener('toggle',()=>{if($('driving-options').open){releaseDrivingKeys();if(running&&!paused)togglePause();}});
 window.addEventListener('keydown',e=>{
-  if($('guide').open||!$('scenario-library').hidden||e.metaKey||e.ctrlKey||e.altKey||((['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName))&&!(e.target.id==='steer'&&['ArrowUp','ArrowDown'].includes(e.key))))return;
+  if($('brake-lab').open||$('guide').open||!$('scenario-library').hidden||e.metaKey||e.ctrlKey||e.altKey||((['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName))&&!(e.target.id==='steer'&&['ArrowUp','ArrowDown'].includes(e.key))))return;
   if(['BUTTON','A','SUMMARY'].includes(e.target.tagName)&&[' ','enter'].includes(e.key.toLowerCase()))return;
   const key=e.key.toLowerCase();
   if(comparison){if(key===' '){e.preventDefault();if(!e.repeat)pauseComparison();}else if(key==='r'&&!e.repeat)replayComparison();return;}
@@ -356,7 +357,7 @@ $('hazard-camera').addEventListener('click',()=>{const run=hazardDrive??drivingW
 function describeScenario(){
  const presentation=scenarioPresentation($('scenario-select').value,$('scenario-select').selectedOptions[0]?.textContent);$('scenario-name').textContent=presentation.title;$('scenario-kind').textContent=presentation.type;$('scenario-open').textContent=presentation.action;
  const [kind,id]=$('scenario-select').value.split(':');
- $('scenario-description').textContent=kind==='demo'?'Watch live steering, brake and throttle changes. Use Slow motion or Take control to try it yourself.':kind==='hazard'?'Drive with the pedals and wheel. Choose the visibility or water settings, then start the approach.':kind==='lesson'?'Practice one skill with a repeatable example and feedback on your own attempt.':kind==='compare'?'Watch synchronized inputs with different settings. Choose the run in the comparison controls.':id==='lot'?'Explore the paved lot with your own pedal and steering settings.':'Explore this area with your own pedal and steering settings.';
+ $('scenario-description').textContent=kind==='brake'?presentation.description:kind==='demo'?'Watch live steering, brake and throttle changes. Use Slow motion or Take control to try it yourself.':kind==='hazard'?'Drive with the pedals and wheel. Choose the visibility or water settings, then start the approach.':kind==='lesson'?'Practice one skill with a repeatable example and feedback on your own attempt.':kind==='compare'?'Watch synchronized inputs with different settings. Choose the run in the comparison controls.':id==='lot'?'Explore the paved lot with your own pedal and steering settings.':'Explore this area with your own pedal and steering settings.';
 }
 
 function startEnvironment(id){
@@ -369,11 +370,13 @@ function startEnvironment(id){
  $('driving-lights').parentElement.hidden=true;$('hazard-camera').textContent='View: Driver’s seat';focusDriving();$('reset').querySelector('span').textContent='Return to start';updateHUD();document.querySelector('.playground').scrollIntoView({block:'start'});
 }
 
+const openBrakingLab=mountBrakingLab();
 function openScenario(){
  const [kind,id]=$('scenario-select').value.split(':');
  // Stop the old activity before dispatching; no intermediate free-practice screen.
  reset();$('hazard-panel').hidden=true;
  if(kind==='demo'){$('demo-select').value=id;startDemo();document.querySelector('.watch-strip').scrollIntoView({block:'start'});}
+ else if(kind==='brake'){openBrakingLab();}
  else if(kind==='hazard'){$('hazard-kind').value=id;$('hazard-kind').dispatchEvent(new Event('change'));$('hazard-open').click();}
  else if(kind==='world'){startEnvironment(id);}
  else if(kind==='lesson'){prepareGuided(id);$('guided-panel').scrollIntoView({block:'start'});}
