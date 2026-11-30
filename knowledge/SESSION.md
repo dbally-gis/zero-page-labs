@@ -9,7 +9,7 @@ Agent: Claude Code CLI
 Handoff-from: Claude Code CLI
 Handoff-type: continuation
 Goal: "splats should be 3d so have that as part of demo. also, qc splat page for technical accuracy".
-Status: On branch claude/splat-3d (worktree .tmp/zpl-splat-3d). Tests (15 node, 62 python), deep verifier and browser QA pass. Not pushed.
+Status: Pushed to zeropagelabs.com on "push to zpl when the verifier passes" (second verifier run PASS). Tests (17 node, 62 python), deep verifier and browser QA pass.
 Verdict: pending
 
 - 3D: 4,000 3D Gaussians (centre, Σ = L Lᵀ, opacity, one colour) trained on 20 ray-traced 96 px photos of a toy scene, 1,800 Adam steps, about 30 s on an M-series Mac; unseen view 35.8 dB. Gradients include the projection Jacobian's dependence on the centre; finite-difference test caught four deliberate mutations.
@@ -361,6 +361,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-11-29 21:00 — commit: Show experiments as compact neal.fun-style tiles | execution/site_content.py,execution/test_site_content.py,execution/verify_site.py,experiments/index.html,style.css
 - 2026-11-30 06:04 — commit: Add Splat Yourself: photo to 2D Gaussian splats in the browser, with a How it works explainer | .github/workflows/sync-pebble.yml,assets/experiment-splat-yourself.jpg,assets/share/experiments.png,assets/share/splat-yourself.png,data/experiments.json
 - 2026-11-30 07:03 — commit: Splat Yourself: real 3D Gaussian splats you can orbit, and technical-accuracy fixes | assets/share/splat-yourself.png,data/experiments.json,data/share-cards.json,directives/publish_experiments.md,execution/build_splat3d.mjs
+- 2026-11-30 07:12 — commit: Splat Yourself 3D: verifier fixes | data/experiments.json,execution/test_splat.mjs,experiments/splat-yourself/index.html,experiments/splat-yourself/splat3d-gl.mjs,experiments/splat-yourself/splat3d-view.mjs
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 

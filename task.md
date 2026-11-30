@@ -1392,4 +1392,4 @@ Daniel: "splats should be 3d so have that as part of demo. also, qc splat page f
 - [x] The 1440 px page has no horizontal overflow.
 - [x] The 390 px page has no horizontal overflow.
 - [x] The browser console shows no errors.
-- [ ] A fresh-context verifier passes.
+- [x] A fresh-context verifier passes (second run, after a first-run FAIL; its two low-severity notes fixed afterwards).

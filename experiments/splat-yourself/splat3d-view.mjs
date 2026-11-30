@@ -16,6 +16,7 @@ export function start3D() {
   const view = { az: 205, el: 26 };
   let params = null;
   let pretrained = null;
+  let showingPretrained = true; // false once a training run has replaced the trained blobs
   let trainId = 0;
   let training = false;
   let queued = false;
@@ -98,7 +99,8 @@ export function start3D() {
     }
     training = true;
     trainId += 1;
-    $('three-restore').hidden = false;
+    showingPretrained = false;
+    $('three-restore').hidden = !pretrained;
     $('three-train').textContent = 'Stop';
     $('three-progress-label').textContent = 'Making the 20 training photos…';
     worker.postMessage({ type: 'train3d', id: trainId });
@@ -107,7 +109,7 @@ export function start3D() {
   worker.onmessage = (event) => {
     const msg = event.data;
     if (msg.type === 'photos3d') drawPhotos(msg);
-    else if (msg.type === 'score3d' && trainId === 0) showScore(msg.psnr);
+    else if (msg.type === 'score3d' && showingPretrained) showScore(msg.psnr);
     else if (msg.type === 'trace3d' && msg.id === truthId && hold.getAttribute('aria-pressed') === 'true') {
       truthCanvas.width = msg.w; truthCanvas.height = msg.h;
       const rgba = new Uint8ClampedArray(msg.w * msg.h * 4);
@@ -128,7 +130,8 @@ export function start3D() {
   function restore() {
     if (!pretrained) return;
     if (training) { training = false; worker.postMessage({ type: 'stop3d' }); $('three-train').textContent = 'Train from scratch'; }
-    trainId = 0;
+    trainId += 1; // drop any message still on its way from the stopped run
+    showingPretrained = true;
     params = pretrained;
     $('three-restore').hidden = true;
     setProgress(SCENE3D.steps, SCENE3D.steps, 'Trained ahead of time with this same code');
@@ -162,7 +165,7 @@ export function start3D() {
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
     .then((buf) => {
       pretrained = new Float32Array(buf);
-      if (trainId > 0) return; // the visitor already started training; keep their run
+      if (!showingPretrained) { $('three-restore').hidden = false; return; } // keep the visitor's run
       params = pretrained;
       $('three-blobs').textContent = (params.length / 13).toLocaleString('en-US');
       setProgress(SCENE3D.steps, SCENE3D.steps, 'Trained ahead of time with this same code');
