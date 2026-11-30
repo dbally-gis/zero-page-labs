@@ -66,9 +66,8 @@ body.watching-demo .compare-toolbar,body.watching-demo .terrain-strip{display:no
 .scenario-menu{grid-template-columns:minmax(160px,1fr) auto auto;background:#faf6e9;backdrop-filter:none;box-shadow:none}.current-scenario{display:grid;gap:3px}.current-scenario span{font-size:10px;letter-spacing:1px;color:#53675b;font-weight:700}.current-scenario strong{font:700 24px/1.1 'Barlow Condensed',sans-serif}.scenario-menu>p{grid-column:1/4;font-size:12px}.scenario-menu #scenario-browse{background:#fffdf4;border:1px solid #aaba9f}.scenario-menu #scenario-select[hidden]{display:none!important}#scenario-library{padding:24px 0 28px;scroll-margin-top:140px}#scenario-library[hidden],#scenario-empty[hidden]{display:none}.library-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}.library-heading h2{font:700 34px 'Barlow Condensed';margin:6px 0 20px}.library-heading>button{padding:12px 18px;background:#fffdf4;border:1px solid #aaba9f;border-radius:5px;min-height:44px;font-size:13px}.scenario-search-label{display:block;font-size:13px;font-weight:700;margin:6px 0}#scenario-search{width:100%;max-width:560px;min-height:46px;padding:12px 14px;border:1px solid #94a48b;border-radius:5px;background:#fffef7;font-size:15px;color:#253333}.scenario-filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}.scenario-filters button{min-height:44px;padding:11px 15px;border:1px solid #a8b9a0;border-radius:4px;background:#faf8ed;font-size:13px}.scenario-filters button[aria-pressed=true]{background:#253e3e;color:#fff9e8;border-color:#253e3e}#scenario-count{font-size:12px;color:#506558;margin:14px 0}#scenario-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.scenario-card{text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:174px;border:1px solid #bac7b1;border-radius:6px;padding:19px;background:#fffdf4;color:#253333;box-shadow:none}.scenario-card:hover{border-color:#3f7270;filter:none;background:#f8f5e7}.scenario-card-type{font-size:10px;letter-spacing:1px;font-weight:700;color:#536b5e}.scenario-card strong{font:700 28px/1 'Barlow Condensed'}.scenario-card-description{font-size:13px;line-height:1.5;max-width:40ch}.scenario-card-action{font-size:13px;font-weight:700;margin-top:auto;padding-top:6px;color:#17666b}#scenario-empty{padding:25px;background:#faf6e9;border:1px solid #b7c7ac;border-radius:6px}#scenario-clear{min-height:44px;padding:12px;background:#efb82e;border-radius:4px}.controls .segments{display:grid;grid-template-columns:repeat(3,1fr)}.controls .segments button{min-height:48px;font-size:14px;padding:10px 7px}.pedal legend{font-size:14px}.pedal p{font-size:12px;line-height:1.4}.wheel-wrap:focus-within{outline:3px solid #087a8a;outline-offset:5px;border-radius:14px}#steering-help{font-size:12px;line-height:1.5}#steering-help span{font-size:11px}.unit-settings label{font-size:11px}.unit-settings select{min-height:44px;font-size:13px}.scene-top button,.scene-bottom button,#center,#reset,#guided-panel button{min-height:44px;font-size:12px}.guided-actions button{min-height:44px;font-size:13px}#guided-panel>small{font-size:12px}#guided-tip,#guided-setup{font-size:13px;line-height:1.5}.hazard-settings label{font-size:13px}button:focus-visible{outline:3px solid #087a8a;outline-offset:3px}@media(max-width:850px){#scenario-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.scenario-menu{grid-template-columns:1fr 1fr;padding:12px;gap:9px}.current-scenario{grid-column:1/3}.current-scenario strong{font-size:26px}.scenario-menu>button{font-size:12px;padding:11px 8px}.scenario-menu>p{grid-column:1/3;font-size:11px;line-height:1.5}.library-heading h2{font-size:29px;max-width:15ch}.library-heading>button{align-self:flex-start}#scenario-library{padding:15px 0 22px;scroll-margin-top:210px}#scenario-cards{grid-template-columns:1fr;gap:10px}.scenario-card{min-height:154px;padding:16px;gap:7px}.scenario-card strong{font-size:27px}.scenario-filters{gap:6px}.scenario-filters button{font-size:12px;min-height:44px;padding:10px 11px}.controls,.guided-active .controls,.hazard-driving .controls{grid-template-columns:1fr 1fr!important;gap:14px}.controls .vehicle-control{grid-column:1/3}.controls .steering{grid-column:1}.controls .reset-control{grid-column:2}.controls .segments button{font-size:13px;padding:9px 2px}.pedal legend{font-size:13px}.pedal p{font-size:11px}.wheel-inset{max-width:115px}.scene-top button,.scene-bottom button{font-size:10px;padding:8px}.playground,#guided-panel,#hazard-panel,#comparison-stage,.watch-strip{scroll-margin-top:210px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
-body.library-open #scenario-open,body.library-open .scenario-menu>p,body.library-open .playground,body.library-open .controls,body.library-open .terrain-strip,body.library-open .compare-toolbar,body.library-open .watch-strip,body.library-open #guided-panel,body.library-open #hazard-panel,body.library-open #hazard-driving-bar,body.library-open #comparison-stage,body.library-open .navigation-card,body.library-open #road-profile,body.library-open .motion-key{display:none!important}body.library-open .scenario-menu{grid-template-columns:1fr auto}body.library-open .current-scenario{grid-column:1}body.library-open .scenario-menu #scenario-browse{grid-column:2}
 
-#driving-key-help{background:#243e41;color:#fbf6e5;padding:12px 16px;margin:0;font-size:13px;line-height:1.6}.playground:focus{outline:3px solid #087a8a;outline-offset:3px}#driving-options{margin:16px 0;background:#f8f5e9;border:1px solid #bac8b0;border-radius:6px;padding:12px 16px}#driving-options summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:700}.driving-options-content{padding-top:12px}.driving-options-content>button{min-height:44px;padding:10px 15px;margin:5px;border:1px solid #aaba9f;border-radius:4px;background:#fffdf4}.driving-options-content .vehicle-control{display:flex;flex-wrap:wrap;gap:15px;padding:16px 0}.driving-options-content label{font-size:13px}.driving-options-content select{min-height:44px;font-size:13px}.driving-options-content .terrain-strip,.driving-options-content .compare-toolbar{display:flex!important}body.driving-session .scenario-menu>p,body.driving-session #scenario-open,body.driving-session .lesson #start,body.driving-session .navigation-card,body.driving-session .motion-key{display:none!important}body.driving-session .scenario-menu{grid-template-columns:1fr auto}body.driving-session .current-scenario{grid-column:1}body.driving-session .scenario-menu #scenario-browse{grid-column:2}body.library-open #driving-options,body.library-open #driving-key-help{display:none!important}.controls{grid-template-columns:1fr 1fr 170px 130px}body.driving-session .lesson p{font-size:13px}#impact-feedback{padding:16px;background:#5a2d22;color:#fff3d8;border-left:5px solid #e4aa36}#impact-feedback[hidden]{display:none}#impact-feedback strong{font:700 27px 'Barlow Condensed';display:block}#impact-feedback span{font-size:14px}.impact-pulse{animation:impactPulse .5s ease-out}@keyframes impactPulse{0%{box-shadow:inset 0 0 0 12px #edba45cc}100%{box-shadow:inset 0 0 0 0 #edba4500}}@media(max-width:650px){#driving-key-help{font-size:12px}body.driving-session .scenario-menu{grid-template-columns:1fr auto}body.driving-session .current-scenario strong{font-size:23px}.driving-options-content .vehicle-control{display:grid}.driving-options-content .terrain-strip,.driving-options-content .compare-toolbar{font-size:12px}}
+#driving-key-help{background:#243e41;color:#fbf6e5;padding:12px 16px;margin:0;font-size:13px;line-height:1.6}.playground:focus{outline:3px solid #087a8a;outline-offset:3px}#driving-options{margin:16px 0;background:#f8f5e9;border:1px solid #bac8b0;border-radius:6px;padding:12px 16px}#driving-options summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:700}.driving-options-content{padding-top:12px}.driving-options-content>button{min-height:44px;padding:10px 15px;margin:5px;border:1px solid #aaba9f;border-radius:4px;background:#fffdf4}.driving-options-content .vehicle-control{display:flex;flex-wrap:wrap;gap:15px;padding:16px 0}.driving-options-content label{font-size:13px}.driving-options-content select{min-height:44px;font-size:13px}.driving-options-content .terrain-strip,.driving-options-content .compare-toolbar{display:flex!important}body.driving-session .scenario-menu>p,body.driving-session #scenario-open,body.driving-session .lesson #start,body.driving-session .navigation-card,body.driving-session .motion-key{display:none!important}body.driving-session .scenario-menu{grid-template-columns:1fr auto}body.driving-session .current-scenario{grid-column:1}body.driving-session .scenario-menu #scenario-browse{grid-column:2}.controls{grid-template-columns:1fr 1fr 170px 130px}body.driving-session .lesson p{font-size:13px}#impact-feedback{padding:16px;background:#5a2d22;color:#fff3d8;border-left:5px solid #e4aa36}#impact-feedback[hidden]{display:none}#impact-feedback strong{font:700 27px 'Barlow Condensed';display:block}#impact-feedback span{font-size:14px}.impact-pulse{animation:impactPulse .5s ease-out}@keyframes impactPulse{0%{box-shadow:inset 0 0 0 12px #edba45cc}100%{box-shadow:inset 0 0 0 0 #edba4500}}@media(max-width:650px){#driving-key-help{font-size:12px}body.driving-session .scenario-menu{grid-template-columns:1fr auto}body.driving-session .current-scenario strong{font-size:23px}.driving-options-content .vehicle-control{display:grid}.driving-options-content .terrain-strip,.driving-options-content .compare-toolbar{font-size:12px}}
 
 body.driving-session .playground{scroll-margin-top:115px}body.driving-session #hazard-driving-bar .hazard-settings{display:none}body.driving-session #hazard-driving-bar{padding:12px 16px}body.driving-session #hazard-driving-bar strong{font-size:24px}body.driving-session #hazard-driving-bar p{font-size:13px}body.driving-session #hazard-driving-bar small{font-size:10px}.driving-options-content label:has(#driving-lights){display:inline-grid;gap:5px;margin:8px}.driving-options-content [hidden]{display:none!important}
 
@@ -106,26 +105,10 @@ body.driving-session .playground{scroll-margin-top:115px}body.driving-session #h
 #brake-lab button[aria-pressed="true"]{background:var(--amber);color:var(--ink)}
 #brake-results p{padding:8px 10px;background:#eceee8;border-radius:6px}
 
-.learning-start{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;background:#faf6e9;border:1px solid #d4d5c8;border-radius:9px;margin-bottom:12px}
-.learning-start h2,.learning-start p{margin:0}
-.learning-start p{margin-top:4px}
-#start-learning,#brake-next{background:var(--amber);color:var(--ink);min-height:44px;padding:8px 15px;border:0;border-radius:5px;font-weight:700}
+#brake-next{background:var(--amber);color:var(--ink);min-height:44px;padding:8px 15px;border:0;border-radius:5px;font-weight:700}
 #brake-prediction:not([hidden]){display:block;margin:10px 0}
 #brake-next{margin:8px 0}
 #brake-settings[hidden]{display:none}
-body.learner-welcome .scenario-menu .current-scenario,
-body.learner-welcome #scenario-open,
-body.learner-welcome #scenario-description,
-body.learner-welcome .playground,
-body.learner-welcome #driving-key-help,
-body.learner-welcome .controls,
-body.learner-welcome #driving-options,
-body.learner-welcome .terrain-strip,
-body.learner-welcome .legend,
-body.learner-welcome .learning-entry,
-body.learner-welcome .watch-strip,
-body.learner-welcome .compare-toolbar{display:none}
-body.learner-welcome .scenario-menu{grid-template-columns:1fr}
 
 #brake-stage{position:relative}
 .run-ending[hidden]{display:none}
@@ -138,3 +121,37 @@ body.learner-welcome .scenario-menu{grid-template-columns:1fr}
 .run-ending-actions button:first-child{background:var(--amber)}
 @keyframes run-ending-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.run-ending{animation:none}}
+
+/* Keep the simulator and its driving controls together at the top of the page. */
+.app .masthead{height:62px}
+.masthead .wordmark h1{font-size:clamp(29px,4vw,45px);line-height:1}
+.masthead .wordmark p{display:none}
+.app .scenario-menu,
+body.driving-session .app .scenario-menu{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:5px 8px;border:1px solid #d5d9cb;border-radius:8px;background:#faf6e9}
+.current-scenario{gap:1px;min-width:0;padding:0 5px}
+.current-scenario span{font-size:9px}
+.current-scenario strong{font-size:20px;overflow-wrap:anywhere}
+.primary-modes{display:flex;gap:5px;flex-shrink:0}
+.primary-modes button{min-height:40px;padding:6px 13px;border:1px solid #aaba9f;border-radius:5px;background:#fffdf4;font-size:13px;font-weight:700;white-space:nowrap}
+.primary-modes #open-free-drive{background:var(--amber);border-color:#c99622}
+.primary-modes #scenario-browse[aria-expanded=true]{background:#253e3e;color:#fff9e8;border-color:#253e3e}
+.scenario-menu [hidden],.learning-entry[hidden]{display:none!important}
+.app .playground{height:clamp(340px,54svh,590px);min-height:0;scroll-margin-top:62px;border-radius:8px 8px 0 0}
+.app .controls{padding:10px 14px;gap:10px 14px}
+.controls .pedal p,.controls .reset-control small{display:none}
+.controls .segments button{min-height:42px}
+.app #driving-key-help{padding:7px 12px;border-radius:5px;margin:8px 0}
+.app #scenario-library,.app #guided-panel,.app #hazard-panel,.app .watch-strip{scroll-margin-top:62px}
+.app #comparison-stage{scroll-margin-top:62px}
+@media(max-width:650px){
+  .app .masthead{height:49px}
+  .app .scenario-menu,body.driving-session .app .scenario-menu{flex-wrap:wrap;gap:5px}
+  .primary-modes{order:-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .primary-modes button{padding:5px 4px;min-height:44px}
+  .current-scenario{display:flex;align-items:baseline;gap:6px}
+  .current-scenario strong{font-size:17px}
+  .app .playground{height:clamp(285px,45svh,390px)}
+  .app .playground,.app #scenario-library,.app #guided-panel,.app #hazard-panel,.app #comparison-stage,.app .watch-strip{scroll-margin-top:90px}
+  .app .controls{gap:8px}
+  .app .controls .segments button{min-height:44px}
+}
