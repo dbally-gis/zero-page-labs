@@ -1,0 +1,51 @@
+{
+  "generated_by": "OpenAI Codex",
+  "date": "2026-11-29",
+  "tool": "built-in image_gen.imagegen",
+  "assets": [
+    {
+      "file": "squirrel-running-v1.png",
+      "prompt": "Use case: stylized-concept. Asset type: production transparent game sprite for a driving education simulator. Generate ONE full-body eastern gray squirrel running toward the right, perfectly side-on, feet in a clear scampering stride, large recognizably curled fluffy tail behind, small rounded ears and visible dark eye, warm russet-gray coat, cream belly. Polished hand-painted 3D illustration with crisp silhouette, tactile fur shapes and restrained detail that reads at small mobile sizes; natural animal anatomy, not a mascot. Entire squirrel including feet and tail inside frame with 8 percent clear padding. Soft neutral outdoor daylight. True transparent background, no ground, no cast shadow plane, no text, no extra animals, no border. Centered single sprite, landscape composition.",
+      "transparent_background": true,
+      "use": "wildlife Sprite"
+    },
+    {
+      "file": "asphalt-v1.png",
+      "prompt": "Use case: stylized-concept. Asset type: seamless repeating game ground albedo texture, square. Fill entire image with clean dark slate-gray asphalt seen exactly orthographically from straight above. Fine aggregate granules, understated natural material variation, softly worn surface, no obvious crack pattern, no markings or lines, no stains or objects, no horizon, no perspective, no vignette, no cast shadows or directional lighting, no text. Tileable texture for a polished driving education simulator; evenly lit diffuse texture, modest contrast so white road markings will read clearly.",
+      "transparent_background": false,
+      "use": "ground material texture"
+    },
+    {
+      "file": "gravel-v1.png",
+      "prompt": "Use case: stylized-concept. Asset type: seamless repeating game ground albedo texture, square. Fill entire image with tightly packed small tan and gray angular gravel seen exactly orthographically from above, natural compacted mountain-road surface with earthy ochre dust in gaps. Restrained tactile detail and muted warm sand colors, high quality material texture. No big boulders, plants, tire tracks, path, road markings, horizon, perspective, vignette, text or directional shadows. Flat diffuse lighting, edge-to-edge tileable material for a polished driving education simulator.",
+      "transparent_background": false,
+      "use": "ground material texture"
+    },
+    {
+      "file": "opossum-running-v1.png",
+      "prompt": "A single Virginia opossum running toward the right, exact side-on full-body view for a realistic driving simulator wildlife sprite. Anatomically natural low-slung grey body, long pointed pale face, small black rounded ears, pink nose and paws, long slender bare pink-grey tail trailing behind. Short hurried running stride, no cartoon expression, no clothing. High-quality natural wildlife cutout photograph-style illustration, clean daylight with soft neutral lighting. Entire animal including tail and feet fits within image, generous clear padding. True transparent background; no ground or cast shadow plane, no lettering, no border, no extra animals. Wide landscape sprite.",
+      "transparent_background": true,
+      "use": "randomized wildlife sprite"
+    },
+    {
+      "file": "raccoon-running-v1.png",
+      "prompt": "A single common raccoon running toward the right, exact side-on full-body view for a realistic driving simulator wildlife sprite. Natural proportions, grey-brown fur, black face mask, ringed bushy tail trailing, small rounded ears, four dark paws in a hurried running stride. High-quality natural wildlife cutout photograph-style illustration, no cartoon expression or clothing. Soft neutral daylight. Entire animal including tail and feet fits within image with generous clear padding. True transparent background; no ground or cast shadow plane, no lettering, no border, no extra animals. Wide landscape sprite.",
+      "transparent_background": true,
+      "use": "randomized wildlife sprite"
+    },
+    {
+      "file": "oak-foliage-v1.png",
+      "prompt": "Production real-time game foliage texture: one irregular, spreading cluster of mature live-oak leafy branches, medium green small oval leaves and fine brown twigs, photographed straight-on against a true transparent background. Natural uneven silhouette with many small holes through leaves, no solid blob, no trunk, no pot, no ground, no sky. Leaf detail crisp enough for alpha-cutout crossed foliage cards in a realistic Texas suburban driving scene. Soft neutral diffuse daylight, restrained contrast, no hard directional shadows, no orange tint, no text. Entire cluster fits inside frame with clear transparent padding. Landscape 3:2 composition.",
+      "transparent_background": true,
+      "tool": "built-in image_gen.imagegen",
+      "use": "crossed alpha-cutout foliage cards"
+    },
+    {
+      "file": "brick-albedo-v1.png",
+      "prompt": "Production seamless tileable PBR albedo texture, viewed perfectly straight-on: weathered warm taupe and reddish-brown Texas residential brick wall, running-bond brickwork, narrow pale gray mortar joints, subtle chips and varied natural brick tones. Physically plausible diffuse base color, evenly lit, no baked lighting, no shadows, no perspective, no trim, no graffiti, no objects, no text, no vignette. Edge-to-edge texture suitable for repeating on realistic 3D suburban house walls. Square composition.",
+      "transparent_background": false,
+      "tool": "built-in image_gen.imagegen",
+      "use": "world-space brick albedo"
+    }
+  ]
+}

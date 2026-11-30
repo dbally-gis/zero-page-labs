@@ -1,0 +1,17 @@
+import {audioSlip} from '../experiments/slideways/audio.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';
+import {createPedalKeys} from '../experiments/slideways/driving-keys.mjs';
+import {createHazardDrive,advanceHazardTraffic,observeHazardDrive,PARKED_CARS} from '../experiments/slideways/hazard-driving.mjs';
+import {step,CARS} from '../experiments/slideways/physics.mjs';
+function pedals(){let value={brake:.5,throttle:.5};const k=createPedalKeys(()=>value,v=>{value={...v};});return {k,get:()=>value};}
+test('up holds throttle and restores both latched pedals on release',()=>{const p=pedals();p.k.down('arrowup');assert.deepEqual(p.get(),{brake:0,throttle:1});p.k.up('arrowup');assert.deepEqual(p.get(),{brake:.5,throttle:.5});});
+test('brake takes priority if both pedal keys are held',()=>{const p=pedals();p.k.down('arrowup');p.k.down('arrowdown');assert.deepEqual(p.get(),{brake:1,throttle:0});p.k.up('arrowdown');assert.deepEqual(p.get(),{brake:0,throttle:1});p.k.up('arrowup');assert.deepEqual(p.get(),{brake:.5,throttle:.5});});
+test('keyboard repeat cannot overwrite saved pedal settings',()=>{const p=pedals();for(let i=0;i<10;i++)p.k.down('arrowdown');p.k.up('arrowdown');assert.deepEqual(p.get(),{brake:.5,throttle:.5});});
+test('focus release clears held pedals without getting stuck',()=>{const p=pedals();p.k.down('arrowup');p.k.clear();p.k.up('arrowup');assert.deepEqual(p.get(),{brake:.5,throttle:.5});});
+test('neighborhood has parked cars on both sides',()=>{assert.equal(PARKED_CARS.length,12);assert.ok(PARKED_CARS.some(c=>c.y<0));assert.ok(PARKED_CARS.some(c=>c.y>0));});
+test('neighborhood can be driven through slowly without collision',()=>{const h=createHazardDrive({kind:'neighborhood'}),s=h.start(),dt=1/120;while(!h.result&&h.time<86){const u={steer:0,throttle:Math.hypot(s.vx,s.vy)<3?.5:0,brake:0};advanceHazardTraffic(h,dt);step(s,u,CARS.pickup,'dry','allseason',dt,{tractionControl:true});observeHazardDrive(h,s,u,dt);}assert.equal(h.result.passed,true);assert.ok(s.x>64);});
+test('parked car contact triggers impact feedback',()=>{const h=createHazardDrive({kind:'neighborhood'}),s={...h.start(),x:PARKED_CARS[0].x,y:PARKED_CARS[0].y};const r=observeHazardDrive(h,s,{brake:0},1/120);assert.equal(r.passed,false);assert.equal(r.effect,'impact');});
+test('neighborhood overspeed does not award completion',()=>{const h=createHazardDrive({kind:'neighborhood'}),s={...h.start(),x:65,vx:6};const r=observeHazardDrive(h,s,{brake:0},1/120);assert.equal(r.passed,false);assert.match(r.title,/Slow/);});
+
+test('tire audio handles the heading wrap without a false skid',()=>{assert.ok(audioSlip({vx:-10,vy:-.01,heading:Math.PI-.001})<.01);});
+test('straight backward motion does not squeal as a lateral skid',()=>{assert.ok(audioSlip({vx:-5,vy:0,heading:0})<.001);});

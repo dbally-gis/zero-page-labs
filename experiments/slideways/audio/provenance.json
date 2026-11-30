@@ -1,0 +1,56 @@
+{
+  "provider": "ElevenLabs",
+  "date": "2026-11-29",
+  "assets": {
+    "engine": {
+      "file": "engine-v1.mp3",
+      "prompt": "Seamless steady loop of a small passenger car engine idling under gentle throttle, close mechanical low rumble, no gear changes, no rev sweeps, no voices, no music, restrained driving simulator sound effect.",
+      "model": "eleven_text_to_sound_v2",
+      "loop": true,
+      "seconds_requested": 6,
+      "request_hash": "4220b4b2dd05163e5fc4e79b1e064254cfee66bbeebda5e1aaea0b2d808219dd",
+      "source_sha256": "02d2d768f3106e86fab7fc31d08d645e10964ef56c9e1f2a5d2b6db51fcdfc68",
+      "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
+    },
+    "tires": {
+      "file": "tires-v1.mp3",
+      "prompt": "Seamless loop of rubber tires scrubbing and skidding over dry asphalt in a slow controlled drift, textured friction hiss and soft rubber squeal, no engine, no voices, no music.",
+      "model": "eleven_text_to_sound_v2",
+      "loop": true,
+      "seconds_requested": 4,
+      "request_hash": "d3629734f98ae6c30b38cf320bbc981d0aac928bbca9b176773e81fa4b3807e9",
+      "source_sha256": "05d7a22f74f12cd197280f807def939a403642232722255e7419a59f7edcfc6a",
+      "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
+    },
+    "impact": {
+      "file": "impact-v1.mp3",
+      "prompt": "One brief low speed vehicle collision: sharp bumper crunch and solid bodywork thud, short light plastic debris rattle settling, realistic but restrained, no explosion, no horn, no voices, no injuries, no music.",
+      "model": "eleven_text_to_sound_v3",
+      "loop": false,
+      "seconds_requested": 2,
+      "request_hash": "f4b93bcba13595daa037f1e31ae85b3737ec20e93fed2a2851d116ebc47fc342",
+      "source_sha256": "cb1700ab4ffcdac8e37f80ef8b92ba9f83f35542eb7099c785edebcf4e5da879",
+      "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
+    },
+    "splash": {
+      "file": "splash-v1.mp3",
+      "prompt": "One close car tire splash entering a puddle, low wash of water and a short spray patter, clean isolated sound effect, no engine or voices or music.",
+      "model": "eleven_text_to_sound_v3",
+      "loop": false,
+      "seconds_requested": 1.5,
+      "request_hash": "b722f76d391b7814f06625c92671749282f9ad243c7eea399ab60c4c9afcfed7",
+      "source_sha256": "a4eb549aec067f778b49a5ccb959e990f2ab2a39735ad9e951e0677c9a4f2940",
+      "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
+    },
+    "success": {
+      "file": "success-v1.mp3",
+      "prompt": "One soft understated two-note confirmation chime, warm rounded tone and short decay, suitable for a driving lesson goal reached, no music or voice.",
+      "model": "eleven_text_to_sound_v3",
+      "loop": false,
+      "seconds_requested": 0.7,
+      "request_hash": "167f842c51d7bbe038f632cc2c77ad87441fa8b34f4736d897f97fbce54bf00d",
+      "source_sha256": "c283f78500c3aee91eef67a921fddcb4f1a7ec6f0eac362afb00af8018058943",
+      "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
+    }
+  }
+}

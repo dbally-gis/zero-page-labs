@@ -1,0 +1,16 @@
+export function audioSlip(state){const speed=Math.hypot(state.vx,state.vy);if(speed<.5)return 0;const d=Math.atan2(state.vy,state.vx)-state.heading,a=Math.abs(Math.atan2(Math.sin(d),Math.cos(d)));return Math.min(a,Math.PI-a);}
+export function createDrivingAudio(button){
+ let context=null,master=null,enabled=true,buffers={},loops={},loading=null;
+ try{enabled=localStorage.getItem('slideways.sound')!=='off';}catch{}
+ function label(){button.textContent=enabled?'Sound on':'Sound off';button.setAttribute('aria-pressed',String(enabled));button.dataset.audioState=context?.state||'waiting';button.dataset.loaded=String(Object.keys(buffers).length);}
+ function unlock(){if(!context){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;context=new Audio();master=context.createGain();master.gain.value=enabled?.6:0;const limiter=context.createDynamicsCompressor();limiter.threshold.value=-12;limiter.ratio.value=5;master.connect(limiter);limiter.connect(context.destination);
+ loading=Promise.allSettled(['engine','tires','impact','splash','success'].map(async name=>{const r=await fetch(`./audio/${name}-v1.mp3`);if(!r.ok)throw new Error('Sound unavailable');buffers[name]=await context.decodeAudioData(await r.arrayBuffer());})).then(()=>{for(const name of ['engine','tires'])if(buffers[name]){const source=context.createBufferSource(),gain=context.createGain();source.buffer=buffers[name];source.loop=true;gain.gain.value=0;source.connect(gain);gain.connect(master);source.start();loops[name]={source,gain};}label();});}
+ context.resume().then(label).catch(()=>{});label();}
+ function play(name){if(!context||!enabled||!buffers[name])return;const s=context.createBufferSource(),g=context.createGain();s.buffer=buffers[name];g.gain.value=name==='impact'?.8:.55;s.connect(g);g.connect(master);s.start();s.onended=()=>{s.disconnect();g.disconnect();};}
+ function update(state,input,active){if(!context)return;const speed=Math.hypot(state.vx,state.vy),slip=audioSlip(state),t=context.currentTime;
+ if(loops.engine){loops.engine.gain.gain.setTargetAtTime(active?.12+Math.min(speed/30,.12)+input.throttle*.08:0,t,.12);loops.engine.source.playbackRate.setTargetAtTime(.7+Math.min(speed/22,.8)+input.throttle*.2,t,.1);}
+ if(loops.tires)loops.tires.gain.gain.setTargetAtTime(active?Math.min(.22,Math.max(0,slip-.12)*.35):0,t,.12);
+ }
+ button.addEventListener('click',()=>{unlock();enabled=!enabled;try{localStorage.setItem('slideways.sound',enabled?'on':'off');}catch{}if(master)master.gain.setTargetAtTime(enabled?.6:0,context.currentTime,.05);label();});
+ document.addEventListener('pointerdown',unlock,{once:true});document.addEventListener('keydown',unlock,{once:true});label();return {unlock,play,update};
+}

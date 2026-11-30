@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {wildlifePlan,wildlifePosition} from '../experiments/slideways/wildlife-plan.mjs';
+import {createHazardDrive,observeHazardDrive,advanceHazardTraffic} from '../experiments/slideways/hazard-driving.mjs';
+const input={throttle:0,brake:0,steer:0},dt=1/120;
+test('wildlife plans reproduce a seed',()=>assert.deepEqual(wildlifePlan(42),wildlifePlan(42)));
+test('encounters cover three species and both crossing directions',()=>{const plans=Array.from({length:100},(_,i)=>wildlifePlan(i));assert.equal(new Set(plans.map(p=>p.species)).size,3);assert.equal(new Set(plans.map(p=>p.direction)).size,2);assert.equal(new Set(plans.map(p=>p.triggerX)).size,100);assert.ok(plans.every(p=>p.x-p.triggerX>=26&&p.x-p.triggerX<=38));});
+test('animal remains off-road before its randomized reveal',()=>{const h=createHazardDrive({kind:'wildlife',seed:42});observeHazardDrive(h,{...h.start(),x:h.wildlife.triggerX-.01},input,dt);advanceHazardTraffic(h,2);assert.equal(h.revealed,false);assert.equal(h.animalY,h.wildlife.startY);});
+test('crossing travels in the selected direction',()=>{for(let seed=0;seed<30;seed++){const p=wildlifePlan(seed);assert.ok((wildlifePosition(p,4)-p.startY)*p.direction>0);}});
+test('collision uses current crossing position rather than the old fixed obstacle',()=>{const h=createHazardDrive({kind:'wildlife',seed:42});h.revealed=true;h.animalY=-2;observeHazardDrive(h,{...h.start(),x:h.wildlife.x},input,dt);assert.equal(h.result.effect,'impact');const clear=createHazardDrive({kind:'wildlife',seed:42});clear.revealed=true;clear.animalY=8;observeHazardDrive(clear,{...clear.start(),x:clear.wildlife.x},input,dt);assert.equal(clear.result,null);});
+test('controlled clearance can pass without stopping',()=>{const h=createHazardDrive({kind:'wildlife'});h.revealed=true;h.animalY=10;h.reaction=.5;observeHazardDrive(h,{...h.start(),x:h.wildlife.x+6,vx:4},input,dt);assert.equal(h.result.passed,true);assert.match(h.result.text,/complete stop is not required/);});
+test('no pedal response is reported honestly after clearance',()=>{const h=createHazardDrive({kind:'wildlife'});h.revealed=true;h.animalY=10;observeHazardDrive(h,{...h.start(),x:h.wildlife.x+6,vx:4},input,dt);assert.equal(h.result.passed,false);assert.match(h.result.text,/No pedal response/);});

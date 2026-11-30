@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {LEARNING_TRUCK,DRIVE_MODES,driveModeName} from '../experiments/slideways/vehicle-profile.mjs';
+import {createState,step,configuredVehicle,pickupForRange} from '../experiments/slideways/physics.mjs';
+import {createComparison,advanceComparison,comparisonCameraFrame} from '../experiments/slideways/comparison.mjs';
+import {createHazardDrive} from '../experiments/slideways/hazard-driving.mjs';
+import {createLesson} from '../experiments/slideways/lessons.mjs';
+const dt=1/120,u={throttle:1,brake:0,steer:0};
+test('Ram learner profile uses 2WD with TC enabled',()=>{assert.equal(LEARNING_TRUCK.car,'pickup');assert.equal(LEARNING_TRUCK.range,'2H');assert.equal(LEARNING_TRUCK.tc,true);assert.equal(LEARNING_TRUCK.tires,'allseason');assert.match(LEARNING_TRUCK.name,/Crew-cab pickup/);});
+test('four learner drive modes use Ram selector names',()=>assert.deepEqual(Object.values(DRIVE_MODES),['2WD','4WD Auto','4WD High','4WD Low']));
+test('guided exercises select the learner truck',()=>{for(const id of ['steer','stop','bend','ice','recover'])assert.deepEqual(createLesson(id).vehicle,LEARNING_TRUCK);});
+test('hazard approaches default to the truck footprint',()=>{for(const kind of ['fog','flood','tree','debris','wildlife','neighborhood'])assert.equal(createHazardDrive({kind}).vehicle,'pickup');});
+test('Auto starts rear driven rather than locked half-front',()=>{const s=createState(),c=pickupForRange('4A');step(s,{...u,throttle:.1},c,'dry','allseason',dt,{tractionControl:true});assert.equal(s.frontDrive,0);assert.equal(c.auto4wd,true);assert.equal(pickupForRange('4H').front,.5);});
+test('Auto responds to slippery demand with either TC choice',()=>{for(const tc of [true,false]){const s=createState();for(let i=0;i<120;i++)step(s,u,pickupForRange('4A'),'ice','allseason',dt,{tractionControl:tc});assert.ok(s.frontDrive>.4);assert.ok(s.frontDrive<=.5);assert.ok(s.vx>0);}});
+test('Auto clutch releases when excess demand ends',()=>{const s=createState(),c=pickupForRange('4A');for(let i=0;i<120;i++)step(s,u,c,'ice','allseason',dt);const engaged=s.frontDrive;for(let i=0;i<240;i++)step(s,{...u,throttle:0},c,'ice','allseason',dt);assert.ok(s.frontDrive<engaged*.03);});
+test('Auto legacy state without clutch fields remains finite',()=>{const s=createState();delete s.autoFront;delete s.frontDrive;step(s,u,pickupForRange('4A'),'ice','allseason',dt);assert.ok(Object.values(s).every(Number.isFinite));});
+test('Ram configurations remain finite across modes, surfaces and TC states',()=>{for(const mode of Object.keys(DRIVE_MODES))for(const surface of ['dry','snow','ice','gravel'])for(const tc of [true,false]){const s=createState();for(let i=0;i<600;i++)step(s,{...u,steer:.2},configuredVehicle('pickup',mode),surface,'allseason',dt,{tractionControl:tc});assert.ok(Object.values(s).every(Number.isFinite),`${mode}/${surface}/${tc}`);}});
+test('mode comparison includes Auto at the same close scale',()=>{const c=createComparison({kind:'ranges'});assert.deepEqual(c.panels.map(p=>p.label),Object.values(DRIVE_MODES));for(let i=0;i<120;i++)advanceComparison(c);c.panels.forEach((p,i)=>{assert.equal(comparisonCameraFrame(c,i).span,14);assert.equal(p.label,driveModeName(p.range));assert.ok(Object.values(p.state).every(Number.isFinite));});});

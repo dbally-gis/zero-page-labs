@@ -379,6 +379,24 @@
         "label": "Open Splat Yourself"
       },
       "note": "RUNS IN YOUR BROWSER · PNG EXPORT"
+    },
+    {
+      "slug": "slideways",
+      "title": "Slideways",
+      "category": "GAMES · DRIVING",
+      "added": "2026-11-30",
+      "status": "prototype",
+      "summary": "Explore steering and grip, catch a preset slide, then follow a winter route home. Three everyday cars, three pedal pressures, and room to experiment.",
+      "tagline": "Find your grip.",
+      "cta": "Take the wheel",
+      "cover": {
+        "src": "/assets/experiment-slideways.jpg",
+        "alt": "The playable Slideways paved parking lot with a red sedan, a live top-down wheel inset, and latching pedal controls",
+        "width": 960,
+        "height": 640,
+        "label": "Play Slideways"
+      },
+      "note": "THREE DRIVING EXPERIMENTS · SIMPLIFIED PHYSICS"
     }
   ]
 }
