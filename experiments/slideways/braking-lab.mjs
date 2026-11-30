@@ -1,3 +1,4 @@
+import {createRunEnding} from './run-ending.mjs?v=run-ending-20261130';
 import {TRANSFER_LEAD,YIELD_LINE} from './braking-route.mjs?v=learner-path-20261130';
 import {CARS,createState,step} from './physics.mjs?v=brake-lessons-20261130';
 import {BARRIER,BARRIER_LEFT,ESCAPE_EDGE,ROAD_RIGHT,drawBrakingDriver} from './braking-view.mjs?v=brake-lessons-20261130';
@@ -100,6 +101,7 @@ export function stopMetrics(run) {
 export function mountBrakingLab() {
   const $=id=>document.getElementById('brake-'+id);
   const dialog=$('lab'), canvas=$('lane'), ctx=canvas.getContext('2d');
+  const ending=createRunEnding($('stage'));
   let runs=[], ghost=null, previous=null, last=null, completed=false, frame=0, time=0, held=false, steer=0, replay=false;
   let pedals={brake:0,throttle:0}, lesson=null, dryLesson=null, prediction='';
   const learningSteps={
@@ -197,6 +199,13 @@ export function mountBrakingLab() {
       ctx.restore();ctx.fillStyle='#162323';ctx.fillText(title(r),14,i*row+21);
     }
   };
+  function showEnding(title,detail){
+    const actions=[];
+    if(!$('next').hidden)actions.push(['Next lesson',()=>$('next').click()]);
+    if(!$('compare').hidden&&!$('compare').disabled&&!replay)actions.push(['Compare stops',()=>begin(true)]);
+    actions.push(['Try again',()=>begin(replay)],['Review result',()=>$('results').scrollIntoView({block:'nearest'})]);
+    ending.show(title,detail,actions);
+  }
   function complete(){
     completed=true;
     clearControls();
@@ -210,6 +219,7 @@ export function mountBrakingLab() {
       $('compare').disabled=true;
       $('path-replay').hidden=false;
       paint(true);
+      showEnding('Escape attempt complete',$('results').textContent);
       return;
     }
     if(lesson==='transfer'||lesson==='yield'){
@@ -225,6 +235,7 @@ export function mountBrakingLab() {
       }
       $('status').textContent=r.contact||r.failedYield?'Try the approach again.':'Continue when ready.';
       paint(true);
+      showEnding(r.contact||r.failedYield?'Try another approach':'Practice complete',$('results').textContent);
       return;
     }
     if(!replay){previous=last;last={...runs[0]};if(lesson==='dry')dryLesson=last;}
@@ -245,6 +256,7 @@ export function mountBrakingLab() {
     $('compare').disabled=lesson==='wet'?!dryLesson:!last||lesson==='dry';
     if(lesson==='dry'||lesson==='wet'&&replay)$('next').hidden=false;
     paint(true);
+    showEnding(replay?'Comparison complete':'Truck stopped',replay?'Both runs used the same brake point.':'Review your brake point and final stopping distance.');
   }
   function tick(now){
     let dt=Math.min(.05,(now-time)/1000);time=now;
@@ -256,12 +268,13 @@ export function mountBrakingLab() {
     }
     if(runs.every(r=>r.stopped)&&(!ghost||ghost.stopped)){frame=0;complete();return;}
     const r=runs[0];
-    if(r.x>360&&!replay&&!pedals.brake){clearControls();$('status').textContent='You passed the test lane. Start another run and brake at the signal.';frame=0;return;}
+    if(r.x>360&&!replay&&!pedals.brake){clearControls();$('status').textContent='You passed the test lane.';frame=0;showEnding('End of test lane','Restart when you’re ready to try the approach again.');return;}
     const mph=Math.round(r.speed/.44704);
     $('status').textContent=`${mph} mph / ${Math.round(r.speed*3.6)} km/h · ${r.locked?'Wheels locked':r.setup.escape&&r.y>2.2&&steer<0?'RELEASE LEFT · KEEP BRAKING':r.stopped?'Stopped':lesson==='yield'&&r.yielded?(r.crossing>=5?'Cross traffic clear':'Hold for cross traffic'):pedals.brake&&!replay||replay&&r.x>=0?'Braking':pedals.throttle?'Accelerating':lesson==='transfer'?'Wet approach':lesson==='yield'?r.crossing>=5?'Cross traffic clear':r.yielded?'Hold for cross traffic':r.x>=0?'Yield line ahead':'Cross traffic approaching':r.x>=0?'BRAKE NOW':'Approaching brake signal'}`;
     paint();frame=requestAnimationFrame(tick);
   }
   function begin(compare=false){
+    ending.hide();
     cancelAnimationFrame(frame);
     replayPath=0;
     $('path-replay').hidden=true;
@@ -280,7 +293,7 @@ export function mountBrakingLab() {
     canvas.focus();time=performance.now();paint();frame=requestAnimationFrame(tick);
   }
   function command(key,down){
-    if(!frame||replay||completed)return;
+    if(!frame||replay||completed||ending.visible)return;
     if(key==='arrowdown'||key==='arrowup'){
       if(down)pedalKeys.down(key);
       else pedalKeys.up(key);
@@ -332,6 +345,7 @@ export function mountBrakingLab() {
   $('compare').onclick=()=>begin(true);
   $('close').onclick=()=>dialog.close();
   dialog.addEventListener('close',()=>{
+    ending.hide();
     cancelAnimationFrame(frame);frame=0;replayPath=0;clearControls();
     if(!completed){
       runs=[];ghost=null;
@@ -339,6 +353,7 @@ export function mountBrakingLab() {
     }
   });
   function open(next=null){
+    ending.hide();
     cancelAnimationFrame(frame);frame=0;clearControls();
     lesson=next;
     $('settings').hidden=Boolean(lesson)&&lesson!=='escape';

@@ -126,3 +126,15 @@ body.learner-welcome .learning-entry,
 body.learner-welcome .watch-strip,
 body.learner-welcome .compare-toolbar{display:none}
 body.learner-welcome .scenario-menu{grid-template-columns:1fr}
+
+#brake-stage{position:relative}
+.run-ending[hidden]{display:none}
+.run-ending{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:12px;background:#16262865;overflow:auto;animation:run-ending-in .28s ease-out}
+.run-ending-card{width:min(100%,460px);max-height:100%;overflow:auto;padding:clamp(12px,2.5vw,22px);border-radius:10px;background:var(--cream);color:var(--ink);box-shadow:0 6px 24px #18252755}
+.run-ending-card h2{margin:0 0 7px;font-size:clamp(21px,3vw,30px)}
+.run-ending-card p{margin:0 0 12px;line-height:1.45}
+.run-ending-actions{display:flex;flex-wrap:wrap;gap:7px}
+.run-ending-actions button{background:#e4e9df;color:var(--ink);padding:8px 12px;min-height:38px;border-radius:5px}
+.run-ending-actions button:first-child{background:var(--amber)}
+@keyframes run-ending-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.run-ending{animation:none}}
