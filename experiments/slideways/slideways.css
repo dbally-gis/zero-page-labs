@@ -184,3 +184,54 @@ body.library-open .driver-side > :not(#scenario-library){display:none!important}
 .windshield-splat svg{display:block;width:100%;filter:drop-shadow(0 1px 1px #2830245c)}
 @keyframes windshield-hit{from{opacity:0;scale:.55}to{opacity:1;scale:1}}
 @media(prefers-reduced-motion:reduce){.windshield-splat{animation:none}}
+
+/* The viewport belongs to the drive. Only the drawers scroll. */
+body:has(.driver-workspace){height:100dvh;overflow:hidden}
+.app:has(.driver-workspace){height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr);padding-bottom:8px}
+.app .masthead{height:48px}
+.driver-workspace{min-height:0;height:100%;position:relative}
+.driver-main{height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.driver-main > [hidden]{display:none!important}
+.app .playground{height:auto;min-height:0}
+.app .controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 106px 108px;padding:8px 10px;gap:6px 10px}
+.app .controls .wheel-wrap{transform:scale(.7);transform-origin:top center;height:80px;margin-bottom:0}
+.app .controls #steering-help{display:none}
+.app .controls .reset-control{grid-column:auto;border:0;padding:0}
+.app .controls #reset{white-space:normal}
+.driver-side:has(> section:not([hidden])){max-height:100%}
+.driver-side .pane-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.pane-heading h2{margin:0;font:700 25px 'Barlow Condensed',sans-serif}
+.pane-heading button{padding:7px 10px;border-radius:5px;background:#e9ebdf;min-height:36px}
+#options-pane #driving-options{margin:0;padding:0;border:0}
+#options-pane #driving-options summary{margin-bottom:5px}
+#options-pane .driving-options-content{padding-top:3px}
+#options-pane .unit-settings{justify-content:flex-start;flex-wrap:wrap}
+#options-pane .compare-toolbar,#options-pane .terrain-strip{flex-wrap:wrap}
+#options-pane .navigation-card{display:block!important}
+#run-pane #hazard-driving-bar{margin:0}
+#run-pane .watch-strip{padding:0}
+body.driving-session #run-pane #hazard-driving-bar .hazard-settings{display:flex}
+#run-pane #hazard-driving-bar .hazard-settings{flex-wrap:wrap}
+#comparison-stage{height:100%;min-height:0;overflow:auto}
+#impact-feedback{position:absolute;bottom:0;left:0;right:0;z-index:5}
+.primary-modes #open-options[aria-expanded=true],.primary-modes #start-learning[aria-expanded=true]{background:#253e3e;color:#fff9e8}
+@media(max-width:800px){
+  .driver-side:has(> section:not([hidden])){position:absolute;top:0;right:0;max-height:100%;width:min(350px,84vw)}
+}
+@media(max-width:650px){
+  .app .masthead{height:42px}
+  .primary-modes{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .primary-modes button{font-size:12px}
+  .app .controls{grid-template-columns:1fr 1fr!important;gap:4px 8px}
+  .app .controls .steering{grid-column:1}
+  .app .controls .reset-control{grid-column:2}
+  .app .controls .wheel-wrap{height:75px}
+}
+
+#options-pane #limits{min-height:38px;padding:7px 10px;border-radius:5px;background:#e9ebdf}
+.app .controls .reset-control{display:grid;gap:5px;justify-items:stretch}
+.app .controls #center,.app .controls #reset{min-height:38px;padding:5px 7px}
+#run-pane #hazard-camera,#run-pane #hazard-retry,#run-pane #hazard-exit{min-height:38px}
+#options-pane .driving-options-content .compare-toolbar,
+#options-pane .driving-options-content .terrain-strip,
+#options-pane .driving-options-content .vehicle-control{display:flex!important;flex-wrap:wrap}
