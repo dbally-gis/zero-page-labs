@@ -93,3 +93,15 @@ body.driving-session .playground{scroll-margin-top:115px}body.driving-session #h
 #technique-steps li { padding: .5rem; border-left: 2px solid transparent; }
 #technique-steps li[aria-current=step] { border-color: #e2a72e; background: #f7e9c8; color: #263737; }
 #technique-steps span { display: block; font-size: .8rem; }
+
+#brake-lab{width:min(960px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #abb4ae;border-radius:14px;background:var(--cream);color:var(--ink);padding:clamp(12px,3vw,24px)}
+#brake-lab::backdrop{background:#172929bf}
+#brake-lab header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#brake-lab h2,#brake-lab p{margin:0 0 10px}
+.brake-settings,.brake-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.brake-settings label{display:grid;gap:4px;font-weight:700}
+#brake-lab select,#brake-lab button{min-height:38px;padding:6px 10px}
+#brake-lane{display:block;width:100%;height:auto;aspect-ratio:900 / 310;border-radius:8px}
+#brake-apply,#brake-throttle{background:#eceee8;color:var(--ink)}
+#brake-lab button[aria-pressed="true"]{background:var(--amber);color:var(--ink)}
+#brake-results p{padding:8px 10px;background:#eceee8;border-radius:6px}
