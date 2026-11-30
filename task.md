@@ -1336,3 +1336,31 @@ Local change only; retain 1200×1500 painted export.
 - [ ] Native iPhone sharing opens with the updated card.
 
 Native iPhone sharing remains blocked: Mirroring repeatedly timed out after user locked phone; new mobile target300run has Westminster50 banked, not complete.
+
+## Splat Yourself — 2026-11-30
+
+Surface: new experiment `experiments/splat-yourself/` (photo → 2D Gaussian splats in the browser, with a "What is a splat?" explainer). Concept renders: `.tmp/renders/splat/1a-splat-yourself.png`, `3-what-is-a-splat.png` (Daniel: "build 1a along with 4 for explaination"). No SHARP model or other ML weights (research-only licence).
+
+- [ ] The analytic gradients match finite differences for position, scale, rotation, opacity and colour.
+- [ ] A fit of a sample image raises PSNR by at least 5 dB over its initial state.
+- [ ] More blobs give a higher final PSNR on the same image.
+- [ ] Fitting runs in a Web Worker.
+- [ ] The page makes no network request carrying the visitor's photo.
+- [ ] A sample loads and starts fitting with no visitor action.
+- [ ] A visitor's own photo can be chosen with the file picker.
+- [ ] A visitor's own photo can be dropped onto the canvas.
+- [ ] Changing the BLOBS slider restarts the fit with the new count.
+- [ ] Download PNG saves a decodable PNG.
+- [ ] Holding "Hold to see the photo" shows the original photo.
+- [ ] Explainer panel 01 lets a visitor move one blob.
+- [ ] Explainer panel 01 lets a visitor stretch and rotate one blob.
+- [ ] Explainer panels 02 and 03 show live fits of one image at two blob counts.
+- [ ] The "Show outlines" toggle draws blob outlines on panels 02 and 03.
+- [ ] The experiment is listed in data/experiments.json.
+- [ ] The experiment is listed in sitemap.xml.
+- [ ] The experiment has a share image.
+- [ ] The site verifier passes.
+- [ ] The 1440 px page has no horizontal overflow.
+- [ ] The 390 px page has no horizontal overflow.
+- [ ] The browser console shows no errors during a fit.
+- [ ] A fresh-context verifier passes.

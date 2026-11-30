@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f1e9">
+<title>Splat Yourself — Zero Page Labs</title>
+<meta name="description" content="Turn a photo into thousands of soft coloured blobs, right in your browser. Pick how many, watch them find their places, and see how Gaussian splats work.">
+<link rel="canonical" href="https://zeropagelabs.com/experiments/splat-yourself/">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="splat.css">
+<script type="module" src="splat.mjs"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="/" aria-label="Zero Page Labs home"><span class="brand-mark" aria-hidden="true">ø</span><span>ZERO PAGE<br>LABS</span></a><nav aria-label="Main navigation"><a href="/thumbwords/">Thumbwords</a><a href="/watchfaces/">Watchfaces</a><a href="/gridcore/">Gridcore</a><a href="/experiments/">Experiments</a><a href="/#about">The human</a></nav><span class="header-note"><i></i> INDEPENDENT & CURIOUS</span></header>
+<main id="main" class="splat wrap">
+  <a class="back-link" href="/experiments/">← All experiments</a>
+  <div class="eyebrow">21 / IMAGE · IN YOUR BROWSER</div>
+  <h1>Splat <span class="serif">Yourself</span></h1>
+  <p class="splat-intro">Turn a photo into soft coloured blobs. Pick how many, then watch them find their places.</p>
+
+  <div class="splat-tool">
+    <div class="stage" id="stage">
+      <canvas id="fit-canvas" width="900" height="600" role="img" aria-label="The photo drawn with blobs"></canvas>
+      <canvas id="photo-canvas" width="900" height="600" hidden aria-hidden="true"></canvas>
+      <div class="drop-hint" id="drop-hint" hidden>Drop to splat</div>
+    </div>
+    <aside class="stats" aria-label="Fit details">
+      <dl>
+        <div><dt>Blobs</dt><dd id="stat-blobs">2,000</dd></div>
+        <div><dt>Likeness</dt><dd id="stat-psnr">—</dd></div>
+        <div><dt>Step</dt><dd id="stat-step">0</dd></div>
+      </dl>
+      <p class="private">Your photo stays on your device.</p>
+      <div class="samples" role="group" aria-label="Sample photos">
+        <p class="label">Or try</p>
+        <button type="button" data-sample="samples/dog.jpg" aria-pressed="true"><img src="samples/dog.jpg" alt="" width="96" height="64">Dog</button>
+        <button type="button" data-sample="samples/parrot.jpg" aria-pressed="false"><img src="samples/parrot.jpg" alt="" width="96" height="64">Parrot</button>
+        <button type="button" data-sample="samples/harbour.jpg" aria-pressed="false"><img src="samples/harbour.jpg" alt="" width="96" height="64">Harbour</button>
+        <button type="button" data-sample="samples/apple.jpg" aria-pressed="false"><img src="samples/apple.jpg" alt="" width="96" height="64">Apple</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="controls">
+    <div class="blob-control">
+      <label for="blobs">Blobs</label>
+      <div class="slider">
+        <input type="range" id="blobs" min="0" max="100" value="80" aria-describedby="blob-count">
+        <div class="ticks" aria-hidden="true"><span>50</span><span>500</span><span>5,000</span></div>
+      </div>
+      <output id="blob-count" for="blobs">2,000</output>
+    </div>
+    <div class="actions">
+      <label class="button" for="file">Choose a photo <span>↑</span></label>
+      <input type="file" id="file" accept="image/*" class="visually-hidden">
+      <button type="button" class="button button-outline" id="hold">Hold to see the photo</button>
+      <button type="button" class="button button-outline" id="download" disabled>Download PNG <span>↓</span></button>
+    </div>
+  </div>
+  <div class="progress">
+    <span id="progress-label">Fitting · step 0</span>
+    <div class="bar" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress-bar"></i></div>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+
+  <section class="explain" id="how" aria-labelledby="how-title">
+    <div class="eyebrow">HOW IT WORKS</div>
+    <h2 id="how-title">What is a splat?</h2>
+    <div class="panels">
+      <figure>
+        <figcaption><b>01</b> One blob</figcaption>
+        <canvas id="one-blob" width="480" height="320" role="img" aria-label="One blob. Drag it to move it, or drag outside it to stretch and turn it." tabindex="0"></canvas>
+        <p>A splat is a soft, coloured ellipse. Drag its middle to move it. Drag outside it to stretch and turn it.</p>
+      </figure>
+      <figure>
+        <figcaption><b>02</b> A hundred</figcaption>
+        <canvas id="few-blobs" width="480" height="320" role="img" aria-label="An apple drawn with 100 blobs"></canvas>
+        <p>Where blobs overlap, their colours blend. A hundred of them already suggest an apple.</p>
+      </figure>
+      <figure>
+        <figcaption><b>03</b> <span id="many-label">Two thousand</span></figcaption>
+        <canvas id="many-blobs" width="480" height="320" role="img" aria-label="An apple drawn with 2,000 blobs"></canvas>
+        <p>Small blobs catch the stem, the leaf and the shine.</p>
+      </figure>
+    </div>
+    <div class="explain-controls">
+      <label for="opacity">Opacity</label>
+      <input type="range" id="opacity" min="10" max="100" value="100">
+      <label class="switch"><input type="checkbox" id="outlines"> <span>Show outlines</span></label>
+    </div>
+    <div class="explain-text">
+      <p><b>How the blobs find their places.</b> Each blob starts where the photo has edges, painted the colour of the pixel under it. Then, step after step, every blob is nudged: moved a little, stretched or turned, made fainter or stronger, recoloured. Each nudge is chosen to shrink the difference between the blobs and the photo. That is gradient descent, the same idea that trains neural networks, here with no network at all.</p>
+      <p><b>Where splats come from.</b> In 2023, researchers showed that millions of 3D blobs could stand in for a whole scene and be drawn in real time. That is <i>Gaussian splatting</i>. This page does the flat, 2D version, which is small enough to fit in your browser in seconds.</p>
+      <p><b>What likeness means.</b> It is the peak signal-to-noise ratio between the blobs and the photo, in decibels. Around 25 dB looks like a soft painting. Past 35 dB it is hard to tell them apart at this size.</p>
+    </div>
+  </section>
+</main>
+<footer><a class="footer-brand" href="/">ZERO PAGE LABS<span>↗</span></a><div class="footer-bottom"><span>Small studio. Roaming imagination.</span><span>Made by Daniel Bally · © 2026</span><a href="https://globeandatlas.substack.com/">Globe &amp; Atlas Substack ↗</a><a href="https://github.com/dbally-gis/zero-page-labs">Site source on GitHub ↗</a><a href="/support/">App support</a><a href="/privacy/">App privacy policies</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

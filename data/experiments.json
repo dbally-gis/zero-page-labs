@@ -361,6 +361,24 @@
           "href": "/tournament/"
         }
       ]
+    },
+    {
+      "slug": "splat-yourself",
+      "title": "Splat Yourself",
+      "category": "IMAGE · IN YOUR BROWSER",
+      "added": "2026-11-30",
+      "status": "live",
+      "summary": "Turn a photo into soft coloured blobs. Pick from 50 to 5,000, watch them find their places, and see how Gaussian splats work.",
+      "tagline": "Your photo, rebuilt from soft coloured blobs.",
+      "cta": "Splat a photo",
+      "cover": {
+        "src": "/assets/experiment-splat-yourself.jpg",
+        "alt": "A golden retriever in a flower garden, soft and blurry on the left where few blobs draw it and sharp on the right where many do",
+        "width": 960,
+        "height": 640,
+        "label": "Open Splat Yourself"
+      },
+      "note": "RUNS IN YOUR BROWSER · PNG EXPORT"
     }
   ]
 }
