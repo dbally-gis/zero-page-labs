@@ -80,3 +80,25 @@ input[type=range]{width:100%;accent-color:var(--orange);height:28px}
   .explain-controls input[type=range]{width:100%}
   .switch{margin-left:0}
 }
+
+/* Real splats are 3D */
+.explain-note{flex-basis:100%;font-size:12px;color:var(--muted);margin:0}
+.three{border-top:1px solid var(--ink);margin-top:56px;padding-top:22px}
+.three h2{font-size:clamp(34px,4vw,52px);margin:12px 0 14px}
+.three-intro{font-size:16px;color:var(--muted);max-width:640px;margin-bottom:24px}
+.three-tool{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;align-items:start}
+.three-stage{position:relative;aspect-ratio:1;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.three-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#three-canvas{cursor:grab;touch-action:none}
+#three-canvas:active{cursor:grabbing}
+.three-badge{position:absolute;left:12px;top:12px;background:var(--orange);color:var(--ink);font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px}
+.three-hint{position:absolute;right:12px;bottom:10px;font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+.three-side .label{font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.three-photos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:420px}
+.three-photos canvas{width:100%;height:auto;aspect-ratio:1;display:block;border:1px solid var(--line)}
+.three-renderer{font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+#three-truth-btn[aria-pressed=true]{background:var(--orange);border-color:var(--orange)}
+#three-truth-btn{touch-action:none;user-select:none;-webkit-user-select:none}
+.three .explain-text a,.splat-intro a,.explain-text a{text-decoration:underline}
+@media(max-width:900px){.three-tool{grid-template-columns:1fr}.three-photos{grid-template-columns:repeat(10,minmax(0,1fr));max-width:none}}
+@media(max-width:650px){.three-photos{grid-template-columns:repeat(5,minmax(0,1fr))}}

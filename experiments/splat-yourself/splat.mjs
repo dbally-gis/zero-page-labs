@@ -1,4 +1,5 @@
 import { blobsFromSlider, fitSize, renderRGBA, shape, STRIDE } from './splat-core.mjs';
+import { start3D } from './splat3d-view.mjs';
 
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => n.toLocaleString('en-US');
@@ -183,7 +184,7 @@ function drawOne() {
   const rgba = renderRGBA(p, 1, canvas.width, canvas.height, k, PAPER, Number(opacity.value) / 100);
   const ctx = canvas.getContext('2d');
   ctx.putImageData(new ImageData(rgba, canvas.width, canvas.height), 0, 0);
-  if (outlines.checked) drawOutlines(ctx, p, 1, k, 2);
+  if (outlines.checked) drawOutlines(ctx, p, 1, k, 1);
   // Handle on the long axis, so stretching has an obvious grip.
   const s = shape(p, 0);
   ctx.strokeStyle = '#20211e';
@@ -314,3 +315,12 @@ if ('IntersectionObserver' in window) {
     if (entries.some((e) => e.isIntersecting)) { observer.disconnect(); startExplainer(); }
   }, { rootMargin: '200px' }).observe($('how'));
 } else startExplainer();
+
+// The 3D section starts its worker and loads its trained blobs only when it comes into view.
+let threeStarted = false;
+const begin3D = () => { if (!threeStarted) { threeStarted = true; start3D(); } };
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver((entries, observer) => {
+    if (entries.some((e) => e.isIntersecting)) { observer.disconnect(); begin3D(); }
+  }, { rootMargin: '300px' }).observe($('in-3d'));
+} else begin3D();

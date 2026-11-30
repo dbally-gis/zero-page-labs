@@ -3,6 +3,20 @@ generated_by: "OpenAI Codex (exact model variant not exposed)"
 timestamp: "2026-11-07T17:04:06.403311-06:00"
 ---
 
+## 2026-11-30 Splat Yourself: real 3D splats, accuracy fixes
+
+Agent: Claude Code CLI
+Handoff-from: Claude Code CLI
+Handoff-type: continuation
+Goal: "splats should be 3d so have that as part of demo. also, qc splat page for technical accuracy".
+Status: On branch claude/splat-3d (worktree .tmp/zpl-splat-3d). Tests (15 node, 62 python), deep verifier and browser QA pass. Not pushed.
+Verdict: pending
+
+- 3D: 4,000 3D Gaussians (centre, Σ = L Lᵀ, opacity, one colour) trained on 20 ray-traced 96 px photos of a toy scene, 1,800 Adam steps, about 30 s on an M-series Mac; unseen view 35.8 dB. Gradients include the projection Jacobian's dependence on the centre; finite-difference test caught four deliberate mutations.
+- Viewer: WebGL2 instanced quads, back to front with premultiplied over-blending, equal to the CPU front-to-back renderer (52 dB). CPU fallback without WebGL2.
+- Accuracy review (independent agent) fixes: 2D tool averages blobs by weight (not depth-layered like real splatting), named closer to GaussianImage (2024); init wording; likeness measured at 256 px; outlines at 1σ in every panel; "Opacity" renamed "Blob strength"; meta description counts 50 to 5,000.
+Feynman gap: Safari/iOS WebGL2 and phone training time unmeasured; headless Chromium used SwiftShader.
+
 ## 2026-11-30 Splat Yourself (photo → 2D Gaussian splats)
 
 Agent: Claude Code CLI

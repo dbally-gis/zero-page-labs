@@ -368,8 +368,8 @@
       "category": "IMAGE · IN YOUR BROWSER",
       "added": "2026-11-30",
       "status": "live",
-      "summary": "Turn a photo into soft coloured blobs. Pick from 50 to 5,000, watch them find their places, and see how Gaussian splats work.",
-      "tagline": "Your photo, rebuilt from soft coloured blobs.",
+      "summary": "Turn a photo into 50 to 5,000 soft coloured blobs, then turn a small scene made of real 3D Gaussian splats, trained by the same kind of code in your browser.",
+      "tagline": "Your photo in soft blobs, then real splats in 3D.",
       "cta": "Splat a photo",
       "cover": {
         "src": "/assets/experiment-splat-yourself.jpg",
@@ -378,7 +378,7 @@
         "height": 640,
         "label": "Open Splat Yourself"
       },
-      "note": "RUNS IN YOUR BROWSER · PNG EXPORT"
+      "note": "RUNS IN YOUR BROWSER · PNG EXPORT · 3D SPLATS"
     },
     {
       "slug": "slideways",

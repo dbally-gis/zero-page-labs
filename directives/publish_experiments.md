@@ -48,3 +48,6 @@ A published experiment must also be added to `data/experiments.json` and `sitema
 
 ## Learnings — 2026-11-30 Splat Yourself
 Served directly from experiments/splat-yourself (ES modules, module workers, no dependencies). Run `node --test execution/test_splat.mjs`; it finite-difference checks every gradient in splat-core.mjs, so run it after any change to the blend or the parameterisation. Browser QA: wait for "Done" in the progress label, then check hold-to-compare, the PNG download, the slider restart, a file-picker photo, a dropped photo, and both explainer panels after scrolling to them (they start on scroll). Do not add ML models whose weights are research-only (Apple SHARP).
+
+## Learnings — 2026-11-30 Splat Yourself in 3D
+The 3D section trains real 3D Gaussian splats (splat3d.mjs: projection, depth-sorted front-to-back compositing, hand-written gradients) on a ray-traced toy scene (scene3d.mjs). The page opens with blobs from `node execution/build_splat3d.mjs` (about 30 s; settings in scene3d-config.mjs). Rerun it and commit `scene3d-splats.bin` after any change to splat3d.mjs, scene3d.mjs or the config; `test_splat.mjs` checks the file's size and its unseen-view score. The WebGL2 viewer (splat3d-gl.mjs) must keep matching the CPU renderer: browser QA compares them (52 dB at 558 px on 2026-11-30).

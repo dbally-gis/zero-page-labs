@@ -1,11 +1,43 @@
 // Runs one fit at a time off the main thread. A new "fit" message replaces the current one.
-import { createFit, step, renderRGBA, rgbaToTarget, STRIDE } from './splat-core.mjs';
+// The 3D messages (photos3d, train3d, stop3d, score3d, trace3d) drive the 3D section.
+import { createFit, step, renderRGBA, rgbaToTarget, STRIDE, mse, psnr } from './splat-core.mjs';
+import { createFit3D, step3D, render as render3D } from './splat3d.mjs';
+import { trainingCameras, heldOutCamera, photograph, orbit, PAPER } from './scene3d.mjs';
+import { SCENE3D } from './scene3d-config.mjs';
 
 let job = null;
+let job3 = null;
+let photos3 = null;
+
+function scene3() {
+  if (!photos3) {
+    const { size } = SCENE3D;
+    const cams = trainingCameras(size, size);
+    const held = heldOutCamera(size, size);
+    photos3 = { cams, photos: cams.map((c) => photograph(c, 2)), held, truth: photograph(held, 2).rgb };
+  }
+  return photos3;
+}
+const heldScore = (p, n) => { const s = scene3(); return psnr(mse(render3D(p, n, s.held, PAPER).color, s.truth)); };
 
 self.onmessage = (event) => {
   const msg = event.data;
-  if (msg.type === 'fit') {
+  if (msg.type === 'photos3d') {
+    const s = scene3();
+    self.postMessage({ type: 'photos3d', size: SCENE3D.size, photos: s.photos.map((ph) => ph.rgb.slice()), held: s.truth.slice() });
+  } else if (msg.type === 'score3d') {
+    self.postMessage({ type: 'score3d', id: msg.id, psnr: heldScore(msg.p, msg.p.length / 13) });
+  } else if (msg.type === 'trace3d') {
+    const cam = orbit(msg.az, msg.el, msg.w, msg.h);
+    self.postMessage({ type: 'trace3d', id: msg.id, w: msg.w, h: msg.h, rgb: photograph(cam, 1).rgb });
+  } else if (msg.type === 'train3d') {
+    const s = scene3();
+    job3 = { id: msg.id, fit: createFit3D(s.photos, s.cams, PAPER, SCENE3D.blobs, { steps: SCENE3D.steps, seed: SCENE3D.seed }), last: 0 };
+    post3(job3, false);
+    setTimeout(run3, 0, job3);
+  } else if (msg.type === 'stop3d') {
+    job3 = null;
+  } else if (msg.type === 'fit') {
     const target = rgbaToTarget(msg.pixels, msg.w, msg.h);
     job = {
       id: msg.id,
@@ -33,6 +65,23 @@ function run(current) {
   const done = fit.t >= fit.steps;
   if (done || performance.now() - current.lastFrame > 160) frame(current, done);
   if (!done) setTimeout(run, 0, current);
+}
+
+function run3(current) {
+  if (current !== job3) return;
+  const { fit } = current;
+  const until = performance.now() + 60;
+  while (fit.t < fit.steps && performance.now() < until) step3D(fit);
+  const done = fit.t >= fit.steps;
+  if (done || performance.now() - current.last > 450) post3(current, done);
+  if (!done) setTimeout(run3, 0, current);
+}
+
+function post3(current, done) {
+  const { fit } = current;
+  current.last = performance.now();
+  const p = fit.p.slice();
+  self.postMessage({ type: 'train3d', id: current.id, step: fit.t, steps: fit.steps, psnr: heldScore(fit.p, fit.n), p, done }, [p.buffer]);
 }
 
 function frame(current, done) {

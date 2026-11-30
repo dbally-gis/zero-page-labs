@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
   STRIDE, initSplats, lossAndGrad, meanColour, createFit, step, accumulate, resolve, mse, psnr,
@@ -107,11 +107,25 @@ test('fit size keeps the aspect ratio with the long side at 256', () => {
 
 test('the page runs fitting in a worker and sends the photo nowhere', () => {
   const ui = readFileSync(new URL('splat.mjs', dir), 'utf8');
-  const worker = readFileSync(new URL('splat-worker.mjs', dir), 'utf8');
   assert.match(ui, /new Worker\(/);
-  for (const src of [ui, worker, readFileSync(new URL('splat-core.mjs', dir), 'utf8')]) {
-    assert.doesNotMatch(src, /\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket/);
+  const modules = readdirSync(fileURLToPath(dir)).filter((f) => f.endsWith('.mjs'));
+  assert.ok(modules.length >= 7, modules.join(', '));
+  for (const name of modules) {
+    const src = readFileSync(new URL(name, dir), 'utf8');
+    assert.doesNotMatch(src, /XMLHttpRequest|sendBeacon|WebSocket|navigator\.share/, name);
+    // The only network read on the page: the trained 3D blobs, a file on this site.
+    for (const m of src.matchAll(/\bfetch\(([^)]*\))/g)) assert.equal(m[1], "new URL('./scene3d-splats.bin', import.meta.url)", `${name}: ${m[0]}`);
   }
+});
+
+test('the shipped 3D blobs match the build settings and draw the unseen view well', () => {
+  const buf = readFileSync(new URL('scene3d-splats.bin', dir));
+  const p = new Float32Array(buf.buffer, buf.byteOffset, buf.byteLength / 4);
+  assert.equal(p.length, SCENE3D.blobs * S3);
+  assert.ok(p.every(Number.isFinite));
+  const held = heldOutCamera(SCENE3D.size, SCENE3D.size);
+  const score = psnr(mse(render3D(p, SCENE3D.blobs, held, PAPER).color, photograph(held, 2).rgb));
+  assert.ok(score > 33, `unseen view ${score.toFixed(2)} dB`);
 });
 
 test('every sample photo the page offers is on disk', () => {
@@ -120,3 +134,74 @@ test('every sample photo the page offers is on disk', () => {
   assert.ok(samples.length >= 3);
   for (const s of samples) assert.ok(existsSync(fileURLToPath(new URL(s, dir))), s);
 });
+
+// ── 3D splats ────────────────────────────────────────────────────────────────
+import { S3, render as render3D, lossAndGrad as lossAndGrad3D, createFit3D, step3D, ALPHA_MAX } from '../experiments/splat-yourself/splat3d.mjs';
+import { orbit, trainingCameras, heldOutCamera, photograph, PAPER } from '../experiments/splat-yourself/scene3d.mjs';
+
+function smallBlobs() {
+  // four overlapping blobs near the scene centre, with skewed covariances
+  const p = new Float32Array(4 * S3);
+  const spec = [[-0.2, 0.3, 0.1], [0.1, 0.35, -0.05], [0.05, 0.2, 0.2], [0.25, 0.45, 0]];
+  spec.forEach((c, i) => {
+    const o = i * S3;
+    p.set(c, o);
+    p.set([0.18, 0.05, 0.12, -0.04, 0.03, 0.15].map((x, k) => x * (1 + 0.15 * i) * (k % 2 ? 1 : 1)), o + 3);
+    p[o + 9] = -0.4 + 0.25 * i;
+    p.set([0.9 - 0.2 * i, 0.2 + 0.15 * i, 0.4], o + 10);
+  });
+  return p;
+}
+
+test('3D: analytic gradients match finite differences for centre, covariance, opacity and colour', () => {
+  const cam = orbit(25, 25, 22, 18, { fov: 30 });
+  const p = smallBlobs();
+  const target = new Float32Array(22 * 18 * 3).map((_, k) => 0.3 + 0.4 * Math.sin(k));
+  const opts = { alphaMin: 0, sigmas: 9 };
+  const loss = () => lossAndGrad3D(p, 4, cam, target, PAPER, opts).loss;
+  const { grad } = lossAndGrad3D(p, 4, cam, target, PAPER, opts);
+  const names = ['x', 'y', 'z', 'L00', 'L10', 'L11', 'L20', 'L21', 'L22', 'opacity', 'r', 'g', 'b'];
+  for (let i = 0; i < 4; i++) for (let k = 0; k < S3; k++) {
+    const idx = i * S3 + k, keep = p[idx], h0 = 1e-3;
+    p[idx] = keep + h0; const up = loss();
+    p[idx] = keep - h0; const down = loss();
+    p[idx] = keep;
+    const numeric = (up - down) / (2 * h0);
+    const tol = 3e-2 * Math.max(Math.abs(numeric), Math.abs(grad[idx])) + 2e-3;
+    assert.ok(Math.abs(numeric - grad[idx]) < tol, `blob ${i} ${names[k]}: analytic ${grad[idx]} numeric ${numeric}`);
+  }
+});
+
+test('3D: one blob composites as α·colour over the background', () => {
+  const cam = orbit(0, 0, 9, 9, { fov: 20 });
+  const p = new Float32Array(S3);
+  p.set([0, 0.32, 0, 0.3, 0, 0.3, 0, 0, 0.3, 0, 1, 0, 0]); // opacity ½, red, at the look-at point
+  const { color } = render3D(p, 1, cam, [0, 0, 1]);
+  const c = (4 * 9 + 4) * 3; // centre pixel
+  assert.ok(Math.abs(color[c] - 0.5) < 0.02 && Math.abs(color[c + 2] - 0.5) < 0.02, `${color[c]} ${color[c + 2]}`);
+});
+
+test('3D: nearer blobs hide farther ones', () => {
+  const cam = orbit(0, 0, 9, 9, { fov: 20 });
+  const p = new Float32Array(2 * S3);
+  p.set([0, 0.32, 0.5, 0.3, 0, 0.3, 0, 0, 0.3, 8, 1, 0, 0]);   // near, opaque red
+  p.set([0, 0.32, -0.5, 0.3, 0, 0.3, 0, 0, 0.3, 8, 0, 0, 1], S3); // far, opaque blue
+  const { color } = render3D(p, 2, cam, PAPER);
+  const c = (4 * 9 + 4) * 3;
+  assert.ok(color[c] > 0.95 && color[c + 2] < 0.05, `centre ${color.slice(c, c + 3)} (α capped at ${ALPHA_MAX})`);
+});
+
+test('3D: training on photos improves a view it never trained on', () => {
+  const W = 40, H = 40;
+  const cams = trainingCameras(W, H);
+  const photos = cams.map((c) => photograph(c, 1));
+  const held = heldOutCamera(W, H);
+  const truth = photograph(held, 1).rgb;
+  const fit = createFit3D(photos, cams, PAPER, 600, { steps: 250 });
+  const score = () => psnr(mse(render3D(fit.p, fit.n, held, PAPER).color, truth));
+  const before = score();
+  for (let s = 0; s < 250; s++) step3D(fit);
+  const after = score();
+  assert.ok(after > before + 2, `held-out view ${before.toFixed(2)} → ${after.toFixed(2)} dB`);
+});
+import { SCENE3D } from '../experiments/splat-yourself/scene3d-config.mjs';

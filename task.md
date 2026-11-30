@@ -1364,3 +1364,28 @@ Surface: new experiment `experiments/splat-yourself/` (photo → 2D Gaussian spl
 - [x] The 390 px page has no horizontal overflow.
 - [x] The browser console shows no errors during a fit.
 - [x] A fresh-context verifier passes.
+
+## Splat Yourself in 3D, and accuracy fixes — 2026-11-30
+
+Daniel: "splats should be 3d so have that as part of demo. also, qc splat page for technical accuracy". Independent accuracy review findings (weighted average vs depth-sorted compositing, "flat 2D version" naming, initialisation wording, likeness resolution, outline σ, opacity label, meta description) applied to the copy.
+
+- [x] 3D gradients match finite differences for centre, covariance, opacity and colour.
+- [x] The 3D gradient check fails when a single gradient term is broken (four mutations tried).
+- [x] One 3D blob composites as α·colour over the background.
+- [x] A nearer opaque blob hides a farther one.
+- [x] Training on the photos raises likeness on a view it never trained on.
+- [x] The shipped trained blobs score above 33 dB on the unseen view.
+- [x] The WebGL drawing matches the CPU reference renderer (52 dB at 558 px).
+- [x] Dragging turns the 3D view.
+- [x] "Jump to the unseen view" shows the unseen-view badge.
+- [x] "Hold to see the real scene" shows the ray-traced scene from the same camera.
+- [x] "Show blobs" changes the 3D drawing.
+- [x] "Train from scratch" trains in a worker and updates the view.
+- [x] The page reads nothing over the network except its own trained-blob file.
+- [x] The 2D copy says blobs are averaged by weight, not layered by depth.
+- [x] Every explainer panel draws outlines at one standard deviation.
+- [x] Likeness copy states the 256-pixel measuring size.
+- [x] The 1440 px page has no horizontal overflow.
+- [x] The 390 px page has no horizontal overflow.
+- [x] The browser console shows no errors.
+- [ ] A fresh-context verifier passes.
