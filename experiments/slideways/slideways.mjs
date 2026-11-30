@@ -1,4 +1,4 @@
-import {mountBrakingLab} from './braking-lab.mjs?v=brake-ghost-20261130';
+import {mountBrakingLab} from './braking-lab.mjs?v=brake-steering-20261130';
 import {stepSubdivision} from './subdivision-layout.mjs?v=technique-20261130';
 import {createTraffic,advanceTraffic,trafficContact} from './traffic.mjs?v=technique-20261130';
 import {drivingMetrics} from './driving-coach.mjs?v=technique-20261130';

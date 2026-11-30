@@ -52,3 +52,19 @@ test('releasing brake coasts and applying throttle increases speed',()=>{
   advanceBrakeRun(run,.2,false,0,1);
   assert.ok(run.speed>speed);
 });
+
+test('full-brake distance matches the constant-deceleration solution',()=>{
+  for(const [surface,coefficient] of [['dry',.86],['wet',.59],['snow',.29],['ice',.13]]){
+    for(const mph of [35,55]){
+      const expected=(mph*.44704)**2/(2*9.81*coefficient);
+      assert.ok(Math.abs(stopMetrics(stop({surface,mph})).after-expected)<1e-8);
+    }
+  }
+});
+
+test('dry ABS steering reaches the escape lane within half a second of braking',()=>{
+  const run=brakeRun({...base,escape:true});
+  advanceBrakeRun(run,-run.x/run.speed,false);
+  for(let i=0;i<50;i++)advanceBrakeRun(run,.01,true,-1);
+  assert.ok(run.y>=2.6);
+});

@@ -8,6 +8,7 @@ const start = -25;
 const escapeStart = 25;
 const escapeEnd = 46;
 const laneCenter = 3.4;
+const steeringGain = .36;
 
 export function brakeRun(setup) {
   return {setup:{...setup}, x:start, y:0, speed:setup.mph*.44704, brakeAt:null,
@@ -27,7 +28,7 @@ export function advanceBrakeRun(run,dt,brake,steer=0,throttle=0) {
   run.x+=distance;
   run.speed=Math.max(0,run.speed-decel*time);
   run.steer=steer;
-  if(!run.locked)run.y=Math.min(laneCenter,Math.max(-1.25,run.y-steer*distance*traction*.22));
+  if(!run.locked)run.y=Math.min(laneCenter,Math.max(-1.25,run.y-steer*distance*traction*steeringGain));
   if(escape&&run.x>=escapeStart&&run.x<=escapeEnd){
     run.escapeSamples++;
     if(run.y<2.6)run.missedEscape=true;
@@ -113,7 +114,7 @@ export function mountBrakingLab() {
     for(const run of runs){
       const {before,after,total,early}=stopMetrics(run);
       const p=document.createElement('p');
-      p.textContent=`${title(run)} · ${run.setup.mph} mph (${Math.round(run.setup.mph*1.609344)} km/h). Before braking: ${distance(before)}. Braking: ${distance(after)}. ${early?`Braked ${distance(-run.brakeAt)} before the signal. `:`Signal to stop: ${distance(total)}. `}${run.setup.escape?(run.escapeSamples?(run.missedEscape?'Outside the marked escape lane.':'Cleared the marked escape lane.'):'Stopped before the escape zone.'):''}`;
+      p.textContent=`${title(run)} · ${run.setup.mph} mph (${Math.round(run.setup.mph*1.609344)} km/h). Before braking: ${distance(before)}. After first brake: ${distance(after)}. ${early?`Braked ${distance(-run.brakeAt)} before the signal. `:`Signal to stop: ${distance(total)}. `}${run.setup.escape?(run.escapeSamples?(run.missedEscape?'Outside the marked escape lane.':'Cleared the marked escape lane.'):'Stopped before the escape zone.'):''}`;
       $('results').append(p);
     }
     if(ghost&&ghost.stopped){
