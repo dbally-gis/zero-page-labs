@@ -3,6 +3,21 @@ generated_by: "OpenAI Codex (exact model variant not exposed)"
 timestamp: "2026-11-07T17:04:06.403311-06:00"
 ---
 
+## 2026-11-30 Splat Yourself (photo → 2D Gaussian splats)
+
+Agent: Claude Code CLI
+Handoff-from: none
+Handoff-type: new-project
+Goal: "something splat related on zpl"; picked concept 1a (Splat Yourself) plus the "What is a splat?" explainer ("build 1a along with 4 for explaination"). Started from the app-launcher's ML-Sharp app, which could not be used: Apple's SHARP weights are research-only (ml-sharp/LICENSE_MODEL) and need PyTorch.
+Status: Built on branch claude/splat-yourself (worktree .tmp/zpl-splat-yourself). Tests, deep verifier and browser QA pass; fresh-context verifier PASS (23/23). Its polish findings fixed: sample-load race (load token), download name from the fitted count, slider aria-valuetext, keyboard hint on the one-blob panel, panel 02 at 30 blobs (100 already looked photographic). Not pushed; waiting on "push to zpl".
+Feynman gap: tested in headless Chromium only; Safari/iOS (module workers, HEIC via createImageBitmap) and low-end phone fit times are unmeasured.
+Verdict: pending
+
+- Model (splat-core.mjs): normalised blend C = (Σ o·w·c + 0.1·bg)/(Σ o·w + 0.1); 9 params per blob (centre, log radii, angle, opacity logit, colour); Adam with hand-written gradients, finite-difference tested. Init samples blob centres by image-gradient magnitude. 256 px fit, 360 steps; ~9 ms/step at 100 blobs, ~21 ms at 5,000 on an M-series Mac (8 s full fit). Dog sample PSNR: 100→20 dB, 1,000→29, 2,000→34, 5,000→40.
+- The normalised blend's EPS term makes a lone blob fade softly into the background, so the explainer's single draggable blob uses the same renderer as the fit.
+- Samples are Codex-generated photos (dog, parrot, harbour, apple); cover is a real blend of 150- and 5,000-blob fits.
+- Explainer fits (100 and 2,000 blobs, 192 px) start only when the section scrolls into view, in a second worker.
+
 ## 2026-11-27 Myth or Record? Prisons and dungeons, 1200–1800
 
 Agent: Claude Code CLI
@@ -329,6 +344,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 
 - 2026-11-28 14:35 — commit: Add Ring Run tournament with active-steering ring courses | .github/workflows/sync-pebble.yml,assets/experiment-ring-run.jpg,assets/share/experiments.png,assets/share/ring-run.png,data/experiments.json
 - 2026-11-29 21:00 — commit: Show experiments as compact neal.fun-style tiles | execution/site_content.py,execution/test_site_content.py,execution/verify_site.py,experiments/index.html,style.css
+- 2026-11-30 06:04 — commit: Add Splat Yourself: photo to 2D Gaussian splats in the browser, with a How it works explainer | .github/workflows/sync-pebble.yml,assets/experiment-splat-yourself.jpg,assets/share/experiments.png,assets/share/splat-yourself.png,data/experiments.json
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 

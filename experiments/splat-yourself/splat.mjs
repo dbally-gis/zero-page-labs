@@ -16,6 +16,8 @@ const worker = new Worker(new URL('./splat-worker.mjs', import.meta.url), { type
 let jobId = 0;
 let source = null; // { pixels, w, h, bitmap }
 let restartTimer = 0;
+let loadToken = 0; // only the latest picked picture may start a fit
+let fittedBlobs = 0;
 
 function displayLong() {
   const css = stage.getBoundingClientRect().width || 900;
@@ -26,11 +28,12 @@ function blobs() { return blobsFromSlider(Number(slider.value)); }
 
 function status(text) { $('status').textContent = text; }
 
-async function loadBlob(blob, label) {
+async function loadBlob(blob, label, token = ++loadToken) {
   if (!blob.type.startsWith('image/')) { status('That file is not a picture. Try a JPEG or PNG.'); return; }
   if (blob.size > MAX_BYTES) { status('That picture is over 25 MB. Try a smaller one.'); return; }
   let bitmap;
-  try { bitmap = await createImageBitmap(blob); } catch { status('That picture could not be opened. Try a JPEG or PNG.'); return; }
+  try { bitmap = await createImageBitmap(blob); } catch { if (token === loadToken) status('That picture could not be opened. Try a JPEG or PNG.'); return; }
+  if (token !== loadToken) return;
   const { w, h } = fitSize(bitmap.width, bitmap.height, FIT_LONG);
   const small = document.createElement('canvas');
   small.width = w; small.height = h;
@@ -45,8 +48,9 @@ async function loadBlob(blob, label) {
 
 async function loadSample(button) {
   for (const b of document.querySelectorAll('[data-sample]')) b.setAttribute('aria-pressed', String(b === button));
+  const token = ++loadToken;
   const response = await fetchSample(button.dataset.sample);
-  if (response) loadBlob(response, `the ${button.textContent.trim().toLowerCase()}`);
+  if (response && token === loadToken) loadBlob(response, `the ${button.textContent.trim().toLowerCase()}`, token);
 }
 
 // Samples are files on this site, read with an <img>, so no request carries a visitor's photo.
@@ -86,7 +90,7 @@ worker.onmessage = (event) => {
     $('progress-bar').style.width = `${pct}%`;
     document.querySelector('.progress .bar').setAttribute('aria-valuenow', String(pct));
     $('progress-label').textContent = msg.done ? `Done · ${fmt(msg.n)} blobs` : `Fitting · step ${msg.step}`;
-    if (msg.done) $('download').disabled = false;
+    if (msg.done) { fittedBlobs = msg.n; $('download').disabled = false; }
   } else if (msg.type === 'export') {
     const c = document.createElement('canvas');
     c.width = msg.w; c.height = msg.h;
@@ -94,7 +98,7 @@ worker.onmessage = (event) => {
     c.toBlob((blob) => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `splat-${blobs()}-blobs.png`;
+      a.download = `splat-${fittedBlobs}-blobs.png`;
       document.body.append(a);
       a.click();
       a.remove();
@@ -108,6 +112,8 @@ worker.onerror = () => status('Fitting stopped unexpectedly. Reload the page to 
 slider.addEventListener('input', () => {
   const n = blobs();
   $('blob-count').textContent = fmt(n);
+  slider.setAttribute('aria-valuetext', `${fmt(n)} blobs`);
+  $('download').disabled = true;
   clearTimeout(restartTimer);
   restartTimer = setTimeout(start, 220);
 });
@@ -232,7 +238,7 @@ one.canvas.addEventListener('keydown', (e) => {
 
 // Panels 02 and 03: live fits of the apple, drawn here so opacity and outlines can change.
 const panels = [
-  { canvas: $('few-blobs'), n: 100, fit: null },
+  { canvas: $('few-blobs'), n: 30, fit: null },
   { canvas: $('many-blobs'), n: 2000, fit: null },
 ];
 

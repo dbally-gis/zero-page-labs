@@ -48,7 +48,7 @@
     <div class="blob-control">
       <label for="blobs">Blobs</label>
       <div class="slider">
-        <input type="range" id="blobs" min="0" max="100" value="80" aria-describedby="blob-count">
+        <input type="range" id="blobs" min="0" max="100" value="80" aria-describedby="blob-count" aria-valuetext="2,000 blobs">
         <div class="ticks" aria-hidden="true"><span>50</span><span>500</span><span>5,000</span></div>
       </div>
       <output id="blob-count" for="blobs">2,000</output>
@@ -72,13 +72,13 @@
     <div class="panels">
       <figure>
         <figcaption><b>01</b> One blob</figcaption>
-        <canvas id="one-blob" width="480" height="320" role="img" aria-label="One blob. Drag it to move it, or drag outside it to stretch and turn it." tabindex="0"></canvas>
-        <p>A splat is a soft, coloured ellipse. Drag its middle to move it. Drag outside it to stretch and turn it.</p>
+        <canvas id="one-blob" width="480" height="320" role="img" aria-label="One blob. Drag it to move it, or drag outside it to stretch and turn it. Keys: arrows move, plus and minus stretch, R turns." tabindex="0"></canvas>
+        <p>A splat is a soft, coloured ellipse. Drag its middle to move it. Drag outside it to stretch and turn it. Or use the arrow keys, + and −, and R.</p>
       </figure>
       <figure>
-        <figcaption><b>02</b> A hundred</figcaption>
-        <canvas id="few-blobs" width="480" height="320" role="img" aria-label="An apple drawn with 100 blobs"></canvas>
-        <p>Where blobs overlap, their colours blend. A hundred of them already suggest an apple.</p>
+        <figcaption><b>02</b> Thirty</figcaption>
+        <canvas id="few-blobs" width="480" height="320" role="img" aria-label="An apple drawn with 30 blobs"></canvas>
+        <p>Where blobs overlap, their colours blend. Thirty of them already suggest an apple.</p>
       </figure>
       <figure>
         <figcaption><b>03</b> <span id="many-label">Two thousand</span></figcaption>
@@ -93,7 +93,7 @@
     </div>
     <div class="explain-text">
       <p><b>How the blobs find their places.</b> Each blob starts where the photo has edges, painted the colour of the pixel under it. Then, step after step, every blob is nudged: moved a little, stretched or turned, made fainter or stronger, recoloured. Each nudge is chosen to shrink the difference between the blobs and the photo. That is gradient descent, the same idea that trains neural networks, here with no network at all.</p>
-      <p><b>Where splats come from.</b> In 2023, researchers showed that millions of 3D blobs could stand in for a whole scene and be drawn in real time. That is <i>Gaussian splatting</i>. This page does the flat, 2D version, which is small enough to fit in your browser in seconds.</p>
+      <p><b>Where splats come from.</b> In 2023, researchers showed that millions of 3D blobs could stand in for a whole scene and be drawn in real time. That is <i>3D Gaussian splatting</i>. This page does the flat, 2D version, which is small enough to fit in your browser in seconds.</p>
       <p><b>What likeness means.</b> It is the peak signal-to-noise ratio between the blobs and the photo, in decibels. Around 25 dB looks like a soft painting. Past 35 dB it is hard to tell them apart at this size.</p>
     </div>
   </section>

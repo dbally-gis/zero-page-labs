@@ -45,3 +45,6 @@ The public adaptation lives in `experiments-source/rack-lab`. Keep the workshop 
 
 ## Learnings — 2026-11-16 Listing an experiment
 A published experiment must also be added to `data/experiments.json` and `sitemap.xml`, and given a share image; the build stops if an `experiments/<slug>/` page is not in the list. Follow `directives/maintain_showcase.md`.
+
+## Learnings — 2026-11-30 Splat Yourself
+Served directly from experiments/splat-yourself (ES modules, module workers, no dependencies). Run `node --test execution/test_splat.mjs`; it finite-difference checks every gradient in splat-core.mjs, so run it after any change to the blend or the parameterisation. Browser QA: wait for "Done" in the progress label, then check hold-to-compare, the PNG download, the slider restart, a file-picker photo, a dropped photo, and both explainer panels after scrolling to them (they start on scroll). Do not add ML models whose weights are research-only (Apple SHARP).
