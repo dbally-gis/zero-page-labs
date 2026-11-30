@@ -15,6 +15,7 @@ Verdict: pending
 - 3D: 4,000 3D Gaussians (centre, Σ = L Lᵀ, opacity, one colour) trained on 20 ray-traced 96 px photos of a toy scene, 1,800 Adam steps, about 30 s on an M-series Mac; unseen view 35.8 dB. Gradients include the projection Jacobian's dependence on the centre; finite-difference test caught four deliberate mutations.
 - Viewer: WebGL2 instanced quads, back to front with premultiplied over-blending, equal to the CPU front-to-back renderer (52 dB). CPU fallback without WebGL2.
 - Accuracy review (independent agent) fixes: 2D tool averages blobs by weight (not depth-layered like real splatting), named closer to GaussianImage (2024); init wording; likeness measured at 256 px; outlines at 1σ in every panel; "Opacity" renamed "Blob strength"; meta description counts 50 to 5,000.
+- First fresh-context verifier FAILED: gradient test blobs sat near the optical axis, so deleting the dJ02/dz and dJ12/dz terms still passed; three overstated sentences; stale fetch/score messages could overwrite a training run. Fixed: off-axis wide-lens FD test and an opacity-cap test (both missed terms and the clamp branch now fail when broken), copy reworded, guards plus a "Back to the trained scene" button, CPU-fallback outlines, wrapped unseen-view badge.
 Feynman gap: Safari/iOS WebGL2 and phone training time unmeasured; headless Chromium used SwiftShader.
 
 ## 2026-11-30 Splat Yourself (photo → 2D Gaussian splats)
@@ -359,6 +360,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-11-28 14:35 — commit: Add Ring Run tournament with active-steering ring courses | .github/workflows/sync-pebble.yml,assets/experiment-ring-run.jpg,assets/share/experiments.png,assets/share/ring-run.png,data/experiments.json
 - 2026-11-29 21:00 — commit: Show experiments as compact neal.fun-style tiles | execution/site_content.py,execution/test_site_content.py,execution/verify_site.py,experiments/index.html,style.css
 - 2026-11-30 06:04 — commit: Add Splat Yourself: photo to 2D Gaussian splats in the browser, with a How it works explainer | .github/workflows/sync-pebble.yml,assets/experiment-splat-yourself.jpg,assets/share/experiments.png,assets/share/splat-yourself.png,data/experiments.json
+- 2026-11-30 07:03 — commit: Splat Yourself: real 3D Gaussian splats you can orbit, and technical-accuracy fixes | assets/share/splat-yourself.png,data/experiments.json,data/share-cards.json,directives/publish_experiments.md,execution/build_splat3d.mjs
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 

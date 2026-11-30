@@ -15,6 +15,7 @@ export function start3D() {
   const worker = new Worker(new URL('./splat-worker.mjs', import.meta.url), { type: 'module' });
   const view = { az: 205, el: 26 };
   let params = null;
+  let pretrained = null;
   let trainId = 0;
   let training = false;
   let queued = false;
@@ -32,7 +33,8 @@ export function start3D() {
     if (!params) return;
     const s = size();
     drawer.draw(params, params.length / 13, orbit(view.az, view.el, s, s), { outlines: $('three-outlines').checked });
-    const unseen = Math.abs(view.az - UNSEEN.az) < 0.5 && Math.abs(view.el - UNSEEN.el) < 0.5;
+    const az = ((view.az - UNSEEN.az) % 360 + 540) % 360 - 180; // wrapped difference
+    const unseen = Math.abs(az) < 0.5 && Math.abs(view.el - UNSEEN.el) < 0.5;
     $('three-badge').hidden = !unseen;
   }
   const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
@@ -96,6 +98,7 @@ export function start3D() {
     }
     training = true;
     trainId += 1;
+    $('three-restore').hidden = false;
     $('three-train').textContent = 'Stop';
     $('three-progress-label').textContent = 'Making the 20 training photos…';
     worker.postMessage({ type: 'train3d', id: trainId });
@@ -104,7 +107,7 @@ export function start3D() {
   worker.onmessage = (event) => {
     const msg = event.data;
     if (msg.type === 'photos3d') drawPhotos(msg);
-    else if (msg.type === 'score3d') showScore(msg.psnr);
+    else if (msg.type === 'score3d' && trainId === 0) showScore(msg.psnr);
     else if (msg.type === 'trace3d' && msg.id === truthId && hold.getAttribute('aria-pressed') === 'true') {
       truthCanvas.width = msg.w; truthCanvas.height = msg.h;
       const rgba = new Uint8ClampedArray(msg.w * msg.h * 4);
@@ -122,6 +125,18 @@ export function start3D() {
       redraw();
     }
   };
+  function restore() {
+    if (!pretrained) return;
+    if (training) { training = false; worker.postMessage({ type: 'stop3d' }); $('three-train').textContent = 'Train from scratch'; }
+    trainId = 0;
+    params = pretrained;
+    $('three-restore').hidden = true;
+    setProgress(SCENE3D.steps, SCENE3D.steps, 'Trained ahead of time with this same code');
+    worker.postMessage({ type: 'score3d', id: 0, p: pretrained.slice() });
+    redraw();
+  }
+  $('three-restore').addEventListener('click', restore);
+
   worker.onerror = () => { $('three-progress-label').textContent = 'The 3D worker stopped. Reload to try again.'; };
 
   function drawPhotos({ size: s, photos }) {
@@ -146,7 +161,9 @@ export function start3D() {
   fetch(new URL('./scene3d-splats.bin', import.meta.url))
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
     .then((buf) => {
-      params = new Float32Array(buf);
+      pretrained = new Float32Array(buf);
+      if (trainId > 0) return; // the visitor already started training; keep their run
+      params = pretrained;
       $('three-blobs').textContent = (params.length / 13).toLocaleString('en-US');
       setProgress(SCENE3D.steps, SCENE3D.steps, 'Trained ahead of time with this same code');
       worker.postMessage({ type: 'score3d', id: 0, p: params.slice() });

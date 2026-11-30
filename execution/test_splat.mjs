@@ -205,3 +205,41 @@ test('3D: training on photos improves a view it never trained on', () => {
   assert.ok(after > before + 2, `held-out view ${before.toFixed(2)} → ${after.toFixed(2)} dB`);
 });
 import { SCENE3D } from '../experiments/splat-yourself/scene3d-config.mjs';
+
+test('3D: gradients also match for blobs far off the optical axis (wide lens)', () => {
+  // Off-axis centres make the Jacobian's dependence on x and y (dJ/dz terms) matter.
+  const cam = orbit(10, 30, 40, 30, { fov: 60 });
+  const p = new Float32Array(3 * S3);
+  const spec = [[-1.05, 0.95, 0.4], [1.1, 0.15, -0.3], [0.9, 1.05, 0.6]];
+  spec.forEach((c, i) => {
+    const o = i * S3;
+    p.set(c, o);
+    p.set([0.22, 0.07, 0.14, -0.06, 0.05, 0.18].map((x) => x * (1 + 0.2 * i)), o + 3);
+    p[o + 9] = 0.2 - 0.3 * i;
+    p.set([0.3 + 0.2 * i, 0.7 - 0.2 * i, 0.5], o + 10);
+  });
+  const target = new Float32Array(40 * 30 * 3).map((_, k) => 0.5 + 0.4 * Math.cos(k * 0.7));
+  const opts = { alphaMin: 0, sigmas: 9 };
+  const { grad } = lossAndGrad3D(p, 3, cam, target, PAPER, opts);
+  const loss = () => lossAndGrad3D(p, 3, cam, target, PAPER, opts).loss;
+  for (let i = 0; i < 3; i++) for (let k = 0; k < 9; k++) { // centre and covariance
+    const idx = i * S3 + k, keep = p[idx], h0 = 1e-3;
+    p[idx] = keep + h0; const up = loss();
+    p[idx] = keep - h0; const down = loss();
+    p[idx] = keep;
+    const numeric = (up - down) / (2 * h0);
+    const tol = 1e-2 * Math.max(Math.abs(numeric), Math.abs(grad[idx])) + 1e-3;
+    assert.ok(Math.abs(numeric - grad[idx]) < tol, `blob ${i} param ${k}: analytic ${grad[idx]} numeric ${numeric}`);
+  }
+});
+
+test('3D: a blob held at the 0.99 opacity cap gets no shape gradient', () => {
+  // Very wide and nearly opaque: every pixel is clamped, so moving or reshaping it changes nothing.
+  const cam = orbit(0, 0, 12, 12, { fov: 20 });
+  const p = new Float32Array(S3);
+  p.set([0.05, 0.37, 0, 40, 0, 40, 0, 0, 40, 14, 0.9, 0.2, 0.1]);
+  const target = new Float32Array(12 * 12 * 3).fill(0.3);
+  const { grad } = lossAndGrad3D(p, 1, cam, target, PAPER);
+  for (let k = 0; k < 10; k++) assert.ok(Math.abs(grad[k]) < 1e-9, `param ${k}: ${grad[k]}`);
+  assert.ok(Math.abs(grad[10]) > 1e-3, 'colour still learns');
+});

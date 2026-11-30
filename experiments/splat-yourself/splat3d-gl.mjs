@@ -110,14 +110,32 @@ function cpuDrawer(canvas, bg) {
   const ctx = canvas.getContext('2d');
   return {
     kind: 'cpu',
-    draw(p, n, cam) {
-      const { color } = render(p, n, cam, bg);
+    draw(p, n, cam, { outlines = false } = {}) {
+      const { color } = render(p, n, cam, bg, { opacity: outlines ? 0.25 : 1 });
       const rgba = new Uint8ClampedArray(cam.w * cam.h * 4);
       for (let k = 0; k < cam.w * cam.h; k++) {
         rgba[k * 4] = color[k * 3] * 255 + 0.5; rgba[k * 4 + 1] = color[k * 3 + 1] * 255 + 0.5;
         rgba[k * 4 + 2] = color[k * 3 + 2] * 255 + 0.5; rgba[k * 4 + 3] = 255;
       }
       ctx.putImageData(new ImageData(rgba, cam.w, cam.h), 0, 0);
+      if (!outlines) return;
+      // One-standard-deviation ellipse of each projected blob, from its screen conic.
+      const pr = project(p, n, cam);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(32,33,30,.5)';
+      ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      for (const i of pr.order) {
+        const a = pr.ka[i], b = pr.kb[i], c = pr.kc[i];
+        const det = a * c - b * b, A = c / det, B = -b / det, C = a / det; // back to covariance
+        const mid = (A + C) / 2, root = Math.sqrt(Math.max(0, mid * mid - (A * C - B * B)));
+        const l1 = mid + root, l2 = Math.max(0, mid - root);
+        const angle = Math.abs(B) > 1e-12 ? Math.atan2(l1 - A, B) : (A >= C ? 0 : Math.PI / 2);
+        ctx.moveTo(pr.u[i] + Math.sqrt(l1) * Math.cos(angle), pr.v[i] + Math.sqrt(l1) * Math.sin(angle));
+        ctx.ellipse(pr.u[i], pr.v[i], Math.sqrt(l1), Math.sqrt(l2), angle, 0, Math.PI * 2);
+      }
+      ctx.stroke();
+      ctx.restore();
     },
   };
 }

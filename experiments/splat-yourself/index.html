@@ -102,7 +102,7 @@
   <section class="three" id="in-3d" aria-labelledby="three-title">
     <div class="eyebrow">NOW IN 3D</div>
     <h2 id="three-title">Real splats are <span class="serif">3D</span></h2>
-    <p class="three-intro">Gaussian splatting proper puts its blobs in 3D space and learns them from many photos of one scene, taken from all around. One photo has no depth, so yours above stays flat. Here is the real thing, on a small scene, in your browser.</p>
+    <p class="three-intro">Gaussian splatting proper puts its blobs in 3D space and learns them from many photos of one scene, taken from all around. One photo has no depth, so yours above stays flat. Here is a small working version, in your browser.</p>
     <div class="three-tool">
       <div class="three-stage">
         <canvas id="three-canvas" width="480" height="480" tabindex="0" role="img" aria-label="A red ball, a blue box and a yellow ball on a checked disc, drawn from 3D blobs. Drag, or use the arrow keys, to turn it."></canvas>
@@ -126,6 +126,7 @@
         <button type="button" class="button" id="three-unseen">Jump to the unseen view</button>
         <button type="button" class="button button-outline" id="three-truth-btn">Hold to see the real scene</button>
         <button type="button" class="button button-outline" id="three-train">Train from scratch</button>
+        <button type="button" class="button button-outline" id="three-restore" hidden>Back to the trained scene</button>
       </div>
       <label class="switch"><input type="checkbox" id="three-outlines"> <span>Show blobs</span></label>
     </div>
@@ -134,8 +135,8 @@
       <div class="bar" role="progressbar" aria-labelledby="three-progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="three-progress-bar"></i></div>
     </div>
     <div class="explain-text">
-      <p><b>How it is drawn.</b> Each 3D blob is projected onto the screen as a soft ellipse. The blobs are sorted by distance and stacked front to back, each letting a little less light through to the ones behind. Sorting instead of tracing rays is what lets splats draw in real time.</p>
-      <p><b>How it learns.</b> The same nudging as above: draw the scene from one training camera, compare with that photo, nudge every blob, pick another camera, 1,800 times. The unseen view is never trained on, so its likeness shows whether the blobs found real 3D shape rather than memorising 20 pictures.</p>
+      <p><b>How it is drawn.</b> Each 3D blob is projected onto the screen as a soft ellipse. The blobs are sorted by distance and stacked front to back, each letting a little less light through to the ones behind. Projecting and blending blobs, rather than sampling many points along every ray as earlier methods did, is what lets splats draw in real time.</p>
+      <p><b>How it learns.</b> The same nudging as above: draw the scene from one training camera, compare with that photo, nudge every blob, pick another camera, 1,800 times. The blobs start on the scene’s surfaces; training refines them. The unseen view is never trained on, so its likeness shows whether they make one consistent 3D scene rather than memorising 20 pictures.</p>
       <p><b>What is simplified.</b> Each blob has one colour; real splats store colour that changes with viewing angle, for shine and reflections. The starting points come straight from this toy scene, where real pipelines find them by matching the photos. And real training adds and removes blobs as it goes; here there are always 4,000. Based on Kerbl et al., <a href="https://arxiv.org/abs/2308.04079">3D Gaussian Splatting</a> (2023).</p>
     </div>
   </section>

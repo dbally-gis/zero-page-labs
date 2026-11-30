@@ -1370,7 +1370,11 @@ Surface: new experiment `experiments/splat-yourself/` (photo → 2D Gaussian spl
 Daniel: "splats should be 3d so have that as part of demo. also, qc splat page for technical accuracy". Independent accuracy review findings (weighted average vs depth-sorted compositing, "flat 2D version" naming, initialisation wording, likeness resolution, outline σ, opacity label, meta description) applied to the copy.
 
 - [x] 3D gradients match finite differences for centre, covariance, opacity and colour.
-- [x] The 3D gradient check fails when a single gradient term is broken (four mutations tried).
+- [x] The 3D gradient checks fail when a single gradient term is broken (seven mutations tried, including both centre-dependent Jacobian terms and the opacity-cap branch, after the verifier found the first test missed them).
+- [x] A late-arriving pretrained file does not overwrite a training run.
+- [x] "Back to the trained scene" restores the pretrained blobs.
+- [x] "Show blobs" works on the CPU fallback without WebGL2.
+- [x] The unseen-view badge reappears after a full turn.
 - [x] One 3D blob composites as α·colour over the background.
 - [x] A nearer opaque blob hides a farther one.
 - [x] Training on the photos raises likeness on a view it never trained on.
