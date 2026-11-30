@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,waterContact,STOP_LINE,roadHazardPlan} from '../experiments/slideways/hazard-driving.mjs';
+import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,waterContact,STOP_LINE,roadHazardPlan,createFreeHazards,advanceFreeHazards} from '../experiments/slideways/hazard-driving.mjs';
 import {step,CARS,configuredVehicle} from '../experiments/slideways/physics.mjs';
 const dt=1/120;
 function run(opts,control){const h=createHazardDrive(opts),s=h.start();while(!h.result&&h.time<36){advanceHazardTraffic(h,dt);const u=control(s,h);step(s,hazardCommand(h,u,s),configuredVehicle(h.vehicle==='pickup'?'pickup':'compact'),'dry','allseason',dt,{tractionControl:true});waterForces(h,s,dt);observeHazardDrive(h,s,u,dt);}return {h,s};}
@@ -38,5 +38,40 @@ test('road hazard stopping rewards clearance and reports distinct contact',()=>{
     const {h}=run({kind:'road',seed},()=>({throttle:.3,steer:0,brake:0}));
     assert.equal(h.result.passed,false);
     assert.equal(h.result.effect,type==='pothole'?null:'impact');
+  }
+});
+
+test('Free Drive places varied objects ahead of the current heading',()=>{
+  const kinds=new Set();
+  for(const roll of [.1,.45,.8]){
+    const encounters=createFreeHazards(()=>roll),state={x:10,y:20,heading:Math.PI/2,distance:81,vx:0,vy:10};
+    assert.equal(advanceFreeHazards(encounters,state,CARS.pickup),null);
+    assert.ok(encounters.object.y-state.y>65);
+    assert.ok(Math.abs(encounters.object.x-state.x)<=1);
+    kinds.add(encounters.object.type);
+  }
+  assert.equal(kinds.size,3);
+});
+
+test('Free Drive counts an object once and keeps spawning later encounters',()=>{
+  const encounters=createFreeHazards(()=>.3),state={x:0,y:0,heading:0,distance:60,vx:5,vy:0};
+  advanceFreeHazards(encounters,state,CARS.pickup);
+  const first=encounters.object;
+  Object.assign(state,{x:first.x,y:first.y});
+  assert.equal(advanceFreeHazards(encounters,state,CARS.pickup),first);
+  assert.equal(advanceFreeHazards(encounters,state,CARS.pickup),null);
+  state.distance=encounters.nextDistance;
+  advanceFreeHazards(encounters,state,CARS.pickup);
+  assert.notEqual(encounters.object,first);
+});
+
+test('windshield marks are distance paced, vary by type, and never appear while stopped',async()=>{
+  const {createWindshieldSplats}=await import('../experiments/slideways/windshield-splats.mjs');
+  for(const [roll,kind] of [[.1,'bird'],[.8,'bug']]){
+    const splats=createWindshieldSplats(()=>roll);
+    assert.equal(splats.advance(0,10),null);
+    assert.equal(splats.advance(112,0),null);
+    assert.equal(splats.advance(112,10).kind,kind);
+    assert.equal(splats.advance(113,10),null);
   }
 });

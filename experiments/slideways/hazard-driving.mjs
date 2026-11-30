@@ -13,6 +13,32 @@ export function roadHazardPlan(seed){
  const mix=Math.imul((seed>>>0)^0x85ebca6b,0x9e3779b1)>>>0;
  return {...ROAD_OBJECTS[mix%ROAD_OBJECTS.length],x:7+(mix>>>8)%17,y:-2+((mix>>>16)%5-2)*.20};
 }
+export function createFreeHazards(random=Math.random){
+ return {random,nextDistance:35+random()*45,object:null};
+}
+export function advanceFreeHazards(run,state,car){
+ const {random}=run;
+ let object=run.object;
+ if(object&&Math.hypot(object.x-state.x,object.y-state.y)>object.approach+25){
+  run.object=null;object=null;
+ }
+ if(state.distance>=run.nextDistance){
+  const approach=45+Math.hypot(state.vx,state.vy)*2.4+random()*18;
+  const offset=random()*2-1;
+  object={...ROAD_OBJECTS[Math.floor(random()*ROAD_OBJECTS.length)],approach,
+   x:state.x+approach*Math.cos(state.heading)-offset*Math.sin(state.heading),
+   y:state.y+approach*Math.sin(state.heading)+offset*Math.cos(state.heading),touched:false};
+  run.object=object;
+  run.nextDistance=state.distance+approach+40+random()*85;
+ }
+ if(!object||object.touched)return null;
+ const dx=object.x-state.x,dy=object.y-state.y,c=Math.cos(state.heading),s=Math.sin(state.heading);
+ const forward=dx*c+dy*s,lateral=-dx*s+dy*c;
+ if(Math.abs(forward)>car.length/2+Math.abs(c)*object.halfX+Math.abs(s)*object.halfY||
+    Math.abs(lateral)>car.width/2+Math.abs(s)*object.halfX+Math.abs(c)*object.halfY)return null;
+ object.touched=true;
+ return object;
+}
 export function createHazardDrive({kind='fog',depth=6,current='still',lights='low',density='dense',vehicle='pickup',seed=1,weather='day',wipers='fast',visor=false}={}){
  if(!['rain','glare','fog','flood','tree','debris','wildlife','road','neighborhood'].includes(kind)||![1,6,12,36].includes(Number(depth)))throw new Error('Invalid hazard scenario');
  const wildlife=wildlifePlan(seed);

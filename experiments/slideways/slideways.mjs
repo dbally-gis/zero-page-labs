@@ -1,3 +1,4 @@
+import {createWindshieldSplats,addWindshieldSplat} from './windshield-splats.mjs?v=windshield-20261130';
 import {createRunEnding} from './run-ending.mjs?v=run-ending-20261130';
 import {mountBrakingLab} from './braking-lab.mjs?v=free-driver-20261130';
 import {stepSubdivision} from './subdivision-layout.mjs?v=technique-20261130';
@@ -11,16 +12,17 @@ import {renderFloodView} from './flood-view.mjs?v=technique-20261130';
 import {createDrivingAudio} from './audio.mjs?v=technique-20261130';
 import {createPedalKeys} from './driving-keys.mjs?v=technique-20261130';
 import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=road-panel-20261130';
-import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale} from './hazard-driving.mjs?v=road-panel-20261130';
+import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=free-hazards-20261130';
 import {mountHazardLessons} from './hazards.mjs?v=road-panel-20261130';
 import {LESSONS,createLesson,observeLesson,lessonExampleInput} from './lessons.mjs?v=technique-20261130';
 import {unitSystem,speedValue,speedUnit,formatSpeed,formatDistance,formatBrakeEnergy} from './units.mjs?v=technique-20261130';
 import {createComparison, advanceComparison, comparisonFrame, comparisonCameraFrame, panelMetrics} from './comparison.mjs?v=technique-20261130';
 import { DEMOS, demoInput, TECHNIQUE_STEPS } from './demos.mjs?v=technique-20261130';
 import { CARS, ROUTE, createState, step, clamp, wrap, recoveryComplete, roadDistance, overviewFrame, pickupForRange, surfaceAt, OFFROAD, terrainAt, configuredVehicle } from './physics.mjs?v=technique-20261130';
-import { createScene } from './scene.mjs?v=free-driver-20261130';
+import { createScene } from './scene.mjs?v=free-hazards-20261130';
 const $=id=>document.getElementById(id);
 const sounds=createDrivingAudio($('sound-toggle'));
+let freeHazards=null,freeHazardNotice=null,windshieldSplats=null;
 let impact=null;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let displayUnits='imperial';try{displayUnits=unitSystem(localStorage.getItem('slideways.units'));}catch{}
 $('units').value=displayUnits;
@@ -59,6 +61,8 @@ function showDrivingEnding(title,detail,actions){
 }
 function reset(){
   drivingEnding.hide();
+  freeHazards=null;freeHazardNotice=null;windshieldSplats=null;
+  $('windshield-splats').replaceChildren();
   sounds.update(state,input,false);impact=null;document.querySelector('.playground').classList.remove('impact-pulse');releaseDrivingKeys();document.body.classList.remove('driving-session');$('impact-feedback').hidden=true;
   navTrail=[];
   drivingWorld=null;renderEnvironmentMap(null,state);
@@ -336,6 +340,20 @@ function tick(now){
     if(hazardDrive){const wasWet=hazardDrive.entered;waterForces(hazardDrive,state,1/120);const result=observeHazardDrive(hazardDrive,state,input,1/120);if(!wasWet&&hazardDrive.entered)sounds.play('splash');if(result){if(result.effect==='impact')impactFeedback();else if(result.passed)sounds.play('success');running=false;completed=true;$('hazard-driving-status').textContent=result.title+' · '+result.text;setPedal('throttle',0);showDrivingEnding(result.title,result.text,[['Try again',restartDriving],['Free drive',freeDrive]]);break;}continue;}
     if(guided){const result=observeLesson(guided.run,state,input);if(result){completeGuided(result);break;}continue;}
     if(demo){if(elapsed>=DEMOS[demo.id].duration){demo.done=true;running=false;$('lesson-title').textContent='Now try it yourself.';$('lesson-copy').textContent='Replay to compare the inputs, or take control of this car.';showDrivingEnding('Demo complete','Try it yourself or replay the inputs.',[['Take control',takeControl],['Replay demo',startDemo]]);break;}continue;}
+    if(mode==='grip'&&area==='lot'){
+      freeHazards??=createFreeHazards();
+      windshieldSplats??=createWindshieldSplats();
+      const splat=windshieldSplats.advance(state.distance,Math.hypot(state.vx,state.vy));
+      if(splat)addWindshieldSplat($('windshield-splats'),splat);
+      const contact=advanceFreeHazards(freeHazards,state,CARS[car]);
+      if(contact){
+        const pothole=contact.type==='pothole';
+        state.vx*=pothole?.82:.6;
+        state.vy*=pothole?.82:.6;
+        sounds.play('impact');
+        freeHazardNotice={until:elapsed+4,text:pothole?'Pothole hit · Scan farther ahead.':'Debris hit · Slow earlier and leave room.'};
+      }
+    }
     if(mode==='catch'){
       settled=recoveryComplete(state,elapsed)?settled+1/120:0;
       if(settled>.8){finish('Caught. And composed.','You brought the car back into line. Try the same start on a different surface.');break;}
@@ -354,8 +372,11 @@ function tick(now){
   const driveContext=hazardDrive??drivingWorld;
   const driverView=driveContext?driveContext.camera!=='outside':mode==='grip'&&!guided&&!demo;
   $('cockpit').hidden=!driverView;
-  if(!driveContext&&driverView)$('cockpit-warning').textContent='FREE DRIVE';
-  const weatherFrame=scene?.draw(state,{driverView,impact:reducedMotion?null:impact,arrows:driveContext||driverView?false:arrows,gate:gate-1,hazard:hazardDrive,environment:drivingWorld,braking:input.brake>0});drawWeatherGlass($('weather-glass'),hazardDrive,state,weatherFrame);hud+=realDt;if(hud>.1){updateHUD();hud=0;}
+  const showSplatters=driverView&&!driveContext&&area==='lot';
+  $('windshield-splats').hidden=!showSplatters;
+  $('wash-windshield').hidden=!showSplatters||!$('windshield-splats').childElementCount;
+  if(!driveContext&&driverView)$('cockpit-warning').textContent=freeHazardNotice&&elapsed<freeHazardNotice.until?freeHazardNotice.text:'FREE DRIVE';
+  const weatherFrame=scene?.draw(state,{driverView,freeHazard:driverView&&!driveContext?freeHazards?.object??null:null,impact:reducedMotion?null:impact,arrows:driveContext||driverView?false:arrows,gate:gate-1,hazard:hazardDrive,environment:drivingWorld,braking:input.brake>0});drawWeatherGlass($('weather-glass'),hazardDrive,state,weatherFrame);hud+=realDt;if(hud>.1){updateHUD();hud=0;}
   const angle=-state.steer*180/Math.PI;
   $('inset-front-left').setAttribute('transform',`rotate(${angle} 24 41.5)`);
   $('inset-front-right').setAttribute('transform',`rotate(${angle} 76 41.5)`);
@@ -447,4 +468,9 @@ $('start-learning').addEventListener('click',()=>{
   $('start-learning').setAttribute('aria-expanded','true');
   document.querySelector('.driver-side').scrollTop=0;
   $('guided-select').focus({preventScroll:true});
+});
+
+$('wash-windshield').addEventListener('click',()=>{
+  $('windshield-splats').replaceChildren();
+  drivingStage.focus({preventScroll:true});
 });

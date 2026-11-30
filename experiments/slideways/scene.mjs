@@ -187,6 +187,41 @@ export function createScene(canvas,{comparison=false}={}) {
     for(const side of [-1,1]){const houses=positions.map((x,i)=>({x,y:side*setback,length:18,width:13,height:i%3===0?5.4:3.2,seed:i}));hazardWorld.add(createResidentialGroup(T,houses,palette,{front:-side,roadY:0,roadHalf:h.kind==='neighborhood'?4:4.5}));}
   }
   let hazardPbr=null;
+  function makeRoadObject(object,elevation){
+    const group=new T.Group();group.position.set(object.x,elevation,-object.y);
+    if(object.type==='pothole'){
+      const rim=new T.Mesh(new T.CircleGeometry(1,11),mat(0x1d2527));
+      rim.rotation.x=-Math.PI/2;rim.scale.set(object.halfX*1.2,object.halfY*1.2,1);rim.position.y=.014;group.add(rim);
+      const base=new T.Mesh(new T.CircleGeometry(1,9),mat(0x0b1215));
+      base.rotation.x=-Math.PI/2;base.scale.set(object.halfX,object.halfY,1);base.position.y=.02;group.add(base);
+    }else if(object.type==='construction'){
+      const orange=mat(0xdb622a),white=mat(0xf8e7bc);
+      for(const z of [-.5,.5]){
+        const cone=new T.Mesh(new T.ConeGeometry(.3,.84,12),orange);cone.rotation.z=Math.PI*.42;cone.position.set(.05,.25,z);group.add(cone);
+        box(.26,.10,.31,white,group,.13,.25,z);
+      }
+      box(1.45,.12,.27,mat(0xa58768),group,-.35,.12,.08);
+    }else{
+      const darkRubber=mat(0x252d31),cardboard=mat(0xa97a51);
+      const tireChunk=new T.Mesh(new T.TorusGeometry(.36,.13,9,20,Math.PI*1.45),darkRubber);
+      tireChunk.rotation.set(Math.PI/2,.1,.75);tireChunk.position.set(-.12,.14,-.3);group.add(tireChunk);
+      box(.58,.35,.49,cardboard,group,.28,.18,.38).rotation.y=.36;
+    }
+    return group;
+  }
+  let freeRoadObject=null,freeRoadMesh=null;
+  function setFreeRoadObject(object){
+    if(object===freeRoadObject)return;
+    if(freeRoadMesh){
+      scene.remove(freeRoadMesh);
+      const materials=new Set();
+      freeRoadMesh.traverse(mesh=>{mesh.geometry?.dispose();if(mesh.material)materials.add(mesh.material);});
+      materials.forEach(material=>material.dispose());
+    }
+    freeRoadObject=object;
+    freeRoadMesh=object?makeRoadObject(object,heightAt(object.x,object.y)+.035):null;
+    if(freeRoadMesh)scene.add(freeRoadMesh);
+  }
   function setHazard(h){
     const oldGeometry=new Set(),oldMaterials=new Set(),oldMaps=new Set();hazardWorld.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)oldGeometry.add(o.geometry);if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material]){oldMaterials.add(m);if(m.map&&![asphaltArt,gravelArt,foliageArt,...Object.values(wildlifeArt)].includes(m.map))oldMaps.add(m.map);}});oldGeometry.forEach(g=>g.dispose());oldMaterials.forEach(m=>m.dispose());oldMaps.forEach(t=>t.dispose());hazardWorld.clear();hazardPbr?.dispose();hazardPbr=null;leadCar=null;tailLights=[];waterRipples=[];waterMesh=null;fallingTree=null;roadDebris=null;squirrel=null;signalCue=null;
     if(!h)return;
@@ -231,26 +266,7 @@ export function createScene(canvas,{comparison=false}={}) {
         fallingTree=new T.Group();fallingTree.position.set(OBSTACLE_X,0,-7);hazardWorld.add(fallingTree);branch(fallingTree,13,.37,0,6.5,0);
         for(let i=0;i<7;i++){branch(fallingTree,3,.09,(i%2?1:-1)*.6,6+i*.85,(i%3-1)*.6,.65);tuft(fallingTree,(i%2?1:-1)*1.4,7+i*.65,(i%3-1)*1.5,2);}
       }else if(h.kind==='road'){
-        const object=h.road;
-        roadDebris=new T.Group();roadDebris.position.set(object.x,.112,-object.y);hazardWorld.add(roadDebris);
-        if(object.type==='pothole'){
-          const rim=new T.Mesh(new T.CircleGeometry(1,11),mat(0x1d2527));
-          rim.rotation.x=-Math.PI/2;rim.scale.set(object.halfX*1.2,object.halfY*1.2,1);rim.position.y=.014;roadDebris.add(rim);
-          const base=new T.Mesh(new T.CircleGeometry(1,9),mat(0x0b1215));
-          base.rotation.x=-Math.PI/2;base.scale.set(object.halfX,object.halfY,1);base.position.y=.02;roadDebris.add(base);
-        }else if(object.type==='construction'){
-          const orange=mat(0xdb622a),white=mat(0xf8e7bc);
-          for(const z of [-.5,.5]){
-            const cone=new T.Mesh(new T.ConeGeometry(.3,.84,12),orange);cone.rotation.z=Math.PI*.42;cone.position.set(.05,.25,z);roadDebris.add(cone);
-            box(.26,.10,.31,white,roadDebris,.13,.25,z);
-          }
-          box(1.45,.12,.27,mat(0xa58768),roadDebris,-.35,.12,.08);
-        }else{
-          const darkRubber=mat(0x252d31),cardboard=mat(0xa97a51);
-          const tireChunk=new T.Mesh(new T.TorusGeometry(.36,.13,9,20,Math.PI*1.45),darkRubber);
-          tireChunk.rotation.set(Math.PI/2,.1,.75);tireChunk.position.set(-.12,.14,-.3);roadDebris.add(tireChunk);
-          box(.58,.35,.49,cardboard,roadDebris,.28,.18,.38).rotation.y=.36;
-        }
+        roadDebris=makeRoadObject(h.road,.112);hazardWorld.add(roadDebris);
       }else if(h.kind==='debris'){
         roadDebris=new T.Group();roadDebris.position.set(OBSTACLE_X,.15,2);hazardWorld.add(roadDebris);
         for(let i=0;i<9;i++){const m=branch(roadDebris,1.6+i%3,.08+(i%3)*.04,(i%3-1)*1.4,.15,(i%4-1.5)*.8,Math.PI/2);m.rotation.z=i*.8;if(i%2===0)tuft(roadDebris,(i%3-1)*1.4,.3,(i%4-1.5)*.8,.7);}
@@ -277,7 +293,8 @@ export function createScene(canvas,{comparison=false}={}) {
   const worldScenery=createEnvironmentScenery(T,scene);
   let mode='grip',surface='snow',carKey='compact',focus=new T.Vector3(),initial=true;
   function setup(m,s,c){worldScenery.clear();setHazard(null);setLesson();mode=m;surface=s;carKey=c;paint(m,s);setCourse(m);setCar(c);clearTracks();initial=true;ghost.visible=m==='catch';}
-  function draw(state,{arrows=true,gate=0,comparisonView=null,hazard=null,environment=null,driverView=false,braking=false,impact=null}={}){
+  function draw(state,{arrows=true,gate=0,comparisonView=null,hazard=null,environment=null,freeHazard=null,driverView=false,braking=false,impact=null}={}){
+    setFreeRoadObject(freeHazard);
     const width=canvas.clientWidth,height=canvas.clientHeight;
     if(canvas.width!==Math.round(width*renderer.getPixelRatio())||canvas.height!==Math.round(height*renderer.getPixelRatio())){renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();}
     ground.position.set(state.x,0,-state.y);baseTexture.offset.set(state.x/10,state.y/10);

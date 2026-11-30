@@ -176,3 +176,11 @@ body.library-open .driver-side > :not(#scenario-library){display:none!important}
   .driver-workspace:has(.driver-side > section:not([hidden])){grid-template-columns:minmax(0,1fr)}
   .driver-side:has(> section:not([hidden])){position:fixed;z-index:40;right:8px;top:132px;width:min(350px,84vw);max-height:calc(100dvh - 142px);box-shadow:0 8px 28px #1c33374a}
 }
+
+#windshield-splats{position:absolute;inset:0 0 22%;z-index:2;pointer-events:none;overflow:hidden}
+#windshield-splats[hidden],#wash-windshield[hidden]{display:none}
+.windshield-splat{position:absolute;width:clamp(24px,5.6vw,64px);transform:translate(-50%,-50%) rotate(var(--splat-angle));animation:windshield-hit .2s ease-out}
+.windshield-splat.bug{width:clamp(19px,3.6vw,42px)}
+.windshield-splat svg{display:block;width:100%;filter:drop-shadow(0 1px 1px #2830245c)}
+@keyframes windshield-hit{from{opacity:0;scale:.55}to{opacity:1;scale:1}}
+@media(prefers-reduced-motion:reduce){.windshield-splat{animation:none}}
