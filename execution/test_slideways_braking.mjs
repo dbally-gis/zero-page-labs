@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {advanceBrakeRun,advanceSignalStop,brakeRun,stopMetrics} from '../experiments/slideways/braking-lab.mjs';
+import {advanceBrakeRun,advanceSignalStop,brakeRun,learnRoadOutcome,stopMetrics} from '../experiments/slideways/braking-lab.mjs';
 
 const base={mph:55,surface:'dry',tread:'good',abs:true,escape:false};
 function stop(options={},brakeAt=0,steer=0){
@@ -26,13 +26,23 @@ test('late braking adds approach distance without changing braking distance',()=
   assert.ok(Math.abs(late.total-late.before-late.after)<1e-8);
 });
 
-test('lockup removes steering in escape exercise',()=>{
-  const controlled=stop({escape:true},0,-1);
-  const locked=stop({escape:true,abs:false},0,-1);
-  assert.ok(controlled.escapeSamples>0 && !controlled.missedEscape);
-  assert.ok(locked.escapeSamples>0 && locked.missedEscape);
+function wetEscape(abs){
+  const run=brakeRun({...base,surface:'wet',mph:35,escape:true,abs});
+  for(let i=0;i<500&&run.x<0;i++)advanceBrakeRun(run,.01,0);
+  for(let i=0;i<500&&!run.stopped;i++)advanceBrakeRun(run,.01,1,i<145?-1:0);
+  return run;
+}
+
+test('matched wet escape clears with ABS and hits the foam with locked wheels',()=>{
+  const controlled=wetEscape(true);
+  const locked=wetEscape(false);
+  assert.equal(controlled.cleared,true);
+  assert.equal(locked.contact,true);
   assert.equal(locked.y,0);
-  assert.ok(stop({escape:true},0,1).y<0);
+  assert.ok(Math.abs(locked.lockAt.x)<.16);
+  assert.ok(controlled.x>20);
+  assert.equal(controlled.offRoad,false);
+  assert.ok(controlled.path.some(point=>point.y>2.55));
 });
 
 test('the ideal ghost brakes at the signal independently of a late player brake',()=>{
@@ -62,9 +72,51 @@ test('full-brake distance matches the constant-deceleration solution',()=>{
   }
 });
 
-test('dry ABS steering reaches the escape lane within half a second of braking',()=>{
-  const run=brakeRun({...base,escape:true});
-  advanceBrakeRun(run,-run.x/run.speed,false);
-  for(let i=0;i<50;i++)advanceBrakeRun(run,.01,true,-1);
-  assert.ok(run.y>=2.6);
+test('front wheels visibly turn on the first physics step even under lock',()=>{
+  const run=brakeRun({...base,surface:'wet',mph:35,escape:true,abs:false});
+  advanceBrakeRun(run,.01,1,-1);
+  assert.ok(run.steer>0);
+  assert.equal(run.heading,0);
+});
+
+test('holding left through the entire wet escape can leave the course',()=>{
+  const run=brakeRun({...base,surface:'wet',mph:35,escape:true});
+  for(let i=0;i<500&&run.x<0;i++)advanceBrakeRun(run,.01,0);
+  for(let i=0;i<500&&!run.stopped;i++)advanceBrakeRun(run,.01,1,-1);
+  assert.equal(run.offRoad,true);
+  assert.equal(run.cleared,false);
+});
+
+test('transfer run detects a stopped-car contact before a player can pass it',()=>{
+  const run=brakeRun({...base,lesson:'transfer'});
+  run.x=32;
+  learnRoadOutcome(run,0,.01);
+  assert.equal(run.contact,true);
+  assert.equal(run.stopped,true);
+});
+
+test('yield exercise requires a stop and clear cross traffic before proceeding',()=>{
+  const create=()=>brakeRun({...base,lesson:'yield'});
+  const early=create();
+  early.x=14;
+  learnRoadOutcome(early,0,.01);
+  assert.equal(early.failedYield,true);
+  const missedStop=create();
+  missedStop.x=15;
+  learnRoadOutcome(missedStop,0,6);
+  assert.equal(missedStop.failedYield,true);
+  const tooFar=create();
+  tooFar.x=0;tooFar.stopped=true;
+  learnRoadOutcome(tooFar,1,5);
+  assert.equal(tooFar.yielded,undefined);
+  const safe=create();
+  safe.x=12;
+  safe.stopped=true;
+  learnRoadOutcome(safe,1,5);
+  assert.equal(safe.yielded,true);
+  assert.equal(safe.stopped,false);
+  safe.x=25;
+  learnRoadOutcome(safe,0,.01);
+  assert.equal(safe.stopped,true);
+  assert.equal(safe.failedYield,undefined);
 });

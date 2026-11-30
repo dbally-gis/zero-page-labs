@@ -21,6 +21,8 @@ export function step(s, input, car, surface, tires, dt, options={}) {
   const throttle = clamp(input.throttle, 0, 1), brake = clamp(input.brake, 0, 1);
   let drive = throttle * car.power / (1 + Math.max(0,u)/28) * (car.lowRange ? clamp(1-Math.max(0,u)/5,0,1) : 1);
   // Bounded longitudinal force approximates ABS, never simulates wheel locking.
+  const wheelLock = options.lockBrakes && brake > 0;
+  const steeringReserve = options.absSteering && brake > 0 && Math.abs(s.steer) > .02;
   const stopping = brake*m*g*.95;
   const transfer = clamp((stopping-drive)*.000015, -.12, .12);
   const frontLoad = m*g*(.54+transfer), rearLoad = m*g-frontLoad;
@@ -38,27 +40,32 @@ export function step(s, input, car, surface, tires, dt, options={}) {
   let fxF = drive*frontShare-(stopping*.62+engineForce*frontShare)*dir;
   let fxR = drive*(1-frontShare)-(stopping*.38+engineForce*(1-frontShare))*dir;
   fxF = clamp(fxF,-mu*frontLoad,mu*frontLoad); fxR = clamp(fxR,-mu*rearLoad,mu*rearLoad);
+  if(steeringReserve){
+    fxF *= .49;
+    fxR *= .65;
+  }
+  const forceAngle=wheelLock?0:s.steer;
   const alphaF = Math.atan2(v+L*.46*s.yaw, Math.max(.9,Math.abs(u)))-s.steer*clamp(u/1.4,-1,1);
   const alphaR = Math.atan2(v-L*.54*s.yaw, Math.max(.9,Math.abs(u)));
   const capF = Math.sqrt(Math.max(0,(mu*frontLoad)**2-fxF**2));
   const capR = Math.sqrt(Math.max(0,(mu*rearLoad)**2-fxR**2));
-  const fyF = clamp(-alphaF*frontLoad*5,-capF,capF);
-  const fyR = clamp(-alphaR*rearLoad*5,-capR,capR);
-  const ax = (fxF*Math.cos(s.steer)-fyF*Math.sin(s.steer)+fxR)/m;
-  const ay = (fyF*Math.cos(s.steer)+fxF*Math.sin(s.steer)+fyR)/m;
+  const fyF = wheelLock?0:clamp(-alphaF*frontLoad*5,-capF,capF);
+  const fyR = wheelLock?0:clamp(-alphaR*rearLoad*5,-capR,capR);
+  const ax = (fxF*Math.cos(forceAngle)-fyF*Math.sin(forceAngle)+fxR)/m;
+  const ay = (fyF*Math.cos(forceAngle)+fxF*Math.sin(forceAngle)+fyR)/m;
   const drag = (surface==='gravel'?.12:.012)+speed*.0008;
   s.vx += (ax*c-ay*n-s.vx*drag-9.81*terrain.gx/(1+slope2))*dt;
   s.vy += (ax*n+ay*c-s.vy*drag-9.81*terrain.gy/(1+slope2))*dt;
   const serviceF=stopping*.62/(stopping*.62+engineForce*frontShare||1),serviceR=stopping*.38/(stopping*.38+engineForce*(1-frontShare)||1);
   s.brakeWork+=brake>0?(Math.max(0,-fxF*dir)*serviceF+Math.max(0,-fxR*dir)*serviceR)*Math.abs(u)*dt:0;
-  s.yaw += ((fyF*Math.cos(s.steer)+fxF*Math.sin(s.steer))*L*.46-fyR*L*.54)/(m*L*L*.27)*dt;
+  s.yaw += ((fyF*Math.cos(forceAngle)+fxF*Math.sin(forceAngle))*L*.46-fyR*L*.54)/(m*L*L*.27)*dt;
   s.yaw *= Math.exp(-.3*dt);
   // Prevent numerical brake-driven reversal; gravity may still roll a car downhill.
   const hillAlong=-9.81*(terrain.gx*c+terrain.gy*n)/(1+slope2);
   if (brake > 0 && Math.abs(hillAlong)<.0001) {
     const nextU=s.vx*c+s.vy*n;
     if (u >= 0 && nextU < 0) { s.vx-=nextU*c; s.vy-=nextU*n; }
-    if (speed < .1 && fxF*Math.cos(s.steer)+fxR <= 0) { s.vx=0; s.vy=0; s.yaw=0; }
+    if (speed < .1 && fxF*Math.cos(forceAngle)+fxR <= 0) { s.vx=0; s.vy=0; s.yaw=0; }
   } else if(brake>0&&speed<.15&&Math.min(stopping,mu*m*g)/m>=Math.abs(Math.min(drive,capacity)/m+hillAlong)){s.vx=0;s.vy=0;s.yaw=0;}
   if (speed < .08 && throttle === 0 && slope2===0) { s.vx*=.8; s.vy*=.8; s.yaw*=.8; }
   s.heading = wrap(s.heading+s.yaw*dt);

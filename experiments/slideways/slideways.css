@@ -105,3 +105,24 @@ body.driving-session .playground{scroll-margin-top:115px}body.driving-session #h
 #brake-apply,#brake-throttle{background:#eceee8;color:var(--ink)}
 #brake-lab button[aria-pressed="true"]{background:var(--amber);color:var(--ink)}
 #brake-results p{padding:8px 10px;background:#eceee8;border-radius:6px}
+
+.learning-start{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;background:#faf6e9;border:1px solid #d4d5c8;border-radius:9px;margin-bottom:12px}
+.learning-start h2,.learning-start p{margin:0}
+.learning-start p{margin-top:4px}
+#start-learning,#brake-next{background:var(--amber);color:var(--ink);min-height:44px;padding:8px 15px;border:0;border-radius:5px;font-weight:700}
+#brake-prediction:not([hidden]){display:block;margin:10px 0}
+#brake-next{margin:8px 0}
+#brake-settings[hidden]{display:none}
+body.learner-welcome .scenario-menu .current-scenario,
+body.learner-welcome #scenario-open,
+body.learner-welcome #scenario-description,
+body.learner-welcome .playground,
+body.learner-welcome #driving-key-help,
+body.learner-welcome .controls,
+body.learner-welcome #driving-options,
+body.learner-welcome .terrain-strip,
+body.learner-welcome .legend,
+body.learner-welcome .learning-entry,
+body.learner-welcome .watch-strip,
+body.learner-welcome .compare-toolbar{display:none}
+body.learner-welcome .scenario-menu{grid-template-columns:1fr}
