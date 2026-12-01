@@ -1,26 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CARS, createState, step} from '../experiments/slideways/physics.mjs';
-import {kidsInput, limitKidsSpeed, KIDS_REVERSE_LIMIT, kidsTireEffects, potholePuncture} from '../experiments/slideways/kids-drive.mjs';
+import {kidsInput, kidsTireEffects, potholePuncture} from '../experiments/slideways/kids-drive.mjs';
 import {createFreeHazards, advanceFreeHazards} from '../experiments/slideways/hazard-driving.mjs';
 
 function drive(state, actions, frames) {
   const held = new Set(actions);
   for (let frame = 0; frame < frames; frame++) {
     step(state, kidsInput(held, state), CARS.pickup, 'dry', 'all-season', 1 / 120);
-    limitKidsSpeed(state);
   }
 }
 
 test('Kids Drive brakes before reversing and stops when released', () => {
   const state = createState();
   drive(state, ['go'], 240);
-  assert.ok(state.vx > 3);
+  assert.ok(state.vx > 4.47);
   drive(state, ['reverse'], 30);
-  assert.ok(state.vx > 0 && state.vx < 3);
+  assert.ok(state.vx > 0 && state.vx < 7);
   drive(state, ['reverse'], 360);
-  assert.equal(state.vx, -KIDS_REVERSE_LIMIT);
-  drive(state, [], 120);
+  assert.ok(state.vx < -2);
+  drive(state, [], 240);
   assert.equal(state.vx, 0);
   drive(state, ['go'], 120);
   assert.ok(state.vx > 0);

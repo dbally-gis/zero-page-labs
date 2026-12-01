@@ -51,6 +51,56 @@
       "request_hash": "167f842c51d7bbe038f632cc2c77ad87441fa8b34f4736d897f97fbce54bf00d",
       "source_sha256": "c283f78500c3aee91eef67a921fddcb4f1a7ec6f0eac362afb00af8018058943",
       "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
+    },
+    "flat": {
+      "file": "flat-v1.mp3",
+      "prompt": "Close isolated rubber tire puncture at low speed: one short pop immediately followed by a fast high-pressure air hiss tapering out. No explosion, engine, voice, or music.",
+      "model": "eleven_text_to_sound_v3",
+      "loop": false,
+      "seconds_requested": 1.5,
+      "request_hash": "0ffb4f2fd25dffc0a0e6270bc6f6f2bcf94017308a73740dedca4fc0fed38cd8",
+      "source_sha256": "6e1d3453e6c51b67f71ce281ea47a32e22554b4dbcf753dd8d42ae6ad908019b",
+      "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
+    },
+    "car-hit": {
+      "file": "car-hit-v1.mp3",
+      "prompt": "Close low-speed car-to-car bumper impact, believable deep bodywork thump and a sharp plastic and metal crunch, brief rattle decay. No glass shower, horn, skid, voice, or music.",
+      "model": "eleven_text_to_sound_v3",
+      "loop": false,
+      "seconds_requested": 1.25,
+      "request_hash": "6a826cb41fb0d653957219b994a2073204f6302327abf2e119cc4304259f18c2",
+      "source_sha256": "a544729fd9297d5cd502239a753cdc0bb700b3c3267f5d4480f1ed44b30606ba",
+      "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
+    },
+    "debris-hit": {
+      "file": "debris-hit-v1.mp3",
+      "prompt": "A slow pickup tire and undercarriage hit loose road debris. Sharp dry clack, short rough scrape, and scattered rattling knocks rolling away. No engine, voice, or music.",
+      "model": "eleven_text_to_sound_v3",
+      "loop": false,
+      "seconds_requested": 1.25,
+      "request_hash": "42e2884836ccc63473de95376b37763589be0c76e8697fdbcce7ac31c3aad5f6",
+      "source_sha256": "d3ca298a53e2d53e1b7befb51b463710cd051b52aff262021117f041dd907376",
+      "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
+    },
+    "cartoon-yell": {
+      "file": "cartoon-yell-v1.mp3",
+      "prompt": "One wildly exaggerated classic animated cartoon driver panic yell, a squeaky rising YAAAH dropping into a wobbly comic finish. Absurd and playful human cartoon vocalization with no words. No animal sounds, no injury, no impact, no music.",
+      "model": "eleven_text_to_sound_v3",
+      "loop": false,
+      "seconds_requested": 1.5,
+      "request_hash": "96cc977bd8e67b9e9469a041abdd8ceacdfc8787f814a900a46fded6c6b3b276",
+      "source_sha256": "e336d22e3952c701b992b3ce3625dccc269faade53c1ca28adfcf2dc9c5b84a6",
+      "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
+    },
+    "critter-yell": {
+      "file": "critter-yell-v1.mp3",
+      "prompt": "One very short exaggerated cartoon squirrel scream: tiny high-pitched squeaky EEE-YAA! with a springy upward jump and a funny wobbling tail. A single animated critter voice in comic surprise, like slapstick animation. No natural animal distress or pain, no human driver voice, no collision, no other sounds or music. The squeal starts immediately and ends quickly.",
+      "model": "eleven_text_to_sound_v3",
+      "loop": false,
+      "seconds_requested": 1.0,
+      "request_hash": "e10ea1b95ef723f8b6043c61eca1eaa3e71f45fdeb4198e7e48fe87789af8324",
+      "source_sha256": "c6911cc818f9ba0195a328ec333bdd87dba3403ad51dd2313ede9abd4dbc3711",
+      "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
     }
   }
 }
