@@ -16,7 +16,7 @@ export function createAtmosphere(T,renderer,scene,{comparison=false}={}){
  let environmentTarget=null;
  if(!comparison){const probeScene=new T.Scene(),probe=sky.clone();probe.position.set(0,0,0);probeScene.add(probe);const pmrem=new T.PMREMGenerator(renderer);environmentTarget=pmrem.fromScene(probeScene,.025,.1,800);scene.environment=environmentTarget.texture;pmrem.dispose();probeScene.remove(probe);}
  const fogs=Object.fromEntries(Object.entries(ATMOSPHERE).map(([key,p])=>[key,new T.FogExp2(p.horizon,p.density)]));
- function update(camera,{environment=null,hazard=null}={}){sky.position.copy(camera.position);sky.visible=!['fog','rain','glare'].includes(hazard?.kind);if(!sky.visible)return;const key=environment?.id??'practice',p=ATMOSPHERE[key]??ATMOSPHERE.practice;uniforms.horizon.value.setHex(p.horizon);scene.fog=fogs[key]??fogs.practice;renderer.toneMappingExposure=p.exposure;}
+ function update(camera,{environment=null,hazard=null,practice=null}={}){sky.position.copy(camera.position);sky.visible=!['fog','rain','glare'].includes(hazard?.kind);if(!sky.visible)return;const key=environment?.id??'practice',p=ATMOSPHERE[key]??ATMOSPHERE.practice;const palette=!hazard&&!environment?practice:null;uniforms.horizon.value.setHex(palette?.horizon??p.horizon);uniforms.zenith.value.setHex(palette?.sky??0x427fa6);scene.fog=fogs[key]??fogs.practice;if(palette)scene.fog.color.setHex(palette.horizon);else scene.fog.color.setHex(p.horizon);renderer.toneMappingExposure=p.exposure;}
  function dispose(){scene.remove(sky);geo.dispose();material.dispose();if(scene.environment===environmentTarget?.texture)scene.environment=null;environmentTarget?.dispose();}
  return {update,dispose};
 }

@@ -13,8 +13,8 @@ export function roadHazardPlan(seed){
  const mix=Math.imul((seed>>>0)^0x85ebca6b,0x9e3779b1)>>>0;
  return {...ROAD_OBJECTS[mix%ROAD_OBJECTS.length],x:7+(mix>>>8)%17,y:-2+((mix>>>16)%5-2)*.20};
 }
-export function createFreeHazards(random=Math.random){
- return {random,nextDistance:35+random()*45,object:null};
+export function createFreeHazards(random=Math.random,{kids=false}={}){
+ return {random,kids,nextDistance:kids?0:35+random()*45,object:null};
 }
 export function advanceFreeHazards(run,state,car){
  const {random}=run;
@@ -23,9 +23,9 @@ export function advanceFreeHazards(run,state,car){
   run.object=null;object=null;
  }
  if(state.distance>=run.nextDistance){
-  const approach=45+Math.hypot(state.vx,state.vy)*2.4+random()*18;
-  const offset=random()*2-1;
-  object={...ROAD_OBJECTS[Math.floor(random()*ROAD_OBJECTS.length)],approach,
+  const approach=run.kids?17:45+Math.hypot(state.vx,state.vy)*2.4+random()*18;
+  const offset=run.kids?0:random()*2-1;
+  object={...ROAD_OBJECTS[run.kids?1:Math.floor(random()*ROAD_OBJECTS.length)],approach,
    x:state.x+approach*Math.cos(state.heading)-offset*Math.sin(state.heading),
    y:state.y+approach*Math.sin(state.heading)+offset*Math.cos(state.heading),touched:false};
   run.object=object;
@@ -102,7 +102,7 @@ export function observeHazardDrive(run,s,input,dt){
   const gap=object.x-object.halfX-front;
   if(Math.abs(s.y+2)>2.1)return done(false,'Lane control lost','The truck moved out of its lane. Retry and slow down while holding your lane.');
   if(gap<=0&&s.x-f.halfX<=object.x+object.halfX&&Math.abs(s.y-object.y)<f.halfY+object.halfY){
-   return done(false,object.type==='pothole'?'Pothole reached':'Debris contacted',`You reached the ${object.label}. Look farther ahead and begin slowing sooner.`,object.type==='pothole'?null:'impact');
+   return done(false,object.type==='pothole'?'Pothole reached':'Debris contacted',`You reached the ${object.label}. Look farther ahead and begin slowing sooner.`,object.type==='pothole'?'pothole':'impact');
   }
   if(s.x>object.x+6)return done(false,'Hazard passed','For this practice run, stop with room before the hazard while holding your lane.');
   run.stopped=speed<.15&&run.brakeTime>.1&&gap>0?run.stopped+dt:0;

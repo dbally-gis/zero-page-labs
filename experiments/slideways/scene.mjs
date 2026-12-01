@@ -1,10 +1,11 @@
+import {practiceBiome,DEFAULT_BIOME} from './practice-biomes.mjs?v=biomes-20261130';
 import {subdivisionPose} from './subdivision-layout.mjs?v=technique-20261130';
 import {createTrafficScene} from './traffic-scene.mjs?v=technique-20261130';
 import {createResidentialGroup} from './neighborhood-models.mjs?v=technique-20261130';
 import {createRenderMaterials} from './render-materials.mjs?v=technique-20261130';
 import {createCinematicRenderer} from './cinematic-renderer.mjs?v=technique-20261130';
 import {createPickupModel,createTrafficCar} from './vehicle-models.mjs?v=technique-20261130';
-import {createAtmosphere} from './atmosphere.mjs?v=technique-20261130';
+import {createAtmosphere} from './atmosphere.mjs?v=biomes-20261130';
 import {createEnvironmentScenery} from './environment-scene.mjs?v=technique-20261130';
 import {environmentDefinition} from './environments.mjs?v=technique-20261130';
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js';
@@ -93,10 +94,24 @@ export function createScene(canvas,{comparison=false}={}) {
     texture.needsUpdate=true;
     pad.material.roughness=surface==='ice'?.25:.65;
   }
-  // Snow banks keep a clean, open practice area with soft diorama edges.
+  const banks=[],trees=[];
+  let biome=DEFAULT_BIOME;
+  function setBiome(id){
+    biome=id;
+    const appearance=practiceBiome(biome,surface);
+    snow.color.setHex(appearance.banks);
+    pine.color.setHex(appearance.trees);
+    trunk.color.setHex(appearance.trunks);
+    for(const tree of trees){
+      tree.userData.biomeHidden=appearance.treeScale===0;
+      tree.scale.setScalar(appearance.treeScale||1);
+    }
+    for(const bank of banks)bank.scale.y=bank.userData.initialHeight*(biome==='desert'&&surface==='dry'?1.7:1);
+  }
+  // Low terrain features frame the practice pad.
   for(let i=0;i<100;i++){
     const side=i%4; const x=side<2?(rand()-.5)*190:(side===2?-93:93);const z=side<2?(side===0?-78:78):(rand()-.5)*160;
-    const m=new T.Mesh(new T.SphereGeometry(1,7,5),snow);m.position.set(x,rand()*.4,z);m.scale.set(2+rand()*5,.8+rand()*1.5,2+rand()*4);m.receiveShadow=true;scene.add(m);
+    const m=new T.Mesh(new T.SphereGeometry(1,7,5),snow);m.position.set(x,rand()*.4,z);m.scale.set(2+rand()*5,.8+rand()*1.5,2+rand()*4);m.receiveShadow=true;m.userData.initialHeight=m.scale.y;banks.push(m);scene.add(m);
   }
   for(let i=0;i<(comparison?24:95);i++) {
     const angle=rand()*Math.PI*2, radius=107+rand()*70;
@@ -106,7 +121,7 @@ export function createScene(canvas,{comparison=false}={}) {
       const cone=new T.Mesh(new T.ConeGeometry(h*(.27-j*.055),h*.55,7),j%2?pine:snow);cone.position.y=h*(.38+j*.19);cone.castShadow=true;tree.add(cone);
       if(j===0){const lower=new T.Mesh(new T.ConeGeometry(h*.275,h*.45,7),pine);lower.position.y=h*.31;lower.castShadow=true;tree.add(lower);}
     }
-    if(!(tree.position.x>105&&tree.position.x<445&&Math.abs(tree.position.z)<75))scene.add(tree);
+    if(!(tree.position.x>105&&tree.position.x<445&&Math.abs(tree.position.z)<75)){trees.push(tree);scene.add(tree);}
   }
   const cones=new T.Group();scene.add(cones);
   function cone(x,y){const group=new T.Group();group.position.set(x,.05,-y);box(.8,.09,.8,rubber,group,0,.045,0);const c=new T.Mesh(new T.ConeGeometry(.31,.95,12),orange);c.position.y=.54;c.castShadow=true;group.add(c);const band=new T.Mesh(new T.CylinderGeometry(.12,.18,.18,12),white);band.position.y=.69;group.add(band);cones.add(group);}
@@ -292,7 +307,7 @@ export function createScene(canvas,{comparison=false}={}) {
   const trainingObjects=scene.children.filter(o=>!o.isLight&&![vehicle,ghost,headingArrow,travelArrow,tracks,impactBits].includes(o));
   const worldScenery=createEnvironmentScenery(T,scene);
   let mode='grip',surface='snow',carKey='compact',focus=new T.Vector3(),initial=true;
-  function setup(m,s,c){worldScenery.clear();setHazard(null);setLesson();mode=m;surface=s;carKey=c;paint(m,s);setCourse(m);setCar(c);clearTracks();initial=true;ghost.visible=m==='catch';}
+  function setup(m,s,c,biomeId=DEFAULT_BIOME){worldScenery.clear();setHazard(null);setLesson();mode=m;surface=s;carKey=c;setBiome(biomeId);paint(m,s);setCourse(m);setCar(c);clearTracks();initial=true;ghost.visible=m==='catch';}
   function draw(state,{arrows=true,gate=0,comparisonView=null,hazard=null,environment=null,freeHazard=null,driverView=false,braking=false,impact=null}={}){
     setFreeRoadObject(freeHazard);
     const width=canvas.clientWidth,height=canvas.clientHeight;
@@ -300,7 +315,7 @@ export function createScene(canvas,{comparison=false}={}) {
     ground.position.set(state.x,0,-state.y);baseTexture.offset.set(state.x/10,state.y/10);
     sun.position.set(state.x-40,57,-state.y+30);sun.target.position.set(state.x,0,-state.y);sun.target.updateMatrixWorld();
     const terrain=environment?{height:0,gx:0,gy:0}:terrainAt(state),alt=terrain.height;
-    trainingObjects.forEach(o=>o.visible=!environment);worldScenery.update(environment?.id??null,state,environment?.time??0);movingTraffic.update(environment?.traffic??null);
+    trainingObjects.forEach(o=>o.visible=!environment&&!o.userData.biomeHidden);worldScenery.update(environment?.id??null,state,environment?.time??0);movingTraffic.update(environment?.traffic??null);
     if(environment?.id==='suburb')state={...state,...subdivisionPose(state.x,state.y,state.heading)};
     vehicle.position.set(state.x,alt,-state.y);vehicle.rotation.y=state.heading;vehicle.rotation.z=Math.atan(terrain.gx*Math.cos(state.heading)+terrain.gy*Math.sin(state.heading));vehicle.rotation.x=Math.atan(-terrain.gx*Math.sin(state.heading)+terrain.gy*Math.cos(state.heading));frontWheels.forEach(w=>w.rotation.y=state.steer);
     const mobile=width<650;const target=new T.Vector3(state.x-(mobile?2.4:6),alt,-state.y+(mobile?1.8:3.6));
@@ -332,7 +347,7 @@ export function createScene(canvas,{comparison=false}={}) {
       camera.position.set(state.x+.25*forwardX,alt+(carKey==='pickup'?1.8:1.35),-state.y+.25*forwardZ);
       camera.lookAt(camera.position.x+28*forwardX,camera.position.y-2.4,camera.position.z+28*forwardZ);
     }
-    atmosphere.update(camera,{environment,hazard});
+    atmosphere.update(camera,{environment,hazard,practice:practiceBiome(biome,surface)});
     const night=hazard?.kind==='rain'&&hazard.weather==='night';hemi.intensity=night?.12:.65;scene.environment=night?null:daylightEnvironment;sun.intensity=night?.12:hazard?.kind==='rain'?1.1:2.8;if(['rain','glare'].includes(hazard?.kind)){scene.fog=new T.Fog(night?0x172632:hazard.kind==='rain'?0x899da8:0xe4c99d,12,hazard.kind==='rain'?75:125);renderer.setClearColor(night?0x172632:0x899da8);renderer.toneMappingExposure=night?.55:.9;}
     const lightingRun=hazard??environment,lampsOn=!!lightingRun&&lightingRun.lights!=='off',nightDriving=lightingRun?.kind==='rain'&&lightingRun.weather==='night';
     headlights.forEach(({lamp,side})=>{const co=Math.cos(state.heading),si=Math.sin(state.heading),offset=side*.70;lamp.position.set(state.x+2.45*co-offset*si,alt+.82,-state.y-2.45*si-offset*co);const reach=lightingRun?.lights==='high'?70:38;lamp.target.position.set(state.x+reach*co,alt+(lightingRun?.lights==='high'?1.1:-.5),-state.y-reach*si);lamp.intensity=lampsOn?(nightDriving?850:15):0;lamp.angle=lightingRun?.lights==='high'?.22:.35;lamp.distance=lightingRun?.lights==='high'?100:65;});
@@ -352,5 +367,5 @@ export function createScene(canvas,{comparison=false}={}) {
   }
   setup(mode,surface,carKey);
   function dispose(){disposed=true;hazardPbr?.dispose();cinematic?.dispose();movingTraffic.dispose();atmosphere.dispose();worldScenery.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geometries.add(o.geometry);for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m){materials.add(m);for(const val of Object.values(m))if(val?.isTexture)textures.add(val);}});geometries.forEach(g=>g.dispose());[asphaltArt,gravelArt,foliageArt,...Object.values(wildlifeArt)].forEach(t=>textures.add(t));textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());renderer.dispose();}
-  return {draw,setup,setLesson,setHazard,clearTracks,renderer,dispose};
+  return {draw,setup,setBiome,setLesson,setHazard,clearTracks,renderer,dispose};
 }

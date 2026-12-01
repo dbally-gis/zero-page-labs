@@ -18,3 +18,14 @@ test('unknown place fails explicitly',()=>assert.throws(()=>environmentDefinitio
 
 test('rotated truck does not collide with an empty bounding-box corner',()=>{const s=createState({x:-9.60121932186322,y:-12.10121932186322,heading:Math.PI/4});assert.equal(environmentContact('city',s),null);const b=environmentCell('city',0,0).buildings.find(b=>b.x<0&&b.y<0);assert.equal(rectanglesContact(s,CARS.pickup,b),false);});
 test('oriented rectangle contact still detects a rotated truck overlapping a prop',()=>{const prop={x:0,y:0,length:3,width:3};assert.equal(rectanglesContact(createState({x:2,y:0,heading:Math.PI/4}),CARS.pickup,prop),true);assert.equal(rectanglesContact(createState({x:9,y:0,heading:Math.PI/4}),CARS.pickup,prop),false);});
+
+test('sunny Free Drive palettes preserve the winter lesson appearance',async()=>{
+  const {PRACTICE_BIOMES,DEFAULT_BIOME,practiceBiome}=await import('../experiments/slideways/practice-biomes.mjs');
+  assert.equal(DEFAULT_BIOME,'grassland');
+  assert.equal(practiceBiome(undefined,'dry'),PRACTICE_BIOMES.grassland);
+  assert.equal(new Set(Object.values(PRACTICE_BIOMES).map(b=>b.banks)).size,4);
+  for(const biome of Object.keys(PRACTICE_BIOMES)){
+    assert.equal(practiceBiome(biome,'snow'),practiceBiome(biome,'ice'));
+    assert.notEqual(practiceBiome(biome,'snow'),practiceBiome(biome,'dry'));
+  }
+});

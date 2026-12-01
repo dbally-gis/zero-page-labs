@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   if (!['zeropagelabs.com', 'www.zeropagelabs.com', 'localhost', '127.0.0.1'].includes(location.hostname)) return;
+  if (location.pathname === '/experiments/slideways/' &&
+      new URLSearchParams(location.search).get('kids') === '1') return;
   const key = 'zpl-analytics-consent-v1';
   let choice;
   try { choice = localStorage.getItem(key); } catch (_) {}

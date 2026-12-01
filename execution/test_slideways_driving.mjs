@@ -37,7 +37,7 @@ test('road hazard stopping rewards clearance and reports distinct contact',()=>{
     const seed=Array.from({length:32},(_,i)=>i).find(i=>roadHazardPlan(i).type===type);
     const {h}=run({kind:'road',seed},()=>({throttle:.3,steer:0,brake:0}));
     assert.equal(h.result.passed,false);
-    assert.equal(h.result.effect,type==='pothole'?null:'impact');
+    assert.equal(h.result.effect,type==='pothole'?'pothole':'impact');
   }
 });
 

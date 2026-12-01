@@ -19,12 +19,14 @@ export function step(s, input, car, surface, tires, dt, options={}) {
   s.steer += clamp(steer-s.steer, -2.8*dt, 2.8*dt);
   const speed = Math.hypot(s.vx, s.vy);
   const throttle = clamp(input.throttle, 0, 1), brake = clamp(input.brake, 0, 1);
-  let drive = throttle * car.power / (1 + Math.max(0,u)/28) * (car.lowRange ? clamp(1-Math.max(0,u)/5,0,1) : 1);
+  const driveDirection=input.reverse?-1:1;
+  const driveSpeed=Math.max(0,u*driveDirection);
+  let drive = throttle * car.power / (1 + driveSpeed/28) * (car.lowRange ? clamp(1-driveSpeed/5,0,1) : 1);
   // Bounded longitudinal force approximates ABS, never simulates wheel locking.
   const wheelLock = options.lockBrakes && brake > 0;
   const steeringReserve = options.absSteering && brake > 0 && Math.abs(s.steer) > .02;
   const stopping = brake*m*g*.95;
-  const transfer = clamp((stopping-drive)*.000015, -.12, .12);
+  const transfer = clamp((stopping*Math.sign(u||1)-drive*driveDirection)*.000015, -.12, .12);
   const frontLoad = m*g*(.54+transfer), rearLoad = m*g-frontLoad;
   // Illustrative on-demand clutch: engage from rear-axle demand before TC limiting.
   let frontShare=car.front;
@@ -34,11 +36,11 @@ export function step(s, input, car, surface, tires, dt, options={}) {
   const capacity=Math.min(frontShare>0?mu*frontLoad/frontShare:Infinity,frontShare<1?mu*rearLoad/(1-frontShare):Infinity);
   s.wheelspin=drive>capacity?clamp(drive/capacity-1,0,5):0;s.tcActive=0;
   if(options.tractionControl&&drive>capacity*.9){drive=capacity*.9;s.tcActive=1;s.wheelspin=0;}
-  const dir = u < -.08 ? -1 : 1;
+  const dir = u < 0 ? -1 : 1;
   const engineRate=car.lowRange?(throttle===0?.45:.08):['2H','4A','4H'].includes(car.drive)&&throttle===0?.04:0;
   const engineForce=Math.abs(u)*engineRate*m;
-  let fxF = drive*frontShare-(stopping*.62+engineForce*frontShare)*dir;
-  let fxR = drive*(1-frontShare)-(stopping*.38+engineForce*(1-frontShare))*dir;
+  let fxF = drive*driveDirection*frontShare-(stopping*.62+engineForce*frontShare)*dir;
+  let fxR = drive*driveDirection*(1-frontShare)-(stopping*.38+engineForce*(1-frontShare))*dir;
   fxF = clamp(fxF,-mu*frontLoad,mu*frontLoad); fxR = clamp(fxR,-mu*rearLoad,mu*rearLoad);
   if(steeringReserve){
     fxF *= .49;
@@ -53,7 +55,7 @@ export function step(s, input, car, surface, tires, dt, options={}) {
   const fyR = wheelLock?0:clamp(-alphaR*rearLoad*5,-capR,capR);
   const ax = (fxF*Math.cos(forceAngle)-fyF*Math.sin(forceAngle)+fxR)/m;
   const ay = (fyF*Math.cos(forceAngle)+fxF*Math.sin(forceAngle)+fyR)/m;
-  const drag = (surface==='gravel'?.12:.012)+speed*.0008;
+  const drag = (surface==='gravel'?.12:.012)+speed*.0008+(options.rollingDrag??0);
   s.vx += (ax*c-ay*n-s.vx*drag-9.81*terrain.gx/(1+slope2))*dt;
   s.vy += (ax*n+ay*c-s.vy*drag-9.81*terrain.gy/(1+slope2))*dt;
   const serviceF=stopping*.62/(stopping*.62+engineForce*frontShare||1),serviceR=stopping*.38/(stopping*.38+engineForce*(1-frontShare)||1);
@@ -64,8 +66,8 @@ export function step(s, input, car, surface, tires, dt, options={}) {
   const hillAlong=-9.81*(terrain.gx*c+terrain.gy*n)/(1+slope2);
   if (brake > 0 && Math.abs(hillAlong)<.0001) {
     const nextU=s.vx*c+s.vy*n;
-    if (u >= 0 && nextU < 0) { s.vx-=nextU*c; s.vy-=nextU*n; }
-    if (speed < .1 && fxF*Math.cos(forceAngle)+fxR <= 0) { s.vx=0; s.vy=0; s.yaw=0; }
+    if (u*dir >= 0 && nextU*dir < 0) { s.vx-=nextU*c; s.vy-=nextU*n; }
+    if (speed < .1 && (fxF*Math.cos(forceAngle)+fxR)*dir <= 0) { s.vx=0; s.vy=0; s.yaw=0; }
   } else if(brake>0&&speed<.15&&Math.min(stopping,mu*m*g)/m>=Math.abs(Math.min(drive,capacity)/m+hillAlong)){s.vx=0;s.vy=0;s.yaw=0;}
   if (speed < .08 && throttle === 0 && slope2===0) { s.vx*=.8; s.vy*=.8; s.yaw*=.8; }
   s.heading = wrap(s.heading+s.yaw*dt);

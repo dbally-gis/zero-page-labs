@@ -1,3 +1,5 @@
+import {kidsInput,limitKidsSpeed,mountKidsControls,kidsTireEffects,mountKidsTires} from './kids-drive.mjs?v=kids-tires-20261130';
+import {DEFAULT_BIOME,PRACTICE_BIOMES} from './practice-biomes.mjs?v=biomes-20261130';
 import {createWindshieldSplats,addWindshieldSplat} from './windshield-splats.mjs?v=windshield-20261130';
 import {createRunEnding} from './run-ending.mjs?v=run-ending-20261130';
 import {mountBrakingLab} from './braking-lab.mjs?v=free-driver-20261130';
@@ -12,14 +14,14 @@ import {renderFloodView} from './flood-view.mjs?v=technique-20261130';
 import {createDrivingAudio} from './audio.mjs?v=technique-20261130';
 import {createPedalKeys} from './driving-keys.mjs?v=technique-20261130';
 import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=workspace-20261130';
-import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=free-hazards-20261130';
+import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=kids-tires-20261130';
 import {mountHazardLessons} from './hazards.mjs?v=road-panel-20261130';
 import {LESSONS,createLesson,observeLesson,lessonExampleInput} from './lessons.mjs?v=technique-20261130';
 import {unitSystem,speedValue,speedUnit,formatSpeed,formatDistance,formatBrakeEnergy} from './units.mjs?v=technique-20261130';
 import {createComparison, advanceComparison, comparisonFrame, comparisonCameraFrame, panelMetrics} from './comparison.mjs?v=technique-20261130';
 import { DEMOS, demoInput, TECHNIQUE_STEPS } from './demos.mjs?v=technique-20261130';
-import { CARS, ROUTE, createState, step, clamp, wrap, recoveryComplete, roadDistance, overviewFrame, pickupForRange, surfaceAt, OFFROAD, terrainAt, configuredVehicle } from './physics.mjs?v=technique-20261130';
-import { createScene } from './scene.mjs?v=free-hazards-20261130';
+import { CARS, ROUTE, createState, step, clamp, wrap, recoveryComplete, roadDistance, overviewFrame, pickupForRange, surfaceAt, OFFROAD, terrainAt, configuredVehicle } from './physics.mjs?v=kids-tires-20261130';
+import { createScene } from './scene.mjs?v=biomes-20261130';
 const $=id=>document.getElementById(id);
 const sounds=createDrivingAudio($('sound-toggle'));
 let freeHazards=null,freeHazardNotice=null,windshieldSplats=null;
@@ -28,6 +30,10 @@ let displayUnits='imperial';try{displayUnits=unitSystem(localStorage.getItem('sl
 $('units').value=displayUnits;
 $('units').addEventListener('change',e=>{displayUnits=unitSystem(e.target.value);try{localStorage.setItem('slideways.units',displayUnits);}catch{}if(comparison)renderComparison();else updateHUD();});
 const input={brake:0,throttle:0,steer:0};
+const kidsMode=new URLSearchParams(location.search).get('kids')==='1';
+let kidsActions=new Set();
+const kidsFlatTires=new Set();
+let freeBiome=DEFAULT_BIOME,freeSurface='dry';
 let state=createState({x:-15,y:-15}),mode='grip',car=LEARNING_TRUCK.car,surface='dry',tires=LEARNING_TRUCK.tires;
 let running=false,paused=false,slow=false,arrows=true,elapsed=0,gate=1,offRoad=0,settled=0,completed=false;
 let area='lot',range='2H',gear='D',tcEnabled=true;
@@ -93,12 +99,23 @@ function reset(){
   state=mode==='home'?createState({x:ROUTE[0][0],y:ROUTE[0][1]}):mode==='catch'?createState({x:-18,y:-1.8,vx:8.5,vy:1.8,heading:-.22,yaw:-.19}):createState({x:-15,y:-15});
   if(area==='offroad'&&mode==='grip')state=createState({x:OFFROAD.x-40,y:-25});
   if(['mountain','descent'].includes(area)&&mode==='grip')state=createState({x:area==='mountain'?245:355,y:0});
-  scene?.setup(mode,surface,car);$('route-map').removeAttribute('hidden');$('map-route').style.display=mode==='home'?'':'none';$('map-lot').style.display=mode==='home'?'none':'';$('map-gates').style.display=mode==='home'?'':'none';$('map-start').setAttribute('cx',state.x);$('map-start').setAttribute('cy',-state.y);$('map-gates').innerHTML=ROUTE.slice(1).map(([x,y],i)=>`<circle cx="${x}" cy="${-y}" r="2" data-gate="${i+1}"/>`).join('');lesson();$('pause').textContent='Ⅱ Pause';$('pause').setAttribute('aria-pressed','false');updateHUD();
+  scene?.setup(mode,surface,car,freeBiome);$('route-map').removeAttribute('hidden');$('map-route').style.display=mode==='home'?'':'none';$('map-lot').style.display=mode==='home'?'none':'';$('map-gates').style.display=mode==='home'?'':'none';$('map-start').setAttribute('cx',state.x);$('map-start').setAttribute('cy',-state.y);$('map-gates').innerHTML=ROUTE.slice(1).map(([x,y],i)=>`<circle cx="${x}" cy="${-y}" r="2" data-gate="${i+1}"/>`).join('');lesson();$('pause').textContent='Ⅱ Pause';$('pause').setAttribute('aria-pressed','false');updateHUD();
 }
 function restartDriving(){if(drivingWorld)startEnvironment(drivingWorld.id);else if(hazardDrive)startHazardDrive(hazardDrive);else if(guided)prepareGuided(guided.run.definition.id,'attempt',true);else if(demo)startDemo();else{reset();start();}}
 function focusDriving(){sounds.unlock();$('reset').querySelector('span').textContent='Restart run';document.body.classList.add('driving-session');setUtilityPane('options',false);document.querySelector('.playground').focus({preventScroll:true});}
 function start(){if(guided){startGuidedRun();return;}if(completed){reset();}focusDriving();running=true;paused=false;document.querySelector('.lesson').classList.add('running');$('start').innerHTML='↻ Try again';$('lesson-title').textContent=mode==='grip'?'Follow your curiosity.':mode==='catch'?'Small inputs. Watch the response.':'Five gates. One calm arrival.';$('lesson-copy').textContent=mode==='grip'?'Pedals stay set while you steer. Try changing just one.':mode==='catch'?'Rear moving left? Gently steer left to catch the rear slide. Unwind as it straightens.':'Follow the golden gates in order. Ease off early for the final bay.';}
-function impactFeedback(){impact={time:0,severity:Math.min(1,Math.hypot(state.vx,state.vy)/12)};releaseDrivingKeys();sounds.play('impact');$('impact-feedback').hidden=false;if(!reducedMotion){const p=document.querySelector('.playground');p.classList.remove('impact-pulse');void p.offsetWidth;p.classList.add('impact-pulse');}}
+function flashImpact(){impact={time:0,severity:Math.min(1,Math.hypot(state.vx,state.vy)/12)};sounds.play('impact');if(!reducedMotion){const p=document.querySelector('.playground');p.classList.remove('impact-pulse');void p.offsetWidth;p.classList.add('impact-pulse');}}
+function impactFeedback(){
+  releaseDrivingKeys();
+  flashImpact();
+  $('impact-feedback').hidden=false;
+}
+function potholeFeedback(){
+  flashImpact();
+  state.vx*=.82;
+  state.vy*=.82;
+  freeHazardNotice={until:elapsed+3,text:'Pothole hit · Keep driving.'};
+}
 function finish(title,copy){completed=true;running=false;setPedal('throttle',0);setPedal('brake',1);$('lesson-title').textContent=title;$('lesson-copy').textContent=copy;$('start').innerHTML='↻ Try again';showDrivingEnding(title,copy,[['Try again',restartDriving],['Free drive',freeDrive]]);}
 function togglePause(){if(!running)return;paused=!paused;if(paused)releaseDrivingKeys();$('pause').textContent=paused?'▶ Resume':'Ⅱ Pause';$('pause').setAttribute('aria-pressed',String(paused));}
 function startDemo(){
@@ -143,7 +160,7 @@ function takeControl(){
   $('scenario-kind').textContent="YOU'RE DRIVING";$('lesson-label').textContent='YOUR TURN';$('lesson-title').textContent='Your turn.';$('lesson-copy').textContent='← → steer. Hold ↑ to accelerate or ↓ to brake. Release pedal keys to restore your settings.';$('start').textContent='↻ Try again';
   $('pause').textContent='Ⅱ Pause';$('pause').setAttribute('aria-pressed','false');focusDriving();
 }
-function chooseArea(next){$('scenario-select').value=`area:${next}`;describeScenario();area=next;if(['mountain','descent'].includes(next))profileVisible=true;mode='grip';if(['offroad','mountain','descent'].includes(next)){car='pickup';$('car').value=car;}document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));reset();}
+function chooseArea(next){$('scenario-select').value=`area:${next}`;describeScenario();area=next;if(next==='lot')surface=freeSurface;if(['mountain','descent'].includes(next))profileVisible=true;mode='grip';if(['offroad','mountain','descent'].includes(next)){car='pickup';$('car').value=car;}document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));reset();}
 $('map-view').addEventListener('click',()=>{mapWhole=!mapWhole;updateHUD();});document.querySelectorAll('[data-map-area]').forEach(b=>b.addEventListener('click',()=>chooseArea(b.dataset.mapArea)));
 $('lot-area').addEventListener('click',()=>chooseArea('lot'));$('offroad-area').addEventListener('click',()=>chooseArea('offroad'));$('mountain-area').addEventListener('click',()=>chooseArea('mountain'));$('descent-area').addEventListener('click',()=>chooseArea('descent'));
 $('transmission').addEventListener('change',e=>{gear=e.target.value;reset();});$('traction-toggle').addEventListener('click',()=>{takeControl();tcEnabled=!tcEnabled;updateHUD();});
@@ -162,7 +179,7 @@ function release(e){if(drag?.id===e.pointerId)drag=null;}
 $('steer').addEventListener('pointerup',release);$('steer').addEventListener('pointercancel',release);
 $('steer').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){takeControl();e.preventDefault();e.stopPropagation();steering(input.steer+(e.key==='ArrowLeft'?.1:-.1));}if(e.key==='Home'){takeControl();e.preventDefault();steering(0);}});
 $('center').addEventListener('click',()=>{takeControl();steering(0);});$('reset').addEventListener('click',restartDriving);$('start').addEventListener('click',()=>hazardDrive?startHazardDrive(hazardDrive):guided?prepareGuided(guided.run.definition.id,'attempt',true):demo?startDemo():running?reset():start());$('pause').addEventListener('click',togglePause);
-$('car').addEventListener('change',e=>{car=e.target.value;reset();});$('surface').addEventListener('change',e=>{surface=e.target.value;reset();});$('tires').addEventListener('change',e=>{tires=e.target.value;reset();});
+$('car').addEventListener('change',e=>{car=e.target.value;reset();});$('surface').addEventListener('change',e=>{surface=e.target.value;if(mode==='grip'&&!guided&&!demo&&!hazardDrive&&!drivingWorld)freeSurface=surface;reset();});$('tires').addEventListener('change',e=>{tires=e.target.value;reset();});
 $('slow').addEventListener('click',()=>{slow=!slow;$('slow').setAttribute('aria-pressed',String(slow));});
 $('arrows').addEventListener('click',()=>{arrows=!arrows;$('arrows').setAttribute('aria-pressed',String(arrows));$('legend').hidden=!arrows;});
 let resumeAfterGuide=false,resumeComparisonAfterGuide=false;
@@ -280,7 +297,7 @@ const pedalKeys=createPedalKeys(()=>({brake:input.brake,throttle:input.throttle}
 function releaseDrivingKeys(){keys.clear();pedalKeys.clear();keyboardSteering=false;}
 $('scene').addEventListener('pointerdown',()=>document.querySelector('.playground').focus({preventScroll:true}));
 window.addEventListener('keydown',e=>{
-  if(e.target.closest?.('.driver-side')||drivingEnding.visible||$('brake-lab').open||$('guide').open||!$('scenario-library').hidden||e.metaKey||e.ctrlKey||e.altKey||((['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName))&&!(e.target.id==='steer'&&['ArrowUp','ArrowDown'].includes(e.key))))return;
+  if(kidsMode||e.target.closest?.('.driver-side')||drivingEnding.visible||$('brake-lab').open||$('guide').open||!$('scenario-library').hidden||e.metaKey||e.ctrlKey||e.altKey||((['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName))&&!(e.target.id==='steer'&&['ArrowUp','ArrowDown'].includes(e.key))))return;
   if(['BUTTON','A','SUMMARY'].includes(e.target.tagName)&&[' ','enter'].includes(e.key.toLowerCase()))return;
   const key=e.key.toLowerCase();
   if(comparison){if(key===' '){e.preventDefault();if(!e.repeat)pauseComparison();}else if(key==='r'&&!e.repeat)replayComparison();return;}
@@ -345,27 +362,38 @@ function tick(now){
   if(left||right){keyboardSteering=true;steering(input.steer+((left?1:0)-(right?1:0))*realDt*1.8);}
   else if(keyboardSteering){steering(input.steer*Math.exp(-realDt*5));if(Math.abs(input.steer)<.005){steering(0);keyboardSteering=false;}}
   if(running&&!paused){accumulator+=realDt*(slow?.3:1);while(accumulator>=1/120){
+    const tireEffects=kidsMode?kidsTireEffects(kidsFlatTires,Math.hypot(state.vx,state.vy)):null;
+    if(kidsMode){
+      const command=kidsInput(kidsActions,state);
+      command.steer=clamp(command.steer+tireEffects.pull,-1,1);
+      Object.assign(input,command);
+    }
     if(guided?.kind==='example'){const u=lessonExampleInput(guided.run.definition.id,guided.run.time,state);input.steer=u.steer;input.brake=u.brake;input.throttle=u.throttle;}
     if(demo&&!demo.done)applyDemo();
     if(hazardDrive)advanceHazardTraffic(hazardDrive,1/120);
     const integrate=drivingWorld?.id==='suburb'?stepSubdivision.bind(null,step):step;
-    integrate(state,hazardDrive?hazardCommand(hazardDrive,input,state):input,configuredVehicle(car,range,gear),drivingWorld?'dry':surfaceAt(state,surface),tires,1/120,{tractionControl:tcEnabled,flatTerrain:!!drivingWorld,gripScale:hazardGripScale(hazardDrive,state)});elapsed+=1/120;accumulator-=1/120;
+    integrate(state,hazardDrive?hazardCommand(hazardDrive,input,state):input,configuredVehicle(car,range,gear),drivingWorld?'dry':surfaceAt(state,surface),tires,1/120,{tractionControl:tcEnabled,flatTerrain:!!drivingWorld,gripScale:tireEffects?.gripScale??hazardGripScale(hazardDrive,state),rollingDrag:tireEffects?.rollingDrag});elapsed+=1/120;accumulator-=1/120;
+    if(kidsMode)limitKidsSpeed(state);
     if(drivingWorld){drivingWorld.time+=1/120;if(drivingWorld.traffic)advanceTraffic(drivingWorld.traffic,drivingWorld.id,state,1/120,input,car);const contact=trafficContact(drivingWorld.traffic,state,car)??environmentContact(drivingWorld.id,state,car);if(contact){drivingWorld.contact=contact;impactFeedback();running=false;completed=true;setPedal('throttle',0);showDrivingEnding('Collision','Your truck stopped at contact. Restart the street drive when you’re ready.',[['Restart street drive',restartDriving],['Free drive',freeDrive]]);break;}continue;}
-    if(hazardDrive){const wasWet=hazardDrive.entered;waterForces(hazardDrive,state,1/120);const result=observeHazardDrive(hazardDrive,state,input,1/120);if(!wasWet&&hazardDrive.entered)sounds.play('splash');if(result){if(result.effect==='impact')impactFeedback();else if(result.passed)sounds.play('success');running=false;completed=true;$('hazard-driving-status').textContent=result.title+' · '+result.text;setPedal('throttle',0);showDrivingEnding(result.title,result.text,[['Try again',restartDriving],['Free drive',freeDrive]]);break;}continue;}
+    if(hazardDrive){if(hazardDrive.result?.effect==='pothole')continue;const wasWet=hazardDrive.entered;waterForces(hazardDrive,state,1/120);const result=observeHazardDrive(hazardDrive,state,input,1/120);if(!wasWet&&hazardDrive.entered)sounds.play('splash');if(result){if(result.effect==='pothole'){potholeFeedback();$('hazard-driving-status').textContent=result.text;continue;}if(result.effect==='impact')impactFeedback();else if(result.passed)sounds.play('success');running=false;completed=true;$('hazard-driving-status').textContent=result.title+' · '+result.text;setPedal('throttle',0);showDrivingEnding(result.title,result.text,[['Try again',restartDriving],['Free drive',freeDrive]]);break;}continue;}
     if(guided){const result=observeLesson(guided.run,state,input);if(result){completeGuided(result);break;}continue;}
     if(demo){if(elapsed>=DEMOS[demo.id].duration){demo.done=true;running=false;$('lesson-title').textContent='Now try it yourself.';$('lesson-copy').textContent='Replay to compare the inputs, or take control of this car.';showDrivingEnding('Demo complete','Try it yourself or replay the inputs.',[['Take control',takeControl],['Replay demo',startDemo]]);break;}continue;}
     if(mode==='grip'&&area==='lot'){
-      freeHazards??=createFreeHazards();
+      freeHazards??=createFreeHazards(Math.random,{kids:kidsMode});
+      if(!kidsMode){
       windshieldSplats??=createWindshieldSplats();
       const splat=windshieldSplats.advance(state.distance,Math.hypot(state.vx,state.vy));
       if(splat)addWindshieldSplat($('windshield-splats'),splat);
+      }
       const contact=advanceFreeHazards(freeHazards,state,CARS[car]);
       if(contact){
-        const pothole=contact.type==='pothole';
-        state.vx*=pothole?.82:.6;
-        state.vy*=pothole?.82:.6;
-        sounds.play('impact');
-        freeHazardNotice={until:elapsed+4,text:pothole?'Pothole hit · Scan farther ahead.':'Debris hit · Slow earlier and leave room.'};
+        if(contact.type==='pothole')potholeFeedback();
+        else{
+          state.vx*=.6;
+          state.vy*=.6;
+          sounds.play('impact');
+          freeHazardNotice={until:elapsed+4,text:'Debris hit · Slow earlier and leave room.'};
+        }
       }
     }
     if(mode==='catch'){
@@ -389,7 +417,10 @@ function tick(now){
   const showSplatters=driverView&&!driveContext&&area==='lot';
   $('windshield-splats').hidden=!showSplatters;
   $('wash-windshield').hidden=!showSplatters||!$('windshield-splats').childElementCount;
-  if(!driveContext&&driverView)$('cockpit-warning').textContent=freeHazardNotice&&elapsed<freeHazardNotice.until?freeHazardNotice.text:'FREE DRIVE';
+  if(driverView){
+    if(freeHazardNotice&&elapsed<freeHazardNotice.until)$('cockpit-warning').textContent=freeHazardNotice.text;
+    else if(!driveContext)$('cockpit-warning').textContent=kidsMode?'':'FREE DRIVE';
+  }
   const weatherFrame=scene?.draw(state,{driverView,freeHazard:driverView&&!driveContext?freeHazards?.object??null:null,impact:reducedMotion?null:impact,arrows:driveContext||driverView?false:arrows,gate:gate-1,hazard:hazardDrive,environment:drivingWorld,braking:input.brake>0});drawWeatherGlass($('weather-glass'),hazardDrive,state,weatherFrame);hud+=realDt;if(hud>.1){updateHUD();hud=0;}
   const angle=-state.steer*180/Math.PI;
   $('inset-front-left').setAttribute('transform',`rotate(${angle} 24 41.5)`);
@@ -524,5 +555,28 @@ for(const id of ['options','run']){
   $('close-'+id+(id==='run'?'-pane':'')).addEventListener('click',close);
   $(id+'-pane').addEventListener('keydown',event=>{
     if(event.key==='Escape'){event.preventDefault();close();}
+  });
+}
+
+$('practice-biome').addEventListener('change',event=>{
+  if(!Object.hasOwn(PRACTICE_BIOMES,event.target.value))return;
+  freeBiome=event.target.value;
+  scene?.setBiome(freeBiome);
+});
+
+if(kidsMode){
+  document.body.classList.add('kids-mode');
+  document.querySelector('.wordmark h1').textContent='SLIDEWAYS';
+  document.querySelector('.kids-heading').hidden=false;
+  $('kids-controls').hidden=false;
+  mountKidsTires($('kids-tires'),kidsFlatTires);
+  mountKidsControls($('kids-controls'),{
+    onInput(actions){
+      kidsActions=actions;
+      if(!actions.size)return;
+      if(!running)start();
+      else if(paused)togglePause();
+    },
+    onReset:freeDrive,
   });
 }
