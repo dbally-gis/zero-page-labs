@@ -263,3 +263,11 @@ body.kids-mode .app{grid-template-rows:auto minmax(0,1fr)}
 .kids-tire-grid button{min-height:45px;background:#e4f0ee;color:#253333;border:1px solid #7a9896;border-radius:5px;font-weight:700}
 .kids-tire-grid button[aria-pressed=true]{background:#f3b39f;border-color:#ad6452}
 .kids-tire-grid output{display:block;font-variant-numeric:tabular-nums}
+
+.kids-mode .dashboard-brand{display:none}
+.kids-mode .dashboard{height:auto;min-height:11%;flex-direction:column;justify-content:center;gap:4px;padding:4px 12px;font-size:clamp(10px,2.6vw,14px)}
+#kids-dash-psi{display:flex;justify-content:center;gap:clamp(4px,1.8vw,20px);letter-spacing:0}
+#kids-dash-psi[hidden]{display:none}
+#kids-dash-psi span{white-space:nowrap}
+#kids-dash-psi [data-flat=true]{color:#ffb081}
+.kids-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

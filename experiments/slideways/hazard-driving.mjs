@@ -24,7 +24,7 @@ export function advanceFreeHazards(run,state,car){
  }
  if(state.distance>=run.nextDistance){
   const approach=run.kids?17:45+Math.hypot(state.vx,state.vy)*2.4+random()*18;
-  const offset=run.kids?0:random()*2-1;
+  const offset=run.kids?(random()<.5?.82:-.82):random()*2-1;
   object={...ROAD_OBJECTS[run.kids?1:Math.floor(random()*ROAD_OBJECTS.length)],approach,
    x:state.x+approach*Math.cos(state.heading)-offset*Math.sin(state.heading),
    y:state.y+approach*Math.sin(state.heading)+offset*Math.cos(state.heading),touched:false};

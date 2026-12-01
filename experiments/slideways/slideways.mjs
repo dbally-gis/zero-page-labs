@@ -1,4 +1,4 @@
-import {kidsInput,limitKidsSpeed,mountKidsControls,kidsTireEffects,mountKidsTires} from './kids-drive.mjs?v=kids-tires-20261130';
+import {kidsInput,limitKidsSpeed,mountKidsControls,kidsTireEffects,mountKidsTires,potholePuncture,KIDS_WHEEL_NAMES} from './kids-drive.mjs?v=kids-puncture-20261130';
 import {DEFAULT_BIOME,PRACTICE_BIOMES} from './practice-biomes.mjs?v=biomes-20261130';
 import {createWindshieldSplats,addWindshieldSplat} from './windshield-splats.mjs?v=windshield-20261130';
 import {createRunEnding} from './run-ending.mjs?v=run-ending-20261130';
@@ -14,13 +14,13 @@ import {renderFloodView} from './flood-view.mjs?v=technique-20261130';
 import {createDrivingAudio} from './audio.mjs?v=technique-20261130';
 import {createPedalKeys} from './driving-keys.mjs?v=technique-20261130';
 import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=workspace-20261130';
-import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=kids-tires-20261130';
+import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=kids-puncture-20261130';
 import {mountHazardLessons} from './hazards.mjs?v=road-panel-20261130';
 import {LESSONS,createLesson,observeLesson,lessonExampleInput} from './lessons.mjs?v=technique-20261130';
 import {unitSystem,speedValue,speedUnit,formatSpeed,formatDistance,formatBrakeEnergy} from './units.mjs?v=technique-20261130';
 import {createComparison, advanceComparison, comparisonFrame, comparisonCameraFrame, panelMetrics} from './comparison.mjs?v=technique-20261130';
 import { DEMOS, demoInput, TECHNIQUE_STEPS } from './demos.mjs?v=technique-20261130';
-import { CARS, ROUTE, createState, step, clamp, wrap, recoveryComplete, roadDistance, overviewFrame, pickupForRange, surfaceAt, OFFROAD, terrainAt, configuredVehicle } from './physics.mjs?v=kids-tires-20261130';
+import { CARS, ROUTE, createState, step, clamp, wrap, recoveryComplete, roadDistance, overviewFrame, pickupForRange, surfaceAt, OFFROAD, terrainAt, configuredVehicle } from './physics.mjs?v=kids-puncture-20261130';
 import { createScene } from './scene.mjs?v=biomes-20261130';
 const $=id=>document.getElementById(id);
 const sounds=createDrivingAudio($('sound-toggle'));
@@ -33,6 +33,7 @@ const input={brake:0,throttle:0,steer:0};
 const kidsMode=new URLSearchParams(location.search).get('kids')==='1';
 let kidsActions=new Set();
 const kidsFlatTires=new Set();
+let setKidsTireFlat;
 let freeBiome=DEFAULT_BIOME,freeSurface='dry';
 let state=createState({x:-15,y:-15}),mode='grip',car=LEARNING_TRUCK.car,surface='dry',tires=LEARNING_TRUCK.tires;
 let running=false,paused=false,slow=false,arrows=true,elapsed=0,gate=1,offRoad=0,settled=0,completed=false;
@@ -395,6 +396,15 @@ function tick(now){
           freeHazardNotice={until:elapsed+4,text:'Debris hit · Slow earlier and leave room.'};
         }
       }
+      if(kidsMode){
+        const wheel=potholePuncture(freeHazards.object,state,CARS[car],kidsFlatTires,freeHazards.random);
+        if(wheel){
+          setKidsTireFlat(wheel,true);
+          const text=KIDS_WHEEL_NAMES[wheel]+' flat · 0 PSI';
+          freeHazardNotice={until:elapsed+4,text};
+          $('kids-flat-status').textContent=text;
+        }
+      }
     }
     if(mode==='catch'){
       settled=recoveryComplete(state,elapsed)?settled+1/120:0;
@@ -569,7 +579,8 @@ if(kidsMode){
   document.querySelector('.wordmark h1').textContent='SLIDEWAYS';
   document.querySelector('.kids-heading').hidden=false;
   $('kids-controls').hidden=false;
-  mountKidsTires($('kids-tires'),kidsFlatTires);
+  $('kids-dash-psi').hidden=false;
+  setKidsTireFlat=mountKidsTires($('kids-tires'),$('kids-dash-psi'),kidsFlatTires);
   mountKidsControls($('kids-controls'),{
     onInput(actions){
       kidsActions=actions;

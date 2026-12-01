@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CARS, createState, step} from '../experiments/slideways/physics.mjs';
-import {kidsInput, limitKidsSpeed, KIDS_REVERSE_LIMIT, kidsTireEffects} from '../experiments/slideways/kids-drive.mjs';
+import {kidsInput, limitKidsSpeed, KIDS_REVERSE_LIMIT, kidsTireEffects, potholePuncture} from '../experiments/slideways/kids-drive.mjs';
 import {createFreeHazards, advanceFreeHazards} from '../experiments/slideways/hazard-driving.mjs';
 
 function drive(state, actions, frames) {
@@ -50,4 +50,31 @@ test('Flat tires add cumulative drag and pull toward the selected side', () => {
   const inflated = createState({vx: 4});
   step(inflated, {steer: 0, throttle: 0, brake: 0}, CARS.pickup, 'dry', 'all-season', .1, healthy);
   assert.ok(state.vx < inflated.vx);
+});
+
+test('Pothole damage follows the contacted wheel in forward and reverse', () => {
+  const car = CARS.pickup;
+  const lateral = car.width / 2 - .17;
+  for (const [wheel, x, y, vx] of [
+    ['fl', car.wheelbase / 2, lateral, 4],
+    ['fr', car.wheelbase / 2, -lateral, 4],
+    ['rl', -car.wheelbase / 2, lateral, -2],
+    ['rr', -car.wheelbase / 2, -lateral, -2],
+  ]) {
+    const hole = {type: 'pothole', x, y, halfX: .85, halfY: .7};
+    assert.equal(potholePuncture(hole, createState({vx}), car, new Set(), () => .1), wheel);
+    assert.equal(potholePuncture(hole, createState({vx}), car, new Set(), () => .1), null);
+  }
+});
+
+test('A pothole between wheels stays harmless and an eligible miss rolls only once', () => {
+  const car = CARS.pickup;
+  const state = createState({vx: 4});
+  const hole = {type: 'pothole', x: car.wheelbase/2, y: 0, halfX: .85, halfY: .7};
+  const flat = new Set();
+  const unexpectedRoll = () => assert.fail('No new puncture roll expected');
+  assert.equal(potholePuncture(hole, state, car, flat, unexpectedRoll), null);
+  hole.y = .87;
+  assert.equal(potholePuncture(hole, state, car, flat, () => .9), null);
+  assert.equal(potholePuncture(hole, state, car, flat, unexpectedRoll), null);
 });

@@ -71,15 +71,47 @@ export function kidsTireEffects(flatTires,speed){
   return {rollingDrag:count*.19,gripScale:1-count*.12,pull:(left-right)*Math.min(speed,1)*.085};
 }
 
-export function mountKidsTires(root,flatTires){
-  for(const button of root.querySelectorAll('[data-kids-tire]')){
+export const KIDS_WHEEL_NAMES={fl:'Front left',fr:'Front right',rl:'Rear left',rr:'Rear right'};
+
+export function potholePuncture(pothole,state,car,flatTires,random=Math.random){
+  if(pothole?.type!=='pothole'||pothole.punctured||Math.hypot(state.vx,state.vy)<.25)return null;
+  const checked=pothole.checkedWheels??=new Set();
+  const c=Math.cos(state.heading),s=Math.sin(state.heading);
+  for(const wheel of Object.keys(KIDS_WHEEL_NAMES)){
+    if(checked.has(wheel)||flatTires.has(wheel))continue;
+    const forward=car.wheelbase/2*(wheel[0]==='f'?1:-1);
+    const lateral=(car.width/2-.17)*(wheel[1]==='l'?1:-1);
+    const dx=state.x+forward*c-lateral*s-pothole.x;
+    const dy=state.y+forward*s+lateral*c-pothole.y;
+    if(Math.hypot(dx/(pothole.halfX+.12),dy/(pothole.halfY+.12))>1)continue;
+    checked.add(wheel);
+    if(random()<.25){
+      pothole.punctured=true;
+      return wheel;
+    }
+  }
+  return null;
+}
+
+export function mountKidsTires(root,dash,flatTires){
+  const buttons=[...root.querySelectorAll('[data-kids-tire]')];
+  const indicators=[...dash.querySelectorAll('[data-wheel-psi]')];
+  function setFlat(tire,flat){
+    if(flat)flatTires.add(tire);
+    else flatTires.delete(tire);
+    const button=buttons.find(button=>button.dataset.kidsTire===tire);
+    const indicator=indicators.find(indicator=>indicator.dataset.wheelPsi===tire);
+    const pressure=flat?'0 PSI':'35 PSI';
+    button.setAttribute('aria-pressed',String(flat));
+    button.querySelector('output').textContent=pressure;
+    indicator.dataset.flat=String(flat);
+    indicator.querySelector('strong').textContent=pressure;
+  }
+  for(const button of buttons){
     button.addEventListener('click',()=>{
       const tire=button.dataset.kidsTire;
-      const flat=!flatTires.has(tire);
-      if(flat)flatTires.add(tire);
-      else flatTires.delete(tire);
-      button.setAttribute('aria-pressed',String(flat));
-      button.querySelector('output').textContent=flat?'0 PSI':'35 PSI';
+      setFlat(tire,!flatTires.has(tire));
     });
   }
+  return setFlat;
 }
