@@ -271,3 +271,11 @@ body.kids-mode .app{grid-template-rows:auto minmax(0,1fr)}
 #kids-dash-psi span{white-space:nowrap}
 #kids-dash-psi [data-flat=true]{color:#ffb081}
 .kids-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+#kids-controls{position:relative}
+.kids-tools{flex-wrap:wrap;gap:5px}
+.kids-tools > button{min-height:40px;padding:4px 8px;background:#e5e9db;border-radius:6px;font-size:13px}
+#kids-tires{position:static}
+#kids-tires summary{padding:0 8px;font-size:13px}
+.kids-tire-panel{bottom:100%;right:8px}
+.kids-chase .windshield-pillar,.kids-chase .bonnet{display:none}

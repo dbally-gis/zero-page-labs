@@ -21,7 +21,7 @@ import {unitSystem,speedValue,speedUnit,formatSpeed,formatDistance,formatBrakeEn
 import {createComparison, advanceComparison, comparisonFrame, comparisonCameraFrame, panelMetrics} from './comparison.mjs?v=technique-20261130';
 import { DEMOS, demoInput, TECHNIQUE_STEPS } from './demos.mjs?v=technique-20261130';
 import { CARS, ROUTE, createState, step, clamp, wrap, recoveryComplete, roadDistance, overviewFrame, pickupForRange, surfaceAt, OFFROAD, terrainAt, configuredVehicle } from './physics.mjs?v=kids-puncture-20261130';
-import { createScene } from './scene.mjs?v=biomes-20261130';
+import { createScene } from './scene.mjs?v=kids-snow-20261130';
 const $=id=>document.getElementById(id);
 const sounds=createDrivingAudio($('sound-toggle'));
 let freeHazards=null,freeHazardNotice=null,windshieldSplats=null;
@@ -34,6 +34,9 @@ const kidsMode=new URLSearchParams(location.search).get('kids')==='1';
 let kidsActions=new Set();
 const kidsFlatTires=new Set();
 let setKidsTireFlat;
+const kidsWeatherOptions=['Sunny','Rain','Fog','Snow'];
+let kidsWeatherIndex=0,kidsChase=false;
+const kidsRainGlass={kind:'rain',weather:'day',wipers:'fast',leadX:Infinity,time:0};
 let freeBiome=DEFAULT_BIOME,freeSurface='dry';
 let state=createState({x:-15,y:-15}),mode='grip',car=LEARNING_TRUCK.car,surface='dry',tires=LEARNING_TRUCK.tires;
 let running=false,paused=false,slow=false,arrows=true,elapsed=0,gate=1,offRoad=0,settled=0,completed=false;
@@ -373,7 +376,7 @@ function tick(now){
     if(demo&&!demo.done)applyDemo();
     if(hazardDrive)advanceHazardTraffic(hazardDrive,1/120);
     const integrate=drivingWorld?.id==='suburb'?stepSubdivision.bind(null,step):step;
-    integrate(state,hazardDrive?hazardCommand(hazardDrive,input,state):input,configuredVehicle(car,range,gear),drivingWorld?'dry':surfaceAt(state,surface),tires,1/120,{tractionControl:tcEnabled,flatTerrain:!!drivingWorld,gripScale:tireEffects?.gripScale??hazardGripScale(hazardDrive,state),rollingDrag:tireEffects?.rollingDrag});elapsed+=1/120;accumulator-=1/120;
+    integrate(state,hazardDrive?hazardCommand(hazardDrive,input,state):input,configuredVehicle(car,range,gear),drivingWorld?'dry':surfaceAt(state,surface),tires,1/120,{tractionControl:tcEnabled,flatTerrain:!!drivingWorld,gripScale:tireEffects?tireEffects.gripScale*(kidsWeatherIndex===1?.66:1):hazardGripScale(hazardDrive,state),rollingDrag:tireEffects?.rollingDrag});elapsed+=1/120;accumulator-=1/120;
     if(kidsMode)limitKidsSpeed(state);
     if(drivingWorld){drivingWorld.time+=1/120;if(drivingWorld.traffic)advanceTraffic(drivingWorld.traffic,drivingWorld.id,state,1/120,input,car);const contact=trafficContact(drivingWorld.traffic,state,car)??environmentContact(drivingWorld.id,state,car);if(contact){drivingWorld.contact=contact;impactFeedback();running=false;completed=true;setPedal('throttle',0);showDrivingEnding('Collision','Your truck stopped at contact. Restart the street drive when you’re ready.',[['Restart street drive',restartDriving],['Free drive',freeDrive]]);break;}continue;}
     if(hazardDrive){if(hazardDrive.result?.effect==='pothole')continue;const wasWet=hazardDrive.entered;waterForces(hazardDrive,state,1/120);const result=observeHazardDrive(hazardDrive,state,input,1/120);if(!wasWet&&hazardDrive.entered)sounds.play('splash');if(result){if(result.effect==='pothole'){potholeFeedback();$('hazard-driving-status').textContent=result.text;continue;}if(result.effect==='impact')impactFeedback();else if(result.passed)sounds.play('success');running=false;completed=true;$('hazard-driving-status').textContent=result.title+' · '+result.text;setPedal('throttle',0);showDrivingEnding(result.title,result.text,[['Try again',restartDriving],['Free drive',freeDrive]]);break;}continue;}
@@ -422,16 +425,16 @@ function tick(now){
   if(impact)impact.time+=realDt;
   sounds.update(state,input,running&&!paused);
   const driveContext=hazardDrive??drivingWorld;
-  const driverView=driveContext?driveContext.camera!=='outside':mode==='grip'&&!guided&&!demo;
-  $('cockpit').hidden=!driverView;
+  const driverView=driveContext?driveContext.camera!=='outside':mode==='grip'&&!guided&&!demo&&!kidsChase;
+  $('cockpit').hidden=!driverView&&!kidsChase;
   const showSplatters=driverView&&!driveContext&&area==='lot';
   $('windshield-splats').hidden=!showSplatters;
   $('wash-windshield').hidden=!showSplatters||!$('windshield-splats').childElementCount;
-  if(driverView){
+  if(driverView||kidsChase){
     if(freeHazardNotice&&elapsed<freeHazardNotice.until)$('cockpit-warning').textContent=freeHazardNotice.text;
     else if(!driveContext)$('cockpit-warning').textContent=kidsMode?'':'FREE DRIVE';
   }
-  const weatherFrame=scene?.draw(state,{driverView,freeHazard:driverView&&!driveContext?freeHazards?.object??null:null,impact:reducedMotion?null:impact,arrows:driveContext||driverView?false:arrows,gate:gate-1,hazard:hazardDrive,environment:drivingWorld,braking:input.brake>0});drawWeatherGlass($('weather-glass'),hazardDrive,state,weatherFrame);hud+=realDt;if(hud>.1){updateHUD();hud=0;}
+  const weatherFrame=scene?.draw(state,{driverView,chaseView:kidsChase,practiceWeather:kidsWeatherOptions[kidsWeatherIndex],practiceTime:kidsRainGlass.time,freeHazard:(driverView||kidsChase)&&!driveContext?freeHazards?.object??null:null,impact:reducedMotion?null:impact,arrows:driveContext||driverView?false:arrows,gate:gate-1,hazard:hazardDrive,environment:drivingWorld,braking:input.brake>0});kidsRainGlass.time+=realDt;drawWeatherGlass($('weather-glass'),hazardDrive??(kidsWeatherIndex===1&&!kidsChase?kidsRainGlass:null),state,weatherFrame);hud+=realDt;if(hud>.1){updateHUD();hud=0;}
   const angle=-state.steer*180/Math.PI;
   $('inset-front-left').setAttribute('transform',`rotate(${angle} 24 41.5)`);
   $('inset-front-right').setAttribute('transform',`rotate(${angle} 76 41.5)`);
@@ -579,6 +582,18 @@ if(kidsMode){
   document.querySelector('.wordmark h1').textContent='SLIDEWAYS';
   document.querySelector('.kids-heading').hidden=false;
   $('kids-controls').hidden=false;
+  $('kids-weather').addEventListener('click',()=>{
+    kidsWeatherIndex=(kidsWeatherIndex+1)%kidsWeatherOptions.length;
+    const weather=kidsWeatherOptions[kidsWeatherIndex];
+    $('kids-weather').querySelector('strong').textContent=weather;
+    surface=freeSurface=weather==='Snow'?'snow':'dry';
+    scene?.setSurface(surface);
+  });
+  $('kids-camera').addEventListener('click',()=>{
+    kidsChase=!kidsChase;
+    document.body.classList.toggle('kids-chase',kidsChase);
+    $('kids-camera').querySelector('strong').textContent=kidsChase?'Behind truck':'Driver';
+  });
   $('kids-dash-psi').hidden=false;
   setKidsTireFlat=mountKidsTires($('kids-tires'),$('kids-dash-psi'),kidsFlatTires);
   mountKidsControls($('kids-controls'),{
