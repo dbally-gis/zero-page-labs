@@ -21,6 +21,7 @@ export function createScene(canvas,{comparison=false}={}) {
   const cinematic=comparison?null:createCinematicRenderer(T,renderer);
   const scene=new T.Scene(); scene.fog=new T.Fog(0xc6d5db,145,330);
   const camera=new T.PerspectiveCamera(39,1,.5,450);
+ const backupCamera=new T.PerspectiveCamera(62,16/9,.08,450);
   const hemi=new T.HemisphereLight(0xddeaf2,0x777461,.65);scene.add(hemi);
   const sun=new T.DirectionalLight(0xffefd6,2.8);sun.position.set(-40,57,30);sun.castShadow=!comparison;
   sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-95;sun.shadow.camera.right=95;sun.shadow.camera.top=85;sun.shadow.camera.bottom=-85;sun.shadow.normalBias=.035;sun.shadow.bias=-.00012;sun.shadow.radius=4;scene.add(sun,sun.target);
@@ -314,7 +315,7 @@ export function createScene(canvas,{comparison=false}={}) {
     setBiome(biome);
     paint(mode,surface);
   }
-  function draw(state,{arrows=true,gate=0,comparisonView=null,hazard=null,environment=null,freeHazard=null,driverView=false,chaseView=false,practiceWeather='Sunny',practiceTime=0,braking=false,impact=null}={}){
+  function draw(state,{arrows=true,gate=0,comparisonView=null,hazard=null,environment=null,freeHazard=null,driverView=false,backupFrame=null,chaseView=false,practiceWeather='Sunny',practiceTime=0,braking=false,impact=null}={}){
     setFreeRoadObject(freeHazard);
     const width=canvas.clientWidth,height=canvas.clientHeight;
     if(canvas.width!==Math.round(width*renderer.getPixelRatio())||canvas.height!==Math.round(height*renderer.getPixelRatio())){renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();}
@@ -385,6 +386,21 @@ export function createScene(canvas,{comparison=false}={}) {
     if(impactBits.visible){const t=impact.time,e=Math.max(0,1-t/1.3);impactBits.position.set(state.x+Math.cos(state.heading)*1.8,alt+.2,-state.y-Math.sin(state.heading)*1.8);fragments.forEach((m,i)=>{const a=i*2.399;m.position.set(Math.cos(a)*(1+i%4*.3)*t,Math.max(.03,(1+i%3*.4)*t-2.7*t*t),Math.sin(a)*(1+i%4*.3)*t);m.material.opacity=e*(i>7?.35:1);m.rotation.set(t*3+i,t*2,i);if(i>7)m.scale.setScalar(1+t*2);});const shake=Math.sin(t*51)*e*.065;camera.position.y+=shake;camera.position.x+=shake*.6;vehicle.position.x+=Math.sin(t*27)*e*.06;}
     exteriorRain.visible=hazard?.kind==='rain'||practiceRain||practiceSnow;rainMaterial.uniforms.snow.value=practiceSnow?1:0;rainMaterial.uniforms.clock.value=hazard?.time??practiceTime%36;rainMaterial.uniforms.origin.value.set(state.x,alt,-state.y);rainMaterial.uniforms.night.value=nightDriving?1:0;roadLights.forEach((lamp,i)=>{lamp.intensity=nightDriving?150:0;lamp.position.set(Math.floor((state.x+55)/24)*24-55+i*24,6.6,-4.8);});
     if(cinematic)cinematic.render(scene,camera,{rain:hazard?.kind==='rain'||practiceRain});else renderer.render(scene,camera);
+    if(backupFrame&&isDriver){
+      const frame=backupFrame.getBoundingClientRect(),bounds=canvas.getBoundingClientRect();
+      const x=frame.left-bounds.left,y=bounds.bottom-frame.bottom;
+      const c=Math.cos(state.heading),s=Math.sin(state.heading),rear=CARS[carKey].length/2+.15;
+      backupCamera.position.set(state.x-rear*c,alt+1.28,-state.y+rear*s);
+      backupCamera.lookAt(state.x-(rear+9)*c,alt+.3,-state.y+(rear+9)*s);
+      backupCamera.aspect=frame.width/frame.height;
+      backupCamera.updateProjectionMatrix();
+      renderer.setViewport(x,y,frame.width,frame.height);
+      renderer.setScissor(x,y,frame.width,frame.height);
+      renderer.setScissorTest(true);
+      renderer.render(scene,backupCamera);
+      renderer.setScissorTest(false);
+      renderer.setViewport(0,0,width,height);
+    }
     return {lead:leadCar?projected(new T.Vector3(leadCar.position.x,1.1,leadCar.position.z)):null,sun:projected(new T.Vector3(state.x+220,alt+12,0)),aspect:camera.aspect};
   }
   setup(mode,surface,carKey);

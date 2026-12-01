@@ -279,3 +279,8 @@ body.kids-mode .app{grid-template-rows:auto minmax(0,1fr)}
 #kids-tires summary{padding:0 8px;font-size:13px}
 .kids-tire-panel{bottom:100%;right:8px}
 .kids-chase .windshield-pillar,.kids-chase .bonnet{display:none}
+
+#kids-backup-camera[hidden]{display:none}
+.playground>#kids-backup-camera{position:absolute;top:12px;right:12px;z-index:5;width:clamp(128px,30%,288px);padding:0;border:3px solid #1a3036;border-radius:7px;color:#fff;pointer-events:none}
+#kids-backup-camera strong{display:block;background:#1a3036;padding:3px 5px 5px;font-size:clamp(11px,1.4vw,15px);line-height:1.1}
+#kids-backup-frame{aspect-ratio:16/9}

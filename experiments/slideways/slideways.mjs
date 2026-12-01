@@ -21,7 +21,7 @@ import {unitSystem,speedValue,speedUnit,formatSpeed,formatDistance,formatBrakeEn
 import {createComparison, advanceComparison, comparisonFrame, comparisonCameraFrame, panelMetrics} from './comparison.mjs?v=technique-20261130';
 import { DEMOS, demoInput, TECHNIQUE_STEPS } from './demos.mjs?v=technique-20261130';
 import { CARS, ROUTE, createState, step, clamp, wrap, recoveryComplete, roadDistance, overviewFrame, pickupForRange, surfaceAt, OFFROAD, terrainAt, configuredVehicle } from './physics.mjs?v=kids-puncture-20261130';
-import { createScene } from './scene.mjs?v=kids-snow-20261130';
+import { createScene } from './scene.mjs?v=kids-backup-20261130';
 const $=id=>document.getElementById(id);
 const sounds=createDrivingAudio($('sound-toggle'));
 let freeHazards=null,freeHazardNotice=null,windshieldSplats=null;
@@ -427,6 +427,9 @@ function tick(now){
   const driveContext=hazardDrive??drivingWorld;
   const driverView=driveContext?driveContext.camera!=='outside':mode==='grip'&&!guided&&!demo&&!kidsChase;
   $('cockpit').hidden=!driverView&&!kidsChase;
+  const showBackup=kidsMode&&driverView&&kidsActions.has('reverse');
+  const backupPanel=$('kids-backup-camera');
+  if(backupPanel.hidden===showBackup)backupPanel.hidden=!showBackup;
   const showSplatters=driverView&&!driveContext&&area==='lot';
   $('windshield-splats').hidden=!showSplatters;
   $('wash-windshield').hidden=!showSplatters||!$('windshield-splats').childElementCount;
@@ -434,7 +437,7 @@ function tick(now){
     if(freeHazardNotice&&elapsed<freeHazardNotice.until)$('cockpit-warning').textContent=freeHazardNotice.text;
     else if(!driveContext)$('cockpit-warning').textContent=kidsMode?'':'FREE DRIVE';
   }
-  const weatherFrame=scene?.draw(state,{driverView,chaseView:kidsChase,practiceWeather:kidsWeatherOptions[kidsWeatherIndex],practiceTime:kidsRainGlass.time,freeHazard:(driverView||kidsChase)&&!driveContext?freeHazards?.object??null:null,impact:reducedMotion?null:impact,arrows:driveContext||driverView?false:arrows,gate:gate-1,hazard:hazardDrive,environment:drivingWorld,braking:input.brake>0});kidsRainGlass.time+=realDt;drawWeatherGlass($('weather-glass'),hazardDrive??(kidsWeatherIndex===1&&!kidsChase?kidsRainGlass:null),state,weatherFrame);hud+=realDt;if(hud>.1){updateHUD();hud=0;}
+  const weatherFrame=scene?.draw(state,{driverView,backupFrame:showBackup?$('kids-backup-frame'):null,chaseView:kidsChase,practiceWeather:kidsWeatherOptions[kidsWeatherIndex],practiceTime:kidsRainGlass.time,freeHazard:(driverView||kidsChase)&&!driveContext?freeHazards?.object??null:null,impact:reducedMotion?null:impact,arrows:driveContext||driverView?false:arrows,gate:gate-1,hazard:hazardDrive,environment:drivingWorld,braking:input.brake>0});kidsRainGlass.time+=realDt;drawWeatherGlass($('weather-glass'),hazardDrive??(kidsWeatherIndex===1&&!kidsChase?kidsRainGlass:null),state,weatherFrame);hud+=realDt;if(hud>.1){updateHUD();hud=0;}
   const angle=-state.steer*180/Math.PI;
   $('inset-front-left').setAttribute('transform',`rotate(${angle} 24 41.5)`);
   $('inset-front-right').setAttribute('transform',`rotate(${angle} 76 41.5)`);
