@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Acqua Alta: a Venice flood lab — Zero Page Labs</title>
+  <meta name="description" content="Raise the tide and see how much of Venice floods, from the city's own pavement survey. Replay the great floods, raise the MOSE gates, add the sea of 2100.">
+  <link rel="canonical" href="https://zeropagelabs.com/experiments/acqua-alta/">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="acqua.css">
+  <script type="module" src="acqua.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#lab">Skip to the flood lab</a>
+<header class="topbar">
+  <a href="/" class="brand"><span aria-hidden="true">ø</span> Zero Page Labs</a>
+  <a href="/experiments/">Experiments ↗</a>
+</header>
+
+<main>
+  <section class="hero" aria-label="The Piazzetta from the water">
+    <picture>
+      <source media="(max-width: 700px)" srcset="art/piazzetta-900.webp">
+      <img id="paint" src="art/piazzetta.webp" width="1600" height="900" alt="Watercolour of the Piazzetta San Marco seen from the Bacino: the Marciana library, the Campanile, the two columns, the Basilica beyond and the Doge's Palace">
+    </picture>
+    <canvas id="wash" aria-hidden="true"></canvas>
+    <div class="hero-title">
+      <p class="kicker">Flood lab · Venice</p>
+      <h1>Acqua <em>Alta</em></h1>
+    </div>
+    <div class="gauge" aria-live="polite">
+      <span class="k" id="g-where">Sea at Punta della Salute</span>
+      <b id="g-sea">+85</b>
+      <span class="k">cm above the 1897 zero</span>
+    </div>
+  </section>
+  <p class="cap">The Piazzetta from the water. The wash rises with the tide in the lab below; it is a picture, not to scale.</p>
+
+  <div class="strip" id="strip">
+    <label class="k" for="sea">Tide</label>
+    <input id="sea" type="range" min="40" max="200" step="1" value="85" aria-describedby="sea-out">
+    <output id="sea-out" class="strip-out" for="sea">+85 cm</output>
+    <button type="button" id="mose" aria-pressed="false">MOSE gates: <span id="mose-state">down</span></button>
+  </div>
+
+  <section class="intro">
+    <p class="lede">Venice measures every tide against one mark: the zero of the gauge at Punta della Salute, set in 1897. The city's pavements are measured against the same mark, so the two can be laid side by side. Move the tide and read off how much of the city's walkway paving is under water.</p>
+  </section>
+
+  <section id="lab" class="lab" aria-label="Flood lab">
+    <div class="lab-map">
+      <canvas id="map" role="img" aria-label="Map of the historic centre of Venice with its public walkways and places of known pavement height"></canvas>
+      <div id="pins" class="pins"></div>
+      <div class="map-note k">Walkways shown, not their heights: no public street-level survey · <a href="#why-no-streets">why</a></div>
+      <div class="scale k" id="scale"><i></i>500 m</div>
+    </div>
+    <aside class="lab-panel">
+      <div class="cell">
+        <p class="k">Lagoon at the city</p>
+        <p class="big" id="r-lagoon">+85<small> cm</small></p>
+        <p class="k" id="r-lagoon-note">Lagoon open to the sea</p>
+      </div>
+      <div class="cell">
+        <p class="k">Public walkways under water</p>
+        <p class="big" id="r-pct">1.0<small> %</small></p>
+        <div class="bar"><i id="r-bar"></i></div>
+        <p class="k" id="r-m2">of 965,006 m² of paving</p>
+      </div>
+      <div class="cell two">
+        <div><p class="k">At the Basilica door</p><p class="mid" id="r-basilica">22 cm</p></div>
+        <div><p class="k">Tide class in the city</p><p class="mid" id="r-class">—</p></div>
+      </div>
+      <div class="cell">
+        <p class="k">The measured curve</p>
+        <svg id="curve" class="curve" viewBox="0 0 300 170" role="img" aria-label="Share of walkway paving at or below each height, from +90 to +200 cm"></svg>
+        <p class="k">Insula survey, in use since 2009</p>
+      </div>
+    </aside>
+  </section>
+
+  <div id="sections"></div>
+
+  <section class="notes" id="why-no-streets">
+    <h2>What is measured, and what is ours</h2>
+    <div id="method"></div>
+  </section>
+
+  <section class="sources" id="sources">
+    <h2>Sources</h2>
+    <p class="small">Every number on this page, with the words of its source. Map: © OpenStreetMap contributors (ODbL). Painting: made for this page with an image model, then checked against the real Piazzetta.</p>
+    <details id="source-box"><summary>Show all <span id="source-count"></span> sources and their quotes</summary>
+      <ol id="source-list"></ol>
+    </details>
+  </section>
+</main>
+</body>
+</html>

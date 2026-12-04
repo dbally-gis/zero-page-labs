@@ -1,0 +1,560 @@
+[
+  {
+    "id": "mose-gates-total",
+    "claim": "MOSE is four barriers made of 78 independent mobile gates.",
+    "value": 78,
+    "unit": "gates",
+    "url": "https://www.mosevenezia.eu/mose/",
+    "quote": "Il Mose consiste in 4 barriere costituite da 78 paratoie mobili tra loro indipendenti in grado di separare temporaneamente la laguna dal mare e di difendere Venezia sia dagli eventi di marea eccezionali e distruttivi, sia da quelli più frequenti.",
+    "gloss": "MOSE consists of 4 barriers made up of 78 mutually independent mobile gates able to temporarily separate the lagoon from the sea and defend Venice from both exceptional, destructive tide events and more frequent ones.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text (Consorzio Venezia Nuova site)"
+  },
+  {
+    "id": "mose-gates-by-inlet",
+    "claim": "The gates are split across the three inlets: Lido 41 (Treporti 21 + San Nicolò 20), Malamocco 19, Chioggia 18.",
+    "value": null,
+    "unit": "gates",
+    "series": [
+      [
+        "Lido – Treporti",
+        21
+      ],
+      [
+        "Lido – San Nicolò",
+        20
+      ],
+      [
+        "Malamocco",
+        19
+      ],
+      [
+        "Chioggia",
+        18
+      ]
+    ],
+    "url": "https://www.mosevenezia.eu/mose/",
+    "quote": "Alla bocca di porto di Lido saranno installate due barriere di paratoie; una nel canale nord di Treporti, con 21 paratoie, e una nel canale sud di San Nicolò con 20 paratoie. [...] La barriera è costituita da 19 paratoie. [...] A Chioggia sono previste 18 paratoie.",
+    "gloss": "At the Lido inlet two barriers: one in the northern Treporti channel with 21 gates and one in the southern San Nicolò channel with 20 gates. [Malamocco:] the barrier consists of 19 gates. At Chioggia, 18 gates. (21+20+19+18 = 78.) The page still uses future tense ('saranno installate').",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text; three separate sentences on the same page joined with [...]"
+  },
+  {
+    "id": "mose-construction-start",
+    "claim": "Construction of MOSE began in 2003.",
+    "value": 2003,
+    "unit": "year",
+    "url": "https://www.mosevenezia.eu/mose/",
+    "quote": "La costruzione del Mose è iniziata nel 2003.",
+    "gloss": "Construction of MOSE began in 2003.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text"
+  },
+  {
+    "id": "mose-first-raising",
+    "claim": "The first MOSE closure against a real high tide was on 3 October 2020, with all barriers raised.",
+    "value": "2020-10-03",
+    "unit": "date",
+    "url": "https://www.autoritalaguna.it/operativita-m-o-s-e/",
+    "quote": "1 [0001/2020-2021] 03.10.2020 Tutte 07:37 Lido 07:37 Malamocco 07:37 Chioggia 119 cm Piattaforma CNR 132 cm Lido mare 127 cm Malamocco mare 123 cm Chioggia mare",
+    "gloss": "Closure no. 1, code 0001/2020-2021, 3 Oct 2020, all barriers closed, duration 7h37 at Lido, Malamocco and Chioggia; sea maximum (ZMPS) 119 cm at CNR platform, 132 cm Lido sea side, 127 cm Malamocco, 123 cm Chioggia.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04; page is a live data table (wpDataTables) last edited 27/11/2026; quote is the table rendered as text, so cell boundaries appear as spaces"
+  },
+  {
+    "id": "mose-first-raising-lagoon-level",
+    "claim": "On 3 October 2020 the sea peaked around 130 cm but the lagoon and St Mark's Square were held at 70 cm.",
+    "value": 70,
+    "unit": "cm (lagoon), vs 130 cm (Adriatic)",
+    "url": "https://nhess.copernicus.org/articles/21/2633/2021/nhess-21-2633-2021.pdf",
+    "quote": "MoSE has already been operated for a few excep- tional events, such as on 3 October 2020, when, for the ﬁrst time, the lagoon was cut off, under real hazard conditions, from the Adriatic Sea. While the peak water height during the event was 130 cm in the Adriatic, it was kept at 70 cm in the lagoon and at St Mark’s Square and ﬂooding was avoided.",
+    "gloss": null,
+    "page": "2634 (PDF p. 2)",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text. Note: the operator table gives 119 cm at the CNR platform and 132 cm at Lido sea side for the same day; the paper's 130 cm does not name a station."
+  },
+  {
+    "id": "mose-total-cost",
+    "claim": "MOSE's cost was €6.163 billion at 31 May 2022, up from €5.493 billion at 31 December 2020 (+12.2%).",
+    "value": 6163,
+    "unit": "million EUR",
+    "url": "https://www.camera.it/application/xmanager/projects/leg18/file/Rapporto2022.pdf",
+    "quote": "Mo.S.E. 5.493 2,1 6.163 1,7 670 12,2",
+    "gloss": "Table row (millions of euros): MOSE cost 5,493 at 31 Dec 2020 (2.1% of total), 6,163 at 31 May 2022 (1.7%), absolute change +670, change +12.2%. Same report, p. 14: '6,2 miliardi per il Sistema MO.S.E.'",
+    "page": "17",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text (Camera dei deputati, Servizio Studi, 'Infrastrutture strategiche e prioritarie' Rapporto 2022)"
+  },
+  {
+    "id": "mose-threshold-current",
+    "claim": "The operator says the barriers are raised when the forecast shows a probability of a tide above 110 cm.",
+    "value": 110,
+    "unit": "cm (forecast, on Punta Salute tide-gauge datum)",
+    "url": "https://www.autoritalaguna.it/operativita-m-o-s-e/",
+    "quote": "Il sollevamento delle barriere del sistema Mo.S.E. è azionato con una probabilità di previsione di alta marea superiore a 110 centimetri",
+    "gloss": "The raising of the MOSE barriers is triggered by a forecast probability of a high tide above 110 centimetres.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04; page is a live data table (wpDataTables) last edited 27/11/2026; quote is the table rendered as text, so cell boundaries appear as spaces"
+  },
+  {
+    "id": "mose-threshold-130-interim",
+    "claim": "During the first, pre-completion seasons the barriers were raised only for tides forecast to reach 130 cm, a level chosen by a table of local institutions at the Venice prefecture; the long-term level set by the 'Comitatone' is 110 cm, to apply after works ended on 31 Dec 2023.",
+    "value": 130,
+    "unit": "cm (interim threshold, 2020–2023)",
+    "url": "https://documenti.camera.it/leg18/resoconti/commissioni/stenografici/pdf/08/indag/c08_salvaguardia/2022/06/28/leg.18.stencomm.data20220628.U1.com08.indag.c08_salvaguardia.0006.pdf",
+    "quote": "Questa quota è stata individuata dal tavolo delle istituzioni presenti per V enezia in prefet- tura a 130 centimetri. Confermo però che la quota di 110 stabilita dal Comitatone sarà la quota a cui saranno eseguiti i sollevamenti dopo il 31 dicembre 2023, quando saranno conclusi i lavori. La quota a regime, come prevista dal Comitatone, è quella di 110 centimetri.",
+    "gloss": "This level was set at 130 centimetres by the table of institutions for Venice at the prefecture. I confirm, however, that the 110 level set by the Comitatone will be the level for raisings after 31 December 2023, when the works are finished. The steady-state level, as set by the Comitatone, is 110 centimetres. (Testimony of Extraordinary Commissioner Elisabetta Spitz to the Chamber of Deputies Environment Committee, 28 June 2022.)",
+    "page": "8",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text; hyphenation and the split 'V enezia' are as extracted from the stenographic PDF"
+  },
+  {
+    "id": "mose-threshold-130-mobilisation",
+    "claim": "Under the 130 cm rule, crews were mobilised on forecasts between 115 and 130 cm and protection actually started at 125 cm.",
+    "value": 125,
+    "unit": "cm",
+    "url": "https://documenti.camera.it/leg18/resoconti/commissioni/stenografici/pdf/08/indag/c08_salvaguardia/2022/06/28/leg.18.stencomm.data20220628.U1.com08.indag.c08_salvaguardia.0006.pdf",
+    "quote": "la mobilitazione che viene fatta per procedere al sollevamento, viene fatta con previsioni che vanno tra 115 e 130 centimetri, nel senso che si prevede di fare un sollevamento quando si teme che ci sia una quota di 130, ma è chiaro la protezione avviene a 125",
+    "gloss": "the mobilisation to raise the gates is done on forecasts ranging from 115 to 130 centimetres, meaning a raising is planned when a 130 level is feared, but protection clearly happens at 125",
+    "page": "8",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text"
+  },
+  {
+    "id": "mose-threshold-120-then-110",
+    "claim": "In October 2023 the prefecture's steering group set the raising threshold at 120 cm for 2023 and 110 cm from 2024.",
+    "value": "120 (2023) → 110 (from 2024)",
+    "unit": "cm",
+    "url": "https://www.veneziatoday.it/cronaca/maltempo-acqua-alta-marea-venezia-dieci-sollevamenti-mose-riunione-prefettura.html",
+    "quote": "Nell’ultima seduta della cabina di regia, in prefettura a Venezia, con l’assenso del sindaco di Venezia Luigi Brugnaro e del commissario straordinario del Mose, Elisabetta Spitz, sono stati determinati i nuovi parametri per il sollevamento del Mose, quest'anno a 120 e dal prossimo anno a 110 centimetri sul livello del mare.",
+    "gloss": "At the last meeting of the steering group at the Venice prefecture, with the agreement of the mayor Luigi Brugnaro and MOSE extraordinary commissioner Elisabetta Spitz, the new raising parameters were set: 120 this year and 110 centimetres from next year.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text. Local news (VeneziaToday, 31 Oct 2023), not a primary decree; I found no primary document for the 120 cm step."
+  },
+  {
+    "id": "mose-planned-closures-per-season",
+    "claim": "MOSE was planned around 4–5 closures per season; the first two seasons at the 130 cm threshold brought 33.",
+    "value": 33,
+    "unit": "closures in 2020-21 + 2021-22",
+    "url": "https://documenti.camera.it/leg18/resoconti/commissioni/stenografici/pdf/08/indag/c08_salvaguardia/2022/06/28/leg.18.stencomm.data20220628.U1.com08.indag.c08_salvaguardia.0006.pdf",
+    "quote": "le previsioni ponevano come obiettivo, come target, quattro/cinque volte a stagione. Nelle due stagioni che si sono succedute invece gli eventi di prote- zione da una marea considerata straordi- naria, quindi posizionata a 130 centimetri sul medio mare, sono stati 33.",
+    "gloss": "the forecasts set as a target four/five times a season. In the two seasons that followed, protection events against a tide considered extraordinary, set at 130 centimetres above mean sea, were instead 33. (Matches the operator table: 20 + 13 = 33.)",
+    "page": "4",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text"
+  },
+  {
+    "id": "mose-closures-by-season",
+    "claim": "MOSE closures by season (operator's own count).",
+    "value": null,
+    "unit": "closures per season",
+    "series": [
+      [
+        "2020/21",
+        20
+      ],
+      [
+        "2021/22",
+        13
+      ],
+      [
+        "2022/23",
+        19
+      ],
+      [
+        "2023/24",
+        32
+      ],
+      [
+        "2024/25",
+        23
+      ],
+      [
+        "2025/26",
+        49
+      ],
+      [
+        "2026/27 (in progress, as of 27 Nov 2026)",
+        10
+      ]
+    ],
+    "url": "https://www.autoritalaguna.it/operativita-m-o-s-e/",
+    "quote": "STAGIONE NUMERO CHIUSURE ANNO NUMERO CHIUSURE 1 admin 14/10/2025 11:53 AM admin 14/10/2025 11:53 AM 2020/2021 20 2020 13 2 admin 14/10/2025 11:54 AM admin 14/10/2025 11:54 AM 2021/2022 13 2021 20 3 admin 14/10/2025 11:54 AM admin 14/10/2025 11:54 AM 2022/2023 19 2022 11 4 admin 14/10/2025 11:55 AM admin 14/10/2025 11:55 AM 2023/2024 32 2023 25 5 admin 14/10/2025 11:55 AM admin 14/10/2025 11:56 AM 2024/2025 23 2024 28 9 admin 14/10/2025 11:56 AM MOSEGEST 20/10/2026 06:14 AM 2025/2026 49 2025 27 10 admin 02/02/2026 02:02 PM MOSEGEST 27/11/2026 07:12 AM 2026/2027 (in corso) 10 2026 (in corso) 42",
+    "gloss": "'Sintesi del Passato' (summary of the past) table: SEASON / NUMBER OF CLOSURES / YEAR / NUMBER OF CLOSURES. 'in corso' = in progress. The admin timestamps are table metadata. Counts include partial closures (e.g. Lido only). The season sums (156 to 2025/26) agree with the running closure number 157 for the first 2026/27 row, and the calendar-year sums (166) agree with the latest row number 166.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04; page is a live data table (wpDataTables) last edited 27/11/2026; quote is the table rendered as text, so cell boundaries appear as spaces; cross-checked against the per-closure rows on the same page"
+  },
+  {
+    "id": "mose-closures-by-calendar-year",
+    "claim": "MOSE closures by calendar year (operator's own count).",
+    "value": null,
+    "unit": "closures per calendar year",
+    "series": [
+      [
+        "2020",
+        13
+      ],
+      [
+        "2021",
+        20
+      ],
+      [
+        "2022",
+        11
+      ],
+      [
+        "2023",
+        25
+      ],
+      [
+        "2024",
+        28
+      ],
+      [
+        "2025",
+        27
+      ],
+      [
+        "2026 (in progress, as of 27 Nov 2026)",
+        42
+      ]
+    ],
+    "url": "https://www.autoritalaguna.it/operativita-m-o-s-e/",
+    "quote": "2020/2021 20 2020 13 [...] 2021/2022 13 2021 20 [...] 2022/2023 19 2022 11 [...] 2023/2024 32 2023 25 [...] 2024/2025 23 2024 28 [...] 2025/2026 49 2025 27 [...] 2026/2027 (in corso) 10 2026 (in corso) 42",
+    "gloss": "Same table as mose-closures-by-season; the second pair of columns is calendar year / closures. [...] marks the omitted row metadata.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04; page is a live data table (wpDataTables) last edited 27/11/2026; quote is the table rendered as text, so cell boundaries appear as spaces"
+  },
+  {
+    "id": "mose-100th-raising",
+    "claim": "The 100th MOSE raising was on the morning of 12 March 2025 (Lido and Chioggia barriers only).",
+    "value": 100,
+    "unit": "raising number",
+    "url": "https://www.autoritalaguna.it/operativita-m-o-s-e/",
+    "quote": "100 [0032/2024-2025] 12.03.2025 mattina Lido e Chioggia 02:30 Lido 02:30 Chioggia 98 cm Piattaforma CNR 104 cm Lido mare 100 cm Malamocco mare 97 cm Chioggia mare",
+    "gloss": "No. 100, code 0032/2024-2025, 12 Mar 2025 morning, Lido and Chioggia closed, 2h30 each; sea maximum 98 cm CNR platform, 104 cm Lido, 100 cm Malamocco, 97 cm Chioggia.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04; page is a live data table (wpDataTables) last edited 27/11/2026; quote is the table rendered as text, so cell boundaries appear as spaces"
+  },
+  {
+    "id": "mose-100-raisings-avoided-damage",
+    "claim": "The Italian infrastructure ministry says the first 100 raisings (2020–2025) avoided more than €2.6 billion in damage to Venice.",
+    "value": 2.6,
+    "unit": "billion EUR (claimed, avoided damage)",
+    "url": "https://mit.gov.it/node/20399",
+    "quote": "I cento sollevamenti del MOSE, tra il 2020 al 2025, hanno evitato danni a Venezia per oltre 2,6 miliardi di euro.",
+    "gloss": "The hundred raisings of MOSE, between 2020 and 2025, avoided damage to Venice of more than 2.6 billion euros. (12 March 2025 press release; the method behind the figure is not given.)",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text; www.mit.gov.it did not resolve, mit.gov.it/node/20399 did"
+  },
+  {
+    "id": "mose-100th-press-release-date",
+    "claim": "The ministry announced the 100th raising on 12 March 2025.",
+    "value": "2025-03-12",
+    "unit": "date",
+    "url": "https://mit.gov.it/node/20399",
+    "quote": "12 marzo 2025 - Questa mattina le paratoie del MOSE, in considerazione delle previsioni meteo marine, si sono alzate per la centesima volta a protezione di Venezia, città storica e patrimonio mondiale dell'umanità.",
+    "gloss": "12 March 2025 – This morning the MOSE gates, in view of the sea-weather forecasts, were raised for the hundredth time to protect Venice, historic city and World Heritage site.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text"
+  },
+  {
+    "id": "mose-cost-per-raising-initial",
+    "claim": "The first raisings cost about €300,000 each; in 2022 the commissioner said a cap of €220,000 was being sought.",
+    "value": 300000,
+    "unit": "EUR per raising (initial)",
+    "url": "https://documenti.camera.it/leg18/resoconti/commissioni/stenografici/pdf/08/indag/c08_salvaguardia/2022/06/28/leg.18.stencomm.data20220628.U1.com08.indag.c08_salvaguardia.0006.pdf",
+    "quote": "i sollevamenti sono costati, quelli iniziali, circa 300 mila euro. Posso anche dire che i costi di sollevamenti più recenti si sono già ridotti ed abbattuti – stiamo lavorando per contenerli – ed è stato posto addirittura un cap su questi costi, stiamo cercando di contenere tutti e quattro i sollevamenti entro 220 mila euro.",
+    "gloss": "the initial raisings cost about 300 thousand euros. I can also say the costs of the more recent raisings have already come down – we are working to contain them – and a cap has even been placed on these costs; we are trying to keep all four raisings within 220 thousand euros. ('tutti e quattro i sollevamenti' is ambiguous: it may mean the four barriers of one raising.)",
+    "page": "7",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text"
+  },
+  {
+    "id": "mose-cost-per-raising-2026",
+    "claim": "Press estimate (Feb 2026): each raising costs €200,000–300,000; the two weeks from 28 Jan 2026 cost at least €4 million.",
+    "value": "200000-300000",
+    "unit": "EUR per raising",
+    "url": "https://www.ilgazzettino.it/nordest/venezia/mose_attivato_39_volte_acqua_alta_costo_4_milioni-9356714.html",
+    "quote": "Un super lavoro del Mose che ha il suo prezzo: considerando una spesa tra i 200 e i 300mila euro per ogni alzata, solo per queste ultime due settimane il conto è stato di almeno 4 milioni.",
+    "gloss": "MOSE's heavy workload has its price: counting spending of 200–300 thousand euros per raising, for these last two weeks alone the bill was at least 4 million.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text. Newspaper (Il Gazzettino, 13 Feb 2026), not an official cost statement."
+  },
+  {
+    "id": "mose-cost-breakdown-energy",
+    "claim": "Of about €200,000 per raising, energy is the smallest part (under €8,000 for a 6-hour raising); staff and contracted services cost the most.",
+    "value": 8000,
+    "unit": "EUR energy per 6-hour raising (max)",
+    "url": "https://www.ilgazzettino.it/nordest/venezia/mose_acqua_alta_maree_record_spesa_fondi_annuali_costo_personale-7731208.html",
+    "quote": "Circa 200mila euro per ogni alzata del sistema. [...] Di quei 200mila euro ad alzata, il costo dell’energia è il minore: per un sollevamento di 6 ore non supererebbe gli 8mila euro. A pesare di più è il costo del personale",
+    "gloss": "About 200 thousand euros per raising of the system. Of those 200 thousand euros per raising, energy is the smallest cost: for a 6-hour raising it would not exceed 8 thousand euros. Staff costs weigh the most.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text. Newspaper (Il Gazzettino, 2 Nov 2023)."
+  },
+  {
+    "id": "mose-port-impact-feb-2026",
+    "claim": "Press report: in early February 2026 about fifteen ships were held up by the closed barriers, with losses around half a million euros.",
+    "value": 500000,
+    "unit": "EUR (approx., port losses, early Feb 2026)",
+    "url": "https://www.ilgazzettino.it/nordest/venezia/mose_attivato_39_volte_acqua_alta_costo_4_milioni-9356714.html",
+    "quote": "Ma anche il mondo del porto sta conteggiando i danni: una quindicina di navi bloccate dalle dighe, in questo avvio di febbraio, con perdite che si aggirano sul mezzo milione.",
+    "gloss": "But the port is also counting its damages: some fifteen ships blocked by the barriers in this start of February, with losses of around half a million.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text. Newspaper figure, attributed to the port sector, with no primary port-authority source found."
+  },
+  {
+    "id": "mose-2022-11-22-sea-levels",
+    "claim": "On 22 November 2022 the sea outside the closed barriers peaked at 173 cm at the CNR platform and 204 cm on the Malamocco sea side.",
+    "value": null,
+    "unit": "cm (ZMPS, sea side)",
+    "series": [
+      [
+        "Piattaforma CNR",
+        173
+      ],
+      [
+        "Lido mare",
+        187
+      ],
+      [
+        "Malamocco mare",
+        204
+      ],
+      [
+        "Chioggia mare",
+        191
+      ]
+    ],
+    "url": "https://www.autoritalaguna.it/operativita-m-o-s-e/",
+    "quote": "37 [0012/2022-2023] 22.11.2022 mattina Tutte, con riapertura idraulica di Chioggia nel pomeriggio 22:08 Lido 21:55 Malamocco 12:23 Chioggia prima chiusura 06:09 Chioggia seconda chiusura 173 cm Piattaforma CNR 187 cm Lido mare 204 cm Malamocco mare 191 cm Chioggia mare",
+    "gloss": "Closure no. 37, 22 Nov 2022 morning, all barriers, with hydraulic reopening of Chioggia in the afternoon; durations 22h08 Lido, 21h55 Malamocco, Chioggia 12h23 first closure + 6h09 second; sea maxima 173 cm CNR platform, 187 Lido, 204 Malamocco, 191 Chioggia.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04; page is a live data table (wpDataTables) last edited 27/11/2026; quote is the table rendered as text, so cell boundaries appear as spaces"
+  },
+  {
+    "id": "mose-2022-11-22-lagoon-level",
+    "claim": "On 22 November 2022, with MOSE closed, the level at Punta della Salute stayed between 50 and 70 cm.",
+    "value": "50-70",
+    "unit": "cm (Punta della Salute, inside lagoon)",
+    "url": "https://www.isprambiente.gov.it/it/archivio/notizie-e-novita-normative/notizie-ispra/2022/11/evento-meteo-marino-eccezionale-in-alto-adriatico",
+    "quote": "All’interno della laguna di Venezia, per effetto della chiusura del MoSE, il livello si è attestato su valori compresi tra 50 e 70 cm a Venezia Punta della Salute, mentre a Chioggia Vigo, per effetto del vento di Bora, è stato raggiunto il valore di 109 cm alle ore 13.10, con un livello non ancora assestato.",
+    "gloss": "Inside the Venice lagoon, thanks to the MoSE closure, the level settled between 50 and 70 cm at Venice Punta della Salute, while at Chioggia Vigo, because of the Bora wind, 109 cm was reached at 13:10, with the level not yet settled.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text (ISPRA news item, 22 Nov 2022)"
+  },
+  {
+    "id": "mose-2022-11-22-offshore-peak",
+    "claim": "ISPRA recorded 173 cm at the CNR platform at 09:35 on 22 November 2022, and 209 cm at Meda Bocca Lido, the highest level ever recorded in the Adriatic, partly from water piling up against the closed barriers.",
+    "value": 209,
+    "unit": "cm (Meda Bocca Lido)",
+    "url": "https://www.isprambiente.gov.it/it/archivio/notizie-e-novita-normative/notizie-ispra/2022/11/evento-meteo-marino-eccezionale-in-alto-adriatico",
+    "quote": "Presso la stazione di Meda Bocca Lido, per effetto dell’accumulo di acqua sopraflutto rispetto alle barriere del MoSE, è stato registrato un picco di 209 cm alle 9.40, valore di livello registrato in Adriatico più alto della storia.",
+    "gloss": "At the Meda Bocca Lido station, because water accumulated on the sea side of the MoSE barriers, a peak of 209 cm was recorded at 9:40, the highest level ever recorded in the Adriatic. (Same page: 'Piattaforma CNR ... livello massimo di marea di 173 cm (ZMPS) alle ore 9.35'.)",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text"
+  },
+  {
+    "id": "mose-2022-11-22-not-comparable",
+    "claim": "ISPRA notes that with the barriers closed, Punta della Salute readings can no longer be compared with the historical series back to 1924.",
+    "value": null,
+    "unit": null,
+    "url": "https://www.isprambiente.gov.it/it/archivio/notizie-e-novita-normative/notizie-ispra/2022/11/evento-meteo-marino-eccezionale-in-alto-adriatico",
+    "quote": "La chiusura delle barriere mobili, non rende confrontabili i valori odierni registrati a Punta della Salute con la serie storica che si estende fino al 1924.",
+    "gloss": "The closure of the mobile barriers makes today's values recorded at Punta della Salute not comparable with the historical series, which goes back to 1924.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04, text extracted locally; full sentence string-matched in extracted text"
+  },
+  {
+    "id": "mose-2020-12-08-not-raised-threshold",
+    "claim": "On 8 December 2020 MOSE was not raised: the threshold was then a 130 cm forecast, and the forecast was 125 cm.",
+    "value": 125,
+    "unit": "cm (forecast)",
+    "url": "https://www.ilpost.it/2020/12/08/venezia-mose-non-sollevato-previsioni/",
+    "quote": "Il processo che le fa sollevare infatti viene attivato solo quando, secondo le previsioni meteorologiche, la marea dovrebbe superare i 130 centimetri sul livello medio del mare, e le previsioni per oggi stimavano che si sarebbe fermata a 125 centimetri: alle 15.30 però i 130 centimetri sono stati superati.",
+    "gloss": "The raising process is only triggered when, according to forecasts, the tide is expected to exceed 130 centimetres above mean sea level, and today's forecasts estimated it would stop at 125 centimetres: at 15:30, however, 130 centimetres was exceeded.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text. News source (Il Post). Other outlets give the forecast as ~122 cm (Sky TG24); the Comune council document that may hold the official figure returned 403."
+  },
+  {
+    "id": "mose-2020-12-08-forecast-failure-peer-reviewed",
+    "claim": "Peer-reviewed confirmation: Venice flooded on 8 December 2020 because MOSE, though available, was not operated after the forecast underestimated the water level.",
+    "value": null,
+    "unit": null,
+    "url": "https://nhess.copernicus.org/articles/21/2633/2021/nhess-21-2633-2021.pdf",
+    "quote": "The need to improve the operational forecasting system has been further demon- strated by the ﬂooding of the city on 8 December 2020, when the MoSE was not operated despite being available because the forecast underestimated the height of the water level.",
+    "gloss": null,
+    "page": "2638 (PDF p. 6)",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text"
+  },
+  {
+    "id": "mose-2020-12-08-peak",
+    "claim": "The tide on 8 December 2020 peaked at 138 cm (around 16:20), staying above 130 cm for almost three hours.",
+    "value": 138,
+    "unit": "cm",
+    "url": "https://www.ilfattoquotidiano.it/2020/12/08/il-mose-non-e-attivo-venezia-finisce-sottacqua-lavori-non-ultimati-e-previsioni-sballate-ecco-perche-le-paratoie-non-sono-state-alzate/6030345/",
+    "quote": "non era stato previsto che la marea avrebbe raggiunto i 138 centimetri (alle 16.20) e che sarebbe rimasta sopra i 130 centimetri per quasi tre ore, dalle 15 in poi.",
+    "gloss": "it had not been forecast that the tide would reach 138 centimetres (at 16:20) and stay above 130 centimetres for almost three hours, from 15:00 on.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text. News source (Il Fatto Quotidiano); Sky TG24 and Open also report 138 cm. The time varies (16:20 / 16:25 / 'shortly before 17:00'). I could not reach a primary Comune/ISPRA source for the peak."
+  },
+  {
+    "id": "mose-2020-12-08-absent-from-log",
+    "claim": "The operator's closure log has no entry for 8 December 2020: it jumps from 5–6 December to 9 December.",
+    "value": null,
+    "unit": null,
+    "url": "https://www.autoritalaguna.it/operativita-m-o-s-e/",
+    "quote": "5 [0006/2020-2021] 05.12.2020 06.12.2020 Tutte Malamocco riaperta e richiusa nel tardo pomeriggio del 05.12.2020",
+    "gloss": "Closure no. 5 (5–6 Dec 2020, all barriers, Malamocco reopened and closed again in the late afternoon); the next row is no. 6 on 09.12.2020.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04; page is a live data table (wpDataTables) last edited 27/11/2026; quote is the table rendered as text, so cell boundaries appear as spaces; the next row in the table is no. 6, dated 09.12.2020 (\"6 [0007/2020-2021] 09.12.2020\")"
+  },
+  {
+    "id": "flood-2019-11-12-peak",
+    "claim": "On 12 November 2019 the tide reached 187–189 cm at Punta della Salute, the second highest since records began in 1872 (after 194 cm on 4 Nov 1966). The two figures come from the two tide gauges there.",
+    "value": "187-189",
+    "unit": "cm (ZMPS)",
+    "url": "https://development.isprambiente.gov.it/files2020/notizie/ispra_cpsm_cnr_novembre_2019_maree_eccezionali.pdf",
+    "quote": "2 12/11/2019 187 – 189* [...] *Come spiegato nella Premessa e riportato in Figura 1, presso Punta della Salute sono installati due mareografi. 187 cm è il dato misurato a Punta della Salute lato Canal Grande; 189 cm è il dato misurato a Punta della Salute lato Canale della Giudecca.",
+    "gloss": "Rank 2: 12/11/2019, 187–189 cm. *Two tide gauges are installed at Punta della Salute: 187 cm is the Grand Canal-side reading, 189 cm the Giudecca Canal-side reading. (Table 1 of the joint ISPRA / Comune di Venezia Centro Maree / CNR report 'Novembre 2019: un mese di maree eccezionali'; rank 1 is 04/11/1966, 194 cm.)",
+    "page": "7",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text"
+  },
+  {
+    "id": "flood-2019-11-12-damage",
+    "claim": "Damage from the 12 November 2019 flood is estimated above €460 million; the 4 November 1966 flood caused an estimated €400 million.",
+    "value": 460,
+    "unit": "million EUR (estimate, lower bound)",
+    "url": "https://nhess.copernicus.org/articles/21/2705/2021/nhess-21-2705-2021.pdf",
+    "quote": "The events of 4 November 1966, with estimated damages of EUR 400 mil- lion (De Zolt et al., 2006), and of 12 November 2019 (Cav- aleri et al., 2020), with estimated damages above EUR 460 million (Godlewski et al., 2020)",
+    "gloss": null,
+    "page": "2706 (PDF p. 2)",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text. Secondary citation inside a peer-reviewed review; I did not open Godlewski et al. 2020."
+  },
+  {
+    "id": "flood-2019-november-count",
+    "claim": "November 2019 was the worst month on record: 15 tides above 110 cm and four above 140 cm.",
+    "value": 15,
+    "unit": "events ≥110 cm in Nov 2019",
+    "url": "https://nhess.copernicus.org/articles/21/2633/2021/nhess-21-2633-2021.pdf",
+    "quote": "November 2019 was the worst month since the begin- ning of the local tide gauge records for excessive high wa- ters, with 15 events exceeding 110 cm and four events above 140 cm.",
+    "gloss": null,
+    "page": "2634 (PDF p. 2)",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text"
+  },
+  {
+    "id": "slr-venice-2100-rcp26",
+    "claim": "Relative sea level in Venice is projected to rise 32–62 cm by 2100 under a low-emission scenario (RCP2.6), central estimate 47 cm, relative to 1986–2005 and including 1 mm/yr subsidence.",
+    "value": 47,
+    "unit": "cm (likely range 32–62)",
+    "url": "https://nhess.copernicus.org/articles/21/2643/2021/nhess-21-2643-2021.pdf",
+    "quote": "Considering an annual subsidence rate of 1 mm/year, north- ern Adriatic RSL is projected to rise by 47 cm (likely range 32–62 cm) for the RCP2.6 scenario and by 81 cm (likely range 58–110 cm) for the RCP8.5 scenario by the end of the 21st century with respect to the reference period 1986–2005.",
+    "gloss": null,
+    "page": "2666 (PDF p. 24)",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text (Zanchettin et al. 2021, NHESS 21:2643)"
+  },
+  {
+    "id": "slr-venice-2100-rcp85",
+    "claim": "Under high emissions (RCP8.5) the projected rise is 58–110 cm by 2100, central estimate 81 cm.",
+    "value": 81,
+    "unit": "cm (likely range 58–110)",
+    "url": "https://nhess.copernicus.org/articles/21/2643/2021/nhess-21-2643-2021.pdf",
+    "quote": "the likely range of atmospherically corrected relative sea-level rise in Venice by 2100 ranges between 32 and 62 cm for the RCP2.6 scenario and between 58 and 110 cm for the RCP8.5 scenario, respectively.",
+    "gloss": null,
+    "page": "2644 (PDF p. 2, abstract)",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text"
+  },
+  {
+    "id": "slr-venice-2100-high-end",
+    "claim": "A plausible but unlikely high-end scenario with strong ice-sheet melt gives about 180 cm of relative sea-level rise in Venice by 2100.",
+    "value": 180,
+    "unit": "cm",
+    "url": "https://nhess.copernicus.org/articles/21/2643/2021/nhess-21-2643-2021.pdf",
+    "quote": "A plausible but unlikely high- end scenario linked to strong ice-sheet melting yields about 180 cm of relative sea-level rise in Venice by 2100.",
+    "gloss": null,
+    "page": "2644 (PDF p. 2, abstract)",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text"
+  },
+  {
+    "id": "slr-venice-historic-rate",
+    "claim": "Over the past ~150 years relative sea level in Venice rose about 2.5 mm a year, and subsidence caused about half of it.",
+    "value": 2.5,
+    "unit": "mm/yr",
+    "url": "https://nhess.copernicus.org/articles/21/2643/2021/nhess-21-2643-2021.pdf",
+    "quote": "In the past∼ 150 years, this was characterized by an average rate of relative sea-level rise of about 2.5 mm/year resulting from the combined contributions of vertical land movement and sea-level rise. [...] Subsidence contributed to about half of the historical relative sea-level rise in Venice.",
+    "gloss": null,
+    "page": "2643 (PDF p. 1, abstract)",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text"
+  },
+  {
+    "id": "mose-closures-under-slr-umgiesser",
+    "claim": "Modelling: with 50 cm of sea-level rise MOSE would close on average once a day; with 75 cm the lagoon would be closed more hours than open.",
+    "value": 50,
+    "unit": "cm SLR for ~daily closure",
+    "url": "https://iris.cnr.it/handle/20.500.14243/397109",
+    "quote": "Results show that the barriers will be able to keep the water level below the safeguarding level of 110 cm nearly all of the time if SLR does not exceed 50 cm. However, with a SLR of 50 cm the barriers will be closed on average once a day, and with a SLR of 75 cm the lagoon will be on average more hours closed than open. The flux reduction at the inlets are quite moderate (10 % for a SLR of 50 cm).",
+    "gloss": "Umgiesser G. (2020), 'The impact of operating the mobile barriers in Venice (MOSE) under climate change', Journal for Nature Conservation 54:125783. The abstract is on the CNR institutional repository; the full text is restricted and was not read.",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text (abstract only)"
+  },
+  {
+    "id": "mose-closures-30cm-slr",
+    "claim": "Only +30 cm of relative sea-level rise would bring almost 100 closures a year.",
+    "value": 100,
+    "unit": "closures per year at +30 cm RSLR (approx.)",
+    "url": "https://nhess.copernicus.org/articles/21/3629/2021/nhess-21-3629-2021.pdf",
+    "quote": "According to Umgiesser (2020) and Mel et al. (2021a), only +0.3 m of RSLR would gen- erate almost 100 closures per year, often involving multi- ple tidal cycles and disrupting a signiﬁcant portion of vessel trafﬁc",
+    "gloss": null,
+    "page": "3630 (PDF p. 2)",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text. This is a citation of Umgiesser 2020 / Mel 2021a, not a new result in this paper."
+  },
+  {
+    "id": "mose-closure-duration-projection",
+    "claim": "Closing the inlets for 3 weeks a year is unlikely before the 2040s but virtually certain by 2100 even under low emissions; 2 months a year becomes virtually certain by the late 2080s under high emissions.",
+    "value": null,
+    "unit": null,
+    "url": "https://nhess.copernicus.org/articles/21/2633/2021/nhess-21-2633-2021.pdf",
+    "quote": "Closing the inlets for 3 weeks per year is un- likely before the 2040s but virtually certain before the end of this century, even under a low-emission scenario (RCP2.6). Closures of 2 months per year are unlikely before the late 2050s, even under a high-end emission scenario (RCP8.5). However, they become virtually certain by the late 2080s un- der a high-emission scenario and about as likely as not before the end of this century for a low-emission scenario.",
+    "gloss": null,
+    "page": "2638 (PDF p. 6)",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text (Lionello et al. 2021, NHESS 21:2633)"
+  },
+  {
+    "id": "mose-six-month-closure-inadequate",
+    "claim": "A six-month annual closure, the criterion for calling the present defence strategy inadequate, is likely before 2100 under high emissions.",
+    "value": 6,
+    "unit": "months closed per year",
+    "url": "https://nhess.copernicus.org/articles/21/2633/2021/nhess-21-2633-2021.pdf",
+    "quote": "Note that a 6-month closure per year (which can be used as the cri- terion for considering the present defence strategy to be in- adequate and requiring new, additional actions) is likely to occur before the end of this century under a high-emission scenario.",
+    "gloss": null,
+    "page": "2638 (PDF p. 6)",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text"
+  },
+  {
+    "id": "flood-frequency-increase",
+    "claim": "Tides of 110 cm or more rose from 4.2 per decade in the early 20th century to 95 in 2010–2019; tides of 120 cm or more went from under two per decade to 40.",
+    "value": 95,
+    "unit": "events ≥110 cm per decade (2010–2019)",
+    "url": "https://nhess.copernicus.org/articles/21/2633/2021/nhess-21-2633-2021.pdf",
+    "quote": "the frequency of water height maxima above 120 cm, which has increased from less than two events per decade (average frequency during the ﬁrst half of the 20th century) to 40 events in the last decade (2010–2019). Con- sidering a lower (110 cm) water height threshold, the num- ber of events has increased from 4.2 events per decade to 95 events per decade (L2021).",
+    "gloss": null,
+    "page": "2638 (PDF p. 6)",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text"
+  },
+  {
+    "id": "mose-salt-marsh-sediment",
+    "claim": "Over 70% of salt-marsh sedimentation in the Venice Lagoon comes from storm surges, and barrier closures seriously reduce that supply, pitting flood protection against wetland survival.",
+    "value": 70,
+    "unit": "% of marsh sedimentation from storm surges (more than)",
+    "url": "https://www.nature.com/articles/s41561-021-00853-7",
+    "quote": "Here, we use observations from the Venice Lagoon (Italy), a back-barrier system with no fluvial sediment input recently protected by storm-surge barriers, to show that most of the salt-marsh sedimentation (more than 70% in this case) occurs due to sediment reworking during storm surges. We also prove that the large, yet episodic storm-driven sediment supply is seriously reduced by operations of storm-surge barriers, revealing a critical competition between the objectives of protection against coastal flooding and preservation of natural ecosystems.",
+    "gloss": "Tognin D., D'Alpaos A., Marani M., Carniello L. (2021), 'Marsh resilience to sea-level rise reduced by storm-surge barriers in the Venice Lagoon', Nature Geoscience 14:906–911 (citation checked against the page's citation metadata).",
+    "page": null,
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text (abstract only; article paywalled)"
+  },
+  {
+    "id": "mose-water-quality-concern",
+    "claim": "Frequent or long closures could harm lagoon water quality and add costs for fishing and the port.",
+    "value": null,
+    "unit": null,
+    "url": "https://nhess.copernicus.org/articles/21/3629/2021/nhess-21-3629-2021.pdf",
+    "quote": "if implemented too frequently or for too long a time, it could affect the water quality of the lagoon (Melaku et al., 2001; Viero and Deﬁna, 2016) and induce additional direct and indirect costs to ﬁshing and port activities",
+    "gloss": null,
+    "page": "3630 (PDF p. 2)",
+    "verified": "fetched with curl 2026-12-04, text extracted locally (pypdf for PDFs); quote string-matched in extracted text"
+  }
+]

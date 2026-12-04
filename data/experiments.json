@@ -545,6 +545,30 @@
           "History"
         ]
       }
+    },
+    {
+      "slug": "acqua-alta",
+      "title": "Acqua Alta",
+      "category": "MAPS · DATA",
+      "added": "2026-12-04",
+      "status": "live",
+      "summary": "Raise the tide at Punta della Salute and see how much of Venice's walkway paving goes under, from the city's own survey. Replay the floods of 1966 and 2019, watch the MOSE gates hold back the sea in 2022, and add the sea-level rise of the century ahead.",
+      "tagline": "Raise the tide. Close the gates. Add the sea.",
+      "cta": "Open the flood lab",
+      "cover": {
+        "src": "/assets/experiment-acqua-alta.jpg",
+        "alt": "Watercolour of the Piazzetta San Marco seen from the water: the two columns, the Basilica beyond, the Doge's Palace on the right and the Campanile on the left",
+        "width": 960,
+        "height": 640,
+        "label": "Open Acqua Alta"
+      },
+      "note": "REAL TIDE RECORDS · 134 SOURCES",
+      "links": [],
+      "schema": {
+        "type": "LearningResource",
+        "learningResourceType": "Interactive simulation",
+        "about": "Flooding in Venice"
+      }
     }
   ]
 }

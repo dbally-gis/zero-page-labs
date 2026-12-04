@@ -1,0 +1,940 @@
+[
+ {
+  "id": "insula-curve",
+  "file": "claims_altimetry.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "insula-curve-basis",
+  "file": "claims_altimetry.json",
+  "status": "ok-spacing",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "insula-model-imprecise",
+  "file": "claims_altimetry.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "curve-110-text",
+  "file": "claims_altimetry.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "curve-140-text",
+  "file": "claims_altimetry.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "curve-80-text",
+  "file": "claims_altimetry.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "lowest-point",
+  "file": "claims_altimetry.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "pavement-raise-120",
+  "file": "claims_altimetry.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "passerelle-4km",
+  "file": "claims_altimetry.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "zmps-definition",
+  "file": "claims_altimetry.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "walkway-hardship-110",
+  "file": "claims_altimetry.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "tide-normal-sostenuta",
+  "file": "claims_altimetry.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "lagoon-area",
+  "file": "claims_lagoon.json",
+  "status": "ok-spacing",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6795416/",
+  "missing": []
+ },
+ {
+  "id": "lagoon-area-kaniewski",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://iris.cnr.it/retrieve/65f3822a-5dac-4384-aeb5-dd05d35e3ba3/Manuscript%20Venice%20Lagoon%202024%20R1.pdf",
+  "missing": []
+ },
+ {
+  "id": "lagoon-mean-depth-1-5",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6795416/",
+  "missing": []
+ },
+ {
+  "id": "lagoon-mean-depth-1-1",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://iris.cnr.it/retrieve/65f3822a-5dac-4384-aeb5-dd05d35e3ba3/Manuscript%20Venice%20Lagoon%202024%20R1.pdf",
+  "missing": []
+ },
+ {
+  "id": "lagoon-subbasins",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://iris.cnr.it/retrieve/65f3822a-5dac-4384-aeb5-dd05d35e3ba3/Manuscript%20Venice%20Lagoon%202024%20R1.pdf",
+  "missing": []
+ },
+ {
+  "id": "lagoon-mudflat-saltmarsh-share",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://iris.cnr.it/retrieve/65f3822a-5dac-4384-aeb5-dd05d35e3ba3/Manuscript%20Venice%20Lagoon%202024%20R1.pdf",
+  "missing": []
+ },
+ {
+  "id": "saltmarsh-loss-century",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://iris.cnr.it/retrieve/65f3822a-5dac-4384-aeb5-dd05d35e3ba3/Manuscript%20Venice%20Lagoon%202024%20R1.pdf",
+  "missing": []
+ },
+ {
+  "id": "saltmarsh-loss-1927-2002",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://zenodo.org/records/848919/files/Sarretta%20et%20al_SedimentBudget_preprint.pdf",
+  "missing": []
+ },
+ {
+  "id": "subtidal-flats-growth-1927-2002",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://zenodo.org/records/848919/files/Sarretta%20et%20al_SedimentBudget_preprint.pdf",
+  "missing": []
+ },
+ {
+  "id": "inlet-widths",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://iris.cnr.it/retrieve/67bd7800-c7e5-46bb-a736-a8d6a926031a/prod_253643-doc_68359.pdf",
+  "missing": []
+ },
+ {
+  "id": "inlet-depths",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://iris.cnr.it/retrieve/67bd7800-c7e5-46bb-a736-a8d6a926031a/prod_253643-doc_68359.pdf",
+  "missing": []
+ },
+ {
+  "id": "tidal-range-mean-spring",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6795416/",
+  "missing": []
+ },
+ {
+  "id": "tidal-exchange-spring-neap",
+  "file": "claims_lagoon.json",
+  "status": "ok-spacing",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6795416/",
+  "missing": []
+ },
+ {
+  "id": "tidal-prism-lido",
+  "file": "claims_lagoon.json",
+  "status": "ok-spacing",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6795416/",
+  "missing": []
+ },
+ {
+  "id": "venice-city-area-ha",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "three-inlets-comune",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "pavement-raise-comitatone",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "pavement-raise-insula-scope",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "passerelle-design-level",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "glass-barrier-basilica",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://www.ilrestodelcarlino.it/venezia/barriere-basilica-san-marco-1.8301635",
+  "missing": []
+ },
+ {
+  "id": "glass-barrier-inauguration-date",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://www.ilrestodelcarlino.it/venezia/barriere-basilica-san-marco-1.8301635",
+  "missing": []
+ },
+ {
+  "id": "narthex-protection-89",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://venezia.ordingegneri.it/wp-content/uploads/sites/100/2025/03/GdLMoSE-Progetti-ed-interventi-per-la-salvaguardia-di-Piazza-San-Marco_compressed.pdf",
+  "missing": []
+ },
+ {
+  "id": "piazza-project-110",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://venezia.ordingegneri.it/wp-content/uploads/sites/100/2025/03/GdLMoSE-Progetti-ed-interventi-per-la-salvaguardia-di-Piazza-San-Marco_compressed.pdf",
+  "missing": []
+ },
+ {
+  "id": "piazza-project-method",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://venezia.ordingegneri.it/wp-content/uploads/sites/100/2025/03/GdLMoSE-Progetti-ed-interventi-per-la-salvaguardia-di-Piazza-San-Marco_compressed.pdf",
+  "missing": []
+ },
+ {
+  "id": "piazza-pumps-at-70",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://venezia.ordingegneri.it/wp-content/uploads/sites/100/2025/03/GdLMoSE-Progetti-ed-interventi-per-la-salvaguardia-di-Piazza-San-Marco_compressed.pdf",
+  "missing": []
+ },
+ {
+  "id": "piazza-closures-per-year",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://venezia.ordingegneri.it/wp-content/uploads/sites/100/2025/03/GdLMoSE-Progetti-ed-interventi-per-la-salvaguardia-di-Piazza-San-Marco_compressed.pdf",
+  "missing": []
+ },
+ {
+  "id": "molo-raised-100",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://venezia.ordingegneri.it/wp-content/uploads/sites/100/2025/03/GdLMoSE-Progetti-ed-interventi-per-la-salvaguardia-di-Piazza-San-Marco_compressed.pdf",
+  "missing": []
+ },
+ {
+  "id": "siren-tones",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://web.archive.org/web/20170718025728/http://www.comune.venezia.it:80/it/content/sirene-allertamento-acqua-alta",
+  "missing": []
+ },
+ {
+  "id": "siren-network",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://web.archive.org/web/20170718033523/http://www.comune.venezia.it:80/it/content/servizi-allertamento",
+  "missing": []
+ },
+ {
+  "id": "sms-alert-110",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://web.archive.org/web/20170718033523/http://www.comune.venezia.it:80/it/content/servizi-allertamento",
+  "missing": []
+ },
+ {
+  "id": "flooded-share-80-110-140",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "pin-basilica-entrance",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "pin-piazza-san-marco",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+  "missing": []
+ },
+ {
+  "id": "pin-molo-san-marco",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://venezia.ordingegneri.it/wp-content/uploads/sites/100/2025/03/GdLMoSE-Progetti-ed-interventi-per-la-salvaguardia-di-Piazza-San-Marco_compressed.pdf",
+  "missing": []
+ },
+ {
+  "id": "pin-rialto-pescheria",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://sezione-storica.insula.it/interventi/rialto-pescheria/",
+  "missing": []
+ },
+ {
+  "id": "pin-fondamenta-terese",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://sezione-storica.insula.it/interventi/fondamenta-delle-terese/",
+  "missing": []
+ },
+ {
+  "id": "pin-santa-marina-route",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://sezione-storica.insula.it/interventi/isola-di-santa-marina/",
+  "missing": []
+ },
+ {
+  "id": "pin-borgoloco-molmenti",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://sezione-storica.insula.it/interventi/isola-di-borgoloco-pompeo-molmenti/",
+  "missing": []
+ },
+ {
+  "id": "pin-fondamenta-san-severo",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://sezione-storica.insula.it/interventi/insula-di-santa-maria-formosa/",
+  "missing": []
+ },
+ {
+  "id": "pin-fondamenta-ponte-longo",
+  "file": "claims_lagoon.json",
+  "status": "ok",
+  "url": "https://sezione-storica.insula.it/interventi/fondamenta-rio-del-ponte-longo/",
+  "missing": []
+ },
+ {
+  "id": "mose-gates-total",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.mosevenezia.eu/mose/",
+  "missing": []
+ },
+ {
+  "id": "mose-gates-by-inlet",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.mosevenezia.eu/mose/",
+  "missing": []
+ },
+ {
+  "id": "mose-construction-start",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.mosevenezia.eu/mose/",
+  "missing": []
+ },
+ {
+  "id": "mose-first-raising",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.autoritalaguna.it/operativita-m-o-s-e/",
+  "missing": []
+ },
+ {
+  "id": "mose-first-raising-lagoon-level",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://nhess.copernicus.org/articles/21/2633/2021/nhess-21-2633-2021.pdf",
+  "missing": []
+ },
+ {
+  "id": "mose-total-cost",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.camera.it/application/xmanager/projects/leg18/file/Rapporto2022.pdf",
+  "missing": []
+ },
+ {
+  "id": "mose-threshold-current",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.autoritalaguna.it/operativita-m-o-s-e/",
+  "missing": []
+ },
+ {
+  "id": "mose-threshold-130-interim",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://documenti.camera.it/leg18/resoconti/commissioni/stenografici/pdf/08/indag/c08_salvaguardia/2022/06/28/leg.18.stencomm.data20220628.U1.com08.indag.c08_salvaguardia.0006.pdf",
+  "missing": []
+ },
+ {
+  "id": "mose-threshold-130-mobilisation",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://documenti.camera.it/leg18/resoconti/commissioni/stenografici/pdf/08/indag/c08_salvaguardia/2022/06/28/leg.18.stencomm.data20220628.U1.com08.indag.c08_salvaguardia.0006.pdf",
+  "missing": []
+ },
+ {
+  "id": "mose-threshold-120-then-110",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.veneziatoday.it/cronaca/maltempo-acqua-alta-marea-venezia-dieci-sollevamenti-mose-riunione-prefettura.html",
+  "missing": []
+ },
+ {
+  "id": "mose-planned-closures-per-season",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://documenti.camera.it/leg18/resoconti/commissioni/stenografici/pdf/08/indag/c08_salvaguardia/2022/06/28/leg.18.stencomm.data20220628.U1.com08.indag.c08_salvaguardia.0006.pdf",
+  "missing": []
+ },
+ {
+  "id": "mose-closures-by-season",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.autoritalaguna.it/operativita-m-o-s-e/",
+  "missing": []
+ },
+ {
+  "id": "mose-closures-by-calendar-year",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.autoritalaguna.it/operativita-m-o-s-e/",
+  "missing": []
+ },
+ {
+  "id": "mose-100th-raising",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.autoritalaguna.it/operativita-m-o-s-e/",
+  "missing": []
+ },
+ {
+  "id": "mose-100-raisings-avoided-damage",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://mit.gov.it/node/20399",
+  "missing": []
+ },
+ {
+  "id": "mose-100th-press-release-date",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://mit.gov.it/node/20399",
+  "missing": []
+ },
+ {
+  "id": "mose-cost-per-raising-initial",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://documenti.camera.it/leg18/resoconti/commissioni/stenografici/pdf/08/indag/c08_salvaguardia/2022/06/28/leg.18.stencomm.data20220628.U1.com08.indag.c08_salvaguardia.0006.pdf",
+  "missing": []
+ },
+ {
+  "id": "mose-cost-per-raising-2026",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.ilgazzettino.it/nordest/venezia/mose_attivato_39_volte_acqua_alta_costo_4_milioni-9356714.html",
+  "missing": []
+ },
+ {
+  "id": "mose-cost-breakdown-energy",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.ilgazzettino.it/nordest/venezia/mose_acqua_alta_maree_record_spesa_fondi_annuali_costo_personale-7731208.html",
+  "missing": []
+ },
+ {
+  "id": "mose-port-impact-feb-2026",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.ilgazzettino.it/nordest/venezia/mose_attivato_39_volte_acqua_alta_costo_4_milioni-9356714.html",
+  "missing": []
+ },
+ {
+  "id": "mose-2022-11-22-sea-levels",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.autoritalaguna.it/operativita-m-o-s-e/",
+  "missing": []
+ },
+ {
+  "id": "mose-2022-11-22-lagoon-level",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.isprambiente.gov.it/it/archivio/notizie-e-novita-normative/notizie-ispra/2022/11/evento-meteo-marino-eccezionale-in-alto-adriatico",
+  "missing": []
+ },
+ {
+  "id": "mose-2022-11-22-offshore-peak",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.isprambiente.gov.it/it/archivio/notizie-e-novita-normative/notizie-ispra/2022/11/evento-meteo-marino-eccezionale-in-alto-adriatico",
+  "missing": []
+ },
+ {
+  "id": "mose-2022-11-22-not-comparable",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.isprambiente.gov.it/it/archivio/notizie-e-novita-normative/notizie-ispra/2022/11/evento-meteo-marino-eccezionale-in-alto-adriatico",
+  "missing": []
+ },
+ {
+  "id": "mose-2020-12-08-not-raised-threshold",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.ilpost.it/2020/12/08/venezia-mose-non-sollevato-previsioni/",
+  "missing": []
+ },
+ {
+  "id": "mose-2020-12-08-forecast-failure-peer-reviewed",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://nhess.copernicus.org/articles/21/2633/2021/nhess-21-2633-2021.pdf",
+  "missing": []
+ },
+ {
+  "id": "mose-2020-12-08-peak",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.ilfattoquotidiano.it/2020/12/08/il-mose-non-e-attivo-venezia-finisce-sottacqua-lavori-non-ultimati-e-previsioni-sballate-ecco-perche-le-paratoie-non-sono-state-alzate/6030345/",
+  "missing": []
+ },
+ {
+  "id": "mose-2020-12-08-absent-from-log",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.autoritalaguna.it/operativita-m-o-s-e/",
+  "missing": []
+ },
+ {
+  "id": "flood-2019-11-12-peak",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://development.isprambiente.gov.it/files2020/notizie/ispra_cpsm_cnr_novembre_2019_maree_eccezionali.pdf",
+  "missing": []
+ },
+ {
+  "id": "flood-2019-11-12-damage",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://nhess.copernicus.org/articles/21/2705/2021/nhess-21-2705-2021.pdf",
+  "missing": []
+ },
+ {
+  "id": "flood-2019-november-count",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://nhess.copernicus.org/articles/21/2633/2021/nhess-21-2633-2021.pdf",
+  "missing": []
+ },
+ {
+  "id": "slr-venice-2100-rcp26",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://nhess.copernicus.org/articles/21/2643/2021/nhess-21-2643-2021.pdf",
+  "missing": []
+ },
+ {
+  "id": "slr-venice-2100-rcp85",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://nhess.copernicus.org/articles/21/2643/2021/nhess-21-2643-2021.pdf",
+  "missing": []
+ },
+ {
+  "id": "slr-venice-2100-high-end",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://nhess.copernicus.org/articles/21/2643/2021/nhess-21-2643-2021.pdf",
+  "missing": []
+ },
+ {
+  "id": "slr-venice-historic-rate",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://nhess.copernicus.org/articles/21/2643/2021/nhess-21-2643-2021.pdf",
+  "missing": []
+ },
+ {
+  "id": "mose-closures-under-slr-umgiesser",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://iris.cnr.it/handle/20.500.14243/397109",
+  "missing": []
+ },
+ {
+  "id": "mose-closures-30cm-slr",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://nhess.copernicus.org/articles/21/3629/2021/nhess-21-3629-2021.pdf",
+  "missing": []
+ },
+ {
+  "id": "mose-closure-duration-projection",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://nhess.copernicus.org/articles/21/2633/2021/nhess-21-2633-2021.pdf",
+  "missing": []
+ },
+ {
+  "id": "mose-six-month-closure-inadequate",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://nhess.copernicus.org/articles/21/2633/2021/nhess-21-2633-2021.pdf",
+  "missing": []
+ },
+ {
+  "id": "flood-frequency-increase",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://nhess.copernicus.org/articles/21/2633/2021/nhess-21-2633-2021.pdf",
+  "missing": []
+ },
+ {
+  "id": "mose-salt-marsh-sediment",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://www.nature.com/articles/s41561-021-00853-7",
+  "missing": []
+ },
+ {
+  "id": "mose-water-quality-concern",
+  "file": "claims_mose.json",
+  "status": "ok",
+  "url": "https://nhess.copernicus.org/articles/21/3629/2021/nhess-21-3629-2021.pdf",
+  "missing": []
+ },
+ {
+  "id": "annual-max-punta-salute-1872-2019",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.venezia.isprambiente.it/index.php?action=download&upload_id=174153",
+  "missing": []
+ },
+ {
+  "id": "annual-max-2020-2025-inside-vs-sea",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.venezia.isprambiente.it/index.php?action=download&upload_id=174153",
+  "missing": []
+ },
+ {
+  "id": "count-ge110-punta-salute-1924-2025",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://indicatoriambientali.isprambiente.it/sites/default/files/indicatori_ambientali/2026-11-24/Tabella%202%20Casi%20acqua%20alta%20sup.%20110.xls",
+  "missing": []
+ },
+ {
+  "id": "record-2019-28-events",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://development.isprambiente.gov.it/files2020/notizie/ispra_cpsm_cnr_novembre_2019_maree_eccezionali.pdf",
+  "missing": []
+ },
+ {
+  "id": "count-ge80-punta-salute-1924-2025",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://indicatoriambientali.isprambiente.it/sites/default/files/indicatori_ambientali/2026-11-24/Tabella%201%20Casi%20acqua%20alta%20sup.%2080.xls",
+  "missing": []
+ },
+ {
+  "id": "exceptional-tides-list",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.venezia.isprambiente.it/index.php?action=download&upload_id=174153",
+  "missing": []
+ },
+ {
+  "id": "count-ge140-by-year",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://development.isprambiente.gov.it/files2020/notizie/ispra_cpsm_cnr_novembre_2019_maree_eccezionali.pdf",
+  "missing": []
+ },
+ {
+  "id": "peak-1966-11-04",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.venezia.isprambiente.it/index.php?action=download&upload_id=174153",
+  "missing": []
+ },
+ {
+  "id": "peak-2019-11-12",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://development.isprambiente.gov.it/files2020/notizie/ispra_cpsm_cnr_novembre_2019_maree_eccezionali.pdf",
+  "missing": []
+ },
+ {
+  "id": "peak-1979-12-22",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.venezia.isprambiente.it/index.php?action=download&upload_id=174153",
+  "missing": []
+ },
+ {
+  "id": "peak-1986-02-01",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.venezia.isprambiente.it/index.php?action=download&upload_id=174153",
+  "missing": []
+ },
+ {
+  "id": "peak-2008-12-01",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.venezia.isprambiente.it/index.php?action=download&upload_id=149178",
+  "missing": []
+ },
+ {
+  "id": "peak-2018-10-29",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.venezia.isprambiente.it/index.php?action=download&upload_id=174153",
+  "missing": []
+ },
+ {
+  "id": "record-low-1882",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.venezia.isprambiente.it/index.php?action=download&upload_id=174153",
+  "missing": []
+ },
+ {
+  "id": "mean-sea-level-annual-series",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://indicatoriambientali.isprambiente.it/sites/default/files/indicatori_ambientali/2026-11-23/Tabella%201%20Livello%20medio%20mare%20Venezia_0.xlsx",
+  "missing": []
+ },
+ {
+  "id": "msl-rise-rate-1872-2024",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://climadat.isprambiente.it/wp-content/uploads/2025/12/Lmm-a-Venezia_def.pdf",
+  "missing": []
+ },
+ {
+  "id": "msl-current-34cm",
+  "file": "claims_tides.json",
+  "status": "ok-spacing",
+  "url": "https://www.venezia.isprambiente.it/index.php?action=download&upload_id=174153",
+  "missing": []
+ },
+ {
+  "id": "zmps-definition-ispra",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://development.isprambiente.gov.it/files2020/notizie/ispra_cpsm_cnr_novembre_2019_maree_eccezionali.pdf",
+  "missing": []
+ },
+ {
+  "id": "rsl-subsidence-half",
+  "file": "claims_tides.json",
+  "status": "ok-spacing",
+  "url": "https://nhess.copernicus.org/articles/21/2643/2021/nhess-21-2643-2021.pdf",
+  "missing": []
+ },
+ {
+  "id": "eustasy-vs-subsidence-1994-2016",
+  "file": "claims_tides.json",
+  "status": "ok-spacing",
+  "url": "https://www.venezia.isprambiente.it/ispra/index.php?action=download&upload_id=173866",
+  "missing": []
+ },
+ {
+  "id": "forecast-astronomical-plus-meteo",
+  "file": "claims_tides.json",
+  "status": "ok-spacing",
+  "url": "https://www.venezia.isprambiente.it/index.php?action=download&upload_id=174153",
+  "missing": []
+ },
+ {
+  "id": "forecast-observed-equals-sum",
+  "file": "claims_tides.json",
+  "status": "ok-spacing",
+  "url": "https://development.isprambiente.gov.it/files2020/notizie/ispra_cpsm_cnr_novembre_2019_maree_eccezionali.pdf",
+  "missing": []
+ },
+ {
+  "id": "harmonic-constants-2027",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.venezia.isprambiente.it/index.php?action=download&upload_id=174153",
+  "missing": []
+ },
+ {
+  "id": "seiche-periods",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://nhess.copernicus.org/articles/21/2705/2021/nhess-21-2705-2021.pdf",
+  "missing": []
+ },
+ {
+  "id": "surge-wind-vs-pressure",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://nhess.copernicus.org/articles/21/2705/2021/nhess-21-2705-2021.pdf",
+  "missing": []
+ },
+ {
+  "id": "tide-propagation-delay",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.venezia.isprambiente.it/index.php?action=download&upload_id=174153",
+  "missing": []
+ },
+ {
+  "id": "alert-classes-cpsm",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.meteoweb.eu/2019/01/venezia-acqua-alta-2018/1201787/",
+  "missing": []
+ },
+ {
+  "id": "threshold-140-exceptional-110-sirens",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://development.isprambiente.gov.it/files2020/notizie/ispra_cpsm_cnr_novembre_2019_maree_eccezionali.pdf",
+  "missing": []
+ },
+ {
+  "id": "threshold-80-st-marks",
+  "file": "claims_tides.json",
+  "status": "ok-spacing",
+  "url": "https://www.venezia.isprambiente.it/ispra/index.php?action=download&upload_id=173866",
+  "missing": []
+ },
+ {
+  "id": "siren-tones-ilpost",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.ilpost.it/flashes/sirene-acqua-alta-venezia/",
+  "missing": []
+ },
+ {
+  "id": "alert-threshold-80-notices",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://climate.copernicus.eu/centro-maree",
+  "missing": []
+ },
+ {
+  "id": "curve-2019-11-12-punta-salute",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.venezia.isprambiente.it/index.php?folder_id=20&stazione_id=129&tipo_dati_id=1&month=11&view=tabdati&year=2019&day=12",
+  "missing": []
+ },
+ {
+  "id": "event-2019-11-12-sea-vs-city",
+  "file": "claims_tides.json",
+  "status": "ok-spacing",
+  "url": "https://development.isprambiente.gov.it/files2020/notizie/ispra_cpsm_cnr_novembre_2019_maree_eccezionali.pdf",
+  "missing": []
+ },
+ {
+  "id": "event-2019-11-12-forecast-miss",
+  "file": "claims_tides.json",
+  "status": "ok-spacing",
+  "url": "https://development.isprambiente.gov.it/files2020/notizie/ispra_cpsm_cnr_novembre_2019_maree_eccezionali.pdf",
+  "missing": []
+ },
+ {
+  "id": "decomposition-1966-vs-2019",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://nhess.copernicus.org/articles/21/2705/2021/nhess-21-2705-2021.pdf",
+  "missing": []
+ },
+ {
+  "id": "mose-2020-12-08",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.venezia.isprambiente.it/index.php?action=download&upload_id=174153",
+  "missing": []
+ },
+ {
+  "id": "mose-2022-11-22-outside",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.isprambiente.gov.it/it/archivio/notizie-e-novita-normative/notizie-ispra/2022/11/evento-meteo-marino-eccezionale-in-alto-adriatico",
+  "missing": []
+ },
+ {
+  "id": "mose-2022-11-22-inside",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.venezia.isprambiente.it/index.php?action=download&upload_id=173992",
+  "missing": []
+ },
+ {
+  "id": "curve-1966-11-04",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://www.venezia.isprambiente.it/index.php?folder_id=20&stazione_id=129&tipo_dati_id=1&month=11&view=tabdati&year=1966&day=4",
+  "missing": []
+ },
+ {
+  "id": "flood-frequency-per-decade",
+  "file": "claims_tides.json",
+  "status": "ok",
+  "url": "https://nhess.copernicus.org/articles/21/2705/2021/nhess-21-2705-2021.pdf",
+  "missing": []
+ }
+]

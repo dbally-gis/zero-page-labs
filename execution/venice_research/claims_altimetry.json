@@ -1,0 +1,188 @@
+[
+  {
+    "id": "insula-curve",
+    "claim": "The Insula altimetry measures 965,006 m² of public pedestrian paving in the historic centre and gives the area in each 10 cm band of pavement height: 17,712 m² below +90; 32,158 between +91 and +100; 85,662 to +110; 141,949 to +120; 138,936 to +130; 108,446 to +140; 82,913 to +150; 62,207 to +160; 46,048 to +170; 37,764 to +180; 41,267 to +190; 38,671 to +200; 131,267 above +200. So 14.0 % lies at or below +110, 28.8 % at or below +120 and 54.4 % at or below +140.",
+    "value": null,
+    "unit": "m² of public pedestrian paving per band",
+    "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+    "quote": "Altimetria Insula oggi operativa […] minore di 90 cm 17.712 1,84 tra 91 e 100 cm 32.158 3,33 tra 101 e 110 cm 85.662 8,88 tra 111 e 120 cm 141.949 14,71 tra 121 e 130 cm 138.936 14,4 tra 131 e 140 cm 108.446 11,24 tra 141 e 150 cm 82.913 8,59 tra 151 e 160 cm 62.207 6,45 tra 161 e 170 cm 46.048 4,77 tra 171 e 180 cm 37.764 3,91 tra 181 e 190 cm 41.267 4,28 tra 191 e 200 cm 38.671 4,01 maggiore di 200 cm 131.267 13,6 totale 965.006 100 […] + 120 cm viene inondato quasi il 29% + 140 cm viene inondato più del 54% della superfi cie considerata",
+    "gloss": "Insula altimetry, now in use: elevation band (ZMPS), area in m², %. Below 90 cm 17,712 m² 1.84 % … total 965,006 m² 100 %. With a tide of +120 cm almost 29% is flooded, at +140 cm more than 54% of the surface considered.",
+    "page": "11",
+    "verified": "PDF text layer: the table digits are private-use glyphs U+F730–F739, mapped to 0–9 by verify_acqua_sources.py. An earlier reading of the chart alone had the 181–190 and 191–200 bands swapped; the table corrects it. The printed band areas sum to 965,000 m² against a printed total of 965,006 m² (rounding in the source); the page uses the printed total.",
+    "series": [
+      [
+        90,
+        17712
+      ],
+      [
+        100,
+        32158
+      ],
+      [
+        110,
+        85662
+      ],
+      [
+        120,
+        141949
+      ],
+      [
+        130,
+        138936
+      ],
+      [
+        140,
+        108446
+      ],
+      [
+        150,
+        82913
+      ],
+      [
+        160,
+        62207
+      ],
+      [
+        170,
+        46048
+      ],
+      [
+        180,
+        37764
+      ],
+      [
+        190,
+        41267
+      ],
+      [
+        200,
+        38671
+      ],
+      [
+        ">200",
+        131267
+      ]
+    ]
+  },
+  {
+    "id": "insula-curve-basis",
+    "claim": "The paving model in use in 2009 rests on a database kept up to date from the surveys made for the city's maintenance projects: information of mixed density, precision and reliability.",
+    "value": null,
+    "unit": null,
+    "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+    "quote": "Il modello delle pavimentazioni oggi utilizzato si basa su una banca dati continuamente aggiornata grazie ai rilievi eseguiti per elaborare i progetti integrati di manutenzione della città, un insieme di informazioni composite ed eterogenee per densità, precisione e affidabilità.",
+    "gloss": "The paving model in use today rests on a database continuously updated from the surveys made for the city's integrated maintenance projects, a body of information mixed and uneven in density, precision and reliability.",
+    "page": "1 (PDF)",
+    "verified": "PDF text layer (pinned copy); the RAMSES survey named after this sentence was a future model, not the one behind the curve."
+  },
+  {
+    "id": "insula-model-imprecise",
+    "claim": "The report itself warns that the 10 cm contour model drawn from that database is often imprecise, because the source data are sparse.",
+    "value": null,
+    "unit": null,
+    "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+    "quote": "Analizzando il modello, ci si accorge che esso è spesso impreciso, a causa della scarsa densità dei dati di origine, e a volte poco significativo, per l'ampio intervallo di discretizzazione.",
+    "gloss": "Looking at the model, one sees that it is often imprecise, because of the low density of the source data, and sometimes not very meaningful, because of the wide contour interval.",
+    "page": "16 (PDF)",
+    "verified": "PDF text layer (pinned copy)."
+  },
+  {
+    "id": "curve-110-text",
+    "claim": "A tide of +110 cm floods 14 % of the public walkways; it happens on average almost four times a year.",
+    "value": 14,
+    "unit": "%",
+    "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+    "quote": "si verifica in media quasi 4 volte l'anno e allaga, secondo il presente studio, il 14% dei percorsi pubblici.",
+    "gloss": "it occurs on average almost 4 times a year and floods, according to this study, 14% of the public walkways.",
+    "page": "6",
+    "verified": "PDF text layer, oldstyle digit glyphs mapped to digits"
+  },
+  {
+    "id": "curve-140-text",
+    "claim": "A tide is called exceptional from +140 cm; at that level 55 % of the public walkways flood.",
+    "value": 55,
+    "unit": "%",
+    "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+    "quote": "Un'alta marea è definita oggi “eccezionale” quando supera o raggiunge i +140 cm e allaga il 55% dei percorsi pubblici.",
+    "gloss": "A high tide is today called 'exceptional' when it reaches or exceeds +140 cm, and it floods 55% of the public walkways.",
+    "page": "6",
+    "verified": "PDF text layer"
+  },
+  {
+    "id": "curve-80-text",
+    "claim": "+80 cm is reached on average 54 times a year and floods only 0.1 % of the public walkways, among them Piazza San Marco.",
+    "value": 0.1,
+    "unit": "%",
+    "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+    "quote": "Il livello di +80 cm viene raggiunto mediamente 54 volte all'anno e allaga solo lo 0,1 % dei percorsi pubblici. Tra questi vi è piazza San Marco",
+    "gloss": "The level of +80 cm is reached on average 54 times a year and floods only 0.1% of the public walkways. Among them is Piazza San Marco.",
+    "page": "5",
+    "verified": "PDF text layer"
+  },
+  {
+    "id": "lowest-point",
+    "claim": "The lowest point of Venice is +63 cm, in front of the entrance of St Mark's Basilica; parts of Piazza San Marco are at only +70 cm.",
+    "value": 63,
+    "unit": "cm ZMPS",
+    "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+    "quote": "piazza San Marco che si trova a una quota molto bassa, in alcuni punti appena +70 cm (punto più basso di Venezia: +63 cm davanti all'ingresso della Basilica).",
+    "gloss": "Piazza San Marco, which lies very low, in places only +70 cm (lowest point of Venice: +63 cm in front of the Basilica entrance).",
+    "page": "5",
+    "verified": "PDF text layer"
+  },
+  {
+    "id": "pavement-raise-120",
+    "claim": "In 2009 the city tended to raise its pavements towards +120 cm where possible, a level the tide then exceeded only once or twice a year.",
+    "value": 120,
+    "unit": "cm ZMPS",
+    "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+    "quote": "+120 cm livello a cui si tende a rialzare, […] dove possibile, la pavimentazione […] cittadina: la marea si presenta con […] un valore superiore a questo solo 1-2 volte l’anno.",
+    "gloss": "+120 cm: the level to which the city's paving tends to be raised where possible; the tide exceeds it only 1–2 times a year.",
+    "page": "6",
+    "verified": "PDF text layer (as of 2009) (sidebar text is duplicated line by line in the text layer, so the quote is given as fragments)"
+  },
+  {
+    "id": "passerelle-4km",
+    "claim": "In 2009, walking was kept possible by 4 km of raised walkways laid at the lowest points of the main routes.",
+    "value": 4,
+    "unit": "km",
+    "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+    "quote": "La percorribilità pedonale è garantita mediante 4 km di passerelle, che l'amministrazione comunale posa nei punti più depressi della viabilità principale.",
+    "gloss": "Walking is kept possible by 4 km of raised walkways that the city lays at the lowest points of the main routes.",
+    "page": "6",
+    "verified": "PDF text layer (as of 2009)"
+  },
+  {
+    "id": "zmps-definition",
+    "claim": "Venice measures tides from ZMPS, the mean sea level found by the first fundamental levelling network of 1897; IGM zero (mean sea level by the 1942 network) sits at +23 cm on that scale.",
+    "value": 23,
+    "unit": "cm",
+    "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+    "quote": "+ 23 cm quota corrispondente […] allo zero igm: è il livello medio […] del mare secondo le rilevazioni […] della rete altimetrica del 1942. […] 0 cm zmps, riferimento della città di […] Venezia: è il livello medio del mare",
+    "gloss": "+23 cm: the level of IGM zero, mean sea level from the 1942 levelling network. 0 cm ZMPS, Venice's reference: mean sea level from the first fundamental levelling network of 1897.",
+    "page": "6",
+    "verified": "PDF text layer (sidebar text is duplicated line by line in the text layer, so the quote is given as fragments)"
+  },
+  {
+    "id": "walkway-hardship-110",
+    "claim": "Below +100 cm walking is only modestly limited; from +110 cm upwards the hardship becomes progressively critical.",
+    "value": 110,
+    "unit": "cm ZMPS",
+    "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+    "quote": "La viabilità pedonale subisce limitazioni modeste per valori di marea inferiori a +100 cm",
+    "gloss": "Pedestrian movement is only modestly limited for tides below +100 cm.",
+    "page": "9",
+    "verified": "PDF text layer; the next sentence reads 'Da 110 cm in su il disagio raggiunge progressivamente livelli critici.' (page number approximate)"
+  },
+  {
+    "id": "tide-normal-sostenuta",
+    "claim": "A tide is normal below +80 cm and 'sostenuta' (sustained) from +80 to +109 cm.",
+    "value": 80,
+    "unit": "cm ZMPS",
+    "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf",
+    "quote": "Una marea è considerata normale quando rimane al di sotto di +80 cm. Una marea viene definita “sostenuta” quando rimane compresa fra +80 cm e +109 cm.",
+    "gloss": "A tide is considered normal when it stays below +80 cm. A tide is called 'sustained' when it stays between +80 cm and +109 cm.",
+    "page": "5",
+    "verified": "PDF text layer"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "_note": "Sources that block scripted downloads (the Comune's site serves an Incapsula bot check), checked against a copy fetched once by hand/WebFetch. Files live in the SSD cache folder 'copies/'; sha256 pins the exact copy.",
+  "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/Venezia_altimetria_2009.pdf": {
+    "file": "Venezia_altimetria_2009.pdf",
+    "sha256": "1477b143b3388a4dfae5be28eb69578a35a261cdf37ae32ddf048699ee83b651",
+    "fetched": "2026-12-04 via WebFetch"
+  },
+  "https://www.mosevenezia.eu/mose/": {
+    "file": "mosevenezia-mose.html",
+    "sha256": "08321941a6024da0d676efabf987d59d3afbf65bfe086a6455e8ec5c904f8025",
+    "fetched": "2026-12-04 by the MOSE research agent (the site returns 403 to scripts)"
+  }
+}
