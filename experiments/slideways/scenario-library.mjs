@@ -70,11 +70,30 @@ function scenarioThumbnail(value){
  return thumbnail;
 }
 export function mountScenarioLibrary({select,onChoose,onOpen,onClose}){
- const $=id=>document.getElementById(id),panel=$('scenario-library'),trigger=$('scenario-browse'),search=$('scenario-search');let category='quick';
+ const $=id=>document.getElementById(id),panel=$('scenario-library'),trigger=$('scenario-browse'),search=$('scenario-search'),cards=$('scenario-cards');let category='quick';
  const options=[...select.options].map(o=>({value:o.value,text:o.textContent}));
- function render(){const matches=filterScenarios(options,category,search.value);$('scenario-cards').replaceChildren();for(const o of matches){const p=scenarioPresentation(o.value,o.text),b=document.createElement('button');b.type='button';b.className='scenario-card';b.dataset.scenario=o.value;b.dataset.kind=o.value.split(':')[0];b.setAttribute('aria-label',`${p.action}: ${p.title}`);const title=document.createElement('strong');title.textContent=p.title;const description=document.createElement('span');description.className='scenario-card-description';description.id='scenario-description-'+o.value.replace(':','-');b.setAttribute('aria-describedby',description.id);description.textContent=p.description;b.append(scenarioThumbnail(o.value),title,description);b.addEventListener('click',()=>{select.value=o.value;close(false);onChoose();if(o.value==='brake:lab')return;const target=document.querySelector(!document.getElementById('hazard-panel').hidden?'#hazard-drive':o.value.startsWith('compare:')?'#compare-pause':'.playground');target?.focus({preventScroll:true});});$('scenario-cards').append(b);}
+ function render(){const matches=filterScenarios(options,category,search.value);cards.replaceChildren();for(const o of matches){const p=scenarioPresentation(o.value,o.text),b=document.createElement('button');b.type='button';b.tabIndex=cards.childElementCount===0?0:-1;b.className='scenario-card';b.dataset.scenario=o.value;b.dataset.kind=o.value.split(':')[0];b.setAttribute('aria-label',`${p.action}: ${p.title}`);const title=document.createElement('strong');title.textContent=p.title;const description=document.createElement('span');description.className='scenario-card-description';description.id='scenario-description-'+o.value.replace(':','-');b.setAttribute('aria-describedby',description.id);description.textContent=p.description;b.append(scenarioThumbnail(o.value),title,description);b.addEventListener('click',()=>{select.value=o.value;close(false);onChoose();if(o.value==='brake:lab')return;const target=document.querySelector(!document.getElementById('hazard-panel').hidden?'#hazard-drive':o.value.startsWith('compare:')?'#compare-pause':'.playground');target?.focus({preventScroll:true});});cards.append(b);}
  $('scenario-empty').hidden=matches.length!==0;$('scenario-count').textContent=`${matches.length} scenario${matches.length===1?'':'s'}${search.value?' matching your search':''}`;document.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(!search.value&&b.dataset.category===category)));}
+ cards.addEventListener('focusin',event=>{
+   if(!event.target.matches('.scenario-card'))return;
+   for(const card of cards.children)card.tabIndex=card===event.target?0:-1;
+ });
+ cards.addEventListener('keydown',event=>{
+   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)||
+      !event.target.matches('.scenario-card')||event.altKey||event.ctrlKey||event.metaKey)return;
+   event.preventDefault();
+   const items=[...cards.children];
+   const index=items.indexOf(event.target);
+   const columns=items.filter(card=>card.offsetTop===items[0].offsetTop).length;
+   const col=index%columns;
+   let next=index;
+   if(event.key==='ArrowLeft'&&col>0)next--;
+   if(event.key==='ArrowRight'&&col<columns-1&&index+1<items.length)next++;
+   if(event.key==='ArrowUp'&&index>=columns)next-=columns;
+   if(event.key==='ArrowDown'&&index+columns<items.length)next+=columns;
+   if(next!==index)items[next].focus();
+ });
  function close(focus=true){document.body.classList.remove('library-open');trigger.textContent='Scenarios';panel.hidden=true;trigger.setAttribute('aria-expanded','false');onClose?.();if(focus)trigger.focus({preventScroll:true});}
- trigger.addEventListener('click',()=>{if(!panel.hidden){close();return;}onOpen();document.body.classList.add('library-open');panel.hidden=false;trigger.setAttribute('aria-expanded','true');render();panel.closest('.driver-side').scrollTop=0;$('library-title').focus({preventScroll:true});});
+ trigger.addEventListener('click',()=>{if(!panel.hidden){close();return;}onOpen();document.body.classList.add('library-open');panel.hidden=false;trigger.setAttribute('aria-expanded','true');render();panel.closest('.driver-side').scrollTop=0;(cards.firstElementChild??search).focus({preventScroll:true});});
  $('library-close').addEventListener('click',()=>close());search.addEventListener('input',render);panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();}});document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;search.value='';render();}));$('scenario-clear').addEventListener('click',()=>{category='quick';search.value='';render();search.focus();});return {close};
 }

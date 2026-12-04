@@ -13,7 +13,7 @@ import {LEARNING_TRUCK,driveModeName,driveModeHint} from './vehicle-profile.mjs?
 import {renderFloodView} from './flood-view.mjs?v=technique-20261130';
 import {createDrivingAudio,hazardImpactSound} from './audio.mjs?v=critter-20261201';
 import {createPedalKeys} from './driving-keys.mjs?v=technique-20261130';
-import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=keyboard-20261204';
+import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=scenario-arrows-20261204';
 import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=foley-20261201';
 import {mountHazardLessons} from './hazards.mjs?v=road-panel-20261130';
 import {LESSONS,createLesson,observeLesson,lessonExampleInput} from './lessons.mjs?v=technique-20261130';

@@ -335,3 +335,6 @@ body.library-open .driver-side{position:absolute;inset:0;z-index:40;width:auto;m
 
 .playground>#drive-key-hint{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:5;margin:0;padding:4px 8px;border-radius:4px;background:#243e41;color:#fff9e8;font-size:clamp(10px,1.2vw,13px);white-space:nowrap;pointer-events:none}
 #drive-key-hint:empty,.kids-mode #drive-key-hint{display:none}
+
+#scenario-keys{margin:0 0 7px;color:#405752;font-size:12px}
+.scenario-card:focus-visible{outline-offset:-3px}
