@@ -41,7 +41,7 @@ export const DEFS = `
 // The order of the numbered dots on a narrow screen, following the power from spring to balance.
 export const LEGEND = ['winding', 'mainspring', 'barrel', 'centre', 'third', 'fourth', 'escape', 'fork', 'balance', 'hairspring'];
 // Where the numbered dots sit when they differ from the label anchors: clear of the small escapement parts.
-const PIN_AT = { winding: [], mainspring: [], barrel: [], centre: [], third: [], fourth: [], escape: ['escape', [-9, -3]], fork: ['pallet', [8, 1]], balance: ['balance', [-17, 12]], hairspring: ['balance', [6, 5]] };
+const PIN_AT = { winding: [], mainspring: [], barrel: [], centre: [], third: [], fourth: [], escape: ['escape', [-9, -3]], fork: ['pallet', [26, 6], [0, 0]], balance: ['balance', [-17, 12]], hairspring: ['balance', [6, 5]] };
 const RUN_LABELS = {      // id: [side, y, anchor offset from the part's arbor]
   winding: [-1, -100, [6, -6]],        // the crown wheel, on its side away from the barrel's teeth
   mainspring: [-1, -70, [-7, -9]],     // the coils, between the arbor and the barrel wall
@@ -143,11 +143,12 @@ export function createStage(svg, names) {
       g.querySelector('.leader').style.strokeWidth = f(fs * 0.06);
     };
     // A numbered dot on the part itself, for screens too narrow for names beside the drawing (the legend says which is which).
-    const pin = (id, n, a) => {
+    const pin = (id, n, a, to) => {     // `to`: the part, when the dot has to sit beside it
       const g = labels[id]; g.style.display = ''; g.classList.add('num');
       const t = g.querySelector('text');
       t.textContent = n; t.setAttribute('x', f(a[0])); t.setAttribute('y', f(a[1] + fs * 0.36)); t.setAttribute('text-anchor', 'middle');
-      g.querySelector('.leader').setAttribute('d', '');
+      g.querySelector('.leader').setAttribute('d', to ? `M${f(a[0])} ${f(a[1])}L${f(to[0])} ${f(to[1])}` : '');
+      g.querySelector('.leader').style.strokeWidth = f(fs * 0.08);
       const d = g.querySelector('.leader-dot'); d.setAttribute('cx', f(a[0])); d.setAttribute('cy', f(a[1])); d.setAttribute('r', f(fs * 0.78));
     };
     for (const id in labels) labels[id].style.display = 'none';
@@ -173,7 +174,8 @@ export function createStage(svg, names) {
         for (const [id, [side, y]] of Object.entries(RUN_LABELS)) place(id, tagName(id), side * (edge - 3), y, side < 0 ? 'start' : 'end', anchorOf(id));
       } else {
         fs = font * 0.78;
-        LEGEND.forEach((id, i) => { const o = PIN_AT[id], A = ARBOR[o[0]]; pin(id, i + 1, o[1] ? [A[0] + o[1][0], A[1] + o[1][1]] : anchorOf(id)); });
+        // The fork lies under the balance, so its dot sits clear of both and a short leader goes to the pallet staff.
+        LEGEND.forEach((id, i) => { const o = PIN_AT[id], A = ARBOR[o[0]], at = (q) => [A[0] + q[0], A[1] + q[1]]; pin(id, i + 1, o[1] ? at(o[1]) : anchorOf(id), o[2] && at(o[2])); });
       }
     } else {
       const col = 110, line = font * 1.32, colW = font * 15.5;

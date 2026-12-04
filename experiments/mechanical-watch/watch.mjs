@@ -58,7 +58,8 @@ function zoomTo(ids) {
 function stageNote() {
   const st = ui.mode === 'running' && STATIONS.find((x) => x.id === ui.station);
   const say = ui.mode === 'apart' && ui.jewels
-    ? 'The 14 jewels drawn here, ringed in orange: hole jewels in the plate and bridges, the two pallet stones on the fork, and the ruby pin under the balance.'
+    ? ui.pulled.has('fork') ? 'The 12 jewels still in place, ringed in orange: hole jewels in the plate and bridges and the ruby pin under the balance. The pallet fork, with its two stones, is out.'
+      : 'The 14 jewels drawn here, ringed in orange: hole jewels in the plate and bridges, the two pallet stones on the fork, and the ruby pin under the balance.'
     : ui.mode === 'apart'
     ? ui.spread < 0.03 ? 'The same movement, assembled. Slide towards Exploded to lift the parts apart.'
       : 'The same movement, lifted apart floor by floor: the parts that pivot in the main plate, then the bridges that hold their tops, then the winding wheels. Dotted lines drop to where each part sits.'
@@ -236,7 +237,7 @@ $('slow').addEventListener('input', (e) => {
   ui.speed = +e.target.value; e.target.setAttribute('aria-valuetext', SPEED_NAMES[ui.speed]);
   $('slow-now').textContent = ui.speed ? `${SPEED_NAMES[ui.speed]} speed` : '';
 });
-$('explode').addEventListener('input', (e) => { cancelAnimationFrame(ui.anim); if (ui.target !== ui.mode) pressMode(ui.mode); ui.spread = +e.target.value / 100; applyView(); stageNote(); });
+$('explode').addEventListener('input', (e) => { jewels(false); cancelAnimationFrame(ui.anim); if (ui.target !== ui.mode) pressMode(ui.mode); ui.spread = +e.target.value / 100; applyView(); stageNote(); });
 $('wind').addEventListener('click', () => { ui.windQueue = Math.min(1 - sim.wind, ui.windQueue + 0.16); if (ui.paused) ui.dirty = true; });
 $('sound').addEventListener('change', (e) => {
   if (e.target.checked) { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } else if (audio) { audio.suspend(); audio = null; }
