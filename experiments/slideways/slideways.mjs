@@ -13,7 +13,7 @@ import {LEARNING_TRUCK,driveModeName,driveModeHint} from './vehicle-profile.mjs?
 import {renderFloodView} from './flood-view.mjs?v=technique-20261130';
 import {createDrivingAudio,hazardImpactSound} from './audio.mjs?v=critter-20261201';
 import {createPedalKeys} from './driving-keys.mjs?v=technique-20261130';
-import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=scenario-arrows-20261204';
+import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=scenario-shortcut-20261204';
 import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=foley-20261201';
 import {mountHazardLessons} from './hazards.mjs?v=road-panel-20261130';
 import {LESSONS,createLesson,observeLesson,lessonExampleInput} from './lessons.mjs?v=technique-20261130';
@@ -339,6 +339,11 @@ window.addEventListener('keydown',e=>{
   if(['BUTTON','A','SUMMARY'].includes(e.target.tagName)&&[' ','enter'].includes(e.key.toLowerCase()))return;
   const key=e.key.toLowerCase();
   if(comparison){if(key===' '){e.preventDefault();if(!e.repeat)pauseComparison();}else if(key==='r'&&!e.repeat)replayComparison();return;}
+  if(key==='s'&&!comparison&&(e.target===drivingStage||e.target===document.body)){
+    e.preventDefault();
+    if(!e.repeat)scenarioLibrary.open(drivingStage);
+    return;
+  }
   if(key==='enter'&&e.target===drivingStage){
     e.preventDefault();
     if(!e.repeat){
@@ -490,7 +495,8 @@ function tick(now){
   const keyHint=$('drive-key-hint');
   const hint=drivingEnding.visible?'':completed?'Enter or R to retry':!$('hazard-panel').hidden?'Enter to start the lesson':demo||guided?.kind==='example'?'Enter to take control · Space to pause':
     paused?'Space or a driving arrow to resume':!running?'Press an arrow when ready':'↑ Gas · ↓ Brake · ← → Steer · R Retry';
-  if(keyHint.textContent!==hint)keyHint.textContent=hint;
+  const displayHint=hint&&$('hazard-panel').hidden?hint+' · S Scenarios':hint;
+  if(keyHint.textContent!==displayHint)keyHint.textContent=displayHint;
   const driverView=driveContext?driveContext.camera!=='outside':mode==='grip'&&!guided&&!demo&&!kidsChase;
   $('cockpit').hidden=!driverView&&!kidsChase;
   const showBackup=driverView&&(kidsMode?kidsActions.has('reverse'):adultReverse);

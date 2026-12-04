@@ -93,7 +93,19 @@ export function mountScenarioLibrary({select,onChoose,onOpen,onClose}){
    if(event.key==='ArrowDown'&&index+columns<items.length)next+=columns;
    if(next!==index)items[next].focus();
  });
- function close(focus=true){document.body.classList.remove('library-open');trigger.textContent='Scenarios';panel.hidden=true;trigger.setAttribute('aria-expanded','false');onClose?.();if(focus)trigger.focus({preventScroll:true});}
- trigger.addEventListener('click',()=>{if(!panel.hidden){close();return;}onOpen();document.body.classList.add('library-open');panel.hidden=false;trigger.setAttribute('aria-expanded','true');render();panel.closest('.driver-side').scrollTop=0;(cards.firstElementChild??search).focus({preventScroll:true});});
- $('library-close').addEventListener('click',()=>close());search.addEventListener('input',render);panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();}});document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;search.value='';render();}));$('scenario-clear').addEventListener('click',()=>{category='quick';search.value='';render();search.focus();});return {close};
+ let returnFocus=trigger;
+ function close(focus=true){document.body.classList.remove('library-open');panel.hidden=true;trigger.setAttribute('aria-expanded','false');onClose?.();if(focus)returnFocus.focus({preventScroll:true});}
+ function open(from=trigger){
+   if(!panel.hidden)return;
+   returnFocus=from;
+   onOpen();
+   document.body.classList.add('library-open');
+   panel.hidden=false;
+   trigger.setAttribute('aria-expanded','true');
+   render();
+   panel.closest('.driver-side').scrollTop=0;
+   (cards.firstElementChild??search).focus({preventScroll:true});
+ }
+ trigger.addEventListener('click',()=>{if(panel.hidden)open();else close();});
+ $('library-close').addEventListener('click',()=>close());search.addEventListener('input',render);panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();}});document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;search.value='';render();}));$('scenario-clear').addEventListener('click',()=>{category='quick';search.value='';render();search.focus();});return {open,close};
 }
