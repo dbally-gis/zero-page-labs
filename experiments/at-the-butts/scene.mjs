@@ -1,7 +1,7 @@
 // At the Butts: painted views (imagegen art, cut out by execution/prepare_butts_art.py).
 // The range is seen over the archer's shoulder; the butt close-up is a hand-coloured woodcut.
 import { art } from './art/meta.mjs';
-import { MARK_Y, MARK_R, PX_PER_M, BUTT_TOP, RANGE_M, halfWidthAt, buttPx } from './rules.mjs';
+import { MARK_Y, MARK_R, PX_PER_M, BUTT_TOP, RANGE_M, NIGHT, halfWidthAt, buttPx } from './rules.mjs';
 
 const NS = 'http://www.w3.org/2000/svg';
 const ART = new URL('./art/', import.meta.url).href;
@@ -17,7 +17,7 @@ export function el(tag, attrs = {}, parent) {
 const title = (node, text) => node.append(Object.assign(el('title'), { textContent: text }));
 
 const FIGURES = ['archer', 'rival-walter', 'rival-hugh', 'rival-richard'];
-export const artUrls = () => ['range', 'butt', 'arrow-red', 'arrow-blue', 'pennant', 'smoke',
+export const artUrls = () => ['range', 'range-night', 'butt', 'arrow-red', 'arrow-blue', 'pennant', 'smoke',
   ...FIGURES.flatMap((f) => [`${f}-draw`, `${f}-brace`]), 'portrait-walter', 'portrait-hugh', 'portrait-richard']
   .map((n) => `${ART}${n}.webp`);
 /** The woodcut portrait of a rival, by id. */
@@ -39,8 +39,8 @@ export function groundPx(x, z) {
 
 export function createRange(svg) {
   svg.setAttribute('viewBox', '0 0 1600 900');
-  el('image', { href: `${ART}range.webp`, x: 0, y: 0, width: 1600, height: 900, preserveAspectRatio: 'xMidYMid slice' }, svg);
-  title(svg.lastChild, 'Open fields: a cottage, a flagpole, and far down the range a turf butt with a white mark.');
+  const bg = el('image', { href: `${ART}range.webp`, x: 0, y: 0, width: 1600, height: 900, preserveAspectRatio: 'xMidYMid slice' }, svg);
+  title(bg, 'Open fields: a cottage, a flagpole, and far down the range a turf butt with a white mark.');
 
   // Smoke from the cottage chimney and the pennant on the pole: both follow the wind
   const sw = 230, sh = sw / art.smoke.aspect;
@@ -51,6 +51,13 @@ export function createRange(svg) {
   el('image', { href: `${ART}pennant.webp`, x: 0, y: 0, width: pw, height: ph }, penG);
 
   const grass = el('g', { 'stroke-linecap': 'round' }, svg);
+  // Night: the two lights on the butt, small at 240 yards, with a soft glow each
+  const lightsG = el('g', { visibility: 'hidden', class: 'lights' }, svg);
+  for (const lx of NIGHT.lights) {
+    const [x, y] = rangePx(lx, MARK_Y);
+    el('circle', { cx: x, cy: y, r: 5.5, fill: '#ffcf6b', opacity: 0.3, class: lx > 0 ? 'glow late' : 'glow' }, lightsG);
+    el('circle', { cx: x, cy: y, r: 1.9, fill: '#fff4c8' }, lightsG);
+  }
   const marker = el('g', { visibility: 'hidden' }, svg);
   el('circle', { r: 7, fill: 'none', stroke: '#fff', 'stroke-width': 4, opacity: 0.8 }, marker);
   el('circle', { r: 7, fill: 'none', stroke: COLOURS.you, 'stroke-width': 2 }, marker);
@@ -120,6 +127,13 @@ export function createRange(svg) {
       marker.setAttribute('visibility', on ? 'visible' : 'hidden');
       if (on) { const [px, py] = rangePx(x, y); marker.setAttribute('transform', `translate(${px} ${py})`); }
     },
+    /** Day or night: the night swaps the painting, hides the scenery you could not see and lights the mark. */
+    night(on) {
+      bg.setAttribute('href', `${ART}${on ? 'range-night' : 'range'}.webp`);
+      for (const g of [smokeG, penG, grass]) g.setAttribute('visibility', on ? 'hidden' : 'visible');
+      lightsG.setAttribute('visibility', on ? 'visible' : 'hidden');
+      archerG.classList.toggle('dark', on);
+    },
     /** Who stands at the mark: 'archer' (you) or 'rival-<id>'. */
     figure: setFigure,
     /** The tip of the drawn arrow for a figure, where its flight starts. */
@@ -188,6 +202,22 @@ export function createButt(svg, { crop = false } = {}) {
   el('image', { href: `${ART}butt.webp`, x: 0, y: 0, width: 1600, height: 900 }, svg);
   title(svg.lastChild, 'A turf butt with a round white paper mark and a wooden prick at its centre; the marker stands by with his staff.');
   const arrowsG = el('g', {}, svg);
+  // Night: darkness over the butt. 'dark' leaves only the two lights; 'lantern' is the marker's lantern
+  // held up at the end, lighting the butt around the mark.
+  const gid = `lantern-${crop ? 'inset' : 'view'}`;
+  const defs = el('defs', {}, svg);
+  const grad = el('radialGradient', { id: gid, gradientUnits: 'userSpaceOnUse', cx: B.mark[0], cy: B.mark[1] + 60, r: 760 }, defs);
+  el('stop', { offset: '0', 'stop-color': '#0b0d18', 'stop-opacity': 0 }, grad);
+  el('stop', { offset: '0.45', 'stop-color': '#0b0d18', 'stop-opacity': 0.05 }, grad);
+  el('stop', { offset: '1', 'stop-color': '#05060c', 'stop-opacity': 0.9 }, grad);
+  const darkness = el('rect', { x: 0, y: 0, width: 1600, height: 900, fill: '#06070e', visibility: 'hidden' }, svg);
+  const nightLights = el('g', { visibility: 'hidden', class: 'lights' }, svg);
+  for (const lx of NIGHT.lights) {
+    const [x, y] = buttPx(lx, MARK_Y);
+    el('circle', { cx: x, cy: y, r: 70, fill: '#ffcf6b', opacity: 0.2, class: lx > 0 ? 'glow late' : 'glow' }, nightLights);
+    el('circle', { cx: x, cy: y, r: 30, fill: '#ffd98a', opacity: 0.45 }, nightLights);
+    el('circle', { cx: x, cy: y, r: 13, fill: '#fff6d6' }, nightLights);
+  }
   const cord = el('line', { stroke: INK, 'stroke-width': 3, 'stroke-dasharray': '10 8', visibility: 'hidden' }, svg);
   const reticle = el('g', { visibility: 'hidden' }, svg);
   el('circle', { r: 26, fill: 'none', stroke: '#fff7e6', 'stroke-width': 9, opacity: 0.85 }, reticle);
@@ -197,6 +227,13 @@ export function createButt(svg, { crop = false } = {}) {
   return {
     svg,
     clear() { arrowsG.replaceChildren(); cord.setAttribute('visibility', 'hidden'); },
+    /** 'day', 'dark' (only the lights show) or 'lantern' (the butt lit around the mark). */
+    light(mode) {
+      darkness.setAttribute('visibility', mode === 'day' ? 'hidden' : 'visible');
+      darkness.setAttribute('fill', mode === 'lantern' ? `url(#${gid})` : '#06070e');
+      nightLights.setAttribute('visibility', mode === 'day' ? 'hidden' : 'visible');
+      arrowsG.setAttribute('visibility', mode === 'dark' ? 'hidden' : 'visible');
+    },
     /** Stick an arrow where it landed. `latest` makes it thud in. */
     arrow(r, who, latest = false) {
       const spot = buttSpot(r);

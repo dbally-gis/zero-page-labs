@@ -176,6 +176,40 @@ export function scoreEnd(arrows) {
   return { winner, points: arrows.filter((a) => a.who === winner && a.dist < loserBest).length };
 }
 
+// --- The night round: Ascham's two lights ---------------------------------------------------------
+/**
+ * "Let him take his bowe on the nyght, and shoote at .ii. lightes, and there he shall be compelled to
+ * looke alwayes at his marke, & neuer at his shafte" (Toxophilus). Ascham does not say where the lights
+ * stood: we set one either side of the white, so the prick is the dark gap between them. You see neither
+ * flight nor landing; you hear the arrow, and the marker's lantern shows them all at the end.
+ */
+export const NIGHT = {
+  arrows: 6,
+  wind: 0.6,                              // a quieter night wind, felt rather than seen
+  lights: [-0.9, 0.9],                    // metres either side of the prick, at its height
+  points: { white: 3, butt: 1 },
+};
+
+/** Score the night round: 3 for each arrow in the white, 1 for each other arrow in the butt. */
+export function nightScore(results) {
+  const white = results.filter((r) => r.white).length;
+  const butt = results.filter((r) => r.kind === 'butt').length;
+  return { white, butt, points: white * NIGHT.points.white + (butt - white) * NIGHT.points.butt, of: results.length * NIGHT.points.white };
+}
+
+/** What you hear of an arrow you cannot see. */
+export function heardArrow(r) {
+  if (r.kind === 'butt') return 'A thud: it found the butt';
+  if (r.kind === 'short') return 'A hiss in the grass: it fell short';
+  return 'Nothing: it flew on into the dark';
+}
+
+/** The wind as you feel it on your face, in words only. */
+export const feltWind = (w) => {
+  const d = describeWind(w);
+  return d === 'almost no wind' ? 'You feel almost no wind' : `You feel ${d}`;
+};
+
 // --- Words ---------------------------------------------------------------------------------------
 const strength = (v) => { const a = Math.abs(v); return a < 0.6 ? null : a < 1.8 ? 'light' : a < 3.2 ? 'steady' : 'strong'; };
 
@@ -190,10 +224,11 @@ export function describeWind(w) {
 }
 
 const M_TO_IN = 39.37;
+const yards = (m) => { const n = Math.max(1, Math.round(m * 1.094)); return `${n} yard${n === 1 ? '' : 's'}`; };
 /** The marker's call for one arrow. */
 export function callArrow(r) {
-  if (r.kind === 'short') return `Short by ${Math.max(1, Math.round(-r.z * 1.094))} yards`;
-  if (r.kind === 'over') return `Over the butt, ${Math.max(1, Math.round(r.z * 1.094))} yards beyond`;
+  if (r.kind === 'short') return `Short by ${yards(-r.z)}`;
+  if (r.kind === 'over') return `Over the butt, ${yards(r.z)} beyond`;
   if (r.kind === 'wide') return `Wide of the butt, ${r.x > 0 ? 'right' : 'left'}`;
   const inches = Math.round(r.dist * M_TO_IN);
   if (r.white) return inches <= 2 ? 'In the white, at the prick!' : `In the white, ${inches} in from the prick`;

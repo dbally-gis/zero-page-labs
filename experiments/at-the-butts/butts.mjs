@@ -3,6 +3,7 @@ import {
   MARK_Y, PX_PER_M, DRAW_TIME, MAX_HOLD, CREEP_DRAW, FLIGHT_S, RIVALS, MATCH_TO,
   drawAt, wobbleAmp, wobbleAt, newWind, windAt, resolve, rivalAim, order, scoreEnd,
   describeWind, callArrow, explainArrow, matchWinner, nextRival, leadOf,
+  NIGHT, nightScore, heardArrow, feltWind,
 } from './rules.mjs';
 import { createRange, createButt, drawPlan, landingPx, artUrls, portraitUrl } from './scene.mjs';
 
@@ -32,6 +33,13 @@ let aim = { x: 0, y: MARK_Y + 0.3 };
 let draw = null;                    // { start, full, ph, wob }
 let keys = new Set();
 let flightAnim = null;
+let mode = 'day';                   // day | night (Ascham's two lights)
+
+// The night round opens when the day is won, and stays open in this browser. ?night opens it at once.
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
+const nightOpen = () => store.get('zpl-butts-night') === '1' || new URLSearchParams(location.search).has('night');
+const nightBest = () => Number(store.get('zpl-butts-night-best') || 0);
 
 function startMatch(ix) {
   rivalIx = ix; endNo = 0;
@@ -50,13 +58,70 @@ function newEnd() {
   nextTurn();
 }
 
-const plan = () => drawPlan($('plan'), arrows, tally, rival().name);
+const plan = () => (mode === 'night' ? drawPlan($('plan'), phase === 'end' ? arrows : [], { you: 0, rival: 0 }, '')
+  : drawPlan($('plan'), arrows, tally, rival().name));
 function board() {
+  if (mode === 'night') {
+    $('board').hidden = false;
+    $('board-face').hidden = true;
+    $('board-match').textContent = 'By night · two lights';
+    $('board-rival').textContent = `Arrow ${Math.min(turn + 1, NIGHT.arrows)} of ${NIGHT.arrows}`;
+    $('board-score').textContent = `Best ${nightBest()} of ${NIGHT.arrows * NIGHT.points.white}`;
+    return;
+  }
+  $('board-face').hidden = false;
   $('board').hidden = false;
   $('board-match').textContent = `Match ${rivalIx + 1} of ${RIVALS.length} · end ${endNo + 1}`;
   $('board-rival').textContent = `${rival().name}, ${rival().role}`;
   $('board-face').src = portraitUrl(rival().id);
   $('board-score').textContent = `You ${tally.you} · ${rival().name.split(' ')[0]} ${tally.rival} · first to ${MATCH_TO}`;
+}
+
+// --- By night: Ascham's two lights ------------------------------------------------------------------
+function setMode(m) {
+  mode = m;
+  const night = m === 'night';
+  range.night(night);
+  butt.light(night ? 'dark' : 'day');
+  sight.light(night ? 'dark' : 'day');
+  stage.classList.toggle('night', night);
+  $('cast-label').textContent = night ? 'Feel the wind' : 'Cast up grass';
+  $('aim-label').textContent = night ? 'Two lights · drag to aim' : 'The mark · drag here to aim';
+}
+function startNight() {
+  setMode('night');
+  hide('hint');
+  wind = newWind(Math.random, NIGHT.wind);
+  arrows = []; turn = 0;
+  butt.clear(); sight.clear();
+  $('calls').replaceChildren();
+  plan();
+  nextNightArrow();
+}
+function nextNightArrow() {
+  showView('range');
+  hide('shot-card');
+  board();
+  phase = 'ready';
+  range.figure('archer');
+  range.archer('brace');
+  banner(`Arrow ${turn + 1} of ${NIGHT.arrows}: look at the mark between the lights`);
+  $('hud').hidden = false;
+}
+function leaveNight() {
+  setMode('day');
+  hide('end-card'); hide('shot-card');
+  $('board').hidden = true; $('hud').hidden = true;
+  butt.clear(); sight.clear();
+  arrows = []; $('calls').replaceChildren();
+  wind = newWind();
+  alt(null);
+  plan();
+  showView('range');
+  phase = 'brief';
+  banner('');
+  unlockNote();
+  show('brief');
 }
 
 function nextTurn() {
@@ -111,7 +176,7 @@ function loose(shot) {
   const r = resolve(shot);
   const from = range.tipOf(shot.who === 'you' ? 'archer' : `rival-${rival().id}`);
   range.archer('draw', { x: 0, y: 0 });
-  banner(shot.who === 'you' ? 'Loosed!' : `${rival().name} looses`);
+  banner(mode === 'night' ? 'Loosed into the dark… listen' : shot.who === 'you' ? 'Loosed!' : `${rival().name} looses`);
   flightAnim = { t0: clock, from, to: landingPx(r), shot, r };
 }
 
@@ -119,6 +184,7 @@ function land({ shot, r }) {
   flightAnim = null;
   range.flight(null);
   arrows.push({ who: shot.who, r, shot });
+  if (mode === 'night') return heard(shot, r);
   const n = arrows.filter((a) => a.who === shot.who).length;    // this archer's arrow number
   butt.arrow(r, shot.who, true);
   sight.arrow(r, shot.who);
@@ -141,9 +207,69 @@ function land({ shot, r }) {
   $('next').focus({ preventScroll: true });
 }
 
+/** Night: you hear the arrow and feel the wind; you see nothing of where it went. */
+function heard(shot, r) {
+  butt.arrow(r, 'you'); sight.arrow(r, 'you');          // stuck in the dark, shown when the lantern comes
+  phase = 'look';
+  const n = arrows.length, sound = heardArrow(r);
+  const li = document.createElement('li');
+  li.className = 'you';
+  li.innerHTML = `<b>Arrow ${n}:</b> ${stop(sound)}`;
+  $('calls').append(li);
+  banner(sound);
+  $('shot-who').textContent = `Arrow ${n} of ${NIGHT.arrows}`;
+  $('shot-call').textContent = stop(sound);
+  // Only what the archer himself would know: the wind's effect stays hidden until the lantern comes
+  $('shot-why').textContent = shot.draw < 0.995 ? (shot.crept ? 'Your arm gave before you loosed.' : 'You loosed before full draw.') : '';
+  $('shot-wind').textContent = `At the loose: ${feltWind(shot.wind).replace(/^You feel/, 'you felt')}.`;
+  $('next').textContent = n < NIGHT.arrows ? 'Next arrow' : 'Bring the lantern';
+  show('shot-card');
+  $('next').focus({ preventScroll: true });
+}
+
+/** Night: the marker brings his lantern and every arrow is seen at once. */
+function lantern() {
+  phase = 'end';
+  hide('shot-card');
+  butt.light('lantern');
+  showView('butt');
+  const res = arrows.map((a) => a.r);
+  const sc = nightScore(res);
+  const best = Math.max(nightBest(), sc.points);
+  const record = sc.points > nightBest();
+  store.set('zpl-butts-night-best', String(best));
+  const nearest = arrows.reduce((a, b) => (b.r.dist < a.r.dist ? b : a));
+  butt.measure(nearest.r);
+  $('calls').replaceChildren(...arrows.map((a, i) => Object.assign(document.createElement('li'), { className: 'you', innerHTML: `<b>Arrow ${i + 1}:</b> ${stop(callArrow(a.r))}` })));
+  plan();
+  board();
+  banner('The marker brings his lantern');
+  $('end-eyebrow').textContent = 'By lantern light';
+  $('end-title').textContent = `${sc.butt} of ${NIGHT.arrows} in the butt, ${sc.white} in the white`;
+  $('end-reason').textContent = `Nearest the prick: arrow ${arrows.indexOf(nearest) + 1}, ${callArrow(nearest.r).replace(/^In the (white|butt), /, '').replace(/!$/, '').toLowerCase()}.`;
+  $('end-score').textContent = `Score ${sc.points} of ${sc.of}${record ? ' · a new best' : ` · best ${best}`}`;
+  $('match-note').hidden = false;
+  $('match-note').textContent = 'Ascham: “This thing ones or twyse vsed wyl cause hym forsake lokynge at hys shafte.”';
+  face(null);
+  $('again').textContent = 'Shoot at the lights again';
+  afterEnd = () => { butt.light('dark'); sight.light('dark'); startNight(); };
+  alt('Back to daylight', leaveNight);
+  show('end-card');
+  $('again').focus({ preventScroll: true });
+}
+
+/** The end card's second button, or none. */
+let altAction = null;
+function alt(label, fn) {
+  altAction = fn;
+  $('alt').hidden = !fn;
+  if (fn) $('alt').textContent = label;
+}
+
 function next() {
   if (phase !== 'look') return;
   turn++;
+  if (mode === 'night') return turn < NIGHT.arrows ? nextNightArrow() : lantern();
   if (turn < shots().length) return nextTurn();
   // The end: measure, score, show
   phase = 'end';
@@ -163,6 +289,7 @@ function next() {
   const won = matchWinner(tally);
   $('match-note').hidden = !won;
   face(null);
+  alt(null);
   if (!won) {
     $('end-eyebrow').textContent = 'The marker’s call';
     $('end-title').textContent = endTitle;
@@ -177,6 +304,10 @@ function next() {
       $('match-note').textContent = `${day.filter((m) => m.winner === 'you').map((m) => `${m.name} ${m.you}–${m.rival}`).join(' · ')}. Matches shot: ${day.length}.`;
       $('again').textContent = 'Shoot the day again';
       face(null);
+      store.set('zpl-butts-night', '1');
+      $('match-note').textContent += ' The night round is open: shoot at two lights, as Ascham’s good shooter did.';
+      alt('By night: two lights', () => { hide('end-card'); startNight(); });
+      unlockNote();
       afterEnd = () => { day.length = 0; startMatch(0); };
     } else if (won === 'you') {
       const n = RIVALS[nx];
@@ -244,11 +375,11 @@ function frame(now) {
   const showAim = phase === 'ready' || phase === 'drawing';
   const wob = draw ? draw.wob : { x: 0, y: 0 };
   sight.reticle(showAim, aim.x + wob.x, aim.y + wob.y);
-  range.showAim(showAim, aim.x + wob.x, aim.y + wob.y);
+  range.showAim(showAim && mode === 'day', aim.x + wob.x, aim.y + wob.y);   // at night it would hide the lights
   if (flightAnim) {
     const f = (clock - flightAnim.t0) / SHOW_FLIGHT;
     if (f >= 1 || flightAnim.skip) land(flightAnim);
-    else range.flight(1 - (1 - f) ** 1.3, flightAnim.from, flightAnim.to);
+    else if (mode === 'day') range.flight(1 - (1 - f) ** 1.3, flightAnim.from, flightAnim.to);
   }
   requestAnimationFrame(frame);
 }
@@ -300,11 +431,23 @@ addEventListener('keyup', (e) => {
 });
 addEventListener('blur', () => { keys.clear(); if (phase === 'drawing') release(); });
 
-function cast() { if (phase === 'ready' || phase === 'drawing') range.castGrass(); }
+function cast() {
+  if (phase !== 'ready' && phase !== 'drawing') return;
+  if (mode === 'night') banner(feltWind(windAt(wind, clock)));
+  else range.castGrass();
+}
 $('cast').addEventListener('click', cast);
 $('next').addEventListener('click', next);
-$('ready').addEventListener('click', () => { hide('brief'); show('hint'); startMatch(0); stage.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+$('ready').addEventListener('click', () => { hide('brief'); show('hint'); day.length = 0; startMatch(0); stage.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
 $('again').addEventListener('click', () => { hide('end-card'); afterEnd(); });
+$('alt').addEventListener('click', () => { hide('end-card'); altAction?.(); });
+$('night-go').addEventListener('click', () => { hide('brief'); startNight(); stage.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+function unlockNote() {
+  const open = nightOpen();
+  $('night-go').hidden = !open;
+  $('night-locked').hidden = open;
+}
+unlockNote();
 
 wind = newWind();
 range.archer('brace');
@@ -314,7 +457,7 @@ showView('range');
 // Browser QA only (?qa): lets a test bot read the wind and aim, so it can play a whole day.
 if (new URLSearchParams(location.search).has('qa')) {
   window.__butts = {
-    state: () => ({ phase, rivalIx, endNo, tally: { ...tally }, wind: windAt(wind, clock) }),
+    state: () => ({ phase, mode, rivalIx, endNo, turn, tally: { ...tally }, wind: windAt(wind, clock) }),
     aimAt: (x, y) => { aim = { x, y }; },
     pose: (fig, state) => { range.figure(fig); range.archer(state, { x: 0, y: 0 }); },
   };

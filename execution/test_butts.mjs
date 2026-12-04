@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   sources, MARK_Y, MARK_R, BUTT_TOP, halfWidthAt, resolve, newWind, windAt, wobbleAmp, drawAt, DRAW_TIME, MAX_HOLD,
   rivalAim, RIVAL, order, scoreEnd, describeWind, callArrow, CREEP_DRAW, DRIFT,
-  RIVALS, MATCH_TO, matchWinner, nextRival, leadOf,
+  RIVALS, MATCH_TO, matchWinner, nextRival, leadOf, NIGHT, nightScore, heardArrow, feltWind,
 } from '../experiments/at-the-butts/rules.mjs';
 
 // rng pairs (u, v) with v = 0.25 make the Box–Muller scatter cos(π/2) = 0, so shots land exactly
@@ -157,6 +157,8 @@ test('the winner scores one per arrow nearer than the loser’s nearest', () => 
 test('the marker calls short, over, wide and white', () => {
   assert.match(callArrow({ kind: 'short', z: -10 }), /^Short by 11 yards/);
   assert.match(callArrow({ kind: 'over', z: 5 }), /^Over/);
+  assert.match(callArrow({ kind: 'short', z: -0.5 }), /^Short by 1 yard$/);
+  assert.match(callArrow({ kind: 'over', z: 0.3 }), /^Over the butt, 1 yard beyond$/);
   assert.match(callArrow({ kind: 'wide', x: 2 }), /right/);
   assert.match(callArrow({ kind: 'butt', dist: 0.1, white: true }), /white/);
 });
@@ -214,4 +216,48 @@ test('the page names every rival as invented', () => {
   const html = readFileSync(new URL('../experiments/at-the-butts/index.html', import.meta.url), 'utf8');
   const note = html.match(/<li>[^<]*invented[^<]*<\/li>/)?.[0] ?? '';
   for (const r of RIVALS) assert.ok(note.includes(r.name), `${r.name} is not named in the invented-things note`);
+});
+
+test('the two lights flank the white and stand on the turf', () => {
+  for (const lx of NIGHT.lights) {
+    assert.ok(Math.abs(lx) > MARK_R, 'a light sits outside the white');
+    assert.ok(Math.abs(lx) < halfWidthAt(MARK_Y), 'a light sits on the butt');
+  }
+  assert.equal(NIGHT.lights[0], -NIGHT.lights[1], 'the prick is midway between them');
+});
+
+test('the night round scores three for the white and one for the rest of the butt', () => {
+  const s = nightScore([
+    { kind: 'butt', white: true }, { kind: 'butt', white: false }, { kind: 'short', white: false },
+    { kind: 'over', white: false }, { kind: 'butt', white: true }, { kind: 'wide', white: false },
+  ]);
+  assert.deepEqual(s, { white: 2, butt: 3, points: 7, of: 18 });
+});
+
+test('at night you hear the arrow but are told nothing of where it struck', () => {
+  const sounds = ['butt', 'short', 'over', 'wide'].map((kind) => heardArrow({ kind, x: 1.2, z: 30, dist: 0.4 }));
+  assert.equal(new Set(sounds.slice(0, 3)).size, 3, 'butt, short and over sound different');
+  assert.equal(sounds[2], sounds[3], 'over and wide both vanish into the dark');
+  for (const t of sounds) assert.doesNotMatch(t, /\d|left|right|white|inch|yard/i);
+});
+
+test('the night wind is felt in words, without numbers', () => {
+  assert.match(feltWind({ cross: 2, head: 0 }), /^You feel a steady side wind from your left/);
+  assert.equal(feltWind({ cross: 0.1, head: 0 }), 'You feel almost no wind');
+  assert.doesNotMatch(feltWind({ cross: -3.3, head: 1.2 }), /\d/);
+});
+
+test('the night wind keeps its side through the round', () => {
+  let s = 9; const rng = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 200; i++) {
+    const w = newWind(rng, NIGHT.wind);
+    for (let t = 0; t < 120; t += 0.37) assert.equal(Math.sign(windAt(w, t).cross), Math.sign(w.cross));
+  }
+});
+
+test('the page quotes Ascham on the two lights and says where we put them', () => {
+  const html = readFileSync(new URL('../experiments/at-the-butts/index.html', import.meta.url), 'utf8');
+  assert.match(html, /shoote at \.ii\. lightes/);
+  assert.match(html, /a good shooter tolde me ones/);
+  assert.match(html, /does not say where the two lights stood/);
 });

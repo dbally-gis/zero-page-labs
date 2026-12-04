@@ -1,6 +1,6 @@
 """Prepare the painted art for experiments/at-the-butts from imagegen renders.
 
-Inputs (in --src): 01-range-clean.png, 02-butt.png, k-draw.png and
+Inputs (in --src): 01-range-clean.png, 01-range-night.png (the same scene at night), 02-butt.png, k-draw.png and
 k-brace.png (archer on magenta, full frame), r-<rival>-draw.png and r-<rival>-brace.png
 (each rival edited from the archer renders, same pose and frame), p-<rival>.png (square
 woodcut portraits in a round medallion), s-arrows.png (two arrows on magenta),
@@ -87,7 +87,7 @@ def main() -> None:
     args = ap.parse_args()
     s = args.src
     rng_src = s / "01-range-clean.png"  # 01-range.png with the chimney smoke patched from 01-range-v2.png
-    need = [rng_src, s / "02-butt.png", s / "k-draw.png", s / "k-brace.png", s / "s-arrows.png", s / "s-pennant.png", s / "s-smoke.png"]
+    need = [rng_src, s / "01-range-night.png", s / "02-butt.png", s / "k-draw.png", s / "k-brace.png", s / "s-arrows.png", s / "s-pennant.png", s / "s-smoke.png"]
     need += [s / f"r-{n}-{pose}.png" for n in RIVALS for pose in ("draw", "brace")] + [s / f"p-{n}.png" for n in RIVALS]
     missing = [p.name for p in need if not p.exists()]
     if missing:
@@ -97,6 +97,9 @@ def main() -> None:
     meta: dict = {"view": [VIEW_W, VIEW_H]}
 
     save_webp(np.asarray(Image.open(rng_src).convert("RGB")), out / "range.webp", 1920, 80)
+    # The night painting is an edit of the day one at the same framing; size it to match exactly
+    night = Image.open(s / "01-range-night.png").convert("RGB").resize(Image.open(rng_src).size, Image.LANCZOS)
+    save_webp(np.asarray(night), out / "range-night.webp", 1920, 80)
     save_webp(np.asarray(Image.open(s / "02-butt.png").convert("RGB")), out / "butt.webp", 1600, 70)  # woodcut hatching is heavy; 1600 matches the viewBox
     meta["range"], meta["butt"] = RANGE, BUTT
 

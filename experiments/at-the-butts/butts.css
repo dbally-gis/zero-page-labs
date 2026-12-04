@@ -178,3 +178,15 @@ button.primary { background: var(--red); color: #f6efdc; border-color: var(--red
   .rivals img { width: 64px; height: 64px; }
   .hint { position: static; right: auto; bottom: auto; transform: none; grid-row: 6; text-align: center; margin: 6px 12px; }
 }
+
+/* --- By night: Ascham's two lights --- */
+#scene .dark { filter: brightness(.3) saturate(.45); }
+.lights .glow { animation: flicker 1.9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.lights .late { animation-delay: -.8s; }   /* the two lights flicker out of step */
+@keyframes flicker { 0% { opacity: .16; transform: scale(.92); } 60% { opacity: .26; } 100% { opacity: .2; transform: scale(1.06); } }
+.stage.night .banner, .stage.night .board, .stage.night .hud { background: rgba(24,26,40,.9); color: #efe7d4; border-color: #b08a3a; }
+.stage.night .board-match { color: #e0b65a; }
+.stage.night .cast { background: #2a2c40; color: #efe7d4; border-color: #b08a3a; }
+.stage.night .aim { background: #14151f; border-color: #b08a3a; }
+.stage.night .aim-label { color: #e0b65a; }
+@media (prefers-reduced-motion: reduce) { .lights .glow { animation: none; } }

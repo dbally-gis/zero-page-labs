@@ -33,14 +33,14 @@
       <svg id="buttview" class="off" role="img" aria-label="Close view of the butt with the arrows of this end"></svg>
 
       <div id="aim" class="aim">
-        <div class="aim-label">The mark · drag here to aim</div>
+        <div class="aim-label" id="aim-label">The mark · drag here to aim</div>
         <svg id="aim-view" role="img" aria-label="Close view of the butt with your point of aim as a red ring"></svg>
       </div>
 
       <div id="hud" class="hud" hidden>
         <div id="gauge" class="gauge" data-state="idle"><span class="fill"></span><span class="hold"></span></div>
         <span id="gauge-label" class="gauge-label"></span>
-        <button type="button" id="cast" class="cast">Cast up grass <kbd class="ctl-keys">G</kbd></button>
+        <button type="button" id="cast" class="cast"><span id="cast-label">Cast up grass</span> <kbd class="ctl-keys">G</kbd></button>
       </div>
 
       <div id="banner" class="banner" role="status" aria-live="polite"></div>
@@ -68,7 +68,11 @@
           <li><img src="art/portrait-hugh.webp" alt="" width="84" height="84"><b>Hugh Stringer</b><span>bowyer’s journeyman</span></li>
           <li><img src="art/portrait-richard.webp" alt="" width="84" height="84"><b>Richard Lane</b><span>yeoman of the King’s Guard</span></li>
         </ul>
-        <button type="button" id="ready" class="primary">Take my stand</button>
+        <div class="row">
+          <button type="button" id="ready" class="primary">Take my stand</button>
+          <button type="button" id="night-go" hidden>By night: two lights</button>
+        </div>
+        <p id="night-locked" class="muted">Win the day to open the night round: Ascham’s two lights.</p>
       </div>
 
       <div id="hint" class="hint" hidden><span class="ctl-keys">Tip: cast up grass first (G), then hold Space.</span><span class="ctl-touch">Tip: cast up grass first, then press and hold.</span></div>
@@ -87,10 +91,10 @@
         <p id="end-reason"></p>
         <p id="end-score" class="mono"></p>
         <div class="match-row"><img id="end-face" class="face big" alt="" width="84" height="84" hidden><p id="match-note" class="match-note" hidden></p></div>
-        <div class="row"><button type="button" id="again" class="primary">Shoot the next end</button></div>
+        <div class="row"><button type="button" id="again" class="primary">Shoot the next end</button><button type="button" id="alt" hidden></button></div>
       </div>
     </div>
-    <p class="controls-hint"><b>Controls:</b> <span class="ctl-keys">G casts up grass · arrow keys aim · hold Space to draw, let go to loose · click during a flight to skip it</span><span class="ctl-touch">tap Cast up grass · drag in the close-up to aim · press and hold the picture to draw, let go to loose</span>. Arrow flights are shown at double speed.</p>
+    <p class="controls-hint"><b>Controls:</b> <span class="ctl-keys">G casts up grass (by night, feels the wind) · arrow keys aim · hold Space to draw, let go to loose · click during a flight to skip it</span><span class="ctl-touch">tap Cast up grass (by night, Feel the wind) · drag in the close-up to aim · press and hold the picture to draw, let go to loose</span>. Arrow flights are shown at double speed.</p>
   </section>
 
   <div class="lower">
@@ -113,7 +117,7 @@
       <p>He split good shooting into five points: “Standyng, nockyng, drawyng, holdyng, lowsyng, done as they shoulde be done, make fayre shootynge.” Of holding he wrote: “Holdynge must not be longe … it must be so lytle that it maye be perceyued better in a mans mynde when it is done, than seene with a mans eyes.” That is why your bow shakes if you linger. <a href="https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt">[Toxophilus]</a></p>
       <p>Ascham named two aims for an archer: to <i>kepe a lengthe</i>, which the weather governs, and to <i>shote streight</i>, which the side wind governs. He learned how wind behaves from snow, riding “betwixt Topcliffe vpon Swale, and Borowe bridge”, and watching the loose snow slide over the crust: “the wind goeth by streames &amp; not hole togither”. To read it at the butts, he cast up light grass or a feather. <a href="https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt">[Toxophilus]</a></p>
       <p>Wind could change a mark beyond recognition. “Whan the Plage was in Cambrige, the downe winde twelue score marke for the space of .iii. weekes, was .xiii. score, and an halfe, and into the wynde, beynge not very great, a great deale aboue .xiiii. score.” <a href="https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt">[Toxophilus]</a></p>
-      <p>To train his eye on the mark and not the arrow, he advised shooting at night “at .ii. lightes”. <a href="https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt">[Toxophilus]</a></p>
+      <p>To learn to look at the mark and not the arrow, Ascham passed on a way that “a good shooter tolde me ones that he did”: “Let him take his bowe on the nyght, and shoote at .ii. lightes, and there he shall be compelled to looke alwayes at his marke, &amp; neuer at his shafte.” Used “ones or twyse”, it would cure the habit. Win the day and this night round opens. <a href="https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt">[Toxophilus]</a></p>
 
       <h3>The bows of the Mary Rose</h3>
       <p>The same summer, on 19 July 1545, Henry’s warship <i>Mary Rose</i> sank in the Solent; she was raised in 1982. <a href="https://en.wikipedia.org/wiki/Mary_Rose">[Mary Rose]</a> She held 172 longbows (of 250 listed for the ship) and over 2,000 complete arrows. The bows run from 1,839 to 2,113 mm long. Suggested draw weights range from 65 to 175 pounds, with a peak at 110; other experts have estimated higher, so treat any single figure with care. <a href="https://maryrose.org/discover/collections/the-weaponry-of-the-mary-rose/longbows-and-arrows/">[Mary Rose Trust]</a></p>
@@ -133,6 +137,7 @@
         <li>The game’s wind is gentler than Ascham’s, and it blows the same aloft as at the ground.</li>
         <li>The red ring shows where a full-draw arrow would strike in still air. A real archer had no such sight.</li>
         <li>No measured Tudor flight time survives. At the 47 m/s modern tests give a heavy war arrow, a 240-yard shot would take about six seconds even without air drag. That is our estimate, not a measurement. Flights here run at double speed. <a href="https://en.wikipedia.org/wiki/English_longbow">[longbow]</a></li>
+        <li>Ascham does not say where the two lights stood. We set one either side of the white, so the prick is the dark gap between them. The sounds you hear, the six arrows and the night scoring (three for the white, one for the rest of the butt) are ours too.</li>
         <li>The size of the butt and its white and the angle the arrow falls at are invented. So are your three rivals, Walter Byrd, Hugh Stringer and Richard Lane, and how well each reads the wind.</li>
       </ul>
 
