@@ -46,3 +46,22 @@ test('a wildlife run does not expire while the driver waits',()=>{
  const h=createHazardDrive({kind:'wildlife'});h.time=120;
  assert.equal(observeHazardDrive(h,{...h.start(),vx:0},input,dt),null);
 });
+
+test('a single run changes species and mixes the crossing sides',()=>{
+ function collect(){
+  const run=createHazardDrive({kind:'wildlife',seed:42});
+  const plans=[run.wildlife];
+  for(let i=0;i<16;i++){
+   observeHazardDrive(run,{...run.start(),x:run.wildlife.x+6,y:8},input,dt);
+   assert.notEqual(run.wildlife.species,plans.at(-1).species);
+   assert.equal(run.animalY,run.wildlife.startY);
+   plans.push(run.wildlife);
+  }
+  return plans;
+ }
+ const plans=collect();
+ assert.deepEqual(plans,collect());
+ assert.equal(new Set(plans.map(plan=>plan.species)).size,3);
+ assert.equal(new Set(plans.map(plan=>plan.direction)).size,2);
+ assert.ok(plans.some((p,i)=>i>0&&p.direction===plans[i-1].direction));
+});

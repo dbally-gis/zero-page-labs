@@ -14,14 +14,14 @@ import {renderFloodView} from './flood-view.mjs?v=technique-20261130';
 import {createDrivingAudio,hazardImpactSound} from './audio.mjs?v=wildlife-playback-20261204';
 import {createPedalKeys} from './driving-keys.mjs?v=technique-20261130';
 import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=scenario-shortcut-20261204';
-import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=wildlife-hit-20261204';
+import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=wildlife-variety-20261204';
 import {mountHazardLessons} from './hazards.mjs?v=wildlife-repeat-20261204';
 import {LESSONS,createLesson,observeLesson,lessonExampleInput} from './lessons.mjs?v=technique-20261130';
 import {unitSystem,speedValue,speedUnit,formatSpeed,formatDistance,formatBrakeEnergy} from './units.mjs?v=technique-20261130';
 import {createComparison, advanceComparison, comparisonFrame, comparisonCameraFrame, panelMetrics} from './comparison.mjs?v=technique-20261130';
 import { DEMOS, demoInput, TECHNIQUE_STEPS } from './demos.mjs?v=technique-20261130';
 import { CARS, ROUTE, createState, step, clamp, wrap, recoveryComplete, roadDistance, overviewFrame, pickupForRange, surfaceAt, OFFROAD, terrainAt, configuredVehicle } from './physics.mjs?v=foley-20261201';
-import { createScene } from './scene.mjs?v=wildlife-hit-20261204';
+import { createScene } from './scene.mjs?v=wildlife-variety-20261204';
 const $=id=>document.getElementById(id);
 const sounds=createDrivingAudio($('sound-toggle'));
 let freeHazards=null,freeHazardNotice=null,windshieldSplats=null;
@@ -402,6 +402,7 @@ function updateHUD(){
     const crossings=$('hazard-driving-status');
     crossings.dataset.cleared=String(hazardDrive.wildlifeCount);
     crossings.dataset.nextGap=hazardDrive.wildlifeGap??'';
+    crossings.dataset.lastCrossing=hazardDrive.lastCrossing?JSON.stringify(hazardDrive.lastCrossing):'';
     if(hazardDrive.time<hazardDrive.wildlifeWarningUntil){
       $('cockpit-warning').textContent='ANIMAL HIT · SLOW DOWN';
       crossings.textContent='Animal hit. Slow down for the next crossing.';

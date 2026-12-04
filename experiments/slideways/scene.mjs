@@ -37,7 +37,7 @@ export function createScene(canvas,{comparison=false}={}) {
   const foliageArt=assetLoader.load('./art/oak-foliage-v1.png');foliageArt.colorSpace=T.SRGBColorSpace;
   const asphaltArt=assetLoader.load('./art/asphalt-v1.png',()=>{if(!disposed)paint(mode,surface);});asphaltArt.colorSpace=T.SRGBColorSpace;asphaltArt.wrapS=asphaltArt.wrapT=T.RepeatWrapping;asphaltArt.repeat.set(38,2.4);asphaltArt.anisotropy=4;
   const gravelArt=assetLoader.load('./art/gravel-v1.png');gravelArt.colorSpace=T.SRGBColorSpace;gravelArt.wrapS=gravelArt.wrapT=T.RepeatWrapping;gravelArt.repeat.set(24,24);gravelArt.anisotropy=4;
-  const wildlifeArt={};for(const species of ['squirrel','opossum','raccoon']){const texture=assetLoader.load(`./art/${species}-running-v1.png`,()=>{if(!disposed)applySquirrelArt();});texture.colorSpace=T.SRGBColorSpace;wildlifeArt[species]=texture;}
+  const wildlifeArt={},mirroredWildlifeArt={};for(const species of ['squirrel','opossum','raccoon']){const texture=assetLoader.load(`./art/${species}-running-v1.png`,()=>{if(!disposed)applySquirrelArt();});texture.colorSpace=T.SRGBColorSpace;wildlifeArt[species]=texture;}
   const mat=(color,roughness=.8)=>new T.MeshStandardMaterial({color,roughness});
   const snow=mat(0xe8f1ee),tarmac=mat(0x7f989f),trunk=mat(0x746f61),pine=mat(0x527770),orange=mat(0xdf7837),white=mat(0xf5f5df),rubber=mat(0x202d31);
   function box(w,h,d,material,parent=scene,x=0,y=0,z=0){const mesh=new T.Mesh(new T.BoxGeometry(w,h,d),material);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
@@ -190,9 +190,32 @@ export function createScene(canvas,{comparison=false}={}) {
   }
   const hazardWorld=new T.Group();scene.add(hazardWorld);let leadCar=null,tailLights=[],waterMesh=null,waterRipples=[],fallingTree=null,roadDebris=null,squirrel=null,signalCue=null,wildlifeRoad=null;
   function applySquirrelArt(){
-    if(!squirrel||squirrel.userData.artReady)return;const texture=wildlifeArt[squirrel.userData.species];if(!texture?.image)return;
-    squirrel.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose();});squirrel.clear();
-    const animal=new T.Sprite(new T.SpriteMaterial({map:texture,transparent:true,alphaTest:.06,depthWrite:false}));const width=squirrel.userData.species==='squirrel'?1.05:1.25;animal.scale.set(width,width*texture.image.height/texture.image.width,1);animal.position.y=animal.scale.y/2;animal.material.rotation=0;animal.center.set(.5,0);animal.position.y=.02;if(squirrel.userData.direction>0){const flipped=texture.clone();flipped.repeat.x=-1;flipped.offset.x=1;flipped.needsUpdate=true;animal.material.map=flipped;}squirrel.add(animal);squirrel.userData.artReady=true;
+    if(!squirrel)return;
+    const {species,direction}=squirrel.userData;
+    const texture=wildlifeArt[species];
+    if(!texture?.image)return;
+    let map=texture;
+    if(direction>0){
+      if(!mirroredWildlifeArt[species]){
+        const mirrored=texture.clone();
+        mirrored.repeat.x=-1;mirrored.offset.x=1;mirrored.needsUpdate=true;
+        mirroredWildlifeArt[species]=mirrored;
+      }
+      map=mirroredWildlifeArt[species];
+    }
+    let animal=squirrel.userData.sprite;
+    if(!animal){
+      const materials=new Set();
+      for(const object of squirrel.children){object.geometry?.dispose();materials.add(object.material);}
+      for(const material of materials)material?.dispose();
+      squirrel.clear();
+      animal=new T.Sprite(new T.SpriteMaterial({map,transparent:true,alphaTest:.06,depthWrite:false}));
+      animal.center.set(.5,0);animal.position.y=.02;
+      squirrel.add(animal);squirrel.userData.sprite=animal;
+    }else animal.material.map=map;
+    const width=species==='squirrel'?1.05:1.25;
+    animal.scale.set(width,width*texture.image.height/texture.image.width,1);
+
   }
   function hazardCue(text,color){
     const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.fillStyle='#152f35';x.beginPath();x.roundRect(4,4,504,96,18);x.fill();x.fillStyle=color;x.fillRect(18,20,10,64);x.font='700 42px sans-serif';x.textAlign='center';x.fillStyle='#fff8e4';x.fillText(text,270,66);x.fillStyle=color;x.beginPath();x.moveTo(242,100);x.lineTo(270,126);x.lineTo(298,100);x.fill();
@@ -240,7 +263,7 @@ export function createScene(canvas,{comparison=false}={}) {
     if(freeRoadMesh)scene.add(freeRoadMesh);
   }
   function setHazard(h){
-    const oldGeometry=new Set(),oldMaterials=new Set(),oldMaps=new Set();hazardWorld.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)oldGeometry.add(o.geometry);if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material]){oldMaterials.add(m);if(m.map&&![asphaltArt,gravelArt,foliageArt,...Object.values(wildlifeArt)].includes(m.map))oldMaps.add(m.map);}});oldGeometry.forEach(g=>g.dispose());oldMaterials.forEach(m=>m.dispose());oldMaps.forEach(t=>t.dispose());hazardWorld.clear();hazardPbr?.dispose();hazardPbr=null;leadCar=null;tailLights=[];waterRipples=[];waterMesh=null;fallingTree=null;roadDebris=null;squirrel=null;signalCue=null;wildlifeRoad=null;
+    const oldGeometry=new Set(),oldMaterials=new Set(),oldMaps=new Set();hazardWorld.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)oldGeometry.add(o.geometry);if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material]){oldMaterials.add(m);if(m.map&&![asphaltArt,gravelArt,foliageArt,...Object.values(wildlifeArt),...Object.values(mirroredWildlifeArt)].includes(m.map))oldMaps.add(m.map);}});oldGeometry.forEach(g=>g.dispose());oldMaterials.forEach(m=>m.dispose());oldMaps.forEach(t=>t.dispose());hazardWorld.clear();hazardPbr?.dispose();hazardPbr=null;leadCar=null;tailLights=[];waterRipples=[];waterMesh=null;fallingTree=null;roadDebris=null;squirrel=null;signalCue=null;wildlifeRoad=null;
     if(!h)return;
     const asphalt=new T.MeshStandardMaterial({color:h.kind==='rain'?0x5c707a:0xffffff,map:asphaltArt,roughness:h.kind==='rain'?.12:.93,metalness:h.kind==='rain'?.28:0}),mark=mat(0xf5ead0),edge=mat(0xe8dfc4),post=mat(0x24383d),verge=mat(0x738b79);
     const roadGroup=h.kind==='wildlife'?new T.Group():hazardWorld;
@@ -350,7 +373,13 @@ export function createScene(canvas,{comparison=false}={}) {
       if(fallingTree)fallingTree.rotation.x=h.revealed?Math.min(Math.PI/2,(h.time-h.revealTime)*.8):0;
       if(roadDebris)roadDebris.visible=true;
       if(wildlifeRoad)wildlifeRoad.position.x=Math.round((state.x-25)/96)*96;
-      if(squirrel){squirrel.visible=h.revealed&&!h.wildlifeHit&&Math.abs(h.animalY)<10;squirrel.position.set(h.wildlife.x,.05,-h.animalY);squirrel.position.y+=Math.abs(Math.sin(h.time*20))*.05;}
+      if(squirrel){
+        if(squirrel.userData.species!==h.wildlife.species||squirrel.userData.direction!==h.wildlife.direction){
+          squirrel.userData.species=h.wildlife.species;
+          squirrel.userData.direction=h.wildlife.direction;
+          applySquirrelArt();
+        }
+        squirrel.visible=h.revealed&&!h.wildlifeHit&&Math.abs(h.animalY)<10;squirrel.position.set(h.wildlife.x,.05,-h.animalY);squirrel.position.y+=Math.abs(Math.sin(h.time*20))*.05;}
       if(waterMesh){const p=waterMesh.geometry.attributes.position,amplitude=Math.min(h.depth*.0254*.04,.02);for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*.8+h.time*1.3)*Math.cos(p.getY(i)*.7-h.time)*amplitude);p.needsUpdate=true;waterMesh.geometry.computeVertexNormals();}
       waterRipples.forEach((r,i)=>{r.position.z=h.current==='moving'?((i%5-2)*3-h.time*.9+900)%18-9:(i%5-2)*3+Math.sin(h.time+i)*.04;});
     }else{vehicle.visible=!isDriver;scene.fog=new T.Fog(0xc6d5db,145,330);renderer.setClearColor(0xb9cbd1);if(!isDriver&&(camera.fov!==39||camera.near!==.5)){camera.fov=39;camera.near=.5;camera.updateProjectionMatrix();}}
@@ -411,6 +440,6 @@ export function createScene(canvas,{comparison=false}={}) {
     return {lead:leadCar?projected(new T.Vector3(leadCar.position.x,1.1,leadCar.position.z)):null,sun:projected(new T.Vector3(state.x+220,alt+12,0)),aspect:camera.aspect};
   }
   setup(mode,surface,carKey);
-  function dispose(){disposed=true;hazardPbr?.dispose();cinematic?.dispose();movingTraffic.dispose();atmosphere.dispose();worldScenery.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geometries.add(o.geometry);for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m){materials.add(m);for(const val of Object.values(m))if(val?.isTexture)textures.add(val);}});geometries.forEach(g=>g.dispose());[asphaltArt,gravelArt,foliageArt,...Object.values(wildlifeArt)].forEach(t=>textures.add(t));textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());renderer.dispose();}
+  function dispose(){disposed=true;hazardPbr?.dispose();cinematic?.dispose();movingTraffic.dispose();atmosphere.dispose();worldScenery.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geometries.add(o.geometry);for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m){materials.add(m);for(const val of Object.values(m))if(val?.isTexture)textures.add(val);}});geometries.forEach(g=>g.dispose());[asphaltArt,gravelArt,foliageArt,...Object.values(wildlifeArt),...Object.values(mirroredWildlifeArt)].forEach(t=>textures.add(t));textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());renderer.dispose();}
   return {draw,setup,setSurface,setBiome,setLesson,setHazard,clearTracks,renderer,dispose};
 }

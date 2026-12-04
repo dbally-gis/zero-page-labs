@@ -1,6 +1,6 @@
 import {rainGrip,drivingMetrics,controlFeedback} from './driving-coach.mjs?v=technique-20261130';
 import {floodEffects} from './flood-effects.mjs?v=technique-20261130';
-import {wildlifePlan,wildlifePosition} from './wildlife-plan.mjs?v=technique-20261130';
+import {wildlifePlan,wildlifePosition} from './wildlife-plan.mjs?v=wildlife-variety-20261204';
 import {createState,CARS} from './physics.mjs?v=technique-20261130';
 export const WATER_START=0,WATER_END=60,SIGNAL_X=38,STOP_LINE=36,OBSTACLE_X=12;
 export const PARKED_CARS=Array.from({length:6},(_,i)=>[-1,1].map(side=>({x:-25+i*15,y:side*(i%2===(side===1?1:0)?2.1:2.8),length:4.2,width:1.8}))).flat();
@@ -110,7 +110,10 @@ export function observeHazardDrive(run,s,input,dt){
  }
  if(['tree','debris','wildlife'].includes(run.kind)){
   const revealing=!run.revealed&&s.x>=(run.kind==='wildlife'?run.wildlife.triggerX:-28);
-  if(revealing){run.revealed=true;run.revealTime=run.time;run.anticipatory=input.brake>0;}
+  if(revealing){
+   run.revealed=true;run.revealTime=run.time;run.anticipatory=input.brake>0;
+   if(run.kind==='wildlife')run.lastCrossing={number:run.wildlifeCount+1,species:run.wildlife.species,direction:run.wildlife.direction};
+  }
   if(run.revealed&&!revealing&&run.reaction===null&&(input.brake>run.previousBrake||(run.previousThrottle>0&&input.throttle===0)))run.reaction=Math.max(0,run.time-run.revealTime);
   run.previousThrottle=input.throttle;run.previousBrake=input.brake;
   run.outsideLane=Math.abs(s.y+2)>2.2;
@@ -134,9 +137,10 @@ export function observeHazardDrive(run,s,input,dt){
     run.wildlifeHit=false;
     const gap=Math.max(8,32-(run.wildlifeCount-1)*5);
     run.wildlifeGap=gap;
-    const lead=run.wildlife.x-run.wildlife.triggerX;
+    const next=wildlifePlan(run.seed+Math.imul(run.wildlifeCount,0x9e3779b9),run.wildlife.species);
+    const lead=next.x-next.triggerX;
     const triggerX=s.x+gap;
-    run.wildlife={...run.wildlife,triggerX,x:triggerX+lead};
+    run.wildlife={...next,triggerX,x:triggerX+lead};
     run.revealed=false;
     run.revealTime=null;
     run.reaction=null;
