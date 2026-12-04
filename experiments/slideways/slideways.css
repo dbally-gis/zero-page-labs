@@ -289,3 +289,20 @@ body.kids-mode .app{grid-template-rows:auto minmax(0,1fr)}
 #adult-backup{min-height:38px;padding:5px 7px;background:#e5e9db;border:1px solid #aaba9f;border-radius:5px;font-weight:700;touch-action:none}
 #adult-backup[data-held]{background:#efb82e}
 #adult-backup kbd{margin-left:3px;font:inherit;font-size:.82em}
+
+.driver-side #scenario-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.driver-side .scenario-card{--tile:#276269;position:relative;padding:10px;gap:6px;border:1px solid #bfc9bc;border-radius:9px;background:#fffcf2}
+.driver-side .scenario-card[data-kind=demo]{--tile:#89522f}
+.driver-side .scenario-card[data-kind=hazard]{--tile:#55527c}
+.driver-side .scenario-card[data-kind=brake],.driver-side .scenario-card[data-kind=lesson]{--tile:#4a6241}
+.driver-side .scenario-card:hover{border-color:var(--tile);background:#fff}
+.scenario-icon{display:grid;place-items:center;width:100%;height:47px;border-radius:5px;color:#fff4dc;background:repeating-linear-gradient(135deg,transparent 0 13px,#ffffff12 13px 14px),var(--tile)}
+.scenario-icon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.driver-side .scenario-card strong{font-size:23px;line-height:1.02}
+.driver-side .scenario-card-description{font-size:12px;line-height:1.3}
+#scenario-browse[aria-expanded=true]{background:#243e41;color:#fff4dc}
+
+.scenario-thumbnail{display:block;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:5px;background:var(--tile)}
+.scenario-thumbnail img{display:block;width:100%;height:100%;object-fit:cover}
+.scenario-thumbnail .scenario-icon{position:absolute;bottom:4px;left:4px;width:30px;height:30px;background:var(--tile);border:1px solid #fff9}
+.scenario-thumbnail .scenario-icon svg{width:19px;height:19px}

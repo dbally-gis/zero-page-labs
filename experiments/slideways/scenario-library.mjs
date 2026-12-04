@@ -26,12 +26,55 @@ export function scenarioPresentation(value,fallback=''){
  return {title:info?.[0]||fallback.replace(' · Watch & try','')||id,type:kind==='brake'?'INTERACTIVE LAB':kind==='demo'?'WATCH & TRY':kind==='hazard'?'DRIVE LESSON':kind==='lesson'?'GUIDED PRACTICE':kind==='compare'?'SIDE BY SIDE':'FREE DRIVING',action:kind==='brake'?'Open lab':kind==='demo'?'Watch demonstration':kind==='hazard'?'Set up lesson':kind==='lesson'?'Practice lesson':kind==='compare'?'Watch comparison':'Start driving',description:info?.[1]||(kind==='demo'?'Watch the live inputs, then take control.':kind==='lesson'?'Practice with a repeatable example and feedback.':kind==='compare'?'Compare exactly the same inputs with different settings.':'Explore with your own steering and pedal settings.')};
 }
 export function filterScenarios(options,category,query){const q=query.trim().toLowerCase();return options.filter(o=>{const p=scenarioPresentation(o.value,o.text);return (q||category==='all'||category==='quick'&&QUICK_START.includes(o.value)||category==='area'&&['area','mode','world'].includes(o.value.split(':')[0])||o.value.startsWith(category+':'))&&(!q||`${p.title} ${p.description} ${o.text}`.toLowerCase().includes(q));}).sort((a,b)=>category==='quick'&&!q?QUICK_START.indexOf(a.value)-QUICK_START.indexOf(b.value):0);}
+const ICONS={
+ donut:'M20 10a8 8 0 1 0 0 4M20 4v6h-6M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z',
+ drift:'m5 10 9-5 4 2 3 5-11 6-5-2-2-4Zm2 6-3 3m8-1-3 3m9-14-8 5',
+ recovery:'M3 17c5 0 4-10 8-10 3 0 2 8 5 8 2 0 3-4 5-8m-5 1 5-1 1 5',
+ rain:'M5 13a3 3 0 0 1 0-6 5 5 0 0 1 9-2 4 4 0 1 1 4 8M7 16l-2 4m7-4-2 4m7-4-2 4',
+ glare:'M12 5V2m0 20v-3M5 12H2m20 0h-3M7 7 4 4m16 16-3-3m0-10 3-3M4 20l3-3m10-5a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z',
+ fog:'M4 10a3 3 0 0 1 2-5 5 5 0 0 1 9 0 4 4 0 0 1 5 5M3 13h18M6 17h14M3 21h12',
+ flood:'M3 9c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 14c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 19c3 0 3-2 6-2s3 2 6 2 3-2 6-2',
+ wildlife:'M8 18a4 4 0 0 1 8 0c0 3-2 2-4 2s-4 1-4-2ZM4 11a1.5 2 0 1 0 3 0 1.5 2 0 1 0-3 0Zm5-4a1.5 2 0 1 0 3 0 1.5 2 0 1 0-3 0Zm5 0a1.5 2 0 1 0 3 0 1.5 2 0 1 0-3 0Zm4 4a1.5 2 0 1 0 3 0 1.5 2 0 1 0-3 0Z',
+ road:'M12 3 2.5 20h19ZM12 9v4m0 3v.5',
+ tree:'M12 2 6 9h3l-5 7h16l-5-7h3ZM12 16v5',
+ car:'M4 16v-5l2-5h12l2 5v5H4Zm0-5h16M6 16v2m12-2v2M7 13h2m6 0h2',
+ city:'M3 21V10h6v11m0 0V3h7v18m0 0v-8h5v8M2 21h20M12 7h1m-1 4h1m-1 4h1',
+ suburb:'m2 12 6-6 6 6v8H3v-8m12-2 3-3 4 4v9h-6M7 20v-5h3v5',
+ brake:'M12 7v5m0 4v1M4 5a10 10 0 0 0 0 14M20 5a10 10 0 0 1 0 14m-1-7a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z',
+ mountain:'m2 20 8-15 5 8 3-4 4 11H2Zm5-9 3 2 3-2',
+ ice:'M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3',
+ compare:'M4 4h6v16H4zm10 0h6v16h-6zM6 9h2m8 6h2',
+ steer:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 10h18M12 10v11',
+};
+const ICON_BY_ID={lab:'brake',stop:'brake',bend:'recovery',recover:'recovery',catch:'recovery',home:'suburb',neighborhood:'car',debris:'tree',lot:'car',offroad:'mountain',descent:'mountain','tc-on':'ice','tc-off':'ice'};
+function scenarioIcon(value){
+ const [kind,id]=value.split(':');
+ const icon=document.createElement('span');
+ icon.className='scenario-icon';icon.setAttribute('aria-hidden','true');
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+ svg.setAttribute('viewBox','0 0 24 24');path.setAttribute('d',ICONS[ICON_BY_ID[id]??id]??ICONS[kind]??ICONS.steer);
+ svg.append(path);icon.append(svg);return icon;
+}
+function scenarioThumbnail(value){
+ const thumbnail=document.createElement('span');
+ thumbnail.className='scenario-thumbnail';
+ thumbnail.setAttribute('aria-hidden','true');
+ const image=document.createElement('img');
+ image.src='art/scenarios/'+value.replace(':','-')+'.webp';
+ image.alt='';
+ image.width=480;
+ image.height=270;
+ image.loading='lazy';
+ image.decoding='async';
+ thumbnail.append(image,scenarioIcon(value));
+ return thumbnail;
+}
 export function mountScenarioLibrary({select,onChoose,onOpen,onClose}){
  const $=id=>document.getElementById(id),panel=$('scenario-library'),trigger=$('scenario-browse'),search=$('scenario-search');let category='quick';
  const options=[...select.options].map(o=>({value:o.value,text:o.textContent}));
- function render(){const matches=filterScenarios(options,category,search.value);$('scenario-cards').replaceChildren();for(const o of matches){const p=scenarioPresentation(o.value,o.text),b=document.createElement('button');b.type='button';b.className='scenario-card';b.dataset.scenario=o.value;b.setAttribute('aria-label',`${p.action}: ${p.title}`);const type=document.createElement('span');type.className='scenario-card-type';type.textContent=p.type;const title=document.createElement('strong');title.textContent=p.title;const description=document.createElement('span');description.className='scenario-card-description';description.id='scenario-description-'+o.value.replace(':','-');b.setAttribute('aria-describedby',description.id);description.textContent=p.description;const action=document.createElement('span');action.className='scenario-card-action';action.textContent=p.action+' →';b.append(type,title,description,action);b.addEventListener('click',()=>{select.value=o.value;close(false);onChoose();if(o.value==='brake:lab')return;const target=document.querySelector(!document.getElementById('hazard-panel').hidden?'#hazard-drive':o.value.startsWith('lesson:')?'#guided-start':o.value.startsWith('demo:')?'#take-control':o.value.startsWith('compare:')?'#compare-pause':'#start');target?.focus({preventScroll:true});});$('scenario-cards').append(b);}
+ function render(){const matches=filterScenarios(options,category,search.value);$('scenario-cards').replaceChildren();for(const o of matches){const p=scenarioPresentation(o.value,o.text),b=document.createElement('button');b.type='button';b.className='scenario-card';b.dataset.scenario=o.value;b.dataset.kind=o.value.split(':')[0];b.setAttribute('aria-label',`${p.action}: ${p.title}`);const title=document.createElement('strong');title.textContent=p.title;const description=document.createElement('span');description.className='scenario-card-description';description.id='scenario-description-'+o.value.replace(':','-');b.setAttribute('aria-describedby',description.id);description.textContent=p.description;b.append(scenarioThumbnail(o.value),title,description);b.addEventListener('click',()=>{select.value=o.value;close(false);onChoose();if(o.value==='brake:lab')return;const target=document.querySelector(!document.getElementById('hazard-panel').hidden?'#hazard-drive':o.value.startsWith('lesson:')?'#guided-start':o.value.startsWith('demo:')?'#take-control':o.value.startsWith('compare:')?'#compare-pause':'#start');target?.focus({preventScroll:true});});$('scenario-cards').append(b);}
  $('scenario-empty').hidden=matches.length!==0;$('scenario-count').textContent=`${matches.length} scenario${matches.length===1?'':'s'}${search.value?' matching your search':''}`;document.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(!search.value&&b.dataset.category===category)));}
  function close(focus=true){document.body.classList.remove('library-open');trigger.textContent='Scenarios';panel.hidden=true;trigger.setAttribute('aria-expanded','false');onClose?.();if(focus)trigger.focus({preventScroll:true});}
- trigger.addEventListener('click',()=>{if(!panel.hidden){close();return;}onOpen();document.body.classList.add('library-open');trigger.textContent='Close scenarios';panel.hidden=false;trigger.setAttribute('aria-expanded','true');render();panel.closest('.driver-side').scrollTop=0;search.focus({preventScroll:true});});
+ trigger.addEventListener('click',()=>{if(!panel.hidden){close();return;}onOpen();document.body.classList.add('library-open');trigger.textContent='Close scenarios';panel.hidden=false;trigger.setAttribute('aria-expanded','true');render();panel.closest('.driver-side').scrollTop=0;$('library-title').focus({preventScroll:true});});
  $('library-close').addEventListener('click',()=>close());search.addEventListener('input',render);panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();}});document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;search.value='';render();}));$('scenario-clear').addEventListener('click',()=>{category='quick';search.value='';render();search.focus();});return {close};
 }
