@@ -83,23 +83,23 @@
       "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
     },
     "cartoon-yell": {
-      "file": "cartoon-yell-v1.mp3",
-      "prompt": "One wildly exaggerated classic animated cartoon driver panic yell, a squeaky rising YAAAH dropping into a wobbly comic finish. Absurd and playful human cartoon vocalization with no words. No animal sounds, no injury, no impact, no music.",
+      "file": "cartoon-yell-v2.mp3",
+      "prompt": "Isolated expressive human cartoon driver voice, noticeably low-pitched adult chest voice. He blurts \u201cOH NOOO!\u201d then does a long wobbling descending silly yell, with a brief croaky finish. Big hammy actual words, unmistakably human, classic slapstick voice acting, mock panic. No high-pitched squeaks or chipmunk effect, no actual terror, no other voices, no collision, no music.",
       "model": "eleven_text_to_sound_v3",
       "loop": false,
-      "seconds_requested": 1.5,
-      "request_hash": "96cc977bd8e67b9e9469a041abdd8ceacdfc8787f814a900a46fded6c6b3b276",
-      "source_sha256": "e336d22e3952c701b992b3ce3625dccc269faade53c1ca28adfcf2dc9c5b84a6",
+      "seconds_requested": 1.7,
+      "request_hash": "a525e480d0bae456eba8ecf1898dc86929004f62bfae5fe106d58b3dead63624",
+      "source_sha256": "8be2df3771d7f8da888dd2d5bb438649402f9747a7147d9336016d4733a99194",
       "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
     },
     "critter-yell": {
-      "file": "critter-yell-v1.mp3",
-      "prompt": "One very short exaggerated cartoon squirrel scream: tiny high-pitched squeaky EEE-YAA! with a springy upward jump and a funny wobbling tail. A single animated critter voice in comic surprise, like slapstick animation. No natural animal distress or pain, no human driver voice, no collision, no other sounds or music. The squeal starts immediately and ends quickly.",
+      "file": "critter-yell-v2.mp3",
+      "prompt": "Isolated slapstick animation squirrel voice. A tiny extremely high-pitched squeaky toy-like two-note chirp-yelp, \u201ceep-EEK!\u201d, like a rubber squeaker and a startled chipmunk. The little squeal sharply jumps an octave, then stops short. Begins instantly. Comic surprise. No intelligible human speech, adult voice, injury, distress realism, background, collision or music.",
       "model": "eleven_text_to_sound_v3",
       "loop": false,
-      "seconds_requested": 1.0,
-      "request_hash": "e10ea1b95ef723f8b6043c61eca1eaa3e71f45fdeb4198e7e48fe87789af8324",
-      "source_sha256": "c6911cc818f9ba0195a328ec333bdd87dba3403ad51dd2313ede9abd4dbc3711",
+      "seconds_requested": 0.8,
+      "request_hash": "3fff7161894e7500c31bb0b642e74c4ab0747bf418952ec2320ef14a7fc3f623",
+      "source_sha256": "e505726b1edfe9fd3e9fb1d0c76f8f432b07f1598680ec501ed1a2f9cc33eff2",
       "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
     }
   }
