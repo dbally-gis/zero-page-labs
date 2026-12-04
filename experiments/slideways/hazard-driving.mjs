@@ -42,7 +42,7 @@ export function advanceFreeHazards(run,state,car){
 export function createHazardDrive({kind='fog',depth=6,current='still',lights='low',density='dense',vehicle='pickup',seed=1,weather='day',wipers='fast',visor=false}={}){
  if(!['rain','glare','fog','flood','tree','debris','wildlife','road','neighborhood'].includes(kind)||![1,6,12,36].includes(Number(depth)))throw new Error('Invalid hazard scenario');
  const wildlife=wildlifePlan(seed);
- return {weather,wipers,visor,roughInputs:0,lastInput:null,minGap:Infinity,hydroTime:0,cutY:2.7,wildlife,road:kind==='road'?roadHazardPlan(seed):null,seed,kind,depth:Number(depth),current,lights,density,vehicle,maxSpeed:0,time:0,leadX:12,leadSpeed:3,entered:false,wetTime:0,brakeTime:0,stopped:0,result:null,revealed:false,revealTime:null,reaction:null,previousThrottle:0,previousBrake:0,anticipatory:false,animalY:wildlife.startY,start:()=>createState({x:-45,y:kind==='neighborhood'?0:-2,vx:kind==='neighborhood'?2.5:['fog','rain','glare'].includes(kind)?7:6})};
+ return {weather,wipers,visor,roughInputs:0,lastInput:null,minGap:Infinity,hydroTime:0,cutY:2.7,wildlife,wildlifeCount:0,wildlifeFeedback:null,outsideLane:false,road:kind==='road'?roadHazardPlan(seed):null,seed,kind,depth:Number(depth),current,lights,density,vehicle,maxSpeed:0,time:0,leadX:12,leadSpeed:3,entered:false,wetTime:0,brakeTime:0,stopped:0,result:null,revealed:false,revealTime:null,reaction:null,previousThrottle:0,previousBrake:0,anticipatory:false,animalY:wildlife.startY,start:()=>createState({x:-45,y:kind==='neighborhood'?0:-2,vx:kind==='neighborhood'?2.5:['fog','rain','glare'].includes(kind)?7:6})};
 }
 export function advanceHazardTraffic(run,dt){
  if(run.result)return;
@@ -113,14 +113,36 @@ export function observeHazardDrive(run,s,input,dt){
   if(revealing){run.revealed=true;run.revealTime=run.time;run.anticipatory=input.brake>0;}
   if(run.revealed&&!revealing&&run.reaction===null&&(input.brake>run.previousBrake||(run.previousThrottle>0&&input.throttle===0)))run.reaction=Math.max(0,run.time-run.revealTime);
   run.previousThrottle=input.throttle;run.previousBrake=input.brake;
-  if(Math.abs(s.y+2)>2.2)return done(false,'Lane control lost','The car left its lane. Try braking while keeping the wheel steady; do not turn a small-animal encounter into a collision with other traffic.');
+  run.outsideLane=Math.abs(s.y+2)>2.2;
+  if(run.outsideLane&&run.kind!=='wildlife')return done(false,'Lane control lost','The car left its lane. Try braking while keeping the wheel steady; do not turn a small-animal encounter into a collision with other traffic.');
   const obstacleX=run.kind==='wildlife'?run.wildlife.x:OBSTACLE_X;
   const animalInLane=run.kind!=='wildlife'||Math.abs(run.animalY-s.y)<f.halfY+.25;
   const obstacleHalf=run.kind==='wildlife'?.45:1.5;
   if(run.revealed&&animalInLane&&front>=obstacleX-obstacleHalf&&s.x-f.halfX<=obstacleX+obstacleHalf)return done(false,'Collision — driving paused','You reached the obstacle. Retry and release the throttle or brake earlier while keeping control.','impact');
+  if(run.kind==='wildlife'){
+   run.stopped=run.revealed&&!run.outsideLane&&speed<.15&&run.brakeTime>.1&&front<obstacleX-1?run.stopped+dt:0;
+   if(run.stopped>.6)run.wildlifeFeedback='Stopped with room. Continue when the animal clears.';
+   if(s.x>obstacleX+5){
+    run.wildlifeCount++;
+    const response=run.reaction!==null?`Pedal response: ${run.reaction.toFixed(2)} s.`:run.anticipatory?'You were already braking.':'Try easing off sooner.';
+    run.wildlifeFeedback=`Crossing cleared. ${response}`;
+    const gap=Math.max(8,32-(run.wildlifeCount-1)*5);
+    run.wildlifeGap=gap;
+    const lead=run.wildlife.x-run.wildlife.triggerX;
+    const triggerX=s.x+gap;
+    run.wildlife={...run.wildlife,triggerX,x:triggerX+lead};
+    run.revealed=false;
+    run.revealTime=null;
+    run.reaction=null;
+    run.stopped=0;
+    run.brakeTime=0;
+    run.anticipatory=false;
+    run.animalY=run.wildlife.startY;
+   }
+   return null;
+  }
   run.stopped=run.revealed&&speed<.15&&run.brakeTime>.1&&front<obstacleX-1?run.stopped+dt:0;
   if(run.stopped>.6)return done(true,'Stopped before the hazard',`You brought the car to a stop in your lane.${run.anticipatory?' You were already braking when the hazard appeared.':''}${run.reaction!==null?' First pedal response: '+run.reaction.toFixed(2)+(run.kind==='debris'?' s after the practice cue.':' s after the hazard appeared.'):''} This controlled exercise rewards space and control, not a fastest-response leaderboard.`);
-  if(run.kind==='wildlife'&&s.x>obstacleX+5)return done(run.reaction!==null||run.anticipatory,'Encounter complete',`You kept your lane and avoided contact.${run.reaction!==null?' First pedal response: '+run.reaction.toFixed(2)+' s after the animal appeared.':run.anticipatory?' You were already braking when the animal appeared.':' No pedal response was recorded. Try easing off while maintaining control.'} A complete stop is not required when the animal has safely cleared.`);
  }
 
  if(run.time>35)return done(false,'Try an earlier approach','The practice goal is to stop in the approach area. Retry, ease off and apply the brake before the hazard.');

@@ -8,5 +8,28 @@ test('encounters cover three species and both crossing directions',()=>{const pl
 test('animal remains off-road before its randomized reveal',()=>{const h=createHazardDrive({kind:'wildlife',seed:42});observeHazardDrive(h,{...h.start(),x:h.wildlife.triggerX-.01},input,dt);advanceHazardTraffic(h,2);assert.equal(h.revealed,false);assert.equal(h.animalY,h.wildlife.startY);});
 test('crossing travels in the selected direction',()=>{for(let seed=0;seed<30;seed++){const p=wildlifePlan(seed);assert.ok((wildlifePosition(p,4)-p.startY)*p.direction>0);}});
 test('collision uses current crossing position rather than the old fixed obstacle',()=>{const h=createHazardDrive({kind:'wildlife',seed:42});h.revealed=true;h.animalY=-2;observeHazardDrive(h,{...h.start(),x:h.wildlife.x},input,dt);assert.equal(h.result.effect,'impact');const clear=createHazardDrive({kind:'wildlife',seed:42});clear.revealed=true;clear.animalY=8;observeHazardDrive(clear,{...clear.start(),x:clear.wildlife.x},input,dt);assert.equal(clear.result,null);});
-test('controlled clearance can pass without stopping',()=>{const h=createHazardDrive({kind:'wildlife'});h.revealed=true;h.animalY=10;h.reaction=.5;observeHazardDrive(h,{...h.start(),x:h.wildlife.x+6,vx:4},input,dt);assert.equal(h.result.passed,true);assert.match(h.result.text,/complete stop is not required/);});
-test('no pedal response is reported honestly after clearance',()=>{const h=createHazardDrive({kind:'wildlife'});h.revealed=true;h.animalY=10;observeHazardDrive(h,{...h.start(),x:h.wildlife.x+6,vx:4},input,dt);assert.equal(h.result.passed,false);assert.match(h.result.text,/No pedal response/);});
+
+test('crossings continue after lane departure and become more frequent',()=>{
+ const h=createHazardDrive({kind:'wildlife',seed:42});
+ let previousGap=Infinity;
+ for(let i=0;i<10;i++){
+  h.revealed=true;h.animalY=10;h.reaction=.5;
+  const s={...h.start(),x:h.wildlife.x+6,y:6,vx:4};
+  assert.equal(observeHazardDrive(h,s,input,dt),null);
+  assert.equal(h.outsideLane,true);
+  assert.equal(h.wildlifeCount,i+1);
+  assert.equal(h.revealed,false);
+  assert.match(h.wildlifeFeedback,/0.50 s/);
+  const gap=h.wildlife.triggerX-s.x;
+  assert.ok(gap>=8 && gap<=previousGap);
+  if(i>0&&i<6)assert.ok(gap<previousGap);
+  previousGap=gap;
+ }
+ assert.equal(observeHazardDrive(h,{...h.start(),x:h.wildlife.triggerX},input,dt),null);
+ assert.equal(h.outsideLane,false);
+ assert.equal(h.revealed,true);
+});
+test('a wildlife run does not expire while the driver waits',()=>{
+ const h=createHazardDrive({kind:'wildlife'});h.time=120;
+ assert.equal(observeHazardDrive(h,{...h.start(),vx:0},input,dt),null);
+});

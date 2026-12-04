@@ -59,7 +59,8 @@ export function createScene(canvas,{comparison=false}={}) {
   for(let i=0;i<verts.count;i++){const x=verts.getX(i),z=verts.getZ(i);verts.setY(i,heightAt(x,-z)+.045);const color=new T.Color(Math.abs(z)<7?0xb49a72:0x88906c);colors.push(color.r,color.g,color.b);}
   mountainGeo.setAttribute('color',new T.Float32BufferAttribute(colors,3));mountainGeo.computeVertexNormals();
   const mountain=new T.Mesh(mountainGeo,new T.MeshStandardMaterial({vertexColors:true,map:gravelArt,roughness:1}));mountain.receiveShadow=true;scene.add(mountain);
-  for(const y of [-7,7]){const points=[];for(let x=240;x<=430;x+=2)points.push(new T.Vector3(x,heightAt(x,y)+.1,-y));scene.add(new T.Line(new T.BufferGeometry().setFromPoints(points),new T.LineBasicMaterial({color:0xe9d9ac})));}
+  const mountainLines=new T.Group();scene.add(mountainLines);
+  for(const y of [-7,7]){const points=[];for(let x=240;x<=430;x+=2)points.push(new T.Vector3(x,heightAt(x,y)+.1,-y));mountainLines.add(new T.Line(new T.BufferGeometry().setFromPoints(points),new T.LineBasicMaterial({color:0xe9d9ac})));}
   function point(x,y){return [(x+90)/180*2048,(75-y)/150*1708];}
   function path(points){ctx.beginPath();points.forEach((p,i)=>{const a=point(...p);i?ctx.lineTo(...a):ctx.moveTo(...a);});}
   function paint(mode,surface) {
@@ -187,7 +188,7 @@ export function createScene(canvas,{comparison=false}={}) {
     }
     if(key==='crossover'){for(const z of [-.59,.59])box(1.55,.08,.06,metal,vehicle,-.25,1.83,z);}
   }
-  const hazardWorld=new T.Group();scene.add(hazardWorld);let leadCar=null,tailLights=[],waterMesh=null,waterRipples=[],fallingTree=null,roadDebris=null,squirrel=null,signalCue=null;
+  const hazardWorld=new T.Group();scene.add(hazardWorld);let leadCar=null,tailLights=[],waterMesh=null,waterRipples=[],fallingTree=null,roadDebris=null,squirrel=null,signalCue=null,wildlifeRoad=null;
   function applySquirrelArt(){
     if(!squirrel||squirrel.userData.artReady)return;const texture=wildlifeArt[squirrel.userData.species];if(!texture?.image)return;
     squirrel.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose();});squirrel.clear();
@@ -239,13 +240,16 @@ export function createScene(canvas,{comparison=false}={}) {
     if(freeRoadMesh)scene.add(freeRoadMesh);
   }
   function setHazard(h){
-    const oldGeometry=new Set(),oldMaterials=new Set(),oldMaps=new Set();hazardWorld.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)oldGeometry.add(o.geometry);if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material]){oldMaterials.add(m);if(m.map&&![asphaltArt,gravelArt,foliageArt,...Object.values(wildlifeArt)].includes(m.map))oldMaps.add(m.map);}});oldGeometry.forEach(g=>g.dispose());oldMaterials.forEach(m=>m.dispose());oldMaps.forEach(t=>t.dispose());hazardWorld.clear();hazardPbr?.dispose();hazardPbr=null;leadCar=null;tailLights=[];waterRipples=[];waterMesh=null;fallingTree=null;roadDebris=null;squirrel=null;signalCue=null;
+    const oldGeometry=new Set(),oldMaterials=new Set(),oldMaps=new Set();hazardWorld.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)oldGeometry.add(o.geometry);if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material]){oldMaterials.add(m);if(m.map&&![asphaltArt,gravelArt,foliageArt,...Object.values(wildlifeArt)].includes(m.map))oldMaps.add(m.map);}});oldGeometry.forEach(g=>g.dispose());oldMaterials.forEach(m=>m.dispose());oldMaps.forEach(t=>t.dispose());hazardWorld.clear();hazardPbr?.dispose();hazardPbr=null;leadCar=null;tailLights=[];waterRipples=[];waterMesh=null;fallingTree=null;roadDebris=null;squirrel=null;signalCue=null;wildlifeRoad=null;
     if(!h)return;
     const asphalt=new T.MeshStandardMaterial({color:h.kind==='rain'?0x5c707a:0xffffff,map:asphaltArt,roughness:h.kind==='rain'?.12:.93,metalness:h.kind==='rain'?.28:0}),mark=mat(0xf5ead0),edge=mat(0xe8dfc4),post=mat(0x24383d),verge=mat(0x738b79);
-    box(190,.08,h.kind==='neighborhood'?8:['fog','rain','glare'].includes(h.kind)?9:12,asphalt,hazardWorld,25,.07,0);box(190,.12,9,verge,hazardWorld,25,.02,-10.5);box(190,.12,9,verge,hazardWorld,25,.02,10.5);
-    for(const z of h.kind==='neighborhood'?[-3.8,3.8]:['fog','rain','glare'].includes(h.kind)?[-3.6,3.6]:[-5.4,5.4])box(190,.018,.12,edge,hazardWorld,25,.125,z);
-    for(let x=-65;x<115;x+=6)box(3,.02,.12,mark,hazardWorld,x,.13,0);
-    for(let x=-55;x<105;x+=12)for(const z of [-6.4,6.4]){box(.1,.9,.1,post,hazardWorld,x,.5,z);box(.13,.18,.13,mark,hazardWorld,x,.9,z);}
+    const roadGroup=h.kind==='wildlife'?new T.Group():hazardWorld;
+    if(h.kind==='wildlife'){wildlifeRoad=roadGroup;hazardWorld.add(roadGroup);}
+    const roadExtra=wildlifeRoad?96:0,roadLength=190+roadExtra*2;
+    box(roadLength,.08,h.kind==='neighborhood'?8:['fog','rain','glare'].includes(h.kind)?9:12,asphalt,roadGroup,25,.07,0);box(roadLength,.12,9,verge,roadGroup,25,.02,-10.5);box(roadLength,.12,9,verge,roadGroup,25,.02,10.5);
+    for(const z of h.kind==='neighborhood'?[-3.8,3.8]:['fog','rain','glare'].includes(h.kind)?[-3.6,3.6]:[-5.4,5.4])box(roadLength,.018,.12,edge,roadGroup,25,.125,z);
+    for(let x=-65-roadExtra;x<115+roadExtra;x+=6)box(3,.02,.12,mark,roadGroup,x,.13,0);
+    for(let x=-55-roadExtra;x<105+roadExtra;x+=12)for(const z of [-6.4,6.4]){box(.1,.9,.1,post,roadGroup,x,.5,z);box(.13,.18,.13,mark,roadGroup,x,.9,z);}
     if(['fog','rain','glare'].includes(h.kind)){
       const bark=mat(0x655c4b),leaf=new T.MeshStandardMaterial({color:0x819377,map:foliageArt,alphaTest:.4,side:T.DoubleSide,roughness:1}),trunkGeo=new T.CylinderGeometry(.13,.22,4,9),crownGeo=new T.PlaneGeometry(2,2);
       for(let i=0;i<26;i++){const x=-62+i*7.2,side=i%2?1:-1,z=side*(12+(i%4)*2);const tree=new T.Group();tree.position.set(x,0,z);hazardWorld.add(tree);const trunk=new T.Mesh(trunkGeo,bark);trunk.position.y=2;trunk.castShadow=true;tree.add(trunk);for(let k=0;k<3;k++){const crown=new T.Mesh(crownGeo,leaf);crown.position.set(Math.sin(i+k)*1.3,4.5+k*.7,Math.cos(k*2)*.9);crown.scale.set(2.3,2,2.4);crown.rotation.y=k*Math.PI/3+Math.PI/2;crown.castShadow=true;tree.add(crown);}}
@@ -321,8 +325,10 @@ export function createScene(canvas,{comparison=false}={}) {
     if(canvas.width!==Math.round(width*renderer.getPixelRatio())||canvas.height!==Math.round(height*renderer.getPixelRatio())){renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();}
     ground.position.set(state.x,0,-state.y);baseTexture.offset.set(state.x/10,state.y/10);
     sun.position.set(state.x-40,57,-state.y+30);sun.target.position.set(state.x,0,-state.y);sun.target.updateMatrixWorld();
-    const terrain=environment?{height:0,gx:0,gy:0}:terrainAt(state),alt=terrain.height;
-    trainingObjects.forEach(o=>o.visible=!environment&&!o.userData.biomeHidden);worldScenery.update(environment?.id??null,state,environment?.time??0);movingTraffic.update(environment?.traffic??null);
+    const flatRoad=!!environment||hazard?.kind==='wildlife';
+    const terrain=flatRoad?{height:0,gx:0,gy:0}:terrainAt(state),alt=terrain.height;
+    trainingObjects.forEach(o=>o.visible=!environment&&!o.userData.biomeHidden);if(hazard?.kind==='wildlife')gravel.visible=mountain.visible=mountainLines.visible=false;
+    worldScenery.update(environment?.id??null,state,environment?.time??0);movingTraffic.update(environment?.traffic??null);
     if(environment?.id==='suburb')state={...state,...subdivisionPose(state.x,state.y,state.heading)};
     vehicle.position.set(state.x,alt,-state.y);vehicle.rotation.y=state.heading;vehicle.rotation.z=Math.atan(terrain.gx*Math.cos(state.heading)+terrain.gy*Math.sin(state.heading));vehicle.rotation.x=Math.atan(-terrain.gx*Math.sin(state.heading)+terrain.gy*Math.cos(state.heading));frontWheels.forEach(w=>w.rotation.y=state.steer);
     const mobile=width<650;const target=new T.Vector3(state.x-(mobile?2.4:6),alt,-state.y+(mobile?1.8:3.6));
@@ -343,6 +349,7 @@ export function createScene(canvas,{comparison=false}={}) {
       tailLights.forEach(m=>m.emissiveIntensity=h.leadSpeed<2.7?3:.35);if(leadCar){leadCar.position.x=h.leadX;leadCar.position.z=h.kind==='glare'?-h.cutY:2;}
       if(fallingTree)fallingTree.rotation.x=h.revealed?Math.min(Math.PI/2,(h.time-h.revealTime)*.8):0;
       if(roadDebris)roadDebris.visible=true;
+      if(wildlifeRoad)wildlifeRoad.position.x=Math.round((state.x-25)/96)*96;
       if(squirrel){squirrel.visible=h.revealed&&Math.abs(h.animalY)<10;squirrel.position.set(h.wildlife.x,.05,-h.animalY);squirrel.position.y+=Math.abs(Math.sin(h.time*20))*.05;}
       if(waterMesh){const p=waterMesh.geometry.attributes.position,amplitude=Math.min(h.depth*.0254*.04,.02);for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*.8+h.time*1.3)*Math.cos(p.getY(i)*.7-h.time)*amplitude);p.needsUpdate=true;waterMesh.geometry.computeVertexNormals();}
       waterRipples.forEach((r,i)=>{r.position.z=h.current==='moving'?((i%5-2)*3-h.time*.9+900)%18-9:(i%5-2)*3+Math.sin(h.time+i)*.04;});
@@ -378,7 +385,7 @@ export function createScene(canvas,{comparison=false}={}) {
     headingArrow.position.set(state.x,alt+.25,-state.y);headingArrow.setDirection(new T.Vector3(Math.cos(state.heading),0,-Math.sin(state.heading)));headingArrow.visible=arrows;
     const speed=Math.hypot(state.vx,state.vy);travelArrow.position.set(state.x,alt+.3,-state.y);travelArrow.visible=arrows&&speed>.4;if(speed>.4)travelArrow.setDirection(new T.Vector3(state.vx/speed,0,-state.vy/speed));
     if(speed>.5 && (!lastTrack || Math.hypot(state.x-lastTrack.x,state.y-lastTrack.y)>.4)){
-      if(lastTrack){for(const side of [-1,1]){const W=CARS[carKey].width*.44; const coords=[lastTrack.x-Math.sin(lastTrack.heading)*W*side,(environment?0:heightAt(lastTrack.x,lastTrack.y))+.07,-lastTrack.y-Math.cos(lastTrack.heading)*W*side,state.x-Math.sin(state.heading)*W*side,alt+.07,-state.y-Math.cos(state.heading)*W*side];positions.set(coords,(count%maxTracks)*6);count++;}trackGeo.attributes.position.needsUpdate=true;trackGeo.setDrawRange(0,Math.min(count,maxTracks)*2);}
+      if(lastTrack){for(const side of [-1,1]){const W=CARS[carKey].width*.44; const coords=[lastTrack.x-Math.sin(lastTrack.heading)*W*side,(flatRoad?0:heightAt(lastTrack.x,lastTrack.y))+.07,-lastTrack.y-Math.cos(lastTrack.heading)*W*side,state.x-Math.sin(state.heading)*W*side,alt+.07,-state.y-Math.cos(state.heading)*W*side];positions.set(coords,(count%maxTracks)*6);count++;}trackGeo.attributes.position.needsUpdate=true;trackGeo.setDrawRange(0,Math.min(count,maxTracks)*2);}
       lastTrack={x:state.x,y:state.y,heading:state.heading};
     }
     gateMeshes.forEach((mesh,i)=>{mesh.material.color.setHex(i<gate?0x62968d:i===gate?0xffcb4d:0xdce9e5);mesh.material.opacity=i<gate?.2:i===gate?.9:.4;});
