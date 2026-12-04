@@ -8,14 +8,19 @@ export const toXY = (lat, lon) => [(lon - 12.335) * KX, -(lat - 45.4375) * KY];
 const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 const rgb = (c) => `rgb(${c.join(',')})`;
 
+// metres from the map origin: west, north, east, south
+const NARROW = [-1950, -1500, 1450, 1500];
+
 export function cityMap(canvas, city) {
   const ctx = canvas.getContext('2d');
-  const [x0, y0, x1, y1] = city.frame;
+  let [x0, y0, x1, y1] = city.frame;
   let T = null;
   function fit() {
     const dpr = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    const s = Math.min(w / (x1 - x0), h / (y1 - y0)) * 0.96;
+    // narrow screens fit the historic centre (every pin included) and let the outer lagoon fall off the edges
+    [x0, y0, x1, y1] = w < 600 ? NARROW : city.frame;
+    const s = Math.min(w / (x1 - x0), h / (y1 - y0)) * (w < 600 ? 1 : 0.96);
     T = { dpr, s, ox: (w - (x1 - x0) * s) / 2 - x0 * s, oy: (h - (y1 - y0) * s) / 2 - y0 * s, w, h };
   }
   const P = (x, y) => [(x * T.s + T.ox) * T.dpr, (y * T.s + T.oy) * T.dpr];

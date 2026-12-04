@@ -132,7 +132,7 @@ ul.plain li + li { margin-top: 6px; }
   .hero, .lab { margin: 0; border-radius: 0; }
   .strip { grid-template-columns: auto 1fr auto; padding: 10px 14px; gap: 10px; }
   .strip button { grid-column: 1 / -1; }
-  .lab-map { min-height: 300px; }
+  .lab-map { min-height: min(420px, 62vh); }
   .pin-label { display: none; }
   .pin-label.on { display: block; }
   .big { font-size: 36px; }
