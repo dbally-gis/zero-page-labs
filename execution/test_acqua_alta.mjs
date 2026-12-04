@@ -149,8 +149,9 @@ test('the page credits OpenStreetMap', () => {
   assert.match(read('index.html'), /OpenStreetMap contributors/);
 });
 
-test('the painted wash is labelled as not to scale', () => {
-  assert.match(read('index.html'), /not to scale/);
+test('the painting is a still banner: no water level drawn on it', () => {
+  const html = read('index.html');
+  assert.doesNotMatch(html, /id="wash"|class="gauge"/);
 });
 
 test('the map does not claim street heights', () => {

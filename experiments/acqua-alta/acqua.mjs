@@ -1,6 +1,6 @@
 // Acqua Alta: page wiring. Numbers come from data/sources.json (each with its source quote).
 import { floodedShare, depthOver, classOf, lagoonLevel, fmtLevel, fmtPct, LOWEST, TOTAL_M2 } from './model.mjs';
-import { cityMap, placePins, drawCurve, paintWash } from './lab.mjs';
+import { cityMap, placePins, drawCurve } from './lab.mjs';
 import { renderSections } from './sections.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -47,9 +47,6 @@ function lagoon() {
 function render() {
   const sea = state.sea, lag = lagoon();
   const share = floodedShare(lag);
-  $('g-sea').textContent = fmtLevel(sea);
-  // with the gates up the slider is the sea outside them; Punta della Salute is inside
-  $('g-where').textContent = state.mose ? 'Sea outside the gates' : 'Sea at Punta della Salute';
   $('sea').value = sea;
   $('sea-out').textContent = `${fmtLevel(sea)} cm`;
   $('mose').setAttribute('aria-pressed', state.mose);
@@ -68,7 +65,6 @@ function render() {
   map.draw(lag);
   pinLayer.update(lag, state.pin);
   drawCurve($('curve'), lag);
-  paintWash($('wash'), lag);
   sectionsApi?.update?.(state, lag);
 }
 
@@ -106,7 +102,6 @@ if (location.hash.startsWith('#src-')) $('source-box').open = true;
 
 scaleBar();
 render();
-if ($('paint').complete) render(); else $('paint').addEventListener('load', render, { once: true });
 
 // test hook for browser QA only
 if (params.has('qa')) window.__acqua = { state, render, floodedShare, lagoon };

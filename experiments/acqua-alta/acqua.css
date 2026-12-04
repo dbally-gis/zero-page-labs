@@ -34,17 +34,14 @@ h1, h2, h3, p { margin: 0; }
 
 main { max-width: 1400px; margin: 0 auto; }
 
-/* hero: the painting with the rising wash */
+/* banner: the painting, cropped to a strip */
 .hero { position: relative; margin: 0 24px; border-radius: 3px; overflow: hidden; }
-.hero img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
-.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-title { position: absolute; left: 3%; top: 5%; }
+.hero img { display: block; width: 100%; height: clamp(190px, 24vw, 340px); object-fit: cover; object-position: 50% 42%; }
+.hero::after { content: ''; position: absolute; inset: 0 55% 0 0; background: linear-gradient(90deg, rgba(244, 241, 233, .55), transparent); pointer-events: none; }
+.hero-title { position: absolute; left: 3%; bottom: 12%; z-index: 1; }
 .kicker { font: 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #3b352d; margin-bottom: 6px; }
-h1 { font-size: clamp(40px, 7vw, 96px); line-height: .9; letter-spacing: -.03em; font-weight: 700; color: #29241f; }
+h1 { font-size: clamp(38px, 6vw, 84px); line-height: .9; letter-spacing: -.03em; font-weight: 700; color: #29241f; }
 h1 em { display: block; font-family: var(--serif); font-weight: 400; }
-.gauge { position: absolute; right: 3%; top: 5%; background: rgba(244, 241, 233, .88); border: 1px solid var(--rule); padding: 10px 14px; }
-.gauge b { display: block; font: 600 clamp(24px, 3.4vw, 42px)/1.05 var(--mono); }
-.cap { margin: 6px 24px 0; font: italic 13px/1.4 var(--serif); color: var(--muted); }
 
 /* the control strip stays in reach while scrolling */
 .strip {
@@ -135,8 +132,6 @@ ul.plain li + li { margin-top: 6px; }
   .hero, .lab { margin: 0; border-radius: 0; }
   .strip { grid-template-columns: auto 1fr auto; padding: 10px 14px; gap: 10px; }
   .strip button { grid-column: 1 / -1; }
-  .gauge { padding: 6px 9px; }
-  .gauge .k { font-size: 9px; }
   .lab-map { min-height: 300px; }
   .pin-label { display: none; }
   .pin-label.on { display: block; }

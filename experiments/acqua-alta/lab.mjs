@@ -1,4 +1,4 @@
-// Drawing for the flood lab: the city map, its pins, the measured curve and the painted wash.
+// Drawing for the flood lab: the city map, its pins, and the measured curve.
 import { CURVE, LOWEST, floodedShare } from './model.mjs';
 
 const KX = Math.cos(45.4375 * Math.PI / 180) * 111320;
@@ -120,26 +120,4 @@ export function drawCurve(svg, level) {
     ${pts.slice(1).map(([h, p]) => `<circle cx="${X(h)}" cy="${Y(p)}" r="1.8" fill="#3fc1d9"/>`).join('')}
     <line x1="${lx}" x2="${lx}" y1="${Tp}" y2="${Y(0)}" stroke="#ff5a1f" stroke-width="1.2"/>
     ${share != null ? `<circle cx="${lx}" cy="${Y(share)}" r="3.6" fill="#ff5a1f"/>` : ''}`;
-}
-
-// The painted wash over the Piazzetta. Fractions of the painting's height, set by eye on the render:
-// the front edge of the Molo and the foot of the facades. Illustrative only, as the caption says.
-const EDGE = 0.855, FOOT = 0.79;
-export function washLine(level) {
-  if (level <= 100) return EDGE + (100 - level) * 0.00035;
-  return EDGE - Math.min(1, (level - 100) / 60) * (EDGE - FOOT) - Math.max(0, level - 160) * 0.0004;
-}
-export function paintWash(canvas, level) {
-  const dpr = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
-  canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-  const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
-  const y = washLine(level) * h;
-  const g = ctx.createLinearGradient(0, y, 0, h);
-  g.addColorStop(0, 'rgba(96,140,150,.5)'); g.addColorStop(1, 'rgba(66,104,116,.72)');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, h);
-  for (let x = 0; x <= w; x += 6) ctx.lineTo(x, y + Math.sin(x / 23) * 1.1 + Math.sin(x / 7.3) * .5);
-  ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 1; ctx.beginPath();
-  for (let x = 0; x <= w; x += 6) ctx.lineTo(x, y + Math.sin(x / 23) * 1.1);
-  ctx.stroke();
 }
