@@ -232,9 +232,11 @@ export function createStage(svg, names) {
   }
 
   function mark({ hot = [], pulled = [], dimOthers = false }) {
+    const low = Math.min(...nodes.filter((nd) => hot.includes(nd.p.id)).map((nd) => nd.p.z));
     for (const nd of nodes) {
       nd.g.classList.toggle('hot', hot.includes(nd.p.id));
       nd.g.classList.toggle('dim', dimOthers && !hot.includes(nd.p.id));
+      nd.g.classList.toggle('over', dimOthers && nd.p.z > low);   // above the chosen part: see-through, so it never hides it
       nd.g.classList.toggle('pulled', pulled.includes(nd.p.id));
     }
     main.classList.toggle('gone', pulled.includes('mainspring'));

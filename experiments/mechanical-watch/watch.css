@@ -91,12 +91,13 @@ figcaption { margin-top: 6px; font: 12px/1.4 var(--mono); color: var(--muted); }
 .tag.out { display: none; }
 .part { cursor: pointer; transition: opacity .25s; }
 .part .lift { transition: transform .5s cubic-bezier(.3,.7,.2,1); }
-/* stepped back, but still solid: a bridge stays opaque over the wheels it covers */
+/* a chosen part keeps every colour inside an orange halo (f-hot); the rest steps back to a pale wash.
+   Parts below it stay solid; parts above it go see-through, so nothing hides the chosen part. */
 .part.dim { filter: grayscale(.5) contrast(.5) brightness(1.4); }
-/* a chosen part keeps its own brass, steel and ruby inside an orange halo (f-hot), while the rest fades to a pale wash: opaque, so nothing shows through */
-/* a chosen part keeps every colour; an orange halo traces its outline */
+.part.dim.over { opacity: .32; }
 .part.hot .lift { filter: url(#f-hot); }
-.part.hot[data-part="hairspring"] .lift { filter: none; }   /* a halo would fill the gaps between its coils */
+/* any halo or glow fills the gaps between its coils solid; a bolder stroke and the orange label mark it instead */
+.part.hot[data-part="hairspring"] .lift { filter: none; }
 .part.hot .hairspring { stroke-width: .5; }
 
 .seats path { fill: none; stroke: var(--ink); stroke-width: .3; stroke-dasharray: 1.4 1.2; opacity: .55; }
