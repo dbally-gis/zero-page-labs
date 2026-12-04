@@ -75,6 +75,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--orange); ou
 .pin-label b { color: var(--wet); font-weight: 600; }
 .map-note { position: absolute; left: 14px; top: 12px; right: 14px; }
 .map-note a { color: var(--night-ink); }
+.drag-hint { display: none; }
+@media (max-width: 600px) { .drag-hint { display: inline; } }
 .scale { position: absolute; left: 14px; bottom: 12px; }
 .scale i { display: block; height: 4px; border: 1px solid var(--night-dim); border-top: 0; margin-bottom: 4px; }
 .lab-panel { background: var(--night-2); display: flex; flex-direction: column; }
@@ -132,7 +134,8 @@ ul.plain li + li { margin-top: 6px; }
   .hero, .lab { margin: 0; border-radius: 0; }
   .strip { grid-template-columns: auto 1fr auto; padding: 10px 14px; gap: 10px; }
   .strip button { grid-column: 1 / -1; }
-  .lab-map { min-height: min(420px, 62vh); }
+  .lab-map { min-height: min(520px, 70vh); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .lab-map.dragging { cursor: grabbing; }
   .pin-label { display: none; }
   .pin-label.on { display: block; }
   .big { font-size: 36px; }

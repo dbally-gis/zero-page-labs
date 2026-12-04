@@ -8,20 +8,38 @@ export const toXY = (lat, lon) => [(lon - 12.335) * KX, -(lat - 45.4375) * KY];
 const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 const rgb = (c) => `rgb(${c.join(',')})`;
 
-// metres from the map origin: west, north, east, south
-const NARROW = [-1950, -1500, 1450, 1500];
+// Narrow screens: the map is zoomed so the historic centre fills the panel's height (every pin included,
+// metres from the map origin, north to south), and is dragged sideways to see the rest of the frame.
+const NARROW_Y = [-1500, 1550];
+const PIN_SPAN = 2300;  // metres, west to east, the pins need with a margin: the zoom never hides one
+const START_X = -460;   // first view centred between the westernmost and easternmost pins, so all show
 
 export function cityMap(canvas, city) {
   const ctx = canvas.getContext('2d');
   let [x0, y0, x1, y1] = city.frame;
-  let T = null;
+  let T = null, cx = START_X;
+  const narrow = () => canvas.clientWidth < 600;
   function fit() {
     const dpr = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    // narrow screens fit the historic centre (every pin included) and let the outer lagoon fall off the edges
-    [x0, y0, x1, y1] = w < 600 ? NARROW : city.frame;
-    const s = Math.min(w / (x1 - x0), h / (y1 - y0)) * (w < 600 ? 1 : 0.96);
+    [x0, y0, x1, y1] = city.frame;
+    if (narrow()) {
+      const [ny0, ny1] = NARROW_Y, s = Math.min(h / (ny1 - ny0), w / PIN_SPAN);
+      cx = Math.max(x0 + w / 2 / s, Math.min(x1 - w / 2 / s, cx));
+      T = { dpr, s, ox: w / 2 - cx * s, oy: (h - (ny1 - ny0) * s) / 2 - ny0 * s, w, h };
+      return;
+    }
+    const s = Math.min(w / (x1 - x0), h / (y1 - y0)) * 0.96;
     T = { dpr, s, ox: (w - (x1 - x0) * s) / 2 - x0 * s, oy: (h - (y1 - y0) * s) / 2 - y0 * s, w, h };
+  }
+  // Move the narrow view sideways by dx screen pixels; false when there is nothing to pan or the edge is reached.
+  function pan(dx) {
+    if (!T) fit();
+    if (!narrow()) return false;
+    const before = cx, half = T.w / 2 / T.s;
+    cx = Math.max(x0 + half, Math.min(x1 - half, cx - dx / T.s));
+    T.ox = T.w / 2 - cx * T.s;
+    return cx !== before;
   }
   const P = (x, y) => [(x * T.s + T.ox) * T.dpr, (y * T.s + T.oy) * T.dpr];
   function path(pts, close) {
@@ -50,7 +68,7 @@ export function cityMap(canvas, city) {
   }
   function resize() { fit(); }
   return {
-    draw, resize,
+    draw, resize, pan, narrow,
     project(lat, lon) { if (!T) fit(); const [x, y] = toXY(lat, lon); return [x * T.s + T.ox, y * T.s + T.oy]; },
     metresToPx(m) { if (!T) fit(); return m * T.s; },
   };

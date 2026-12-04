@@ -74,6 +74,35 @@ if (held == null) { moseBtn.disabled = true; moseBtn.title = 'Waiting for a sour
 moseBtn.addEventListener('click', () => { sectionsApi?.stop(); state.mose = !state.mose; state.lagoon = null; render(); });
 addEventListener('resize', () => { map.resize(); pinLayer.position(); scaleBar(); render(); });
 
+// Phones: drag the map sideways. Vertical swipes still scroll the page (touch-action: pan-y), and a tap
+// under the drag threshold still reaches the pins.
+{
+  const box = document.querySelector('.lab-map');
+  let drag = null;
+  box.addEventListener('pointerdown', (e) => { if (map.narrow() && e.isPrimary) drag = { x: e.clientX, id: e.pointerId, moving: false }; });
+  box.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moving && Math.abs(dx) < 6) return;
+    if (!drag.moving) { drag.moving = true; box.setPointerCapture(e.pointerId); box.classList.add('dragging'); }
+    drag.x = e.clientX;
+    if (map.pan(dx)) { pinLayer.position(); render(); }
+  });
+  const end = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.moving) {
+      // swallow the click that ends a drag, so it does not pick a pin; drop the guard if no click comes
+      box.classList.remove('dragging');
+      const eat = (c) => c.stopPropagation();
+      box.addEventListener('click', eat, { capture: true, once: true });
+      setTimeout(() => box.removeEventListener('click', eat, { capture: true }), 0);
+    }
+    drag = null;
+  };
+  box.addEventListener('pointerup', end);
+  box.addEventListener('pointercancel', end);
+}
+
 const sectionsApi = renderSections($('sections'), {
   S, cite,
   setNight: ({ sea, lagoon: inside, mose }) => { state.sea = Math.round(sea); state.lagoon = inside; state.mose = mose; render(); },
