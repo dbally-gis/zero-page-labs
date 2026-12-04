@@ -101,6 +101,26 @@
       "request_hash": "3fff7161894e7500c31bb0b642e74c4ab0747bf418952ec2320ef14a7fc3f623",
       "source_sha256": "e505726b1edfe9fd3e9fb1d0c76f8f432b07f1598680ec501ed1a2f9cc33eff2",
       "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
+    },
+    "raccoon-yell": {
+      "file": "raccoon-yell-v1.mp3",
+      "prompt": "Isolated classic cartoon raccoon surprise scream. Brisk nasal, raspy mid-pitched \u201cWAH-rah-rah!\u201d with a rapid chattering trill and abrupt comic stop. Think mischievous trash panda suddenly startled in slapstick animation. No human words, no injury or realistic distress, no collision, no background sound or music.",
+      "model": "eleven_text_to_sound_v3",
+      "loop": false,
+      "seconds_requested": 1.15,
+      "request_hash": "6208e9c62e80953298f0e13c7ba37810f3838644a2e3b322472fe8051b478df0",
+      "source_sha256": "ff18ba0c4a3ba84839b086c449e482e5d718684d7d3f53249acba99cfa2690af",
+      "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
+    },
+    "opossum-yell": {
+      "file": "opossum-yell-v1.mp3",
+      "prompt": "Isolated cartoon opossum surprise scream. A theatrical breathy hiss into a goofy nasal \u201cHSS-EEAA!\u201d, with a long sliding glissando and a little wheezy cutoff. Playful slapstick, instantly recognizable as a cartoon critter. No human words, no realistic injury or distress, no collision, no background or music.",
+      "model": "eleven_text_to_sound_v3",
+      "loop": false,
+      "seconds_requested": 1.35,
+      "request_hash": "f25cc45eb8458de3ff2ace7be98c5b2f1829ec7e90e066f0c77d5bb5118ddc37",
+      "source_sha256": "ec6bfc23d298beba6c42da741fa2a7444c21367b7e89abd0c98af48f1cb2c391",
+      "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
     }
   }
 }

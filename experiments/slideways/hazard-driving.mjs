@@ -125,7 +125,7 @@ export function observeHazardDrive(run,s,input,dt){
    if(run.kind!=='wildlife')return done(false,'Collision — driving paused','You reached the obstacle. Retry and release the throttle or brake earlier while keeping control.','impact');
    run.wildlifeHit=true;
    run.wildlifeWarningUntil=run.time+3;
-   return {effect:'wildlife-hit'};
+   return {effect:'wildlife-hit',species:run.wildlife.species};
   }
   if(run.kind==='wildlife'){
    run.stopped=run.revealed&&!run.outsideLane&&speed<.15&&run.brakeTime>.1&&front<obstacleX-1?run.stopped+dt:0;

@@ -10,7 +10,7 @@ test('crossing travels in the selected direction',()=>{for(let seed=0;seed<30;se
 test('an animal hit emits one cue and the next crossing remains playable',()=>{
  const h=createHazardDrive({kind:'wildlife',seed:42});h.revealed=true;h.animalY=-2;
  const s={...h.start(),x:h.wildlife.x};
- assert.equal(observeHazardDrive(h,s,input,dt)?.effect,'wildlife-hit');
+ assert.deepEqual(observeHazardDrive(h,s,input,dt),{effect:'wildlife-hit',species:h.wildlife.species});
  assert.equal(h.result,null);
  assert.equal(h.wildlifeWarningUntil,3);
  assert.equal(observeHazardDrive(h,s,input,dt),null);

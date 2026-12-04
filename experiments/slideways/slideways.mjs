@@ -11,10 +11,10 @@ import {ENVIRONMENTS,createEnvironmentRun,environmentContact} from './environmen
 import {renderEnvironmentMap,environmentDrivingNote} from './environment-view.mjs?v=technique-20261130';
 import {LEARNING_TRUCK,driveModeName,driveModeHint} from './vehicle-profile.mjs?v=technique-20261130';
 import {renderFloodView} from './flood-view.mjs?v=technique-20261130';
-import {createDrivingAudio,hazardImpactSound} from './audio.mjs?v=wildlife-playback-20261204';
+import {createDrivingAudio,hazardImpactSound} from './audio.mjs?v=wildlife-species-v2-20261204';
 import {createPedalKeys} from './driving-keys.mjs?v=technique-20261130';
 import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=scenario-shortcut-20261204';
-import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=wildlife-variety-20261204';
+import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=wildlife-species-20261204';
 import {mountHazardLessons} from './hazards.mjs?v=wildlife-repeat-20261204';
 import {LESSONS,createLesson,observeLesson,lessonExampleInput} from './lessons.mjs?v=technique-20261130';
 import {unitSystem,speedValue,speedUnit,formatSpeed,formatDistance,formatBrakeEnergy} from './units.mjs?v=technique-20261130';
@@ -84,6 +84,7 @@ function showDrivingEnding(title,detail,actions){
   drivingEnding.show(title,detail,[...actions,['Review final view',()=>drivingStage.focus({preventScroll:true})]]);
 }
 function reset(){
+  sounds.clearWildlife();
   drivingEnding.hide();
   closeUtilityPanes();showRunControls(false);
   freeHazards=null;freeHazardNotice=null;windshieldSplats=null;
@@ -457,7 +458,7 @@ function tick(now){
       }
     }
     if(drivingWorld){drivingWorld.time+=1/120;if(drivingWorld.traffic)advanceTraffic(drivingWorld.traffic,drivingWorld.id,state,1/120,input,car);const contact=trafficContact(drivingWorld.traffic,state,car)??environmentContact(drivingWorld.id,state,car);if(contact){drivingWorld.contact=contact;impactFeedback(contact.kind==='building'?'impact':'car-hit');running=false;completed=true;setPedal('throttle',0);showDrivingEnding('Collision','Your truck stopped at contact. Restart the street drive when you’re ready.',[['Restart street drive',restartDriving],['Free drive',freeDrive]]);break;}continue;}
-    if(hazardDrive){if(hazardDrive.result?.effect==='pothole')continue;const wasWet=hazardDrive.entered;waterForces(hazardDrive,state,1/120);const result=observeHazardDrive(hazardDrive,state,input,1/120);if(!wasWet&&hazardDrive.entered)sounds.play('splash');if(result){if(result.effect==='wildlife-hit'){flashImpact(hazardImpactSound('wildlife'));continue;}if(result.effect==='pothole'){potholeFeedback();$('hazard-driving-status').textContent=result.text;continue;}if(result.effect==='impact')impactFeedback(hazardImpactSound(hazardDrive.kind));else if(result.passed)sounds.play('success');running=false;completed=true;$('hazard-driving-status').textContent=result.title+' · '+result.text;setPedal('throttle',0);showDrivingEnding(result.title,result.text,[['Try again',restartDriving],['Free drive',freeDrive]]);break;}continue;}
+    if(hazardDrive){if(hazardDrive.result?.effect==='pothole')continue;const wasWet=hazardDrive.entered;waterForces(hazardDrive,state,1/120);const result=observeHazardDrive(hazardDrive,state,input,1/120);if(!wasWet&&hazardDrive.entered)sounds.play('splash');if(result){if(result.effect==='wildlife-hit'){flashImpact(hazardImpactSound('wildlife',result.species));continue;}if(result.effect==='pothole'){potholeFeedback();$('hazard-driving-status').textContent=result.text;continue;}if(result.effect==='impact')impactFeedback(hazardImpactSound(hazardDrive.kind));else if(result.passed)sounds.play('success');running=false;completed=true;$('hazard-driving-status').textContent=result.title+' · '+result.text;setPedal('throttle',0);showDrivingEnding(result.title,result.text,[['Try again',restartDriving],['Free drive',freeDrive]]);break;}continue;}
     if(guided){const result=observeLesson(guided.run,state,input);if(result){completeGuided(result);break;}continue;}
     if(demo){if(elapsed>=DEMOS[demo.id].duration){demo.done=true;running=false;$('lesson-title').textContent='Now try it yourself.';$('lesson-copy').textContent='Replay to compare the inputs, or take control of this car.';showDrivingEnding('Demo complete','Try it yourself or replay the inputs.',[['Take control',takeControl],['Replay demo',startDemo]]);break;}continue;}
     if(mode==='grip'&&area==='lot'){
