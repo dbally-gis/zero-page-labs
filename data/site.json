@@ -1,6 +1,8 @@
 {
   "origin": "https://zeropagelabs.com",
-  "analytics": {"goatcounter": ""},
+  "analytics": {
+    "goatcounter": ""
+  },
   "pages": [
     {
       "path": "/",
@@ -9,7 +11,9 @@
       "title": "Small projects.\nStrange _possibilities._",
       "deck": "Games, watchfaces, historical atlases and browser experiments by Daniel Bally.",
       "alt": "Zero Page Labs. Small projects. Strange possibilities.",
-      "art": {"kind": "asterisk"}
+      "art": {
+        "kind": "asterisk"
+      }
     },
     {
       "path": "/thumbwords/",
@@ -18,7 +22,11 @@
       "title": "Thumbwords",
       "deck": "Six retro keypad word games.",
       "alt": "Thumbwords: the game library on an iPhone screen",
-      "art": {"kind": "phone", "src": "/assets/thumbwords-library-current.png", "background": "#cbd5bd"}
+      "art": {
+        "kind": "phone",
+        "src": "/assets/thumbwords-library-current.png",
+        "background": "#cbd5bd"
+      }
     },
     {
       "path": "/watchfaces/",
@@ -27,7 +35,14 @@
       "title": "Time, with\n_character._",
       "deck": "Analog oddities, crisp digits, and a little retro affection.",
       "alt": "Two Pebble Time 2 watches showing watchfaces by Daniel Bally",
-      "art": {"kind": "watches", "background": "#30372e", "screens": ["/assets/share-watch-one.png", "/assets/share-watch-two.png"]}
+      "art": {
+        "kind": "watches",
+        "background": "#30372e",
+        "screens": [
+          "/assets/share-watch-one.png",
+          "/assets/share-watch-two.png"
+        ]
+      }
     },
     {
       "path": "/gridcore/",
@@ -36,7 +51,11 @@
       "title": "Gridcore",
       "deck": "Less surface. More structure.",
       "alt": "Gridcore: an amber wireframe terrain on black",
-      "art": {"kind": "contain", "src": "/assets/gridcore-structure.svg", "background": "#000"}
+      "art": {
+        "kind": "contain",
+        "src": "/assets/gridcore-structure.svg",
+        "background": "#000"
+      }
     },
     {
       "path": "/gridcore/demo/",
@@ -49,20 +68,58 @@
       "title": "Good questions.\n_Odd outcomes._",
       "deck": "{count_word} browser experiments: historical atlases, a warship cutaway, and playgrounds for images and words.",
       "alt": "Zero Page Labs experiments, with two featured covers",
-      "art": {"kind": "featured"}
+      "art": {
+        "kind": "featured"
+      }
     },
-    {"path": "/orbits/support/", "share": "home"},
-    {"path": "/orbits/privacy/", "share": "home"},
-    {"path": "/ham-radio/support/", "share": "home"},
-    {"path": "/ham-radio/privacy/", "share": "home"},
-    {"path": "/airwaves/support/", "share": "home"},
-    {"path": "/airwaves/privacy/", "share": "home"},
-    {"path": "/thumbwords/support/", "share": "home"},
-    {"path": "/thumbwords/privacy/", "share": "home"},
-    {"path": "/chroma-run/support/", "share": "home"},
-    {"path": "/chroma-run/privacy/", "share": "home"},
-    {"path": "/support/", "share": "home"},
-    {"path": "/privacy/", "share": "home"},
+    {
+      "path": "/orbits/support/",
+      "share": "home"
+    },
+    {
+      "path": "/orbits/privacy/",
+      "share": "home"
+    },
+    {
+      "path": "/ham-radio/support/",
+      "share": "home"
+    },
+    {
+      "path": "/ham-radio/privacy/",
+      "share": "home"
+    },
+    {
+      "path": "/airwaves/support/",
+      "share": "home"
+    },
+    {
+      "path": "/airwaves/privacy/",
+      "share": "home"
+    },
+    {
+      "path": "/thumbwords/support/",
+      "share": "home"
+    },
+    {
+      "path": "/thumbwords/privacy/",
+      "share": "home"
+    },
+    {
+      "path": "/chroma-run/support/",
+      "share": "home"
+    },
+    {
+      "path": "/chroma-run/privacy/",
+      "share": "home"
+    },
+    {
+      "path": "/support/",
+      "share": "home"
+    },
+    {
+      "path": "/privacy/",
+      "share": "home"
+    },
     {
       "path": "/tournament/",
       "share": "tournament",
@@ -73,6 +130,30 @@
       "art": {
         "kind": "cover",
         "src": "/assets/experiment-quintain.jpg"
+      }
+    },
+    {
+      "path": "/notes/",
+      "share": "notes",
+      "eyebrow": "NOTES",
+      "title": "How the things\nhere were _made._",
+      "deck": "The sources behind the experiments, and the decisions where they ran out.",
+      "alt": "Zero Page Labs notes: a Tudor archer at full draw",
+      "art": {
+        "kind": "cover",
+        "src": "/assets/experiment-at-the-butts.jpg"
+      }
+    },
+    {
+      "path": "/notes/cast-up-some-grass/",
+      "share": "cast-up-some-grass",
+      "eyebrow": "NOTES / AT THE BUTTS, 1545",
+      "title": "Cast Up\n_Some Grass_",
+      "deck": "Building a Tudor archery game from a book written in 1545.",
+      "alt": "Cast Up Some Grass: a yeoman of the King’s Guard at full draw",
+      "art": {
+        "kind": "cover",
+        "src": "/assets/experiment-at-the-butts.jpg"
       }
     }
   ]

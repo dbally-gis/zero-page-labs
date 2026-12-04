@@ -300,6 +300,20 @@ class RealSiteSearchTests(unittest.TestCase):
         missing = [e['slug'] for e in items if e.get('schema', {}).get('type') not in site_content.SCHEMA_TYPES]
         self.assertEqual(missing, [])
 
+    def test_notes_fit_search_results_and_say_what_they_are(self):
+        import re
+        for page in sorted((REPO / 'notes').rglob('index.html')):
+            html = page.read_text()
+            title = re.search(r'<title>(.*?)</title>', html, re.S).group(1)
+            description = re.search(r'<meta name="description" content="(.*?)"', html).group(1)
+            self.assertLessEqual(len(title), 80, page)
+            self.assertTrue(title.endswith('Zero Page Labs'), page)
+            self.assertLessEqual(len(description), 160, page)
+            if page.parent.name != 'notes':
+                data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
+                self.assertEqual(data['@type'], 'BlogPosting')
+                self.assertTrue((REPO / data['image'].split('zeropagelabs.com/')[1]).is_file(), data['image'])
+
     def test_titles_and_descriptions_fit_search_results(self):
         import re
         items = json.loads((REPO / 'data/experiments.json').read_text())['experiments']
