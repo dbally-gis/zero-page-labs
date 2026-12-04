@@ -44,13 +44,22 @@ function table(a, b) {
     <tfoot><tr><th scope="row">Sources</th><td>${refs(A)}</td><td>${refs(B)}</td></tr></tfoot></table>`;
 }
 
+const KIND = { reading: 'a short timing-machine reading', days: 'an average over days of testing', unstated: 'from a test whose length is not published' };
+function caveatFor(A, B) {
+  const notes = [];
+  if (A.rate.basis !== B.rate.basis) notes.push(`${esc(A.short)}’s figure is ${KIND[A.rate.basis]}, ${esc(B.short)}’s ${KIND[B.rate.basis]}`);
+  if (A.rate.cased !== B.rate.cased) {
+    const [c, u] = A.rate.cased ? [A, B] : [B, A];
+    notes.push(`${esc(c.short)} is tested as a cased watch, ${esc(u.short)} as a bare movement`);
+  }
+  return notes.length ? ` Not a like-for-like test: ${notes.join('; ')}.` : '';
+}
+
 function verdict(a, b) {
   const A = byId[a], B = byId[b];
   const span = (m) => m.rate.hi - m.rate.lo;
   const [wide, tight] = span(A) >= span(B) ? [A, B] : [B, A];
-  const caveat = A.rate.basis !== B.rate.basis
-    ? ` Not a like-for-like test: ${esc((A.rate.basis === 'reading' ? A : B).short)}’s figure is a short reading of a freshly wound movement, ${esc((A.rate.basis === 'reading' ? B : A).short)}’s an average over days of testing.`
-    : '';
+  const caveat = caveatFor(A, B);
   if (span(wide) === span(tight)) return `Both are allowed a ${span(A)}-second spread a day.${caveat}`;
   return `${esc(tight.short)} is allowed a spread of ${span(tight)} seconds a day (${rateText(tight.rate)}); ${esc(wide.short)} is allowed ${span(wide)} (${rateText(wide.rate)}), ${Math.round(span(wide) / span(tight) * 10) / 10} times as wide.${caveat}`;
 }
@@ -68,7 +77,7 @@ export function mountCompare(root) {
     </div>
     <p class="c-verdict" id="c-verdict" aria-live="polite"></p>
     <figure class="c-chart"><div id="c-chart"></div>
-      <figcaption>Each bar is the maker’s or certifier’s published rate limit. Solid bars are averages over days of testing; striped bars are short readings on a timing machine of a freshly wound movement, a gentler test. Read “Tested as” before comparing: a cased watch on a wearing machine is a harder test than a bare movement on a bench. Quartz, about 15 seconds a month, is drawn for scale.</figcaption>
+      <figcaption>Each bar is the maker’s or certifier’s published rate limit. Solid bars are averages over days of testing; striped bars are short readings on a timing machine (for ETA, just after full winding), a less demanding test than days of rating. Read “Tested as” before comparing: a cased watch on a wearing machine is a harder test than a bare movement on a bench. Quartz, about 15 seconds a month, is drawn for scale.</figcaption>
     </figure>
     <div class="c-table-wrap" id="c-table"></div>`;
   const selA = root.querySelector('#c-a'), selB = root.querySelector('#c-b');
