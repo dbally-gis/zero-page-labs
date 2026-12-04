@@ -1,0 +1,599 @@
+[
+  {
+    "id": 1,
+    "claim": "18,000 bph going train: centre 64 -> third pinion 8; third 60 -> fourth pinion 8; fourth 70 -> escape pinion 7; escape wheel 15 teeth. Rule: bph = centre-to-escape ratio x escape teeth x 2.",
+    "verdict": "supported",
+    "correction": "",
+    "sources": [
+      {
+        "title": "The Watch & Clock Makers' Handbook, Dictionary and Guide, p. 378, 'Table of Lever Trains' (columns: Centre Wheel, Third Wheel, Fourth Wheel, Third Pinion, Fourth Pinion, Scape Pinion); read from the page scan",
+        "author": "F. J. Britten",
+        "year": "1896",
+        "url": "https://archive.org/download/watchclockmaker01britgoog/page/n382.jpg",
+        "quote": "64 60 70 8 8 7 ... Trains of 18000 ... 5 vibrations per sec."
+      },
+      {
+        "title": "The Watch & Clock Makers' Handbook, Dictionary and Guide, p. 378, 'To Calculate a Lever Watch Train'; read from the page scan",
+        "author": "F. J. Britten",
+        "year": "1896",
+        "url": "https://archive.org/download/watchclockmaker01britgoog/page/n382.jpg",
+        "quote": "The escape wheel having 15 teeth turns once for every 30 vibrations of the balance"
+      },
+      {
+        "title": "The Watch & Clock Makers' Handbook, Dictionary and Guide, pp. 375-376, 'To Calculate Clock Trains' (OCR text)",
+        "author": "F. J. Britten",
+        "year": "1896",
+        "url": "https://archive.org/download/watchclockmaker01britgoog/watchclockmaker01britgoog_djvu.txt",
+        "quote": "Divide the number of pendulum vibrations per hour by twice the number of escape wheel teeth, the quotient will be the number of turns of escape wheel per hour."
+      }
+    ],
+    "opened": true
+  },
+  {
+    "id": 2,
+    "claim": "Club-tooth lever escapement: 15 teeth; pallets span 2.5 spaces = 60 deg; lock ~1.5; total lift ~8.5, fork motion ~10; drop ~1.5; draw ~12 entry / 13.5 exit; pallet ~6 and tooth ~4.5 of wheel arc; lift split pallet ~5.5 / tooth ~3.",
+    "verdict": "partly",
+    "correction": "All figures except the draw match Playtner's specification for a club-tooth escapement with EQUIDISTANT lockings: 15 teeth; pallets span 3 teeth / 2.5 spaces = 60 deg lock to lock; lock 1.5 deg plus run 0.25 deg = total lock 1.75 deg; lift 8.5 deg (3 deg on the tooth + 5.5 deg on the pallet); pallets move 10 deg drop to drop, fork 10.25 deg bank to bank; drop 1.5 deg; tooth 4.5 deg and pallet 6 deg of wheel arc; tooth locking faces inclined 24 deg. Draw is 12 deg on EACH pallet. No source opened gives 13.5 deg for the exit pallet; the only unequal convention found is 15 deg on the engaging (entry) and 12 deg on the disengaging (exit) pallet ('some writers', Saunier). Say 'draw about 12 degrees on each pallet'. For comparison the CIRCULAR-pallet club-tooth example in Watch and Clock Escapements uses 10 deg fork action = 4.5 deg tooth impulse + 1.5 deg lock + 4 deg pallet impulse.",
+    "sources": [
+      {
+        "title": "An Analysis of the Lever Escapement (Project Gutenberg eBook #21978, plain text, official mirror; gutenberg.org itself returned 503 maintenance) - 'Specifications for Lever Escapement' ('deg.' is the plain text's degree sign)",
+        "author": "H. R. Playtner",
+        "year": "1910",
+        "url": "https://gutenberg.pglaf.org/2/1/9/7/21978/21978.txt",
+        "quote": "The pallets are to be equidistant; the wheel teeth of the \"club\" form"
+      },
+      {
+        "title": "An Analysis of the Lever Escapement (Project Gutenberg eBook #21978, plain text, official mirror; gutenberg.org itself returned 503 maintenance)",
+        "author": "H. R. Playtner",
+        "year": "1910",
+        "url": "https://gutenberg.pglaf.org/2/1/9/7/21978/21978.txt",
+        "quote": "The lock is to be 1 1/2deg., the run 1/4deg., making a total lock of 1 3/4deg.; the movement of pallets from drop to drop is to be 10deg."
+      },
+      {
+        "title": "An Analysis of the Lever Escapement (Project Gutenberg eBook #21978, plain text, official mirror; gutenberg.org itself returned 503 maintenance)",
+        "author": "H. R. Playtner",
+        "year": "1910",
+        "url": "https://gutenberg.pglaf.org/2/1/9/7/21978/21978.txt",
+        "quote": "while the fork is to move through 10 1/4deg. from bank to bank"
+      },
+      {
+        "title": "An Analysis of the Lever Escapement (Project Gutenberg eBook #21978, plain text, official mirror; gutenberg.org itself returned 503 maintenance)",
+        "author": "H. R. Playtner",
+        "year": "1910",
+        "url": "https://gutenberg.pglaf.org/2/1/9/7/21978/21978.txt",
+        "quote": "the lift on the wheel teeth is to be 3deg., while the remainder is to be the lift on the pallets as follows: 10 1/4 - (1 3/4 + 3) = 5 1/2deg. for lift of pallets."
+      },
+      {
+        "title": "An Analysis of the Lever Escapement (Project Gutenberg eBook #21978, plain text, official mirror; gutenberg.org itself returned 503 maintenance)",
+        "author": "H. R. Playtner",
+        "year": "1910",
+        "url": "https://gutenberg.pglaf.org/2/1/9/7/21978/21978.txt",
+        "quote": "The wheel is to have 15 teeth, with pallets spanning 3 teeth or 2 1/2 spaces, making the angle from lock to lock = 360 / 15 x 2 1/2 = 60deg."
+      },
+      {
+        "title": "An Analysis of the Lever Escapement (Project Gutenberg eBook #21978, plain text, official mirror; gutenberg.org itself returned 503 maintenance)",
+        "author": "H. R. Playtner",
+        "year": "1910",
+        "url": "https://gutenberg.pglaf.org/2/1/9/7/21978/21978.txt",
+        "quote": "drop is to be 1 1/2deg., the tooth is to be 3/4 the width of the pallet, making a tooth of a width of 4 1/2deg. and a pallet of 6deg."
+      },
+      {
+        "title": "An Analysis of the Lever Escapement (Project Gutenberg eBook #21978, plain text, official mirror; gutenberg.org itself returned 503 maintenance)",
+        "author": "H. R. Playtner",
+        "year": "1910",
+        "url": "https://gutenberg.pglaf.org/2/1/9/7/21978/21978.txt",
+        "quote": "The draw is to be 12deg. on each pallet, while the locking faces of the teeth are to incline 24deg."
+      },
+      {
+        "title": "An Analysis of the Lever Escapement (Project Gutenberg eBook #21978, plain text, official mirror; gutenberg.org itself returned 503 maintenance)",
+        "author": "H. R. Playtner",
+        "year": "1910",
+        "url": "https://gutenberg.pglaf.org/2/1/9/7/21978/21978.txt",
+        "quote": "some writers allow 15deg. on the engaging and 12deg. on the disengaging pallet; others again allow 12deg. on each, which we deem sufficient."
+      },
+      {
+        "title": "Watch and Clock Escapements (Project Gutenberg eBook #17021, plain text, official mirror) - 'The Club-Tooth Lever Escapement', Fig. 20 (circular pallets)",
+        "author": "Anonymous (compiled from The Keystone escapement serials)",
+        "year": "1904",
+        "url": "https://gutenberg.pglaf.org/1/7/0/2/17021/17021.txt",
+        "quote": "Of the ten degrees of fork action, four and a half degrees relate to the impulse face of the teeth, one and a half degrees to lock, and four degrees to the driving plane of the pallets."
+      }
+    ],
+    "opened": true
+  },
+  {
+    "id": 3,
+    "claim": "A healthy, fully wound modern balance swings about 270-310 degrees (dial up/down); amplitude falls as the mainspring runs down.",
+    "verdict": "supported",
+    "correction": "",
+    "sources": [
+      {
+        "title": "Testing methods for mechanical watches (PDF), p. 12 'Amplitude'",
+        "author": "Witschi Electronic AG",
+        "year": "2025",
+        "url": "https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+        "quote": "In modern mechanical movements, it typically ranges between 270° and 310° when fully wound."
+      },
+      {
+        "title": "Testing methods for mechanical watches (PDF), p. 34 'Standard Tolerances' (horizontal 260-320, vertical 240-280)",
+        "author": "Witschi Electronic AG",
+        "year": "2025",
+        "url": "https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+        "quote": "260° … 320° 240° … 280°"
+      },
+      {
+        "title": "ChronoCube Operating Instructions, doc. 13.30D35e v2.0, ch. 11 'Test and measurement technology for mechanical watches' (PDF), sec. 5.5",
+        "author": "Witschi Electronic Ltd",
+        "year": "2020",
+        "url": "https://www.hswalsh.com/usercontent/doc/35858/HT1A%20-%20Witschi%20ChronoCube%20Operating%20Instructions.pdf",
+        "quote": "Amplitude for recent and wound watches: in the range of about 280° to 330°"
+      },
+      {
+        "title": "In-Depth: Understanding Isochronism and Oscillators",
+        "author": "David Ichim (SJX Watches)",
+        "year": "2025",
+        "url": "https://watchesbysjx.com/2025/12/in-depth-isochronism.html",
+        "quote": "As the mainspring unwinds, its torque decreases in a quasi-linear fashion, thus supplying less and less energy to the oscillator. As the mainspring weakens, the amplitude tends to decrease."
+      }
+    ],
+    "opened": true
+  },
+  {
+    "id": 4,
+    "claim": "The lift angle of a Swiss lever watch (balance arc during which the impulse pin is engaged with the fork) is typically about 50-52 degrees; note the ETA/Unitas 6497 figure.",
+    "verdict": "supported",
+    "correction": "",
+    "sources": [
+      {
+        "title": "Testing methods for mechanical watches (PDF), p. 12",
+        "author": "Witschi Electronic AG",
+        "year": "2025",
+        "url": "https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+        "quote": "During the lift time, the balance rotates through the lift angle λ, which is defined by the movement's design"
+      },
+      {
+        "title": "Testing methods for mechanical watches (PDF), p. 12",
+        "author": "Witschi Electronic AG",
+        "year": "2025",
+        "url": "https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+        "quote": "In most modern movements, the lift angle is approximately 51°."
+      },
+      {
+        "title": "ChronoCube Operating Instructions, doc. 13.30D35e v2.0, ch. 11 'Test and measurement technology for mechanical watches' (PDF), sec. 11.2.3",
+        "author": "Witschi Electronic Ltd",
+        "year": "2020",
+        "url": "https://www.hswalsh.com/usercontent/doc/35858/HT1A%20-%20Witschi%20ChronoCube%20Operating%20Instructions.pdf",
+        "quote": "While passing through this angle, the impulse-pin (ellipse) remains in contact with the pallet fork. For the most of the standard watch movements the lift angle is about 51°."
+      },
+      {
+        "title": "Technical Communication ETA 6497-1, CT 6497-1 FDE 482160 11 (PDF, third-party host) - the 6497-1 is NOT a 51-degree movement: 44 degrees",
+        "author": "ETA SA Manufacture Horlogere Suisse",
+        "year": "2016",
+        "url": "https://patrimoine.bourgognefranchecomte.fr/documents/ETA_6497-1.pdf",
+        "quote": "Angle lift of balance 44° ... Frequency 18'000 A/h"
+      }
+    ],
+    "opened": true
+  },
+  {
+    "id": 5,
+    "claim": "The tick has three main sounds in sequence: unlocking (impulse pin hits fork), impulse (tooth strikes pallet impulse face), drop (next tooth lands on locking face and fork hits banking).",
+    "verdict": "supported",
+    "correction": "",
+    "sources": [
+      {
+        "title": "Testing methods for mechanical watches (PDF), p. 10 'The Beat Noise of the Swiss Lever Escapement'",
+        "author": "Witschi Electronic AG",
+        "year": "2025",
+        "url": "https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+        "quote": "The beat noise of the Swiss lever escapement consists primarily of three characteristic pulses."
+      },
+      {
+        "title": "Testing methods for mechanical watches (PDF), p. 10",
+        "author": "Witschi Electronic AG",
+        "year": "2025",
+        "url": "https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+        "quote": "The first sound is produced when the impulse pin on the roller contacts the horn of the pallet fork. ... It corresponds to the unlocking of the escapement."
+      },
+      {
+        "title": "Testing methods for mechanical watches (PDF), p. 10",
+        "author": "Witschi Electronic AG",
+        "year": "2025",
+        "url": "https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+        "quote": "The second sound occurs when a tooth of the escape wheel strikes the impulse face of the pallet, and the pallet fork contacts the impulse pin."
+      },
+      {
+        "title": "Testing methods for mechanical watches (PDF), p. 10 (note: says 'escape wheel strikes the banking pin', evidently a slip for the pallet fork; see the 2020 manual below)",
+        "author": "Witschi Electronic AG",
+        "year": "2025",
+        "url": "https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+        "quote": "The third and loudest sound occurs when a tooth of the escape wheel drops onto the locking face of the pallet, and the escape wheel strikes the banking pin."
+      },
+      {
+        "title": "ChronoCube Operating Instructions, doc. 13.30D35e v2.0, ch. 11 'Test and measurement technology for mechanical watches' (PDF), sec. 11.1.1",
+        "author": "Witschi Electronic Ltd",
+        "year": "2020",
+        "url": "https://www.hswalsh.com/usercontent/doc/35858/HT1A%20-%20Witschi%20ChronoCube%20Operating%20Instructions.pdf",
+        "quote": "The third and most powerful noise is created when a tooth of the escape-wheel meets the locking plane of the pallet-stone and the lever hits the banking-pin."
+      }
+    ],
+    "opened": true
+  },
+  {
+    "id": 6,
+    "claim": "18,000 beats per hour = 2.5 full oscillations per second (2.5 Hz) = 5 beats (ticks) per second.",
+    "verdict": "supported",
+    "correction": "",
+    "sources": [
+      {
+        "title": "Testing methods for mechanical watches (PDF), p. 4 (the p. 5 table misprints 18,000 A/h as '2' Hz; p. 4 and formula f = S/(2x3600) give 2.5)",
+        "author": "Witschi Electronic AG",
+        "year": "2025",
+        "url": "https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+        "quote": "2.5 - 5 Hz = 18,000 - 36,000 A/h"
+      },
+      {
+        "title": "The Watch & Clock Makers' Handbook, Dictionary and Guide, p. 378, 'Table of Lever Trains'; read from the page scan",
+        "author": "F. J. Britten",
+        "year": "1896",
+        "url": "https://archive.org/download/watchclockmaker01britgoog/page/n382.jpg",
+        "quote": "Trains of 18000 ... 5 vibrations per sec."
+      },
+      {
+        "title": "Wikipedia: Mechanical watch (last-resort source; wikitext opened)",
+        "author": "Wikipedia contributors",
+        "year": "2026",
+        "url": "https://en.wikipedia.org/wiki/Mechanical_watch",
+        "quote": "Most watch balance wheels oscillate at 5, 6, 8, or 10 beats per second. This translates into 2.5, 3, 4, and 5"
+      }
+    ],
+    "opened": true
+  },
+  {
+    "id": 7,
+    "claim": "With the pallet fork removed from a wound movement nothing holds the train back; it spins freely until the mainspring has run down, within seconds.",
+    "verdict": "partly",
+    "correction": "Supported: without the pallet fork the train spins freely (the escapement is what holds the barrel back). The timing is not in any textbook or manufacturer source opened; the only figure found is a hobbyist forum estimate: 'a few seconds', 'something less than 20 seconds' for a 60-hour pocket watch. Suggested wording: 'the train runs away and the mainspring empties in a matter of seconds'. Add that watchmakers always let the mainspring down before lifting the fork, because an uncontrolled run-down can damage the movement.",
+    "sources": [
+      {
+        "title": "Watchmaker's Bench: What Makes It Tick? (Part 2) - The Escapement",
+        "author": "Ashton Tracy (Worn & Wound)",
+        "year": "2018",
+        "url": "https://wornandwound.com/watchmakers-bench-what-makes-it-tick-part-2-the-escapement/",
+        "quote": "Without the pallet fork in place, the train would spin freely."
+      },
+      {
+        "title": "The Watch & Clock Makers' Handbook, Dictionary and Guide, p. 228, 'Mainspring' (OCR text)",
+        "author": "F. J. Britten",
+        "year": "1896",
+        "url": "https://archive.org/download/watchclockmaker01britgoog/watchclockmaker01britgoog_djvu.txt",
+        "quote": "The escapement of the watch or clock stops the barrel from turning with the arbor"
+      },
+      {
+        "title": "Disassembling of a simple mechanical watch (Unitas 6497)",
+        "author": "horlogerie-suisse.com",
+        "year": "n.d.",
+        "url": "https://archive.horlogerie-suisse.com/Theoriehorlogerie/disassembling-mechanical-watch.html",
+        "quote": "The first important thing to do is to let down the spring barrel. If you don't, some difficulties may appear when you will take the pallet out."
+      },
+      {
+        "title": "Forum thread 'Appreciate any info on 992B Pallet Fork Arbor' (hobbyist forum post, an estimate not a measurement)",
+        "author": "David Abbe (IHC185 forum)",
+        "year": "2015",
+        "url": "https://ihc185.infopop.cc/eve/forums/a/tpc/f/3426047761/m/8953965587",
+        "quote": "a unrestricted rundown of the wheel train WILL damage the whole movement. You \"let down\" a 60 hour movement in a few seconds."
+      },
+      {
+        "title": "Forum thread 'Appreciate any info on 992B Pallet Fork Arbor' (hobbyist forum post, an estimate not a measurement)",
+        "author": "David Abbe (IHC185 forum)",
+        "year": "2015",
+        "url": "https://ihc185.infopop.cc/eve/forums/a/tpc/f/3426047761/m/8953965587",
+        "quote": "I expect that took something less than 20 seconds (1/3 minute) to unwind the mainspring."
+      }
+    ],
+    "opened": true
+  },
+  {
+    "id": 8,
+    "claim": "Pallet stones and impulse pin are synthetic ruby (corundum); jewel bearings cut friction and wear at the pivots; a basic hand-wound lever watch is fully jewelled at 15 or 17 jewels.",
+    "verdict": "partly",
+    "correction": "Material and purpose are supported. 'Fully jewelled' is 17 jewels in the sources opened, not 15. Breakdown: 7 jewels = 1 impulse pin + 2 pallet stones + 2 balance hole jewels + 2 balance cap jewels; 11 adds 2 pallet-fork (lever) and 2 escape-wheel pivot jewels; 15 adds 2 fourth-wheel and 2 third-wheel pivot jewels; 17 adds 2 centre-wheel pivot jewels. A 15-jewel watch is the same layout without the centre-wheel jewels; no source opened calls it 'fully jewelled'. The ETA 6497-1 has 17 jewels.",
+    "sources": [
+      {
+        "title": "Wikipedia: Mechanical watch (last-resort source; wikitext opened)",
+        "author": "Wikipedia contributors",
+        "year": "2026",
+        "url": "https://en.wikipedia.org/wiki/Mechanical_watch",
+        "quote": "Jewels in modern watches are all synthetic sapphire or (usually) ruby, made of corundum (Al<sub>2</sub>O<sub>3</sub>), one of the hardest substances known."
+      },
+      {
+        "title": "Wikipedia: Jewel bearing (last-resort source; wikitext opened)",
+        "author": "Wikipedia contributors",
+        "year": "2026",
+        "url": "https://en.wikipedia.org/wiki/Jewel_bearing",
+        "quote": "A typical fully jeweled time-only watch has 17 jewels: two cap jewels, two pivot jewels and an impulse jewel for the balance wheel, two pivot jewels and two pallet jewels for the pallet fork"
+      },
+      {
+        "title": "Wikipedia: Mechanical watch (last-resort source; wikitext opened)",
+        "author": "Wikipedia contributors",
+        "year": "2026",
+        "url": "https://en.wikipedia.org/wiki/Mechanical_watch",
+        "quote": "A 17 jewel watch has every bearing from the balance wheel to the center wheel pivot bearings jeweled, so it was considered a 'fully jeweled' watch."
+      },
+      {
+        "title": "Wikipedia: Mechanical watch (last-resort source; wikitext opened)",
+        "author": "Wikipedia contributors",
+        "year": "2026",
+        "url": "https://en.wikipedia.org/wiki/Mechanical_watch",
+        "quote": "15 jewel watch - adds: ... 2 fourth wheel bearings ... 2 third wheel bearings"
+      },
+      {
+        "title": "Mechanical Watch",
+        "author": "Bartosz Ciechanowski",
+        "year": "2022",
+        "url": "https://ciechanow.ski/mechanical-watch/",
+        "quote": "These are jewels made from synthetic ruby. That compound is not only very hard, which prevents its wear, but it also has a low coefficient of friction with steel."
+      },
+      {
+        "title": "Watchmaker's Bench: What Makes It Tick? (Part 2) - The Escapement",
+        "author": "Ashton Tracy (Worn & Wound)",
+        "year": "2018",
+        "url": "https://wornandwound.com/watchmakers-bench-what-makes-it-tick-part-2-the-escapement/",
+        "quote": "It has two synthetic ruby stones that act against the teeth of the escape wheel."
+      },
+      {
+        "title": "Technical Communication ETA 6497-1, CT 6497-1 FDE 482160 11 (PDF, third-party host)",
+        "author": "ETA SA Manufacture Horlogere Suisse",
+        "year": "2016",
+        "url": "https://patrimoine.bourgognefranchecomte.fr/documents/ETA_6497-1.pdf",
+        "quote": "Number of jewels 17"
+      }
+    ],
+    "opened": true
+  },
+  {
+    "id": 9,
+    "claim": "A typical hand-wound mainspring gives roughly 40-50 hours of power reserve; the barrel turns slowly.",
+    "verdict": "supported",
+    "correction": "",
+    "sources": [
+      {
+        "title": "Testing methods for mechanical watches (PDF), p. 34 'Typical Values of the Power Reserve'",
+        "author": "Witschi Electronic AG",
+        "year": "2025",
+        "url": "https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+        "quote": "Standard watches (single barrel) 38 – 48 hours"
+      },
+      {
+        "title": "Technical Communication ETA 6497-1, CT 6497-1 FDE 482160 11 (PDF, third-party host) (hand-wound 6497-1)",
+        "author": "ETA SA Manufacture Horlogere Suisse",
+        "year": "2016",
+        "url": "https://patrimoine.bourgognefranchecomte.fr/documents/ETA_6497-1.pdf",
+        "quote": "Running time 46 h"
+      },
+      {
+        "title": "The Watch & Clock Makers' Handbook, Dictionary and Guide, p. 374, 'Train' (4 turns in 30 h = 7.5 h per barrel turn); read from the page scan",
+        "author": "F. J. Britten",
+        "year": "1896",
+        "url": "https://archive.org/download/watchclockmaker01britgoog/page/n378.jpg",
+        "quote": "the number of turns the barrel makes in 30 hours, which is the time allowed from winding to winding. Four turns would be a suitable number"
+      },
+      {
+        "title": "Wikipedia: Barrel (horology) (last-resort source; wikitext opened)",
+        "author": "Wikipedia contributors",
+        "year": "2026",
+        "url": "https://en.wikipedia.org/wiki/Barrel_(horology)",
+        "quote": "Barrels rotate slowly: for a watch mainspring barrel, the rate is usually one rotation every 8 hours."
+      }
+    ],
+    "opened": true
+  },
+  {
+    "id": 10,
+    "claim": "Balance wheel + hairspring form the oscillator; period T = 2*pi*sqrt(I/k) depends on moment of inertia and hairspring stiffness, not (ideally) on the size of the swing (isochronism).",
+    "verdict": "supported",
+    "correction": "",
+    "sources": [
+      {
+        "title": "Testing methods for mechanical watches (PDF), p. 4",
+        "author": "Witschi Electronic AG",
+        "year": "2025",
+        "url": "https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+        "quote": "The oscillating system of a mechanical watch, consisting of the balance and the hairspring, determines the rate through its precise oscillations."
+      },
+      {
+        "title": "Wikipedia: Balance wheel (last-resort source; wikitext opened)",
+        "author": "Wikipedia contributors",
+        "year": "2026",
+        "url": "https://en.wikipedia.org/wiki/Balance_wheel",
+        "quote": "is determined by the wheel's moment of inertia I in kilogram-meter<sup>2</sup> and the stiffness (spring constant) of its balance spring κ in newton-meters per radian: ... T = 2 \\pi \\sqrt{ \\frac {I}{\\kappa} }"
+      },
+      {
+        "title": "Testing methods for mechanical watches (PDF), p. 25 'Isochronism (ISO)'",
+        "author": "Witschi Electronic AG",
+        "year": "2025",
+        "url": "https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+        "quote": "In an ideal isochronous system, the balance oscillates with the same period whether the amplitude is large or small."
+      },
+      {
+        "title": "In-Depth: Understanding Isochronism and Oscillators",
+        "author": "David Ichim (SJX Watches)",
+        "year": "2025",
+        "url": "https://watchesbysjx.com/2025/12/in-depth-isochronism.html",
+        "quote": "We can see the pulsation ω is just a function of the spring's angular stiffness k and the balance's inertia I"
+      }
+    ],
+    "opened": true
+  },
+  {
+    "id": 11,
+    "claim": "Motion works: cannon pinion sits friction-tight on the centre arbor and carries the minute hand; it drives the minute wheel, whose pinion drives the hour wheel; 12:1 reduction for the hour hand.",
+    "verdict": "supported",
+    "correction": "",
+    "sources": [
+      {
+        "title": "The Watch & Clock Makers' Handbook, Dictionary and Guide, p. 253, 'Motion Work'; read from the page scan",
+        "author": "F. J. Britten",
+        "year": "1896",
+        "url": "https://archive.org/download/watchclockmaker01britgoog/page/n259.jpg",
+        "quote": "The wheels used for causing the hour hand to travel twelve times slower than the minute-hand."
+      },
+      {
+        "title": "The Watch & Clock Makers' Handbook, Dictionary and Guide, p. 253, 'Motion Work'; read from the page scan",
+        "author": "F. J. Britten",
+        "year": "1896",
+        "url": "https://archive.org/download/watchclockmaker01britgoog/page/n259.jpg",
+        "quote": "The centre arbor of a watch rotates once in an hour, and on it is fixed friction tight a pinion with a long boss or pipe called the cannon pinion."
+      },
+      {
+        "title": "The Watch & Clock Makers' Handbook, Dictionary and Guide, p. 253, 'Motion Work'; read from the page scan",
+        "author": "F. J. Britten",
+        "year": "1896",
+        "url": "https://archive.org/download/watchclockmaker01britgoog/page/n259.jpg",
+        "quote": "The cannon pinion drives the minute wheel, which, together with the minute wheel pinion attached to it, runs loosely on a stud fixed to the plate of the watch. The last-named pinion drives the hour wheel"
+      },
+      {
+        "title": "The Watch & Clock Makers' Handbook, Dictionary and Guide, 'Cannon Pinion' (OCR text)",
+        "author": "F. J. Britten",
+        "year": "1896",
+        "url": "https://archive.org/download/watchclockmaker01britgoog/watchclockmaker01britgoog_djvu.txt",
+        "quote": "pinion with a long boss or pipe to which the minute hand is fixed."
+      }
+    ],
+    "opened": true
+  },
+  {
+    "id": 12,
+    "claim": "Winding: crown turns the winding pinion, which turns the crown wheel, which turns the ratchet wheel fixed to the barrel arbor; the click holds the ratchet wheel so the spring cannot unwind backwards.",
+    "verdict": "supported",
+    "correction": "",
+    "sources": [
+      {
+        "title": "Mechanical Watch (detail: the crown turns the stem and sliding pinion, which drives the winding pinion)",
+        "author": "Bartosz Ciechanowski",
+        "year": "2022",
+        "url": "https://ciechanow.ski/mechanical-watch/",
+        "quote": "Notice that the winding pinion meshes with the crown wheel on the other side of the watch."
+      },
+      {
+        "title": "Mechanical Watch",
+        "author": "Bartosz Ciechanowski",
+        "year": "2022",
+        "url": "https://ciechanow.ski/mechanical-watch/",
+        "quote": "If we turn the crown wheel counterclockwise, it will mesh with the ratchet wheel and wind the spring."
+      },
+      {
+        "title": "Mechanical Watch",
+        "author": "Bartosz Ciechanowski",
+        "year": "2022",
+        "url": "https://ciechanow.ski/mechanical-watch/",
+        "quote": "Those matching square shapes will cause the arbor to turn when the ratchet wheel is turned."
+      },
+      {
+        "title": "The Watch & Clock Makers' Handbook, Dictionary and Guide, p. 228, 'Mainspring' (OCR text)",
+        "author": "F. J. Britten",
+        "year": "1896",
+        "url": "https://archive.org/download/watchclockmaker01britgoog/watchclockmaker01britgoog_djvu.txt",
+        "quote": "a click on the plate taking into a ratchet on the arbor prevents the arbor recoiling when the winding is completed."
+      },
+      {
+        "title": "Wikipedia: Mainspring (last-resort source; wikitext opened)",
+        "author": "Wikipedia contributors",
+        "year": "2026",
+        "url": "https://en.wikipedia.org/wiki/Mainspring",
+        "quote": "The arbor has a ratchet attached to it, with a click to prevent the spring from turning the arbor backward and unwinding."
+      }
+    ],
+    "opened": true
+  },
+  {
+    "id": 13,
+    "claim": "Centre wheel turns once an hour and carries the minute hand; fourth wheel turns once a minute and carries the seconds hand; with an 18,000 train and 15-tooth escape wheel the escape wheel turns 10 times a minute (once every 6 s).",
+    "verdict": "supported",
+    "correction": "",
+    "sources": [
+      {
+        "title": "The Watch & Clock Makers' Handbook, Dictionary and Guide, p. 374, 'Train'; read from the page scan",
+        "author": "F. J. Britten",
+        "year": "1896",
+        "url": "https://archive.org/download/watchclockmaker01britgoog/page/n378.jpg",
+        "quote": "The centre arbor to which the minute hand is fixed always turns once in an hour, the fourth wheel to the arbor of which the seconds hand is fixed turns once in a minute"
+      },
+      {
+        "title": "The Watch & Clock Makers' Handbook, Dictionary and Guide, p. 374, 'Train'; read from the page scan",
+        "author": "F. J. Britten",
+        "year": "1896",
+        "url": "https://archive.org/download/watchclockmaker01britgoog/page/n378.jpg",
+        "quote": "If 18,000 be decided on, then, assuming the escape wheel to have the usual number of 15 teeth, the escape pinion must make 10 rotations a minute"
+      }
+    ],
+    "opened": true
+  },
+  {
+    "id": 14,
+    "claim": "The mainspring delivers the most torque fully wound and less as it runs down, which is why amplitude falls toward the end of the reserve.",
+    "verdict": "supported",
+    "correction": "",
+    "sources": [
+      {
+        "title": "In-Depth: Understanding Isochronism and Oscillators",
+        "author": "David Ichim (SJX Watches)",
+        "year": "2025",
+        "url": "https://watchesbysjx.com/2025/12/in-depth-isochronism.html",
+        "quote": "When the mainspring barrel is fully wound up, it exerts a strong torque onto the going train and consequently onto the oscillator."
+      },
+      {
+        "title": "In-Depth: Understanding Isochronism and Oscillators",
+        "author": "David Ichim (SJX Watches)",
+        "year": "2025",
+        "url": "https://watchesbysjx.com/2025/12/in-depth-isochronism.html",
+        "quote": "As the mainspring unwinds, its torque decreases in a quasi-linear fashion, thus supplying less and less energy to the oscillator. As the mainspring weakens, the amplitude tends to decrease."
+      },
+      {
+        "title": "Explained: Barrels, Mainsprings, and the Trade-off Between Power Reserve and Energy (nuance: the curve is fairly flat through the middle of the reserve)",
+        "author": "David Ichim (SJX Watches)",
+        "year": "2024",
+        "url": "https://watchesbysjx.com/2024/03/explained-barrels-power-reserve-energy.html",
+        "quote": "Any sort of mainspring delivers high torque when fully wound, then settles for a median value for most of its running time, before dropping off as it is nearly empty."
+      },
+      {
+        "title": "Wikipedia: Mainspring (last-resort source; wikitext opened)",
+        "author": "Wikipedia contributors",
+        "year": "2026",
+        "url": "https://en.wikipedia.org/wiki/Mainspring",
+        "quote": "the force (torque) provided by a spring is not constant, but diminishes as the spring unwinds"
+      }
+    ],
+    "opened": true
+  },
+  {
+    "id": 15,
+    "claim": "Draw: the pallet locking faces are angled so the escape tooth's pressure pulls the fork against its banking pin, keeping it out of the balance's way during the free part of the swing.",
+    "verdict": "supported",
+    "correction": "",
+    "sources": [
+      {
+        "title": "An Analysis of the Lever Escapement (Project Gutenberg eBook #21978, plain text, official mirror; gutenberg.org itself returned 503 maintenance) - 'The Draw'",
+        "author": "H. R. Playtner",
+        "year": "1910",
+        "url": "https://gutenberg.pglaf.org/2/1/9/7/21978/21978.txt",
+        "quote": "The draw or draft angle was added to the pallets in order to draw the fork back against the bankings and the guard point from the roller whenever the safety action had performed its function."
+      },
+      {
+        "title": "Watch and Clock Escapements (Project Gutenberg eBook #17021, plain text, official mirror)",
+        "author": "Anonymous (compiled from The Keystone escapement serials)",
+        "year": "1904",
+        "url": "https://gutenberg.pglaf.org/1/7/0/2/17021/17021.txt",
+        "quote": "Setting the locking face of the pallet at twelve degrees has been found in practice to give a safe \"draw\" to the pallet and keep the lever secure against the bank."
+      },
+      {
+        "title": "The Watch & Clock Makers' Handbook, Dictionary and Guide, p. 211, 'Lever Escapement' (OCR text)",
+        "author": "F. J. Britten",
+        "year": "1896",
+        "url": "https://archive.org/download/watchclockmaker01britgoog/watchclockmaker01britgoog_djvu.txt",
+        "quote": "the pressure of the wheel tooth on the locking face of the pallet draws the pallet into the wheel as far as the banking pin will allow."
+      }
+    ],
+    "opened": true
+  }
+]

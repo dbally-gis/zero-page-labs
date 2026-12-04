@@ -397,6 +397,25 @@
         "label": "Play Slideways"
       },
       "note": "THREE DRIVING EXPERIMENTS · SIMPLIFIED PHYSICS"
+    },
+    {
+      "slug": "mechanical-watch",
+      "title": "Anatomy of a Mechanical Watch",
+      "category": "SCIENCE · MECHANISMS",
+      "added": "2026-12-03",
+      "status": "live",
+      "summary": "A hand-wound watch movement that really runs: slow the escapement to a hundredth of its speed, pull a part out and see what stops, then take it apart layer by layer. Every part is named and every claim sourced.",
+      "tagline": "See why a watch keeps time.",
+      "cta": "Open the movement",
+      "cover": {
+        "src": "/assets/experiment-mechanical-watch.jpg",
+        "alt": "Top-down drawing of a hand-wound watch movement, its barrel, gear train, escape wheel, pallet fork and balance labelled, with an orange arrow tracing the power from barrel to balance",
+        "width": 960,
+        "height": 640,
+        "label": "Open Anatomy of a Mechanical Watch"
+      },
+      "note": "A RUNNING ESCAPEMENT · 13 PARTS · SOURCED",
+      "links": []
     }
   ]
 }

@@ -1,0 +1,349 @@
+{
+  "jewels": [
+    {
+      "claim": "ISO defines a horological jewel as a jewel used in horology, usually a synthetic ruby.",
+      "source_title": "ISO 1112:1999 Horology - Functional and non-functional jewels (iTeh preview sample)",
+      "url": "https://cdn.standards.iteh.ai/samples/25349/154af05ed8f84bd9bb8e27ef04e9d8a3/ISO-1112-1999.pdf",
+      "quote": "horological jewel: jewel used in horology, usually a synthetic ruby"
+    },
+    {
+      "claim": "Watch jewels are typically corundum, either synthetic sapphire or synthetic ruby.",
+      "source_title": "Jewel bearing - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jewel_bearing",
+      "quote": "The jewels are typically made from the mineral corundum, usually either synthetic sapphire or synthetic ruby."
+    },
+    {
+      "claim": "Verneuil's flame-fusion process for synthetic sapphire and ruby (announced 1902) made jewel bearings much cheaper; before that natural stones were used.",
+      "source_title": "Jewel bearing - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jewel_bearing",
+      "quote": "In 1902, a process to make synthetic sapphire and ruby [was invented by Auguste Verneuil], which made jewelled bearings much cheaper."
+    },
+    {
+      "claim": "Verneuil announced the flame-fusion method in 1902 and published details in 1904 (development reportedly began in the 1880s; see notes).",
+      "source_title": "Verneuil method - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Verneuil_method",
+      "quote": "publicly announced his work in 1902, publishing details outlining the process in 1904"
+    },
+    {
+      "claim": "Synthetic gems from this process became the jewels in mechanical watches.",
+      "source_title": "Making Gemstones - Science History Institute, Distillations",
+      "url": "https://www.sciencehistory.org/stories/magazine/making-gemstones/",
+      "quote": "the tiny “jewels” in mechanical watches"
+    },
+    {
+      "claim": "Jewel bearings in watches were invented in 1704 by Fatio de Duillier and the Debaufres.",
+      "source_title": "Jewel bearing - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jewel_bearing",
+      "quote": "Jewel bearings were invented in 1704 for use in watches by Nicolas Fatio de Duillier, Peter Debaufre, and Jacob Debaufre."
+    },
+    {
+      "claim": "ISO's definition of a functional jewel: it stabilizes friction and reduces wear of contacting surfaces.",
+      "source_title": "ISO 1112:1999 Horology - Functional and non-functional jewels (iTeh preview sample)",
+      "url": "https://cdn.standards.iteh.ai/samples/25349/154af05ed8f84bd9bb8e27ef04e9d8a3/ISO-1112-1999.pdf",
+      "quote": "functional jewel: jewel which serves to stabilize friction and to reduce the wear rate of contacting surfaces of the components of a timekeeping instrument"
+    },
+    {
+      "claim": "Synthetic ruby is hard, which resists wear, and has a low coefficient of friction against steel.",
+      "source_title": "Mechanical Watch - Bartosz Ciechanowski",
+      "url": "https://ciechanow.ski/mechanical-watch/",
+      "quote": "That compound is not only very hard, which prevents its wear ... it also has a low coefficient of friction with steel"
+    },
+    {
+      "claim": "Jewel bearings have low kinetic friction and very consistent static friction.",
+      "source_title": "Jewel bearing - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jewel_bearing",
+      "quote": "They are known for their low kinetic friction and highly consistent static friction."
+    },
+    {
+      "claim": "Sapphire is very hard (Mohs 9) and keeps a smooth surface for decades, which reduces variation in friction.",
+      "source_title": "Jewel bearing - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jewel_bearing",
+      "quote": "Sapphire surfaces are very hard and durable, with Mohs hardness of 9 and Knoop hardness of 1800 ... can maintain smoothness over decades of use, thus reducing friction variability"
+    },
+    {
+      "claim": "The jewel's shape holds lubricating oil against the pivot by capillary action.",
+      "source_title": "Jewel bearing - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jewel_bearing",
+      "quote": "its purpose is to hold the lubricating oil (yellow) in contact with the bearing shaft by capillary action"
+    },
+    {
+      "claim": "Hole jewels (ring-shaped bearings) carry the pivots of most ordinary gear-train wheels.",
+      "source_title": "Jewel bearing - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jewel_bearing",
+      "quote": "This type of donut-shaped bearing (red) is called a hole jewel, used for most of the ordinary wheels in the gear train."
+    },
+    {
+      "claim": "A cap jewel (capstone/endstone) sits on the end of the bearing so the shaft's shoulder does not rub the jewel face.",
+      "source_title": "Jewel bearing - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jewel_bearing",
+      "quote": "a capstone is added on the end to prevent the shoulder of the shaft from bearing against the face of the jewel"
+    },
+    {
+      "claim": "The balance pivots sit in shock-protection jewels that protect the fragile pivot tips from breaking.",
+      "source_title": "Mechanical Watch - Bartosz Ciechanowski",
+      "url": "https://ciechanow.ski/mechanical-watch/",
+      "quote": "the shock protection jewels embedded in the mainplate ... This mechanism protects the fragile tips of the balance shaft from breaking"
+    },
+    {
+      "claim": "The pallet fork is metal with two jewels (pallet stones) at its end.",
+      "source_title": "Mechanical Watch - Bartosz Ciechanowski",
+      "url": "https://ciechanow.ski/mechanical-watch/",
+      "quote": "The pallet fork itself is made of metal, but notice the two pinkish transparent parts at its end."
+    },
+    {
+      "claim": "The impulse jewel (roller jewel) on the balance strikes the other end of the pallet fork as the balance swings.",
+      "source_title": "Mechanical Watch - Bartosz Ciechanowski",
+      "url": "https://ciechanow.ski/mechanical-watch/",
+      "quote": "another pinkish transparent jewel called a jewel roller ... this jewel hits the other end of the pallet fork as the balance wheel rotates"
+    },
+    {
+      "claim": "ISO counts as functional: jewels with holes used as radial or axial bearings, holeless jewels used as bearings (cap jewels), and jewels that transmit force or motion, such as pallet jewels in the escapement.",
+      "source_title": "ISO 1112:1999 Horology - Functional and non-functional jewels (iTeh preview sample)",
+      "url": "https://cdn.standards.iteh.ai/samples/25349/154af05ed8f84bd9bb8e27ef04e9d8a3/ISO-1112-1999.pdf",
+      "quote": "4.1 Jewels with holes serving as radial or axial bearings (or both) ... 4.2 Jewels without holes, serving as axial bearings ... 4.5 Jewels contributing to the transmission of a force or movement, or both simultaneously. Examples are jewels used for the maintenance of an oscillating system with pallets"
+    },
+    {
+      "claim": "A fully jeweled time-only watch has 17 jewels: balance 5 (2 cap, 2 hole, 1 impulse); pallet fork 4 (2 hole, 2 pallet stones); 2 hole jewels each for the escape, fourth, third and center wheels (8).",
+      "source_title": "Jewel bearing - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jewel_bearing",
+      "quote": "A typical fully jeweled time-only watch has 17 jewels ... two cap jewels, two pivot jewels and an impulse jewel for the balance wheel, two pivot jewels and two pallet jewels for the pallet fork, and two pivot jewels each for the escape, fourth, third, and center wheels"
+    },
+    {
+      "claim": "17 jewels means every bearing from the balance to the center-wheel pivots is jeweled, which is called fully jeweled.",
+      "source_title": "Mechanical watch - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mechanical_watch",
+      "quote": "A 17 jewel watch has every bearing from the balance wheel to the center wheel pivot bearings jeweled."
+    },
+    {
+      "claim": "In a traditional going barrel, the barrel arbor turns only during winding; while the watch runs, the barrel turns and the arbor stays still.",
+      "source_title": "Impractical Jeweling on the Barrel Arbor of a Going Barrel - Nathan Moore, Pocket Watch Database blog",
+      "url": "https://blog.pocketwatchdatabase.com/?p=600",
+      "quote": "the barrel arbor only rotates while the watch is being wound ... When running, the barrel rotates as the mainspring unwinds, and the arbor remains stationary."
+    },
+    {
+      "claim": "A 1903 Elgin letter said jewels on a stationary barrel arbor would have no value because there is no wearing friction while running, but Elgin did jewel the pivots on a model where the arbor turns while running.",
+      "source_title": "Impractical Jeweling on the Barrel Arbor of a Going Barrel - Nathan Moore, Pocket Watch Database blog (quoting Elgin, 1903)",
+      "url": "https://blog.pocketwatchdatabase.com/?p=600",
+      "quote": "there is no wearing friction on these pivots when the watch is running ... we therefore cannot see that jewels would have any value ... we have therefore jeweled these pivots"
+    },
+    {
+      "claim": "Barrel arbors traditionally ran in brass bushings; higher-grade watches replaced them with jewels.",
+      "source_title": "The Number Of Jewels In A Watch Movement Indicates Value - Ashton Tracy, Quill & Pad",
+      "url": "https://quillandpad.com/2021/08/15/the-number-of-jewels-in-a-watch-movement-indicates-value-or-does-it-it-a-myth-debunked-reprise-2/",
+      "quote": "Traditionally, barrels would have brass bushings as bearings for their arbors on the main plate and barrel bridge. However, a watch manufactured to a higher tolerance would swap those out for jeweled bearings."
+    },
+    {
+      "claim": "ISO classes jewels for ornament, dust or oil covers that bear no load, and supports for parts such as the ratchet wheel or calendar discs as non-functional.",
+      "source_title": "ISO 1112:1999 Horology - Functional and non-functional jewels (iTeh preview sample)",
+      "url": "https://cdn.standards.iteh.ai/samples/25349/154af05ed8f84bd9bb8e27ef04e9d8a3/ISO-1112-1999.pdf",
+      "quote": "a) Jewels for ornament and replacement. b) Jewels covering a jewel hole but not serving as an axial bearing ... c) Jewels serving as a support for moving parts such as the hour wheel, ratchet wheel, transmission wheel, winding shaft. d) Jewels serving to limit the occasional displacement of an oscillating mass, or serving as a support for date and calendar discs"
+    },
+    {
+      "claim": "Under ISO 1112, only functional jewels may be counted in advertising or marked on the watch.",
+      "source_title": "ISO 1112:1999 Horology - Functional and non-functional jewels (iTeh preview sample)",
+      "url": "https://cdn.standards.iteh.ai/samples/25349/154af05ed8f84bd9bb8e27ef04e9d8a3/ISO-1112-1999.pdf",
+      "quote": "Only the number of functional jewels and functional jewelled units (see 4.6) shall be mentioned in describing the characteristics of the timekeeping instrument in sales literature and general advertising and in marking the instrument."
+    },
+    {
+      "claim": "The former US FTC Watch Guides allowed a jewel count only if every jewel guarded a real point of wear, and required at least seven such jewels for a watch to be called jeweled.",
+      "source_title": "16 CFR Part 245 Guides for the Watch Industry, 1997 edition (govinfo.gov PDF)",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-1997-title16-vol1/pdf/CFR-1997-title16-vol1-part245.pdf",
+      "quote": "unless the watch movement contains at least seven jewels each of which serves the purpose of protecting against wear from friction by providing a mechanical contact with a moving part at a point of wear ... Refer to the number of jewels contained in a watch unless each and every one of these jewels serves the purpose of protecting against wear"
+    },
+    {
+      "claim": "The FTC rescinded those Watch Guides in 1999.",
+      "source_title": "Federal Register Vol. 64 No. 110, June 9, 1999 - Guides for the Watch Industry rescission",
+      "url": "https://www.govinfo.gov/content/pkg/FR-1999-06-09/html/99-14551.htm",
+      "quote": "The Commission announces that it is rescinding the Guides for the Watch Industry, 16 CFR part 245."
+    },
+    {
+      "claim": "Makers have printed jewel counts on the dial or case as a selling point.",
+      "source_title": "Jewel bearing - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jewel_bearing",
+      "quote": "Manufacturers traditionally listed the number of jewels prominently on the watch face or back, as an advertising point."
+    }
+  ],
+  "movements": {
+    "automatic": [
+      {
+        "claim": "An automatic watch has an oscillating weight (rotor) on a pivot that the wearer's motion turns.",
+        "source_title": "Automatic watch - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Automatic_watch",
+        "quote": "The watch contains an oscillating weight that turns on a pivot."
+      },
+      {
+        "claim": "The weight winds the mainspring through reverser and reduction gears; some designs wind in only one direction of swing, others in both.",
+        "source_title": "Automatic watch - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Automatic_watch",
+        "quote": "through a series of reverser and reducing gears, eventually winds the mainspring ... Some designs allow winding of the watch to take place only while the weight swings in one direction."
+      },
+      {
+        "claim": "A slipping clutch (bridle) on the mainspring prevents overwinding.",
+        "source_title": "Automatic watch - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Automatic_watch",
+        "quote": "a slipping clutch device is used on the mainspring so it cannot be overwound"
+      },
+      {
+        "claim": "When fully wound, the mainspring slips inside the barrel, a safety mechanism that keeps parts from breaking.",
+        "source_title": "Mechanical Watch - Bartosz Ciechanowski",
+        "url": "https://ciechanow.ski/mechanical-watch/",
+        "quote": "letting the mainspring slip inside ... this acts as a safety mechanism to prevent the parts from breaking"
+      },
+      {
+        "claim": "A typical fully wound mainspring runs for about two days; most mechanical movements run 36 to 72 hours.",
+        "source_title": "Automatic watch - Wikipedia; Mechanical watch - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mechanical_watch",
+        "quote": "Most mechanical watch movements have a duration of run between 36 and 72 hours."
+      },
+      {
+        "claim": "Ciechanowski's example movement beats at 28,800 per hour (8 beats per second); common rates are 18,000, 21,600, 28,800 and 36,000 bph.",
+        "source_title": "Mechanical Watch - Bartosz Ciechanowski; Mechanical watch - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mechanical_watch",
+        "quote": "Most watch balance wheels oscillate at 5, 6, 8, or 10 beats per second. [Ciechanowski: 'for a total of 8 beats per second or 28,800 beats per hour']"
+      }
+    ],
+    "tourbillon": [
+      {
+        "claim": "Breguet patented the tourbillon on 26 June 1801 (7 Messidor, year IX).",
+        "source_title": "Patent granted for a completely new type of regulator called tourbillon - Breguet",
+        "url": "https://www.breguet.com/en/breguet-house/1801-1823/patent-granted-completely-new-type-regulator-called-tourbillon",
+        "quote": "On June 26, 1801, or rather on 7 Messidor, year IX"
+      },
+      {
+        "claim": "The escapement and balance are mounted in a rotating cage.",
+        "source_title": "Tourbillon - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tourbillon",
+        "quote": "In a tourbillon the escapement and balance wheel are mounted in a rotating cage."
+      },
+      {
+        "claim": "The tourbillon was designed to offset gravity-induced rate errors by rotating the regulating parts so that positional errors average out; the classic cage turns once a minute.",
+        "source_title": "Patent granted for a completely new type of regulator called tourbillon - Breguet",
+        "url": "https://www.breguet.com/en/breguet-house/1801-1823/patent-granted-completely-new-type-regulator-called-tourbillon",
+        "quote": "designed to compensate for the operating errors and fluctuations caused by the effects of Earth's gravity ... a mobile carriage that performs a complete rotation each minute"
+      },
+      {
+        "claim": "Its aim was to average positional errors over a full 360-degree rotation. CONTESTED: the timekeeping benefit is debated, especially in wristwatches.",
+        "source_title": "Tourbillon - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tourbillon",
+        "quote": "average out these positional errors by rotating the entire escapement and balance wheel through a full 360 degrees ... While its chronometric advantage has long been debated, the tourbillon came to be regarded as a hallmark of horological mastery."
+      }
+    ],
+    "coaxial": [
+      {
+        "claim": "George Daniels invented the co-axial escapement in 1974 (Wikipedia also gives 1976; see notes), and Omega industrialized it starting in 1999.",
+        "source_title": "Insight: Daniels' Co-Axial Escapement, an Evolution of the Fasoldt Chronometer - David Ichim, SJX",
+        "url": "https://watchesbysjx.com/2023/02/george-daniels-co-axial-fasoldt-chronometer-escapement.html",
+        "quote": "[Daniels invented the co-axial escapement in] 1974 ... successfully industrialised starting in 1999"
+      },
+      {
+        "claim": "It uses mixed impulse: one impulse goes directly to the balance and the other goes through a lever. In a Swiss lever, both impulses pass through the lever.",
+        "source_title": "Insight: Daniels' Co-Axial Escapement - David Ichim, SJX",
+        "url": "https://watchesbysjx.com/2023/02/george-daniels-co-axial-fasoldt-chronometer-escapement.html",
+        "quote": "the co-axial makes use of a mixed-impulse system: one impulse is given directly to the balance wheel"
+      },
+      {
+        "claim": "The Swiss lever's sliding action at the pallets causes sliding friction and wear.",
+        "source_title": "Insight: Daniels' Co-Axial Escapement - David Ichim, SJX",
+        "url": "https://watchesbysjx.com/2023/02/george-daniels-co-axial-fasoldt-chronometer-escapement.html",
+        "quote": "This sliding motion creates sliding friction, which tends to degrade a moving part relatively quickly."
+      },
+      {
+        "claim": "Three pallets separate locking from impulse, giving radial rather than sliding friction at the impulse faces. Some sliding remains, and a little lubricant is still used.",
+        "source_title": "Coaxial escapement - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Coaxial_escapement",
+        "quote": "separate the locking function from the impulse, avoiding the sliding friction of the lever escapement ... the virtual elimination of the sliding friction component ... theoretically unnecessary ... reportedly to minimize impact corrosion"
+      },
+      {
+        "claim": "Omega's first co-axial calibre, the 2500, ran at 28,800 bph; the later 2500C was slowed to 25,200 bph.",
+        "source_title": "Coaxial escapement - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Coaxial_escapement",
+        "quote": "[Caliber 2500 ran at] 28,800 beats per hour ... [Caliber 2500C reduced to] 25,200 beats per hour"
+      }
+    ],
+    "quartz": [
+      {
+        "claim": "Nearly all quartz watches use a 32,768 Hz crystal cut in a small tuning-fork shape.",
+        "source_title": "Quartz clock - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Quartz_clock",
+        "quote": "In nearly all quartz clocks and watches, the frequency is 32768 Hz ... the crystal is cut in a small tuning fork shape on a particular crystal plane"
+      },
+      {
+        "claim": "A 15-stage binary counter divides 32,768 Hz (2^15) down to one pulse per second.",
+        "source_title": "Quartz clock - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Quartz_clock",
+        "quote": "The result is a 15-bit binary digital counter driven by the frequency that will overflow once per second."
+      },
+      {
+        "claim": "In analog quartz watches, the once-per-second pulse drives a Lavet-type stepping motor that moves the hands.",
+        "source_title": "Quartz clock - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Quartz_clock",
+        "quote": "the electric pulse-per-second output is nearly always transferred to a Lavet-type stepping motor"
+      },
+      {
+        "claim": "A typical quartz watch gains or loses about 15 seconds per 30 days. Seiko's Quartz-Astron (December 1969) was the first commercial quartz wristwatch.",
+        "source_title": "Quartz clock - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Quartz_clock",
+        "quote": "will gain or lose 15 seconds per 30 days ... In December 1969, Seiko produced the world's first commercial quartz wristwatch, the Seiko Quartz-Astron 35SQ."
+      }
+    ],
+    "spring_drive": [
+      {
+        "claim": "Spring Drive is powered by a mainspring, like other mechanical watches.",
+        "source_title": "Spring Drive - Grand Seiko",
+        "url": "https://www.grand-seiko.com/nz-en/about/movement/springdrive",
+        "quote": "Spring Drive is powered by a mainspring, just like all other mechanical watches."
+      },
+      {
+        "claim": "In place of a balance and escapement, a rotor (the glide wheel) at the end of the gear train works with a wire-wound stator to generate electricity.",
+        "source_title": "Spring Drive - Grand Seiko",
+        "url": "https://www.grand-seiko.com/nz-en/about/movement/springdrive",
+        "quote": "A rotor connected to the end of the gear train acts together with a stator wound by wire to generate power."
+      },
+      {
+        "claim": "A 32,768 Hz quartz oscillator gives the reference. An IC compares it with the glide wheel's speed and applies a magnetic brake when the wheel runs fast, holding it at 8 revolutions per second.",
+        "source_title": "Spring Drive - Grand Seiko",
+        "url": "https://www.grand-seiko.com/nz-en/about/movement/springdrive",
+        "quote": "The quartz oscillator vibrates at exactly 32,768 Hz, transmitting a precise reference signal to the IC ... The IC compares the reference signal from the quartz oscillator with the revolution speed of the glide wheel ... intermittently applies a magnetic brake when it detects that the glide wheel is operating too fast"
+      },
+      {
+        "claim": "Grand Seiko rates Spring Drive at ±1 s/day generally, ±0.5 s/day for some calibres, and ±20 s/year for the 9RB; power reserves are about 72 h for most calibres, 120 h for the 9RA, and 192 h for the 9R01.",
+        "source_title": "Spring Drive - Grand Seiko",
+        "url": "https://www.grand-seiko.com/nz-en/about/movement/springdrive",
+        "quote": "to a precision of ±1 second per day ... ±10 seconds per month (±0.5 second per day) ... ±20 seconds per year ... Approximately 72 hours ... Approximately 120 hours (5 days) ... Approximately 192 hours"
+      }
+    ],
+    "chronograph": [
+      {
+        "claim": "A chronograph adds a separate timing train that couples to the running going train when started and uncouples when stopped or reset.",
+        "source_title": "Explained: The Horizontal Clutch of a Chronograph - David Ichim, SJX",
+        "url": "https://watchesbysjx.com/2024/08/chronograph-horizontal-clutch-explained.html",
+        "quote": "The chronograph wheel couples with the going train when engaged and uncouples when stopped or reset."
+      },
+      {
+        "claim": "A column wheel (castle-shaped part advanced one step per push) or a cheaper, robust cam system switches the start/stop functions.",
+        "source_title": "The Rules of (Chronograph) Engagement - Israel Ortega, Revolution",
+        "url": "https://revolutionwatch.com/rules-chronograph-engagement",
+        "quote": "When you press the start/stop button, the connecting lever turns the wheel one tooth at a time ... The cam system is very robust and does not require the demanding tolerances needed for a column wheel."
+      },
+      {
+        "claim": "A horizontal (lateral) clutch swings an intermediate wheel into mesh, and the sudden meshing can make the chronograph seconds hand jump at start.",
+        "source_title": "Explained: The Horizontal Clutch of a Chronograph - David Ichim, SJX",
+        "url": "https://watchesbysjx.com/2024/08/chronograph-horizontal-clutch-explained.html",
+        "quote": "The jump is caused by the swift and sudden meshing of the two gears as a result of the pivoting lateral clutch arm."
+      },
+      {
+        "claim": "A vertical clutch couples two coaxial wheels by friction, so the hand does not jump. Reset hammers strike cams to return the hands to zero.",
+        "source_title": "The Rules of (Chronograph) Engagement - Israel Ortega, Revolution",
+        "url": "https://revolutionwatch.com/rules-chronograph-engagement",
+        "quote": "there are no sharp teeth to engage or disengage ... The hammers strike their respective cams and return all the hands to zero."
+      },
+      {
+        "claim": "Zenith announced the El Primero automatic chronograph on 10 January 1969, ahead of the Heuer/Breitling/Hamilton/Dubois Depraz group's 3 March 1969 launch.",
+        "source_title": "Chronograph - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Chronograph",
+        "quote": "pre-empted them by unveiling their automatic chronograph 'El Primero' on January 10th, 1969"
+      }
+    ]
+  },
+  "notes": "CONTESTED / CAVEATS: (1) Verneuil dates: Wikipedia's Verneuil method page says development began in 1883, with the method announced in 1902 and published in 1904. Science History Institute says it was 'published in 1902'. Safest wording: 'announced in 1902'. (2) Co-axial invention date: Wikipedia contradicts itself, giving 1976 in the lead and 1974 in the history section. SJX says 1974. (3) The 17-jewel breakdown in Wikipedia is the standard count. Retailer blogs from search results (not used) describe the train jewels inconsistently, and the Pocket Watch Database reference page returned 403. (4) Tourbillon: Wikipedia says its timekeeping benefit 'has long been debated'. The Breguet source is the maker's own claim. Do not state that it improves wristwatch accuracy. (5) Co-axial: the reduced sliding friction is a design claim from SJX and Wikipedia. Wikipedia notes some sliding friction remains and a small amount of lubricant is still used. No independent service-interval data was found. (6) The FTC jewel rule (16 CFR 245.6) was rescinded in 1999. Present it as historical. ISO 1112 is the current international definition: the 2009 edition is current. Only the 1999 text was read, through the iTeh preview, and the 2009 wording was not verified. (7) The barrel-jewel explanation rests on a single blog post quoting a 1903 Elgin letter, plus Quill & Pad, a watchmaker's column. It covers going barrels only. No textbook source was found. (8) NOT FOUND: no source quantifying how much a jewel bearing reduces friction or wear compared with a brass or steel bushing, so no numeric claim was included. (9) The 100-jewel Waltham and 'jewel wars' of the 1950s-60s were found only in collector forums and listings and were excluded as not domain-honest enough. (10) Revolution's text appeared to call the heart-shaped cam a 'coulisse' (shuttle), which looks wrong, so that phrase was not used. (11) Automatic: Wikipedia does not name specific reverser designs (Pellaton, Magic Lever). (12) Blocked or unreadable: pocketwatchdatabase.com/reference/jewels and iso.org/standard/50884.html returned 403. The ISO PDF text was extracted locally with pypdf. (13) Quotes marked with '...' are joined excerpts. Text in [brackets] is paraphrase where the fetch tool returned a summary rather than the exact sentence, so check bracketed parts before publishing."
+}

@@ -1,0 +1,557 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import * as M from '../experiments/mechanical-watch/model.mjs';
+import * as E from '../experiments/mechanical-watch/engine.mjs';
+import { buildParts, forkDrawing, escapeDrawing, bankingPins, mainspringPath, MAINSPRING, ROLLER, LEVER_HALF_WIDTH_AT_BANKING } from '../experiments/mechanical-watch/shapes.mjs';
+import { STATIONS, PARTS, PHASES, PULLS, STATUS, explain, springNote } from '../experiments/mechanical-watch/content.mjs';
+import { HAIRSPRING } from '../experiments/mechanical-watch/shapes.mjs';
+
+const dir = new URL('../experiments/mechanical-watch/', import.meta.url);
+const html = readFileSync(new URL('index.html', dir), 'utf8');
+const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg ?? ''} got ${a}, wanted ${b} ± ${tol}`);
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const settled = (wind = 1) => { const s = E.createState({ wind }); E.step(s, 20); return s; };
+
+// --- the train ---------------------------------------------------------------
+test('the tooth counts make an 18,000-beat train', () => {
+  assert.equal(M.BEATS_PER_HOUR, 18000);
+});
+
+test('each wheel sits at the meshing distance from the pinion it drives', () => {
+  const A = M.ARBOR, R = M.PITCH_RADIUS;
+  near(dist(A.barrel, A.centre), R.barrel + R.centrePinion, 1e-9, 'barrel–centre');
+  near(dist(A.centre, A.third), R.centre + R.thirdPinion, 1e-9, 'centre–third');
+  near(dist(A.third, A.fourth), R.third + R.fourthPinion, 1e-9, 'third–fourth');
+  near(dist(A.fourth, A.escape), R.fourth + R.escapePinion, 1e-9, 'fourth–escape');
+  near(dist(A.ratchet, A.crown), R.ratchet + R.crown, 1e-9, 'ratchet–crown');
+});
+
+test('a meshing wheel and pinion have the same tooth size', () => {
+  const T = M.TEETH, R = M.PITCH_RADIUS;
+  for (const [w, p] of [['barrel', 'centrePinion'], ['centre', 'thirdPinion'], ['third', 'fourthPinion'], ['fourth', 'escapePinion'], ['ratchet', 'crown']]) {
+    near(R[w] / T[w], R[p] / T[p], 1e-9, `${w}/${p}`);
+  }
+});
+
+test('meshing teeth interleave: a tooth on the line of centres faces a gap', () => {
+  const pairs = [
+    ['escape', 'escapePinion', M.TEETH.escapePinion, 'fourth', 'fourth', M.TEETH.fourth],
+    ['fourth', 'fourthPinion', M.TEETH.fourthPinion, 'third', 'third', M.TEETH.third],
+    ['third', 'thirdPinion', M.TEETH.thirdPinion, 'centre', 'centre', M.TEETH.centre],
+    ['centre', 'centrePinion', M.TEETH.centrePinion, 'barrel', 'barrel', M.TEETH.barrel],
+  ];
+  for (const turn of [0, 37.3, 211.9]) {                       // escape-wheel angle
+    for (const [a, aPhase, nA, b, bPhase, nB] of pairs) {
+      const psi = Math.atan2(M.ARBOR[b][1] - M.ARBOR[a][1], M.ARBOR[b][0] - M.ARBOR[a][0]) / M.DEG;
+      const angA = turn * M.RATIO[a] + M.PHASE[aPhase], angB = turn * M.RATIO[b] + M.PHASE[bPhase];
+      const frac = (x) => ((x % 1) + 1) % 1;
+      const toothA = frac((psi - angA) / (360 / nA));          // 0 = a tooth of A points at B
+      const toothB = frac((psi + 180 - angB) / (360 / nB));    // 0.5 = a gap of B points at A
+      near(frac(toothA + toothB), 0.5, 1e-6, `${a}→${b} at ${turn}`);
+    }
+  }
+});
+
+test('parts that overlap seen from above sit at different heights', () => {
+  const A = M.ARBOR, R = M.PITCH_RADIUS, Z = M.Z;
+  const discs = [
+    ['barrel', A.barrel, R.barrel + 1.5, Z.barrel - 2.2, Z.barrel],
+    ['centre', A.centre, R.centre + 1, Z.centre - 0.3, Z.centre],
+    ['third', A.third, R.third + 1, Z.third - 0.3, Z.third],
+    ['fourth', A.fourth, R.fourth + 1, Z.fourth - 0.3, Z.fourth],
+    ['escape', A.escape, M.ESC.R * 1.04, Z.escape - 0.3, Z.escape],
+    ['balance', A.balance, M.BALANCE_R, Z.balance - 0.55, Z.balance],
+  ];
+  for (let i = 0; i < discs.length; i++) for (let j = i + 1; j < discs.length; j++) {
+    const [n1, c1, r1, lo1, hi1] = discs[i], [n2, c2, r2, lo2, hi2] = discs[j];
+    if (dist(c1, c2) < r1 + r2) assert.ok(hi1 <= lo2 || hi2 <= lo1, `${n1} and ${n2} would collide`);
+  }
+  for (const [n, c, r] of discs) assert.ok(dist(c, [0, 0]) + r < M.PLATE_R, `${n} is inside the plate`);
+});
+
+// --- the escapement's shapes ---------------------------------------------------
+test('the fork is at its banking exactly when the jewel leaves the slot', () => {
+  near(M.forkAngle(M.ESC.liftAngle / 2), -M.ESC.banking, 1e-9);
+  near(M.forkAngle(-M.ESC.liftAngle / 2), M.ESC.banking, 1e-9);
+  near(M.forkAngle(0), 0, 1e-12);
+});
+
+test('with the fork at either banking a tooth is locked and cannot pass', () => {
+  const esc = M.buildEscapement();
+  for (const [alpha, si] of [[-M.ESC.banking, 0], [M.ESC.banking, 1]]) {
+    const b = M.blocked(esc, si, alpha);
+    assert.ok(b && b.end - b.start > M.ESC.pitch / 3, 'the stone in the wheel blocks a wide range');
+    assert.equal(M.blocked(esc, 1 - si, alpha), null, 'the other stone is clear');
+  }
+});
+
+test('draw: unlocking pushes the escape wheel backwards a little', () => {
+  const esc = M.buildEscapement();
+  const banked = M.blocked(esc, 0, -M.ESC.banking).start, unlocked = M.blocked(esc, 0, -M.ESC.unlockAt).start;
+  assert.ok(banked - unlocked > 0.05 && banked - unlocked < 1, `recoil ${banked - unlocked}`);
+});
+
+test('no tooth is ever inside a pallet stone while the watch runs', () => {
+  const esc = M.buildEscapement(), s = settled(), P = M.ESC_LOCAL.P;
+  let worst = 0;
+  for (let i = 0; i < 12000; i++) {                             // 1.2 s: six beats, every step
+    E.step(s, E.DT);
+    for (const st of esc.stones) {
+      const stone = st.poly.map((p) => M.rot(p, s.alpha, P));
+      for (let k = 0; k < M.ESC.teeth; k++) {
+        const tip = s.W + k * M.ESC.pitch;
+        // back the tooth off by a hair: touching is allowed, overlapping is not
+        if (M.polysOverlap(stone, M.toothPoly(tip - 0.06, esc.Rh))) worst++;
+      }
+    }
+  }
+  assert.equal(worst, 0);
+});
+
+// --- the running movement ------------------------------------------------------
+test('it starts by itself from rest when wound', () => {
+  const s = E.createState({ wind: 1 });
+  assert.equal(s.omega, 0);
+  E.step(s, 3);
+  assert.ok(E.isRunning(s));
+});
+
+test('the escape wheel advances one tooth for every two beats', () => {
+  const s = settled(), w = s.W, b = s.beats;
+  E.step(s, 10);
+  near((s.W - w) / (s.beats - b), M.ESC.pitch / 2, 0.02);
+});
+
+test('the beat rate is within 1% of 18,000 an hour', () => {
+  const s = settled(), b = s.beats;
+  E.step(s, 60);
+  near((s.beats - b) * 60, 18000, 180);
+});
+
+test('the fourth wheel turns once a minute and the centre wheel once an hour', () => {
+  const s = settled(), a0 = E.angles(s);
+  E.step(s, 60);
+  const a1 = E.angles(s);
+  near(Math.abs(a1.fourth - a0.fourth), 360, 4, 'fourth wheel in a minute');
+  near(Math.abs(a1.centre - a0.centre) * 60, 360, 4, 'centre wheel in an hour');
+  assert.ok(a1.fourth < a0.fourth && a1.centre < a0.centre, 'both turn anticlockwise seen from the back, so the hands turn clockwise');
+});
+
+test('a full wind swings wider than a nearly empty one, inside a healthy range', () => {
+  const full = settled(1).amplitude, low = settled(0.1).amplitude;
+  assert.ok(full > 260 && full < 310, `full wind ${full}`);
+  assert.ok(low < full - 40 && low > 150, `low wind ${low}`);
+});
+
+test('the phases of a beat come in order: unlock, impulse, drop', () => {
+  const s = settled(); s.events.length = 0;
+  E.step(s, 0.4);
+  const seq = s.events.filter((e) => e !== 'bank').join(' ');
+  assert.match(seq, /unlock impulse drop unlock impulse drop/);
+});
+
+test('the mainspring runs down by one barrel turn in seven hours', () => {
+  const s = settled(), w = s.wind;
+  E.step(s, 60);
+  near((w - s.wind) * E.BARREL_TURNS * 60 * 7, 1, 0.02);
+  near(E.HOURS_FULL, 45.5, 1e-9);
+});
+
+// --- pulling parts ---------------------------------------------------------------
+test('without the mainspring the balance dies away and the wheel stays put', () => {
+  const s = settled(); E.setPart(s, 'mainspring', false);
+  E.step(s, 1); const w = s.W;
+  E.step(s, 25);
+  assert.ok(!E.isRunning(s)); assert.ok(Math.abs(s.theta) < 2 && Math.abs(s.omega) < 5);
+  near(s.W, w, 0.5);
+});
+
+test('without the fourth wheel the escape wheel stops and the upper train empties the spring', () => {
+  const s = settled(); E.setPart(s, 'fourth', false);
+  const w = s.W, c = E.angles(s).centre;
+  E.step(s, 30);
+  near(s.W, w, 0.5, 'escape wheel');
+  assert.ok(Math.abs(E.angles(s).centre - c) > 360, 'centre wheel ran free');
+  assert.equal(s.wind, 0); assert.ok(!E.isRunning(s));
+});
+
+test('without the pallet fork the train runs free until the mainspring is empty', () => {
+  const s = settled(); E.setPart(s, 'fork', false);
+  const b = s.beats, w = s.W;
+  E.step(s, 2);
+  assert.ok(s.W - w > 360 * 100, 'escape wheel spins');
+  E.step(s, 28);
+  assert.equal(s.wind, 0); assert.equal(s.beats, b, 'no ticks without a fork');
+  assert.ok(s.wSpeed < 1, 'and the train comes to rest');
+});
+
+test('without the hairspring the balance does not come back', () => {
+  const s = settled(); E.setPart(s, 'hairspring', false);
+  E.step(s, 3); const b = s.beats, th = s.theta;
+  E.step(s, 10);
+  assert.equal(s.beats, b); assert.equal(s.theta, th); assert.ok(Math.abs(th) > M.ESC.liftAngle / 2);
+  // resting where the pin (radius 0.42) just touches the outside of a horn, not inside it
+  const pin = M.rot([0, -M.ESC_LOCAL.jewelR], th, [0, 0]), B = M.ESC_LOCAL.B, P = M.ESC_LOCAL.P;
+  const world = [B[0] + pin[0], B[1] + pin[1]], inFork = M.rot(world, -s.alpha, P);
+  const slot = M.ESC_LOCAL.forkLen - M.ESC_LOCAL.jewelR, horns = [[-1.9, P[1] + slot + 0.35], [-1.45, P[1] + slot + 0.6], [1.45, P[1] + slot + 0.6], [1.9, P[1] + slot + 0.35]];
+  const gap = Math.min(...horns.map((h) => Math.hypot(h[0] - inFork[0], h[1] - inFork[1])));
+  assert.ok(gap > 0.38, `pin is ${gap.toFixed(2)} from the nearest horn tip`);
+});
+
+for (const name of E.PARTS) {
+  test(`putting the ${name} back and winding restarts the watch without a nudge`, () => {
+    const s = settled(); E.setPart(s, name, false); E.step(s, 40);
+    assert.ok(!E.isRunning(s) || name === 'fork');
+    E.setPart(s, name, true); E.wind(s, 0.5); E.step(s, 12);
+    assert.ok(E.isRunning(s)); near(E.measuredRate(s), 18000, 180);
+  });
+}
+
+test('winding raises the gauge and never past full', () => {
+  const s = E.createState({ wind: 0.2 });
+  near(E.wind(s, 0.3), 0.3, 1e-12); near(s.wind, 0.5, 1e-12);
+  E.wind(s, 5); assert.equal(s.wind, 1);
+});
+
+// --- regressions from the first independent review -------------------------------
+test('slow motion keeps true time whatever the frame rate', () => {
+  for (const [fps, speed] of [[60, 1 / 100], [144, 1 / 100], [240, 1 / 100], [60, 1 / 50], [120, 1]]) {
+    const s = E.createState({ wind: 1 }), frames = fps * 2, t0 = s.t;
+    for (let i = 0; i < frames; i++) E.step(s, speed / fps);
+    near(s.t - t0, 2 * speed, E.DT * 1.5, `${fps} fps at ${speed}`);
+  }
+});
+
+test('the crown wheel turns with the ratchet wheel, the opposite way, tooth for tooth', () => {
+  const s = E.createState({ wind: 0.2 }), a0 = E.angles(s);
+  E.wind(s, 0.3);
+  const a1 = E.angles(s), dr = a1.ratchet - a0.ratchet, dc = a1.crown - a0.crown;
+  assert.ok(dr > 0 && dc < 0);
+  near(dr * M.TEETH.ratchet, -dc * M.TEETH.crown, 1e-6);
+  const psi = Math.atan2(M.ARBOR.ratchet[1] - M.ARBOR.crown[1], M.ARBOR.ratchet[0] - M.ARBOR.crown[0]) / M.DEG, frac = (x) => ((x % 1) + 1) % 1;
+  const tc = frac((psi - (a1.crown + M.PHASE.crown)) / (360 / M.TEETH.crown)), tr = frac((psi + 180 - (a1.ratchet + M.PHASE.ratchet)) / (360 / M.TEETH.ratchet));
+  near(frac(tc + tr), 0.5, 1e-6, 'crown and ratchet teeth interleave after winding');
+});
+
+test('the mainspring coils the way the barrel turns, and winding adds coils at the arbor', () => {
+  const ang = (d) => [...d.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map((m) => [+m[1], +m[2]]);
+  for (const w of [0, 0.5, 1]) {
+    const pts = ang(mainspringPath(w));
+    let turned = 0;                                   // going inward from the barrel wall
+    for (let i = pts.length - 1; i > 0; i--) {
+      const a = Math.atan2(pts[i][1], pts[i][0]), b = Math.atan2(pts[i - 1][1], pts[i - 1][0]);
+      turned += ((b - a + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;
+    }
+    near(turned / (2 * Math.PI), MAINSPRING.coils + E.BARREL_TURNS * w, 0.05, `coils at wind ${w}`);
+    assert.ok(Math.hypot(...pts[0]) < MAINSPRING.arbor + 0.5 && Math.hypot(...pts.at(-1)) > MAINSPRING.wall - 0.5);
+  }
+  assert.ok(M.RATIO.barrel > 0, 'barrel turns clockwise, so inward-clockwise coils are being unwound by it');
+});
+
+test('a tooth nudged backward never winds the spring, and an empty spring stays empty', () => {
+  const s = settled(); E.setPart(s, 'fork', false); E.step(s, 30);
+  assert.equal(s.wind, 0);
+  E.setPart(s, 'fork', true); E.step(s, 10);
+  assert.equal(s.wind, 0); assert.ok(!E.isRunning(s));
+  const t = settled(); E.setPart(t, 'fork', false); E.step(t, 1); const w = t.wind; E.setPart(t, 'fork', true); E.step(t, 0.001);
+  assert.ok(t.wind <= w);
+});
+
+test('the roller sits above the fork, and the banking pins touch the lever without cutting into it', () => {
+  assert.ok(M.Z.balance + ROLLER.dz - ROLLER.th >= M.Z.fork, 'roller underside clears the fork');
+  const P = M.ESC_LOCAL.P, [left, right] = bankingPins();
+  const edge = 7 * Math.tan(M.ESC.banking * M.DEG) + LEVER_HALF_WIDTH_AT_BANKING;
+  near(right[0] - P[0] - 0.42, edge, 1e-9); near(P[0] - left[0] - 0.42, edge, 1e-9);
+  const slot = M.ESC_LOCAL.forkLen - M.ESC_LOCAL.jewelR;       // lever half-width where the pins stand
+  near(1.2 - (0.6 * (7 - 0.2)) / (slot - 2.3), LEVER_HALF_WIDTH_AT_BANKING, 0.02);
+});
+
+test('with no power a tooth is still never inside a stone', () => {
+  const esc = M.buildEscapement(), s = settled(), P = M.ESC_LOCAL.P;
+  E.setPart(s, 'mainspring', false);
+  let worst = 0;
+  for (let i = 0; i < 20000; i++) {
+    E.step(s, E.DT);
+    if (i % 5) continue;
+    for (const st of esc.stones) {
+      const stone = st.poly.map((p) => M.rot(p, s.alpha, P));
+      for (let k = 0; k < M.ESC.teeth; k++) {
+        // A tooth may rest against either side of a stone here, so it must clear when eased a hair one way or the other.
+        const tip = s.W + k * M.ESC.pitch, hit = (d) => M.polysOverlap(stone, M.toothPoly(tip + d, esc.Rh));
+        if (hit(-0.06) && hit(0.06)) worst++;
+      }
+    }
+  }
+  assert.equal(worst, 0);
+});
+
+// --- drawing and words -----------------------------------------------------------
+test('there are 13 parts, each with a name, a description and something to draw', () => {
+  const parts = buildParts();
+  assert.equal(parts.length, 13);
+  assert.deepEqual(parts.map((p) => p.id).sort(), Object.keys(PARTS).sort());
+  for (const p of parts) {
+    assert.ok(PARTS[p.id].name && PARTS[p.id].text.length > 40, p.id);
+    for (const L of p.layers) { assert.ok(L.top.length > 20, p.id); assert.ok(!/NaN|undefined/.test(L.top + L.side), `${p.id} has a broken shape`); }
+  }
+  assert.deepEqual(parts.map((p) => p.rank), parts.map((_, i) => i));
+  assert.ok(!/NaN|undefined/.test(forkDrawing().top + escapeDrawing().top));
+});
+
+test('the five stations exist and point at real parts', () => {
+  assert.deepEqual(STATIONS.map((s) => s.id), ['mainspring', 'train', 'escapement', 'balance', 'hands']);
+  for (const s of STATIONS) { assert.ok(s.text.length > 80); for (const id of s.parts) assert.ok(PARTS[id], id); }
+  for (const b of STATIONS) assert.match(html, new RegExp(`data-station="${b.id}"`));
+  for (const p of Object.values(PARTS)) if (p.system) assert.ok(STATIONS.some((s) => s.id === p.system));
+});
+
+test('every pullable part has a button and a sentence, and every phase a caption', () => {
+  assert.deepEqual(Object.keys(PULLS).sort(), [...E.PARTS].sort());
+  for (const k of E.PARTS) { assert.match(html, new RegExp(`data-pull="${k}"`)); assert.ok(PULLS[k].label); assert.ok(explain([k]).length > 40); }
+  for (const ph of ['locked', 'unlocking', 'impulse', 'drop', 'free', 'spent', 'idle', 'adrift', 'unpowered', 'starting', 'stopped', 'changed']) assert.ok(PHASES[ph]?.[1], ph);
+});
+
+test('the numbers in the words follow from the tooth counts', () => {
+  const T = M.TEETH, text = JSON.stringify(STATIONS) + JSON.stringify(PARTS);
+  const escPerBarrel = (T.barrel / T.centrePinion) * (T.centre / T.thirdPinion) * (T.third / T.fourthPinion) * (T.fourth / T.escapePinion);
+  assert.equal(escPerBarrel, 4200); assert.match(text, /4,200 times/);
+  assert.equal(T.barrel / T.centrePinion, 7); assert.match(text, /one turn takes seven hours/);
+  assert.equal(T.escape * 2, 30); assert.match(text, /30 ticks for each turn/);
+  assert.equal(60 / (M.BEATS_PER_HOUR / 60 / 30), 6); assert.match(text, /One turn every 6 seconds/);
+  assert.equal(M.BEATS_PER_HOUR / 3600, E.BEAT_HZ); assert.match(text, /5 beats a second/); assert.doesNotMatch(text, /5 swings a second|five times a second/);
+  assert.match(html, /2\.5 full swings, there and back, a second/);
+  assert.match(text, new RegExp(`${T.centre} teeth drive ${T.thirdPinion}`));
+  assert.match(text, new RegExp(`${T.third} teeth drive ${T.fourthPinion}`));
+  assert.match(text, new RegExp(`${T.fourth} teeth drive ${T.escapePinion}`));
+  assert.match(text, new RegExp(`Barrel: ${T.barrel} teeth`));
+  assert.match(text, new RegExp(`About ${Math.floor(E.HOURS_FULL)} hours on a full wind \\(6½ turns\\)`)); assert.equal(E.BARREL_TURNS, 6.5);
+  assert.ok(E.HOURS_FULL >= 38 && E.HOURS_FULL <= 48, 'inside the range the page cites'); assert.match(html, /38 to 48 hours/);
+  assert.match(text, new RegExp(`It has ${T.escape} of them`));
+});
+
+test('the page says it is a teaching model and lists its sources', () => {
+  assert.match(html, /teaching model, not a drawing of one maker’s calibre/);
+  const sources = html.slice(html.indexOf('<ol id="sources">'), html.indexOf('</ol>', html.indexOf('<ol id="sources">')));
+  const links = [...sources.matchAll(/<li>.*?href="(https:\/\/[^"]+)"/g)].map((m) => m[1]);
+  assert.ok(links.length >= 6); assert.equal(new Set(links).size, links.length);
+  assert.match(html, /rel="canonical" href="https:\/\/zeropagelabs\.com\/experiments\/mechanical-watch\/"/);
+});
+
+test('the page loads nothing from outside its own folder and /assets/', () => {
+  const refs = [...html.matchAll(/<(?:script|link|img|iframe)[^>]*?(?:src|href)="([^"]+)"/g)].map((m) => m[1])
+    .filter((u) => !/rel="canonical"/.test(html.slice(html.indexOf(u) - 30, html.indexOf(u))));
+  for (const u of refs) assert.ok(/^(\/assets\/|[\w.-]+\.(css|mjs)$)/.test(u), u);
+  for (const f of ['watch.mjs', 'render.mjs', 'shapes.mjs', 'engine.mjs', 'model.mjs', 'content.mjs', 'watch.css']) {
+    const src = readFileSync(new URL(f, dir), 'utf8');
+    assert.ok(!/https?:\/\/(?!www\.w3\.org)/.test(src), `${f} reaches outside`);
+    assert.ok(!/@import|fetch\(/.test(src), `${f} loads something`);
+  }
+});
+
+// --- what the page may say the watch is doing (second and third reviews, 2026-12-03) ---------------
+// condition() is judged from the instant alone, so the word is as true paused or at 1/100 speed as at full speed.
+// A balance let go from rest is still for the first instant; that instant is not part of what the page says.
+const from = (seen) => (seen[0] === 'stopped' && seen.length > 1 ? seen.slice(1) : seen);
+const states = (s, secs, every = 0.002) => { const out = []; for (let t = 0; t < secs; t += every) { E.step(s, every); const c = E.condition(s); if (c !== out.at(-1)) out.push(c); } return out; };
+
+test('from rest the watch is starting, then running, and says nothing else', () => {
+  assert.deepEqual(from(states(E.createState({ wind: 0.85 }), 3)), ['starting', 'running']);
+  assert.ok(Math.abs(E.balanceRate(settled(0.85)) - 18000) < 60);
+  assert.ok(E.swing(settled(0.85)) > 200);
+});
+
+test('with the mainspring or fourth wheel out it is never called running, and ends stopped', () => {
+  let s = settled(0.85); E.setPart(s, 'mainspring', false);
+  assert.deepEqual(states(s, 20, 0.01), ['rundown', 'stopped']);
+  E.setPart(s, 'mainspring', true); assert.deepEqual(from(states(s, 3)), ['starting', 'running']);
+  s = settled(0.85); E.setPart(s, 'fourth', false);
+  assert.deepEqual(states(s, 30, 0.01), ['unwinding', 'rundown', 'stopped']);
+  assert.equal(s.wind, 0);
+  E.setPart(s, 'fourth', true); assert.deepEqual(states(s, 3), ['stopped'], 'empty: putting it back starts nothing');
+  E.wind(s, 0.16); assert.deepEqual(from(states(s, 3)), ['starting', 'running']);
+});
+
+test('with the fork out the train unwinds, the balance runs down alone, and an empty watch is not running', () => {
+  const s = settled(0.85); E.setPart(s, 'fork', false);
+  assert.deepEqual(states(s, 250, 0.01), ['unwinding', 'rundown', 'stopped']);
+  E.setPart(s, 'fork', true); assert.deepEqual(states(s, 4), ['stopped']);
+  E.wind(s, 0.16); assert.deepEqual(from(states(s, 4)), ['starting', 'running']);
+});
+
+test('pulling the hairspring stops the word "running" at once, at any moment of the swing', () => {
+  for (let k = 0; k < 40; k++) {
+    const s = settled(0.85); E.step(s, k * 0.011); E.setPart(s, 'hairspring', false);
+    assert.notEqual(E.condition(s), 'running'); assert.equal(E.balanceRate(s), 0); assert.equal(E.swing(s), 0);
+    const seen = states(s, 6, 0.001);
+    assert.ok(!seen.includes('running') && !seen.includes('starting'), seen.join());
+    assert.equal(seen.at(-1), 'stopped');
+    E.setPart(s, 'hairspring', true); assert.equal(states(s, 3).at(-1), 'running');
+  }
+});
+
+test('with no fork and no hairspring the balance is not stopped by a fork that is not there', () => {
+  const s = settled(0.85); E.setPart(s, 'hairspring', false); E.setPart(s, 'fork', false); E.step(s, 60);
+  assert.ok(Math.abs(s.theta) > 400, `turned ${s.theta.toFixed(0)}°`); assert.equal(E.condition(s), 'stopped');
+  E.setPart(s, 'fork', true); E.setPart(s, 'hairspring', true);
+  assert.ok(Math.abs(s.theta) <= 180); E.wind(s, 0.3);
+  assert.deepEqual(from(states(s, 4)), ['starting', 'running']);
+});
+
+test('however little wind is left, a watch let go from rest starts, and only empty stops it', () => {
+  for (const w of [0.012, 0.004, 0.001, 0.0002]) assert.equal(states(E.createState({ wind: w }), 3).at(-1), 'running', `starts at ${w}`);
+  const s = E.createState({ wind: 0.0005 }); E.step(s, 1);
+  const seen = states(s, 120, 0.02);
+  assert.deepEqual(seen, ['running', 'rundown', 'stopped']); assert.equal(s.wind, 0);
+});
+
+test('a watch wound slowly from nearly empty, at any moment after a part goes back, runs', () => {
+  const frame = 1 / 60;
+  for (const target of [0.014, 0.013, 0.012, 0.01, 0.0085, 0.006]) for (let d = 6; d <= 16; d++) {
+    const s = settled(0.85); E.setPart(s, 'fourth', false); while (s.wind > target) E.step(s, frame / 4);
+    E.setPart(s, 'fourth', true); for (let i = 0; i < d; i++) E.step(s, frame);
+    let q = 0.16; while (q > 1e-9) { const a = Math.min(q, frame * 0.32); E.wind(s, a); q -= a; E.step(s, frame); }
+    E.step(s, 6); assert.equal(E.condition(s), 'running', `${target} after ${d} frames`);
+  }
+});
+
+test('a tooth held on a ruby is still, not starting', () => {
+  // Under power, a balance held off-centre with a tooth chattering on a stone moves it by thousandths of a degree.
+  const s = settled(0.5); s.theta = 20; s.omega = 0;
+  s.span = { t0: s.t, lo: 20, hi: 20.004, plo: 19.998, phi: 20.003 };
+  s.turns = 0; s.crossings = 0;                       // (step clears these once the balance is still)
+  assert.equal(E.isMoving(s), false); assert.equal(E.condition(s), 'stopped');
+  s.span.hi = 20.2; assert.equal(E.isMoving(s), true, 'a fifth of a degree in 40 ms is a swing starting');
+});
+
+test('numbers are counted afresh after a change and never show a half swing', () => {
+  for (let k = 0; k < 30; k++) {
+    const s = settled(0.85); E.step(s, k * 0.0071); E.setPart(s, 'mainspring', false);
+    assert.equal(E.swing(s), 0); assert.equal(E.balanceRate(s), 0);
+    E.step(s, 0.8); assert.ok(E.swing(s) > 150, `swing ${E.swing(s)}`); assert.ok(Math.abs(E.balanceRate(s) - 18000) < 120, `rate ${E.balanceRate(s)}`);
+  }
+  const s = settled(0.85); E.setPart(s, 'fourth', false); E.step(s, 30); E.setPart(s, 'fourth', true); E.step(s, 2); E.wind(s, 0.16);
+  for (let t = 0; t < 2; t += 0.01) { E.step(s, 0.01); const r = E.balanceRate(s); assert.ok(r === 0 || Math.abs(r - 18000) < 400, `rate ${r} at ${t.toFixed(2)}`); }
+});
+
+test('whatever is pulled and put back, in any order and at any moment, a complete wound watch runs', () => {
+  let seed = 11; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  for (let trial = 0; trial < 60; trial++) {
+    const s = settled(0.85), log = [];
+    for (let i = 0; i < 6; i++) { const nm = E.PARTS[Math.floor(rnd() * 4)], d = [0.05, 0.3, 1.1, 2.7, 9, 31][Math.floor(rnd() * 6)]; log.push(`${s.present[nm] ? '-' : '+'}${nm} ${d}s`); E.setPart(s, nm, !s.present[nm]); E.step(s, d); }
+    for (const nm of E.PARTS) if (!s.present[nm]) { E.setPart(s, nm, true); E.step(s, [0.02, 0.4, 3][Math.floor(rnd() * 3)]); }
+    if (s.wind < 0.2) E.wind(s, 0.16);
+    E.step(s, 6);
+    assert.equal(E.condition(s), 'running', log.join(', '));
+  }
+});
+
+test('a fork put back while nothing is stepping is seated at once: no stone inside a tooth', () => {
+  const esc = M.buildEscapement();
+  for (let k = 0; k < 60; k++) {
+    const s = settled(0.85); E.setPart(s, 'fork', false); E.step(s, 0.3 + k * 0.0137); E.setPart(s, 'fork', true);
+    assert.notEqual(s.phase, 'free');
+    for (const stone of esc.stones.map((st) => st.poly.map((p) => { const d = [p[0] - M.ESC_LOCAL.P[0], p[1] - M.ESC_LOCAL.P[1]], r = M.rot(d, s.alpha); return [r[0] + M.ESC_LOCAL.P[0], r[1] + M.ESC_LOCAL.P[1]]; })))
+      for (let t = 0; t < M.ESC.teeth; t++) { const tip = s.W + t * M.ESC.pitch, hit = (d) => M.polysOverlap(stone, M.toothPoly(tip + d, esc.Rh)); assert.ok(!(hit(-0.06) && hit(0.06)), `k=${k}`); }
+  }
+});
+
+test('a mainspring that has been taken out cannot be wound', () => {
+  const s = settled(0.5), before = s.wind; E.setPart(s, 'mainspring', false);
+  assert.equal(E.wind(s, 0.2), 0); assert.equal(s.wind, before);
+  E.setPart(s, 'mainspring', true); assert.ok(E.wind(s, 0.2) > 0);
+});
+
+test('the sentence for any set of pulled parts says nothing that set makes false', () => {
+  const names = E.PARTS; let n = 0;
+  for (let mask = 1; mask < 16; mask++) {
+    const out = names.filter((_, i) => mask & (1 << i)), has = (k) => out.includes(k), text = explain(out); n++;
+    assert.ok(text.length > 30, out.join('+'));
+    if (has('mainspring')) assert.doesNotMatch(text, /runs itself empty|spins/, out.join('+'));
+    if (has('hairspring')) assert.doesNotMatch(text, /swing on what it has/, out.join('+'));
+    if (has('hairspring') && has('fork')) assert.doesNotMatch(text, /outside of the fork/, out.join('+'));
+    if (!has('hairspring')) assert.match(text, /can only swing on what it has/, out.join('+'));
+    if (has('fork') && !has('mainspring') && !has('fourth')) assert.match(text, /a wound spring spins the whole train/, out.join('+'));
+    if (has('fourth') && !has('mainspring')) assert.match(text, /a wound spring spins the wheels above it/i, out.join('+'));
+  }
+  assert.equal(n, 15); assert.equal(explain([]), 'Take one out and see what stops.'); assert.equal(explain(new Set(['fork'])), explain(['fork']));
+});
+
+test('the note about the spring only promises what winding can do', () => {
+  assert.equal(springNote(['mainspring'], { empty: true }), '', 'no spring to wind');
+  assert.match(springNote([], { empty: true }), /Wind it to start the watch again/);
+  assert.match(springNote(['fork'], { empty: true }), /Put the parts back and wind it/);
+  assert.match(springNote([], { empty: false, stalled: true }), /stalled/);
+  assert.equal(springNote(['hairspring'], { empty: false, stalled: false }), '');
+});
+
+test('the page has words for every state it can be in', () => {
+  for (const k of ['paused', 'running', 'starting', 'unwinding', 'rundown', 'stopped']) assert.ok(STATUS[k], k);
+  const js = readFileSync(new URL('watch.mjs', dir), 'utf8');
+  assert.doesNotMatch(js + html, /select any part|order it goes together|would bounce|keeps running so you can|movement, running</);
+});
+
+test('the hairspring stud sits under the balance cock, and the cock outline does not cross itself', () => {
+  const cock = buildParts().find((p) => p.id === 'cock'), B = M.ARBOR.balance;
+  const stud = M.polar(HAIRSPRING.r1, HAIRSPRING.stud).map((v, i) => v + B[i]);
+  // the arm runs from the balance centre out to the foot at the plate's edge; the stud must lie between them
+  const foot = cock.anchor, t = ((stud[0] - B[0]) * (foot[0] - B[0]) + (stud[1] - B[1]) * (foot[1] - B[1])) / ((foot[0] - B[0]) ** 2 + (foot[1] - B[1]) ** 2);
+  const off = Math.hypot(stud[0] - (B[0] + t * (foot[0] - B[0])), stud[1] - (B[1] + t * (foot[1] - B[1])));
+  assert.ok(t > 0.05 && t < 0.6, `stud is ${t.toFixed(2)} of the way along the arm`);
+  assert.ok(off < 3, `stud is ${off.toFixed(2)} off the arm's centre line`);
+});
+
+test('cut the power at any moment and the escape wheel stops where it is, give or take a drop or a nudge back', () => {
+  for (let k = 0; k < 300; k++) {
+    for (const part of ['mainspring', 'fourth']) {
+      const s = settled(0.85); E.step(s, k * 0.00137); E.setPart(s, part, false);
+      const w0 = s.W; let lo = w0, hi = w0;
+      for (let i = 0; i < 200; i++) { E.step(s, 0.01); lo = Math.min(lo, s.W); hi = Math.max(hi, s.W); }
+      // Unpowered, the swinging fork's sloped stone face can drive the free tooth backwards, swing after swing: an impulse in reverse (up to 9° measured).
+      assert.ok(hi - w0 < 2.5 && w0 - lo < 15,  `${part} at ${k}: moved ${(hi - w0).toFixed(2)} forward, ${(w0 - lo).toFixed(2)} back`);
+    }
+  }
+});
+
+test('a watch starting up after a part goes back or the spring is wound never reads as stopped', () => {
+  const starts = [
+    (s) => { E.setPart(s, 'hairspring', false); E.step(s, 0.3); E.setPart(s, 'hairspring', true); },
+    (s) => { E.setPart(s, 'fork', false); E.step(s, 0.05); E.setPart(s, 'fork', true); },
+    (s) => { s.wind = 0; E.step(s, 2); E.wind(s, 0.2); },
+  ];
+  for (const [n, start] of starts.entries()) {
+    const s = settled(0.8); start(s);
+    // At 1/100 a page frame is about 0.17 ms of watch time: look at least that often.
+    for (let k = 0; k < 600; k++) {
+      E.step(s, 0.0002);
+      assert.notEqual(E.condition(s), 'stopped', `start ${n} read stopped ${(k * 0.2).toFixed(1)} ms in`);
+    }
+  }
+});
+
+test('the jewel counts on the page match the drawing: 11 hole jewels, 2 pallet stones, 1 impulse jewel', () => {
+  const all = buildParts().flatMap((p) => p.layers.map((L) => L.top)).join('');
+  const holes = (all.match(/class="chaton"/g) || []).length;
+  const stones = forkDrawing().stones.split('Z').filter((s) => s.trim()).length;
+  const impulse = buildParts().find((p) => p.id === 'balance').layers.map((L) => L.top).join('').match(/ruby stone/g).length;
+  assert.equal(holes, 11); assert.equal(stones, 2); assert.equal(impulse, 1);
+  assert.match(html, /Here there are eleven: six in the main plate, three in the train bridge, one in the barrel bridge and one in the balance cock/);
+  assert.match(html, /This drawing shows 14 of them/);
+  assert.match(html, /Show the 14 jewels/);
+  // where the eleven are
+  const count = (id) => (buildParts().find((p) => p.id === id).layers.map((L) => L.top).join('').match(/class="chaton"/g) || []).length;
+  assert.deepEqual([count('plate'), count('trainBridge'), count('barrelBridge'), count('cock')], [6, 3, 1, 1]);
+});
+
+test('the numbered dots for narrow screens name every labelled part once', async () => {
+  const { LEGEND } = await import('../experiments/mechanical-watch/render.mjs');
+  assert.equal(new Set(LEGEND).size, LEGEND.length);
+  for (const id of LEGEND) assert.ok(id === 'mainspring' || PARTS[id], id);
+});
+
+test('every new claim about jewels and other movements has its source listed', () => {
+  for (const url of ['wiki/Jewel_bearing', 'ISO-1112-1999', 'wiki/Automatic_watch', 'wiki/Tourbillon', 'co-axial-fasoldt', 'horizontal-clutch', 'springdrive', 'wiki/Quartz_clock'])
+    assert.ok(html.includes(url), url);
+  for (const fact of ['26 June 1801', '1974', '32,768', '15 seconds in 30 days', 'eight turns a second', '1902'])
+    assert.ok((html.match(new RegExp(fact, 'g')) || []).length >= 2, `${fact} appears in the text and in its source note`);
+});

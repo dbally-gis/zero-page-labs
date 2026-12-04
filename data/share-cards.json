@@ -16,8 +16,8 @@
     "inputs": "4217bfe0c1f738b4bc62e646c3f266ad4043f502442ced687aa1e8c1239b1e6d"
   },
   "experiments": {
-    "image": "8b24304810b35c210e1a89cecfc905c4818317b2c60a1de33a67b9c745256015",
-    "inputs": "7e388c696c13a6a9ac5a06bec4c1d3a77ae2c37795142c7e316d68ff0d86416e"
+    "image": "efe82d85755a81304a65eba3a318286439a92665976af237c881084ce2f0be1a",
+    "inputs": "0736930c48d2fa20789063896503050bdd8c5644b915ee15c32bcca20b825a61"
   },
   "gridcore": {
     "image": "33073d6599278e89b301aa8e64a9b4f40c1aeac0f1cd2dfa16a7f5cd836eba99",
@@ -42,6 +42,10 @@
   "maritime": {
     "image": "010a4e5a37135cd4e8f6c286d9d81eb57bd42a3442714f1dd9bec2c7c73c8c9b",
     "inputs": "37e15edd00783e5e0b70c6047e4f60c9943c708b0d99c405101365df68ec14f8"
+  },
+  "mechanical-watch": {
+    "image": "7b8ab9fe0b2d0fbab4f7814442ebd55f4e0505bd46c3d29125184fae31a744d9",
+    "inputs": "ceec84deb940814ad88e533e3c23f039d9da2ca48bd06162498e552f44c7c10b"
   },
   "myth-or-record": {
     "image": "54d6ce561e7f3d3513366e8e9a7f8e0ad1eb300501ee127f83cee7c9b366cd28",

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Anatomy of a Mechanical Watch — Zero Page Labs</title>
+  <meta name="description" content="A hand-wound watch movement that really runs in your browser. Slow the escapement to a hundredth of its speed, pull a part out and see what stops, then take the whole thing apart.">
+  <link rel="canonical" href="https://zeropagelabs.com/experiments/mechanical-watch/">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="watch.css">
+  <script type="module" src="watch.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the controls</a>
+<header class="topbar">
+  <a href="/" class="brand"><span aria-hidden="true">ø</span> Zero Page Labs</a>
+  <a href="/experiments/">Experiments ↗</a>
+</header>
+
+<main class="watch" id="app" data-mode="running">
+  <header class="title-row">
+    <div>
+      <p class="kicker">A hand-wound movement to run, stop and take apart</p>
+      <h1>Anatomy of a <em>Mechanical Watch</em></h1>
+    </div>
+    <div class="title-side">
+      <p class="status" id="status" role="status" aria-live="polite">RUNNING</p>
+      <button type="button" id="pause" class="round" aria-pressed="false">Pause</button>
+      <div class="modes" role="group" aria-label="View">
+        <button type="button" id="mode-running" aria-pressed="true">Running</button>
+        <button type="button" id="mode-apart" aria-pressed="false">Take it apart</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="bench">
+    <div class="left">
+    <figure class="stage-wrap">
+      <svg id="stage" class="stage" role="img" aria-label="The watch movement seen from the back"></svg>
+      <figcaption id="stage-note">Seen from the back, with the bridges and winding wheels drawn as outlines so the wheels show. Click a wheel to name it, or pick a station below to zoom in; every part is listed under Take it apart.</figcaption>
+      <ol class="legend" id="legend" aria-label="Numbered parts on the drawing"></ol>
+    </figure>
+    <div class="reserve">
+      <svg id="dial" class="dial" viewBox="-50 -50 100 100" role="img" aria-label="The dial side: what the hands show"></svg>
+      <div class="reserve-side">
+        <p class="label" id="power-label">Mainspring</p>
+        <div class="gauge" role="meter" aria-labelledby="power-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" id="gauge"><i id="gauge-fill"></i></div>
+        <p class="power-text" id="power-text"></p>
+        <button type="button" id="wind" class="ghost">Wind the crown</button>
+      </div>
+    </div>
+    </div>
+
+    <div class="col" id="controls" tabindex="-1">
+      <!-- Running view -->
+      <section class="panel panel-running" aria-labelledby="esc-h">
+        <div class="inset-row">
+          <div>
+            <h2 id="esc-h">Escapement</h2>
+            <svg id="inset" class="inset" role="img" aria-label="Close-up of the escape wheel, pallet fork and the balance's ruby pin"></svg>
+          </div>
+          <div class="phase" aria-live="off">
+            <p class="phase-name" id="phase-name">Locked</p>
+            <p class="phase-text" id="phase-text"></p>
+            <label class="sound"><input type="checkbox" id="sound"> Tick sound</label>
+          </div>
+        </div>
+
+        <div class="speed">
+          <label for="slow">Slow motion</label>
+          <input type="range" id="slow" min="0" max="6" step="1" value="0" aria-valuetext="real time">
+          <div class="speed-ends" aria-hidden="true"><span>real time</span><span id="slow-now"></span><span>1/100</span></div>
+          <p class="readout"><span id="rate">18,000</span> beats per hour · <span id="per-second">5</span> per second · swing <span id="amp">0</span>°</p>
+        </div>
+
+        <div class="pull">
+          <h2>Pull a part</h2>
+          <div class="pills" role="group" aria-label="Pull a part out">
+            <button type="button" data-pull="mainspring" aria-pressed="false">Mainspring</button>
+            <button type="button" data-pull="fourth" aria-pressed="false">Fourth wheel</button>
+            <button type="button" data-pull="fork" aria-pressed="false">Pallet fork</button>
+            <button type="button" data-pull="hairspring" aria-pressed="false">Hairspring</button>
+          </div>
+          <p class="pull-said" id="pull-said" role="status" aria-live="polite">Take one out and see what stops.</p>
+        </div>
+
+      </section>
+
+      <!-- Take-apart view -->
+      <section class="panel panel-apart" aria-labelledby="part-name" hidden>
+        <p class="count" id="part-count">PART 1 OF 13</p>
+        <h2 id="part-name" tabindex="-1"></h2>
+        <p class="part-text" id="part-text"></p>
+        <div class="stepper">
+          <button type="button" id="part-prev" class="ghost">← Lower</button>
+          <button type="button" id="part-next" class="ghost">Higher →</button>
+        </div>
+        <div class="explode">
+          <label for="explode">Assembled</label>
+          <input type="range" id="explode" min="0" max="100" step="1" value="100" aria-label="How far apart the parts are, from assembled to exploded">
+          <span aria-hidden="true">Exploded</span>
+        </div>
+        <ol class="part-list" id="part-list" aria-label="Parts, from the plate upward"></ol>
+      </section>
+    </div>
+  </div>
+
+  <nav class="flow" aria-label="How power flows through the watch">
+    <button type="button" data-station="mainspring" aria-pressed="false">Mainspring</button>
+    <span aria-hidden="true">→</span>
+    <button type="button" data-station="train" aria-pressed="false">Gear train</button>
+    <span aria-hidden="true">→</span>
+    <button type="button" data-station="escapement" aria-pressed="false">Escapement</button>
+    <span aria-hidden="true">→</span>
+    <button type="button" data-station="balance" aria-pressed="false">Balance</button>
+    <span aria-hidden="true">→</span>
+    <button type="button" data-station="hands" aria-pressed="false">Hands</button>
+  </nav>
+
+  <section class="card" id="card" aria-live="polite">
+    <p class="kicker" id="card-kicker">Follow the power</p>
+    <h2 id="card-title">Five stations, one direction</h2>
+    <p id="card-text">Power starts in the mainspring and ends at the hands. Pick a station above to see which parts do that job, or click a wheel on the drawing.</p>
+    <ul class="facts" id="card-facts"></ul>
+  </section>
+
+  <section class="jewels" aria-labelledby="jewels-h">
+    <div class="jewels-text">
+      <p class="kicker">Jewels</p>
+      <h2 id="jewels-h">Why there are rubies in it</h2>
+      <p>A watch’s jewels are bearings and rubbing faces made of synthetic ruby. Ruby is hard, and steel slides on it with less than half the friction of steel on brass, so a pivot turning in a ruby hole wears little and rubs the same way year after year. The jewel’s shape also holds a drop of oil against the pivot. Auguste Verneuil’s process for making synthetic ruby, in 1902, made jewelled bearings cheap.</p>
+      <ul class="jewel-kinds">
+        <li><b>Hole jewels</b> are rings the pivots turn in. Here there are eleven: six in the main plate, three in the train bridge, one in the barrel bridge and one in the balance cock.</li>
+        <li><b>Cap jewels</b> are flat stones laid over a hole jewel, so the end of the pivot bears on ruby too.</li>
+        <li><b>Pallet stones</b>, two of them, are the faces the escape wheel’s teeth lock on and slide across.</li>
+        <li><b>The impulse jewel</b> is the ruby pin under the balance that knocks the fork.</li>
+      </ul>
+      <p>A plain watch that only tells the time is “fully jewelled” at 17: five for the balance (two hole jewels, two cap jewels and the impulse jewel), four for the pallet fork (two hole jewels and the two pallet stones), and two hole jewels each for the escape, fourth, third and centre wheels. This drawing shows 14 of them. The balance’s two cap jewels are left out, and so is the pallet fork’s upper hole jewel, which sits in the pallet bridge this drawing leaves out. The standard for watch jewels, ISO 1112, lets a maker count only jewels that do a job like these.</p>
+      <button type="button" id="show-jewels" class="ghost" aria-pressed="false">Show the 14 jewels on the movement</button>
+    </div>
+    <figure class="jewel-fig">
+      <svg viewBox="0 0 240 150" role="img" aria-labelledby="jewel-fig-cap">
+        <defs><pattern id="j-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 2.5H5" stroke="#8d8468" stroke-width="1"/></pattern></defs>
+        <path class="j-bridge" d="M14 40H98V100H14ZM142 40H226V100H142Z"/>
+        <path class="j-ruby" d="M86 44H154V53H86Z"/>
+        <path class="j-ruby" d="M86 62H106Q112 74 106 86H86Z"/>
+        <path class="j-ruby" d="M154 62H134Q128 74 134 86H154Z"/>
+        <path class="j-oil" d="M100 54H140Q141 59 134 62H106Q99 59 100 54Z"/>
+        <path class="j-steel" d="M115 57Q120 54 125 57V96Q133 100 135 108H140V146H100V108H105Q107 100 115 96Z"/>
+        <g class="j-tags">
+          <path d="M152 48L176 24"/><text x="178" y="24">cap jewel</text>
+          <path d="M146 80L176 116"/><text x="178" y="122">hole jewel</text>
+          <path d="M104 58L64 24"/><text x="20" y="24">oil</text>
+          <path d="M112 104L70 128"/><text x="20" y="132">pivot</text>
+          <text x="20" y="114" class="j-quiet">bridge</text>
+        </g>
+      </svg>
+      <figcaption id="jewel-fig-cap">A jewelled pivot in section, not to scale: the pivot turns in the hole jewel, its tip bears on the cap jewel, and oil is held between them.</figcaption>
+    </figure>
+  </section>
+
+  <section class="others" aria-labelledby="others-h">
+    <p class="kicker">Other movements</p>
+    <h2 id="others-h">What changes in other kinds of watch</h2>
+    <p class="others-lede">Every watch below starts from the movement above, except the last. Each card says what is added or taken away.</p>
+    <div class="other-grid">
+      <article><h3>Automatic</h3><p>Adds a weight that swings on a pivot as the wrist moves, and gears that turn its swing into winding, in one direction of swing or in both. Since nobody stops winding it, the mainspring ends in a slipping clutch: a steel spring called the bridle presses against the barrel wall and slips round it when the spring is full, so it cannot be overwound. From the barrel to the balance it is the same as here.</p></article>
+      <article><h3>Tourbillon</h3><p>Puts the escapement and the balance in a cage that turns, so the small errors a balance makes in each position average out over a turn. Breguet patented it on 26 June 1801. Whether it makes a watch more accurate has long been debated.</p></article>
+      <article><h3>Co-axial escapement</h3><p>Replaces the escapement. Here both pushes reach the balance through the fork, as a tooth slides across a ruby, and sliding wears parts. George Daniels’ co-axial escapement, invented in 1974, gives one push straight to the balance and the other through a lever.</p></article>
+      <article><h3>Chronograph</h3><p>Adds a stopwatch that engages with the going train only while it is running. In one common design a swinging clutch arm brings a wheel into mesh, and the sudden meeting of the teeth can make the stopwatch hand jump as it starts.</p></article>
+      <article><h3>Spring Drive</h3><p>Keeps the mainspring and the gear train but has no balance and no escapement. The train ends in a glide wheel that makes electricity as it turns; a quartz crystal at 32,768 Hz gives the reference, and a magnetic brake slows the wheel whenever it runs fast, holding it at eight turns a second.</p></article>
+      <article class="contrast"><h3>Quartz</h3><p>Not mechanical at all; here for contrast. A quartz crystal vibrates 32,768 times a second. That is 2<sup>15</sup>, so fifteen halvings bring it down to one pulse a second, and a small stepping motor moves the hands. A typical one gains or loses about 15 seconds in 30 days.</p></article>
+    </div>
+  </section>
+
+  <section class="about">
+    <div>
+      <h2>What this is</h2>
+      <p>This is a teaching model, not a drawing of one maker’s calibre. It is a plain hand-wound movement with a Swiss lever escapement, laid out so every part can be seen. The wheels turn at their true speeds and the escapement works from its real shapes: the escape wheel moves only as far as the two rubies let it.</p>
+    </div>
+    <div>
+      <h2>What’s simplified</h2>
+      <ul>
+        <li>The barrel is drawn without its lid, the bridges as outlines and the roller under the balance see-through, so the insides show.</li>
+        <li>Left out: the wheels under the dial that drive the hour hand, the hand-setting parts, the winding pinion on the stem, the pallet bridge, the fork’s guard pin and the second roller it works with, the regulator, shock springs and most screws.</li>
+        <li>The tooth counts are one classic choice for an 18,000-beat watch, and the mainspring is given 6½ turns of the barrel so a full wind lands in the usual 38 to 48 hours. Real movements vary.</li>
+        <li>The fork simply follows the ruby pin, gear teeth are plain wedges, the hairspring flexes evenly, and the wheel’s drop comes out near 2° where the textbook says 1½°.</li>
+        <li>Taken apart, the parts rise in floors and the balance with its hairspring and cock slides forward so the escapement stays in view; the spacing is chosen to be read, not measured.</li>
+        <li>The small dial is a sketch of the other side, not a view to scale, and the tick sound is synthesised.</li>
+        <li>Set by eye, not measured: how hard the escapement pushes the balance (and so the swing shown), how the mainspring’s pull falls as it empties (a straight line here, from full strength down to six tenths of it just before empty, then nothing), how fast the swing dies, how fast the escape wheel jumps from one ruby to the other, how fast the train runs free, and how the balance comes to rest without its hairspring.</li>
+        <li>In steady running the model keeps 18,000 beats an hour however full the spring is. That is the ideal case, not a real watch.</li>
+        <li>Putting the hairspring back sets the balance at its rest position, and putting the fork back does the same to a balance that is barely moving, as a watchmaker would fit them. Let go at rest off-centre instead, the model can stick with a tooth held on a ruby; if it ever does, the page says so. Pulling parts out of a running watch is not something a real one survives.</li>
+      </ul>
+    </div>
+    <div class="sources">
+      <h2>Sources</h2>
+      <ol id="sources">
+        <li>F. J. Britten, <a href="https://archive.org/details/watchclockmaker01britgoog"><cite>The Watch &amp; Clock Makers’ Handbook, Dictionary and Guide</cite></a> (1896). The table of lever trains gives 64, 60 and 70 teeth with pinions of 8, 8 and 7 for 18,000 beats; also the centre wheel’s hourly turn, the fourth wheel’s minute, the wheels under the dial, and the click.</li>
+        <li>H. R. Playtner, <a href="https://www.gutenberg.org/ebooks/21978"><cite>An Analysis of the Lever Escapement</cite></a> (1910). The proportions the escapement is drawn from: 15 teeth, pallets spanning 60°, 1½° of lock, 8½° of lift, 12° of draw.</li>
+        <li><a href="https://www.gutenberg.org/ebooks/17021"><cite>Watch and Clock Escapements</cite></a> (The Keystone, 1904). How the slope of the locking faces draws the fork against its banking pin.</li>
+        <li>Witschi Electronic, <a href="https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf"><cite>Testing Methods for Mechanical Watches</cite></a> (2025). A fully wound balance swings 270° to 310° each way; the tick is three sounds, unlocking, impulse and drop; 18,000 beats an hour is 2.5 full swings, there and back, a second; an ordinary single-barrel watch runs 38 to 48 hours; ideally a swing takes the same time wide or narrow.</li>
+        <li>David Ichim, <a href="https://watchesbysjx.com/2025/12/in-depth-isochronism.html"><cite>Understanding Isochronism and Oscillators</cite></a>, SJX Watches (2025). The mainspring pushes less as it runs down, and the swing shrinks with it; the time of a swing depends on the hairspring’s stiffness and the balance’s inertia.</li>
+        <li>Bartosz Ciechanowski, <a href="https://ciechanow.ski/mechanical-watch/"><cite>Mechanical Watch</cite></a> (2022). The winding chain from crown to ratchet wheel, the ruby bearings, and the mainspring: inner end hooked to the axle, outer end held against the barrel wall.</li>
+        <li>Ashton Tracy, <a href="https://wornandwound.com/watchmakers-bench-what-makes-it-tick-part-2-the-escapement/"><cite>What Makes It Tick? Part 2: The Escapement</cite></a>, Worn &amp; Wound (2018). Without the pallet fork the train spins freely.</li>
+        <li>Horlogerie-Suisse, <a href="https://archive.horlogerie-suisse.com/Theoriehorlogerie/disassembling-mechanical-watch.html"><cite>Disassembling of a Simple Mechanical Watch</cite></a>. Let the mainspring down before taking the pallet fork out.</li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Jewel_bearing"><cite>Jewel bearing</cite></a>. Synthetic ruby from Verneuil’s 1902 process; sapphire on steel 0.10–0.15 static friction against brass on steel 0.35; hole and cap jewels; oil held by capillary action; the 17 jewels of a fully jewelled time-only watch.</li>
+        <li>ISO, <a href="https://cdn.standards.iteh.ai/samples/25349/154af05ed8f84bd9bb8e27ef04e9d8a3/ISO-1112-1999.pdf"><cite>ISO 1112:1999, Jewels used in horology</cite></a> (preview). A functional jewel reduces wear; only functional jewels may be counted.</li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Automatic_watch"><cite>Automatic watch</cite></a>. The oscillating weight, winding in one or both directions, the slipping clutch and the bridle pressing on the barrel wall.</li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Tourbillon"><cite>Tourbillon</cite></a>. The rotating cage, averaging positional errors, Breguet’s patent of 26 June 1801, the debate over its benefit.</li>
+        <li>SJX Watches, <a href="https://watchesbysjx.com/2023/02/george-daniels-co-axial-fasoldt-chronometer-escapement.html"><cite>Insight: Daniels’ Co-Axial Escapement, an Evolution of the Fasoldt Chronometer</cite></a> (David Ichim, 2023). Daniels’ co-axial of 1974, its mixed impulse, sliding friction in the Swiss lever.</li>
+        <li>SJX Watches, <a href="https://watchesbysjx.com/2024/08/chronograph-horizontal-clutch-explained.html"><cite>Explained: The Horizontal Clutch of a Chronograph</cite></a> (David Ichim, 2024). A chronograph engages selectively with the going train; why a lateral clutch can make the hand jump.</li>
+        <li>Grand Seiko, <a href="https://www.grand-seiko.com/nz-en/about/movement/springdrive"><cite>Spring Drive</cite></a>. Mainspring power, the glide wheel at eight turns a second, the 32,768 Hz quartz reference and the magnetic brake.</li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Quartz_clock"><cite>Quartz clock</cite></a>. The 32,768 Hz crystal, fifteen halvings to one pulse a second, the Lavet stepping motor, a typical 15 seconds in 30 days.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+</body>
+</html>
