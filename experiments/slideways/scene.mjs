@@ -350,7 +350,7 @@ export function createScene(canvas,{comparison=false}={}) {
       if(fallingTree)fallingTree.rotation.x=h.revealed?Math.min(Math.PI/2,(h.time-h.revealTime)*.8):0;
       if(roadDebris)roadDebris.visible=true;
       if(wildlifeRoad)wildlifeRoad.position.x=Math.round((state.x-25)/96)*96;
-      if(squirrel){squirrel.visible=h.revealed&&Math.abs(h.animalY)<10;squirrel.position.set(h.wildlife.x,.05,-h.animalY);squirrel.position.y+=Math.abs(Math.sin(h.time*20))*.05;}
+      if(squirrel){squirrel.visible=h.revealed&&!h.wildlifeHit&&Math.abs(h.animalY)<10;squirrel.position.set(h.wildlife.x,.05,-h.animalY);squirrel.position.y+=Math.abs(Math.sin(h.time*20))*.05;}
       if(waterMesh){const p=waterMesh.geometry.attributes.position,amplitude=Math.min(h.depth*.0254*.04,.02);for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*.8+h.time*1.3)*Math.cos(p.getY(i)*.7-h.time)*amplitude);p.needsUpdate=true;waterMesh.geometry.computeVertexNormals();}
       waterRipples.forEach((r,i)=>{r.position.z=h.current==='moving'?((i%5-2)*3-h.time*.9+900)%18-9:(i%5-2)*3+Math.sin(h.time+i)*.04;});
     }else{vehicle.visible=!isDriver;scene.fog=new T.Fog(0xc6d5db,145,330);renderer.setClearColor(0xb9cbd1);if(!isDriver&&(camera.fov!==39||camera.near!==.5)){camera.fov=39;camera.near=.5;camera.updateProjectionMatrix();}}

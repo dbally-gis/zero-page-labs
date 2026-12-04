@@ -42,7 +42,7 @@ export function advanceFreeHazards(run,state,car){
 export function createHazardDrive({kind='fog',depth=6,current='still',lights='low',density='dense',vehicle='pickup',seed=1,weather='day',wipers='fast',visor=false}={}){
  if(!['rain','glare','fog','flood','tree','debris','wildlife','road','neighborhood'].includes(kind)||![1,6,12,36].includes(Number(depth)))throw new Error('Invalid hazard scenario');
  const wildlife=wildlifePlan(seed);
- return {weather,wipers,visor,roughInputs:0,lastInput:null,minGap:Infinity,hydroTime:0,cutY:2.7,wildlife,wildlifeCount:0,wildlifeFeedback:null,outsideLane:false,road:kind==='road'?roadHazardPlan(seed):null,seed,kind,depth:Number(depth),current,lights,density,vehicle,maxSpeed:0,time:0,leadX:12,leadSpeed:3,entered:false,wetTime:0,brakeTime:0,stopped:0,result:null,revealed:false,revealTime:null,reaction:null,previousThrottle:0,previousBrake:0,anticipatory:false,animalY:wildlife.startY,start:()=>createState({x:-45,y:kind==='neighborhood'?0:-2,vx:kind==='neighborhood'?2.5:['fog','rain','glare'].includes(kind)?7:6})};
+ return {weather,wipers,visor,roughInputs:0,lastInput:null,minGap:Infinity,hydroTime:0,cutY:2.7,wildlife,wildlifeCount:0,wildlifeHit:false,wildlifeWarningUntil:0,wildlifeFeedback:null,outsideLane:false,road:kind==='road'?roadHazardPlan(seed):null,seed,kind,depth:Number(depth),current,lights,density,vehicle,maxSpeed:0,time:0,leadX:12,leadSpeed:3,entered:false,wetTime:0,brakeTime:0,stopped:0,result:null,revealed:false,revealTime:null,reaction:null,previousThrottle:0,previousBrake:0,anticipatory:false,animalY:wildlife.startY,start:()=>createState({x:-45,y:kind==='neighborhood'?0:-2,vx:kind==='neighborhood'?2.5:['fog','rain','glare'].includes(kind)?7:6})};
 }
 export function advanceHazardTraffic(run,dt){
  if(run.result)return;
@@ -118,14 +118,20 @@ export function observeHazardDrive(run,s,input,dt){
   const obstacleX=run.kind==='wildlife'?run.wildlife.x:OBSTACLE_X;
   const animalInLane=run.kind!=='wildlife'||Math.abs(run.animalY-s.y)<f.halfY+.25;
   const obstacleHalf=run.kind==='wildlife'?.45:1.5;
-  if(run.revealed&&animalInLane&&front>=obstacleX-obstacleHalf&&s.x-f.halfX<=obstacleX+obstacleHalf)return done(false,'Collision — driving paused','You reached the obstacle. Retry and release the throttle or brake earlier while keeping control.','impact');
+  if(run.revealed&&!run.wildlifeHit&&animalInLane&&front>=obstacleX-obstacleHalf&&s.x-f.halfX<=obstacleX+obstacleHalf){
+   if(run.kind!=='wildlife')return done(false,'Collision — driving paused','You reached the obstacle. Retry and release the throttle or brake earlier while keeping control.','impact');
+   run.wildlifeHit=true;
+   run.wildlifeWarningUntil=run.time+3;
+   return {effect:'wildlife-hit'};
+  }
   if(run.kind==='wildlife'){
    run.stopped=run.revealed&&!run.outsideLane&&speed<.15&&run.brakeTime>.1&&front<obstacleX-1?run.stopped+dt:0;
    if(run.stopped>.6)run.wildlifeFeedback='Stopped with room. Continue when the animal clears.';
    if(s.x>obstacleX+5){
     run.wildlifeCount++;
     const response=run.reaction!==null?`Pedal response: ${run.reaction.toFixed(2)} s.`:run.anticipatory?'You were already braking.':'Try easing off sooner.';
-    run.wildlifeFeedback=`Crossing cleared. ${response}`;
+    run.wildlifeFeedback=run.wildlifeHit?'Animal hit. Slow down for the next crossing.':`Crossing cleared. ${response}`;
+    run.wildlifeHit=false;
     const gap=Math.max(8,32-(run.wildlifeCount-1)*5);
     run.wildlifeGap=gap;
     const lead=run.wildlife.x-run.wildlife.triggerX;

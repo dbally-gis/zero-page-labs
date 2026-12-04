@@ -7,8 +7,21 @@ test('wildlife plans reproduce a seed',()=>assert.deepEqual(wildlifePlan(42),wil
 test('encounters cover three species and both crossing directions',()=>{const plans=Array.from({length:100},(_,i)=>wildlifePlan(i));assert.equal(new Set(plans.map(p=>p.species)).size,3);assert.equal(new Set(plans.map(p=>p.direction)).size,2);assert.equal(new Set(plans.map(p=>p.triggerX)).size,100);assert.ok(plans.every(p=>p.x-p.triggerX>=26&&p.x-p.triggerX<=38));});
 test('animal remains off-road before its randomized reveal',()=>{const h=createHazardDrive({kind:'wildlife',seed:42});observeHazardDrive(h,{...h.start(),x:h.wildlife.triggerX-.01},input,dt);advanceHazardTraffic(h,2);assert.equal(h.revealed,false);assert.equal(h.animalY,h.wildlife.startY);});
 test('crossing travels in the selected direction',()=>{for(let seed=0;seed<30;seed++){const p=wildlifePlan(seed);assert.ok((wildlifePosition(p,4)-p.startY)*p.direction>0);}});
-test('collision uses current crossing position rather than the old fixed obstacle',()=>{const h=createHazardDrive({kind:'wildlife',seed:42});h.revealed=true;h.animalY=-2;observeHazardDrive(h,{...h.start(),x:h.wildlife.x},input,dt);assert.equal(h.result.effect,'impact');const clear=createHazardDrive({kind:'wildlife',seed:42});clear.revealed=true;clear.animalY=8;observeHazardDrive(clear,{...clear.start(),x:clear.wildlife.x},input,dt);assert.equal(clear.result,null);});
-
+test('an animal hit emits one cue and the next crossing remains playable',()=>{
+ const h=createHazardDrive({kind:'wildlife',seed:42});h.revealed=true;h.animalY=-2;
+ const s={...h.start(),x:h.wildlife.x};
+ assert.equal(observeHazardDrive(h,s,input,dt)?.effect,'wildlife-hit');
+ assert.equal(h.result,null);
+ assert.equal(h.wildlifeWarningUntil,3);
+ assert.equal(observeHazardDrive(h,s,input,dt),null);
+ s.x+=6;
+ assert.equal(observeHazardDrive(h,s,input,dt),null);
+ assert.equal(h.wildlifeCount,1);
+ assert.equal(h.wildlifeHit,false);
+ s.x=h.wildlife.triggerX;
+ assert.equal(observeHazardDrive(h,s,input,dt),null);
+ assert.equal(h.revealed,true);
+});
 test('crossings continue after lane departure and become more frequent',()=>{
  const h=createHazardDrive({kind:'wildlife',seed:42});
  let previousGap=Infinity;
