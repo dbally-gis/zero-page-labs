@@ -9,7 +9,9 @@ const f = (n) => +n.toFixed(2);
 // ---------- geometry (movement plan, millimetre-ish units) ----------
 const ROTOR = [12, -12];
 const SEC = [0, 0];
-const R = { rotorPinion: 1.6, fifth: 9, fifthPinion: 2.2, seconds: 6, secondsPinion: 1.6, third: 11, thirdPinion: 2.3, centre: 10.3 };
+// pitch radius = module × teeth / 2, with one module per meshing pair, so the teeth really mesh
+const M1 = 0.3, M2 = 0.5, M3 = 0.34375, M4 = (11 + 0.34375 * 4) / 34;   // M4 puts the centre wheel at the third wheel's distance
+const R = { rotorPinion: M1 * 3, fifth: M1 * 30, fifthPinion: M2 * 4, seconds: M2 * 12, secondsPinion: M3 * 4, third: M3 * 32, thirdPinion: M4 * 4, centre: M4 * 30 };
 // the fifth wheel sits where it meshes with both the rotor pinion and the seconds wheel
 function meet(a, ra, b, rb) {
   const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy);
@@ -136,7 +138,7 @@ function motorMarkup() {
 }
 
 // ---------- page ----------
-const state = { t: 0.2, exp: 0, battery: true, low: false, paused: false, temp: 25, part: null, trace: [] };
+const state = { t: 0.2, exp: 0, battery: true, low: false, paused: false, temp: 25, part: null, trace: [], base: 0, tS: 0 };
 const START = 10 * 3600 + 9 * 60 + 30;   // the hands start at 10:09:30
 
 function init() {
@@ -166,7 +168,10 @@ function init() {
   $('q-temp').addEventListener('input', (e) => { state.temp = +e.target.value; tempNote(); });
   $('q-pause').addEventListener('click', () => { state.paused = !state.paused; $('q-pause').setAttribute('aria-pressed', state.paused); $('q-pause').textContent = state.paused ? 'Play' : 'Pause'; });
   $('q-battery').addEventListener('click', () => { state.battery = !state.battery; $('q-battery').setAttribute('aria-pressed', !state.battery); $('q-battery').textContent = state.battery ? 'Take out the battery' : 'Put the battery back'; status(); });
-  $('q-low').addEventListener('click', () => { state.low = !state.low; $('q-low').setAttribute('aria-pressed', state.low); status(); });
+  $('q-low').addEventListener('click', () => {
+    // settle the seconds owed so far, then restart the pulse clock on a whole second: the hands never step back
+    state.base += Math.floor(state.t - state.tS); state.tS = Math.floor(state.t);
+    state.low = !state.low; $('q-low').setAttribute('aria-pressed', state.low); status(); });
   slowNote(); tempNote(); status(); pick('crystal', false);
   let last = performance.now();
   const frame = (now) => {
@@ -214,6 +219,7 @@ function tempNote() {
 }
 function status() {
   $('q-status').textContent = !state.battery ? 'STOPPED' : state.low ? 'LOW BATTERY' : 'RUNNING';
+  $('q-status').dataset.state = !state.battery ? 'stopped' : state.low ? 'rundown' : 'running';
   $('q-status-note').textContent = NOTES.status(state);
 }
 
@@ -228,14 +234,14 @@ function dialInit() {
 
 // ---------- per frame ----------
 function draw() {
-  const t = state.t, low = state.low, scale = 2 ** -state.exp;
-  const n = Q.pulsesBy(t, low);
+  const t = state.t, low = state.low, scale = 2 ** -state.exp, tr = t - state.tS;
+  const n = state.base + Q.pulsesBy(tr, low);
   const steps = START + n;
   const hands = Q.hands(steps);
   // the pulse is lengthened on screen so it can be seen in real time
   const shown = Math.max(Q.PULSE_MS / 1000, 0.09 * scale);
-  const turns = Q.rotorTurns(t, low, shown);
-  const pulsing = state.battery && Q.inPulse(t, low, shown);
+  const turns = state.base / 2 + Q.rotorTurns(tr, low, shown);
+  const pulsing = state.battery && Q.inPulse(tr, low, shown);
   const pol = Q.polarity(n);
 
   $('h-sec').setAttribute('transform', `rotate(${hands.sec})`);
@@ -243,11 +249,12 @@ function draw() {
   $('h-hr').setAttribute('transform', `rotate(${f(hands.hr)})`);
 
   // gear train: rotor turns -> seconds wheel 30x slower, opposite ways at each mesh
-  const rotorDeg = turns * 360 + 90;
+  // seen from the back, so the train turns the other way from the hands; the stator's gaps park the magnet a little off square (15° here, by eye), which sets its direction
+  const rotorDeg = -turns * 360 + 75;
   $('rotor').setAttribute('transform', `rotate(${f(rotorDeg)})`);
   $('m-rotor').setAttribute('transform', `rotate(${f(rotorDeg)})`);
-  const fifthDeg = -turns * 360 / (Q.TRAIN.fifthWheel / Q.TRAIN.rotorPinion);
-  const secDeg = turns * 360 / Q.RATIO.rotorToSeconds + (START % 60) * 6;
+  const fifthDeg = turns * 360 / (Q.TRAIN.fifthWheel / Q.TRAIN.rotorPinion);
+  const secDeg = -(turns * 360 / Q.RATIO.rotorToSeconds + (START % 60) * 6);
   const thirdDeg = -secDeg / (Q.TRAIN.thirdWheel / Q.TRAIN.secondsPinion);
   const centreDeg = secDeg / Q.RATIO.secondsToMinutes;
   $('g-fifth').setAttribute('transform', `rotate(${f(fifthDeg)})`);
@@ -256,7 +263,7 @@ function draw() {
   $('g-centre').setAttribute('transform', `rotate(${f(centreDeg)})`);
 
   // coil and poles
-  const pl = pulsing ? (pol > 0 ? 'N' : 'S') : '', pr = pulsing ? (pol > 0 ? 'S' : 'N') : '';
+  const pl = pulsing ? (pol > 0 ? 'S' : 'N') : '', pr = pulsing ? (pol > 0 ? 'N' : 'S') : '';
   $('coil-glow').classList.toggle('on', pulsing); $('m-glow').classList.toggle('on', pulsing);
   $('pole-l').textContent = pl; $('pole-r').textContent = pr; $('m-pole-l').textContent = pl; $('m-pole-r').textContent = pr;
   $('m-cur').textContent = pulsing ? (pol > 0 ? 'current →' : '← current') : 'no current';
@@ -281,11 +288,11 @@ function draw() {
   // the pulse trace: the last few seconds of watch time
   const svg = $('q-trace'), span = 4;
   let d = 'M0 20';
-  const t0 = t - span;
-  for (let s = Math.max(1, Math.ceil(t0)); s <= t; s++) {
+  const t0 = tr - span;
+  for (let s = Math.max(1, Math.ceil(t0)); s <= tr; s++) {
     for (const ts of low ? (s % 2 === 0 ? [s, s + Q.LOW_GAP] : []) : [s]) {
-      if (ts > t || ts < t0) continue;
-      const xx = ((ts - t0) / span) * 200, p = Q.polarity(Q.pulsesBy(ts + 1e-9, low));
+      if (ts > tr || ts < t0) continue;
+      const xx = ((ts - t0) / span) * 200, p = Q.polarity(state.base + Q.pulsesBy(ts + 1e-9, low));
       d += ` L${f(xx)} 20 L${f(xx)} ${20 - p * 14} L${f(xx + 3)} ${20 - p * 14} L${f(xx + 3)} 20`;
     }
   }

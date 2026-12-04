@@ -96,3 +96,5 @@
 .q-parts b { display: inline-grid; place-items: center; width: 17px; height: 17px; margin-right: 5px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 10px var(--mono); }
 .q-parts button[aria-pressed="true"] b { background: var(--orange); }
 @media (max-width: 560px) { .quartz .q-stage { aspect-ratio: 1; } }
+.q-stage .notch { fill: none; stroke: #3a3f45; stroke-width: .35; }
+.m-notch { fill: #f4f1e9; stroke: #3a3f45; stroke-width: .6; }

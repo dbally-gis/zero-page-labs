@@ -91,7 +91,7 @@
   <section class="apart-grid q-explain" aria-label="How it keeps time">
     <article>
       <h3>Why a crystal keeps time</h3>
-      <p>A balance wheel is set swinging by a spring; a quartz crystal is set ringing by electricity. Because quartz is piezoelectric, the same voltage that bends it can be read back from it, so a chip can keep it ringing with a tiny push each cycle. A tuning fork of quartz rings at one frequency very steadily, 32,768 times a second against a balance wheel’s 3 to 5, and that is its great advantage: a fast, steady beat to count.</p>
+      <p>A balance wheel is set swinging by a spring; a quartz crystal is set ringing by electricity. Because quartz is piezoelectric, the same voltage that bends it can be read back from it, so a chip can keep it ringing with a tiny push each cycle. A tuning fork of quartz rings at one frequency very steadily, 32,768 times a second against a balance wheel’s 2.5 to 5, and that is its great advantage: a fast, steady beat to count.</p>
     </article>
     <article>
       <h3>Counting in halves</h3>
@@ -99,7 +99,7 @@
     </article>
     <article>
       <h3>Setting the rate without touching it</h3>
-      <p>No crystal is cut exactly. Makers cut them a little fast, between 32,768 and 32,771 Hz, and the chip deletes a few counts every minute or two to bring the watch to time; in NXP’s watch chip, deleting one count a minute changes the rate by 0.18 seconds a day. An everyday movement like the Epson VX42E lists its regulation device as “nil (pre-adjusted)”. Some movements use a trimmer capacitor instead.</p>
+      <p>Crystals are not all alike. Makers make them run a little fast, between 32,768 and 32,771 Hz, by giving the crystal a little less capacitance than it is rated for, and the chip deletes a few pulses from the divider every minute or two to bring the watch to time; in NXP’s watch chip, deleting one 8,192 Hz pulse a minute changes the rate by 0.18 seconds a day. An everyday movement like the Epson VX42E lists its regulation device as “nil (pre-adjusted)”. Some movements use a trimmer capacitor instead.</p>
     </article>
     <article>
       <h3>Heat and cold</h3>
@@ -126,7 +126,7 @@
         <li>The layout is drawn to be read: the coil, stator, chip, crystal and battery sit where they are easy to see, not where any one calibre puts them.</li>
         <li>The tooth counts are one plausible choice that gives 30 to 1 from rotor to seconds wheel and 60 to 1 from seconds to minutes; the wheels under the dial are left out.</li>
         <li>Each pulse is drawn 7.8 milliseconds long, the classic width; modern chips vary it, from about 1 to 7.8 ms, to use less power, and check each step. At real speed the pulse is shown longer than it is, so it can be seen.</li>
-        <li>The crystal’s swing is drawn huge. The low-battery warning follows Seiko’s two-second jumps; the gap between the two pulses is set by eye.</li>
+        <li>The crystal’s swing is drawn huge. The low-battery warning follows the Grand Seiko 9F’s two-second steps; the gap between the two pulses is set by eye.</li>
         <li>Temperature changes the rate in the model by the parabola above, with the crystal set at exactly 32,768 Hz at 25 °C and no inhibition.</li>
       </ul>
     </div>
@@ -135,8 +135,8 @@
       <ol id="q-sources">
         <li>Witschi Electronic, <a href="https://www.witschi.com/wp-content/uploads/firmwares/tZUXd9gL/20251125_witschi_testing-methods-for-electronic-watches_en.pdf"><cite>Testing Methods for Electronic Watches</cite></a> (2025). What the chip does; inhibition between 32,768 and 32,771 Hz every 60 or 120 s; trimmer capacitors; the temperature parabola and setting watches 0.1 to 0.2 s a day fast; the coil (6,700 turns of 23 µm wire, 30.8 m, 130 mg); the stator fixing the rotor’s rest and direction; samarium-cobalt rotors stepping 180°; Lavet’s motor of 1936; four-step battery warnings; thermocompensation; the COSC quartz table.</li>
         <li>John R. Vig, <a href="https://escies.org/download/webDocumentFile?id=62209"><cite>Quartz Crystal Resonators and Oscillators for Frequency Control and Timing Applications: A Tutorial</cite></a> (US Army, 2004). The piezoelectric effect; why 32,768 = 2<sup>15</sup> is a compromise; why the tuning fork; the oscillator; −0.035 ppm/°C².</li>
-        <li>Micro Crystal, <a href="https://www.microcrystal.com/fileadmin/Media/Products/32kHz/Datasheet/DS-Series.pdf"><cite>DS-Series Watch Crystal 32.768 kHz, datasheet</cite></a> (2024). Vacuum-sealed cans of 2.0 × 6.0 mm and smaller; turnover at 25 ± 5 °C; −0.035 ppm/°C².</li>
-        <li>NXP, <a href="https://static.datasheets.com/doc/16448008-nxp-pca2001u-ds.pdf"><cite>PCA2000/PCA2001, 32 kHz watch circuit with programmable adaptive motor pulse</cite></a> (2009). Alternating motor pulses through an H-bridge; 90 nA between pulses; one deleted count a minute is 2.03 ppm, 0.176 s a day; low-battery bursts of four steps.</li>
+        <li>Micro Crystal, <a href="https://www.microcrystal.com/fileadmin/Media/Products/32kHz/Datasheet/DS-Series.pdf"><cite>DS-Series Watch Crystal 32.768 kHz, datasheet</cite></a> (2024). Sealed cans of 2.0 × 6.0 mm and smaller; turnover at 25 ± 5 °C; −0.035 ppm/°C².</li>
+        <li>NXP, <a href="https://static.datasheets.com/doc/16448008-nxp-pca2001u-ds.pdf"><cite>PCA2000/PCA2001, 32 kHz watch circuit with programmable adaptive motor pulse</cite></a> (2009). Alternating motor pulses through an H-bridge; 90 nA between pulses; one deleted 8,192 Hz pulse a minute is 2.03 ppm, 0.176 s a day; low-battery bursts of four steps.</li>
         <li>Google Patents, <a href="https://patents.google.com/patent/US4326278"><cite>US 4,326,278</cite></a>. Motor pulses of 7.8 ms.</li>
         <li>Google Patents, <a href="https://patents.google.com/patent/US4335454A/en"><cite>US 4,335,454</cite></a>. The rotor turns 180° per pulse and is geared 1/30 to the seconds wheel, 6° a step.</li>
         <li>Google Patents, <a href="https://patents.google.com/patent/FR823395A/fr"><cite>FR 823 395 (Marius Lavet, 1936)</cite></a>. The stepping motor’s patent.</li>
@@ -151,7 +151,9 @@
         <li>SJX Watches, <a href="https://watchesbysjx.com/2017/03/longines-introduces-the-conquest-v-h-p-an-ultra-accurate-quartz-that-runs-within-5-seconds-a-year.html"><cite>Longines Conquest V.H.P.</cite></a> (2017). ±5 s a year, thermocompensated.</li>
         <li>Breitling, <a href="https://breitling.com/xk-en/service/faq"><cite>FAQ</cite></a>. SuperQuartz: thermocompensated, ±15 s a year; COSC quartz chronometers ±0.07 s a day.</li>
         <li>ETHW, <a href="https://ethw.org/Milestones:Electronic_Quartz_Wristwatch%2C_1969"><cite>Milestones: Electronic Quartz Wristwatch, 1969</cite></a>. The Quartz Astron 35SQ, 25 December 1969, five seconds a month; IEEE Milestone dedicated 2004.</li>
-        <li>ETHW, <a href="https://ethw.org/First-Hand:The_First_Quartz_Wrist_Watch"><cite>First-Hand: The First Quartz Wrist Watch</cite></a>. The first 1,000 Beta 21 watches, 10 April 1970, 16 Swiss brands.</li>
+        <li>ETHW, <a href="https://ethw.org/Milestones:Pioneering_Work_on_the_Quartz_Electronic_Wristwatch,_1962-1967"><cite>Milestones: Pioneering Work on the Quartz Electronic Wristwatch, 1962–1967</cite></a>. The first 1,000 Beta 21 watches, 10 April 1970, under 16 Swiss brands. (Max Frei’s first-hand account says some 20 firms.)</li>
+        <li>Witschi Electronic, <a href="https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf"><cite>Testing Methods for Mechanical Watches</cite></a> (2025). 18,000 beats an hour is 2.5 swings a second.</li>
+        <li>Grand Seiko, <a href="https://www.grand-seiko.com/us-en/collections/movement/mechanical/9SA5"><cite>calibre 9SA5</cite></a>. 36,000 beats an hour, 5 swings a second.</li>
         <li>Seiko Museum, <a href="https://museum.seiko.co.jp/en/knowledge/relation_11/"><cite>The quartz revolution</cite></a>. Swiss watch employment, 90,000 in 1970 to 33,000 in 1984.</li>
       </ol>
     </div>
