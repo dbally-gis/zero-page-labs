@@ -416,6 +416,25 @@
       },
       "note": "A RUNNING ESCAPEMENT · 13 PARTS · SOURCED",
       "links": []
+    },
+    {
+      "slug": "at-the-butts",
+      "title": "At the Butts, 1545",
+      "category": "GAMES · HISTORY",
+      "added": "2026-12-04",
+      "status": "live",
+      "summary": "Shoot a Tudor longbow at twelve score yards, beyond the eleven score a 1541 law set for grown men. Cast up grass to read the wind as Roger Ascham taught, hold the heavy bow only briefly, and beat three rivals, each better than the last.",
+      "tagline": "Read the wind. Hold briefly. Loose.",
+      "cta": "Take your stand",
+      "cover": {
+        "src": "/assets/experiment-at-the-butts.jpg",
+        "alt": "Over the shoulder of a yeoman of the King’s Guard in a scarlet coat with a crowned Tudor rose, drawing a longbow down a long grass range towards a distant turf butt, a St George’s pennant blowing on a pole",
+        "width": 960,
+        "height": 640,
+        "label": "Play At the Butts"
+      },
+      "note": "THREE MATCHES · ASCHAM’S WIND · SOURCES INCLUDED",
+      "links": []
     }
   ]
 }

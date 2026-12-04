@@ -1,0 +1,210 @@
+[
+  {
+    "id": "1a",
+    "claim": "Toxophilus (1545) is the first English-language book on archery.",
+    "verdict": "confirmed",
+    "quote": "Toxophilus was the first book on archery in English. [Wikipedia, Roger Ascham] / Ascham's own preface: 'bycause I am (I suppose) the firste, whiche hath sayde any thynge in this matter'",
+    "url": "https://en.wikipedia.org/wiki/Roger_Ascham",
+    "note": "Primary preface (To all gentlemen and yomen of Englande) hedges with '(I suppose)'; also confirms he deliberately wrote 'in the Englyshe tongue'. Secondary: https://en.wikipedia.org/wiki/Toxophilus calls it 'the first book on archery written in English', 'first published in London in 1545'. Primary text opened: https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt. Safer page wording: 'the first book on archery written in English (Ascham himself says \"I suppose\")'."
+  },
+  {
+    "id": "1b",
+    "claim": "Toxophilus was dedicated to Henry VIII.",
+    "verdict": "confirmed",
+    "quote": "To the moste graciouse, and our most drad Soveraigne lord, Kyng Henrie the .viii. by the grace of God, kyng of Englande, Fraunce and Irelande, Defender of the faythe ... I moost humblie beseche your Grace to take in good worthe this litle treatise",
+    "url": "https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt",
+    "note": "Dedication says he resumed the book while Henry was on the 'victorious iourney into Fraunce' (the 1544 Boulogne campaign) and that it reached print through Sir William Paget. Wikipedia (Roger Ascham / Toxophilus) adds he presented it at Greenwich and received a pension of GBP 10 a year."
+  },
+  {
+    "id": "2a",
+    "claim": "Toxophilus names five points of shooting: standing, nocking, drawing, holding, loosing.",
+    "verdict": "confirmed",
+    "quote": "Standyng, nockyng, drawyng, holdyng, lowsyng, done as they shoulde be done, make fayre shootynge. The fyrste poynte is when a man shoulde shote, to take suche footyng and standyng as shal be both cumlye to the eye and profytable to hys vse",
+    "url": "https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt",
+    "note": "Book B (The schole of shoting), c. p.105 of the Cambridge English Classics edition (1904). The list recurs several times ('standynge, nockynge, drawynge, howldynge and lowsynge'). Also introduced earlier: 'Standynge, nockyng, drawyng, holdyng, lowsing, wherby cometh fayre shotynge'."
+  },
+  {
+    "id": "2b",
+    "claim": "Ascham says holding should be short.",
+    "verdict": "confirmed",
+    "quote": "Holdynge must not be longe, for it bothe putteth a bowe in ieopardy, & also marreth a mans shoote, it must be so lytle that it maye be perceyued better in a mans mynde when it is done, than seene with a mans eyes when it is in doyng.",
+    "url": "https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt",
+    "note": "On drawing: 'to drawe easely and vniformely ... vntil you come to the rig or shouldring of the head'. On loosing: 'So quycke and hard that it be wyth oute all girdes, so softe and gentle that the shafte flye not as it were sente out of a bow case.' Game mechanic: a hold timer that penalises long holds."
+  },
+  {
+    "id": "3",
+    "claim": "Toxophilus has a wind-reading passage (snow on the road) and lists cues an archer uses.",
+    "verdict": "corrected",
+    "quote": "I rode in the hye waye betwixt Topcliffe vpon Swale, and Borowe bridge ... the wynde ... toke the lowse snow with it, and made it so slide vpon the snowe in the felde whyche was harde and crusted ... that therby I myght se verye wel, the hole nature of the wynde ... the wind goeth by streames & not hole togither. ... I learned perfitly that it is no meruayle at al thoughe men in a wynde lease theyr length in shooting",
+    "url": "https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt",
+    "note": "Correction: Ascham does NOT mention smoke or flags. His cues: casting up 'lyght grasse' or 'a fether' (taken at the midpoint between the two marks at Norwich); clouds gathering or a coming 'showre of raine' (which 'increaseth the marke' i.e. arrows fall short); moist/misty air ('A litle winde in a moystie day, stoppeth a shafte more than a good whiskynge wynde in a clere daye'); season and time of day; high walls near a mark (wind rebounds so grass cast up lies about direction); sea coast and tidal rivers. Wind types: aloft vs by the ground, gusts vs steady, full side wind, quartering with/against. Side wind: 'stand sumwhat crosse in to the wynde'. He also states the two goals: 'kepe a lengthe' (governed by weather) and 'shote streight' (governed by side wind and the mark). Snow was 'the great snowe that fell .iiii. yeares agoo'."
+  },
+  {
+    "id": "4a",
+    "claim": "Unlawful Games Act 1541 (33 Hen. VIII c.9) forbade men aged 24 or over from shooting at any standing mark closer than eleven score (220) yards.",
+    "verdict": "corrected",
+    "quote": "And that noe pson above the saide age of xxiiij yeres shall shoote at any marke of [a leaven] score yardes or under, withe anye prickshafte or fleight, under the peyne to forfeyt for everie shoote vjs. viijd.",
+    "url": "https://archive.org/download/the-statutes-of-the-realm-3/The_Statutes_of_the_Realm-3_djvu.txt",
+    "note": "Statutes of the Realm vol. 3 (1817), p.838 (33 Hen. VIII c.9 s.4). Corrections: (1) 'above the age of 24', not '24 or over'; (2) 'any marke' (not 'standing mark') of eleven score yards OR UNDER, so 220 yd itself is also forbidden; (3) it applies only when shooting a prick-shaft or flight arrow; (4) penalty 6s 8d per shot. vLex modernised text (https://vlex.co.uk/vid/unlawful-games-act-1541-861267602): 'no Person above the said Age of twenty-four Years shall shoot at any Mark of eleven Score Yards or under, with any Prick-shaft or Flight'. Royal assent 1 April 1542 per Wikipedia (https://en.wikipedia.org/wiki/Unlawful_Games_Act_1541)."
+  },
+  {
+    "id": "4b",
+    "claim": "Rules for younger men under the 1541 Act.",
+    "verdict": "confirmed",
+    "quote": "noe Man under thage of xxiiij yeres shall shoote at any standinge prick excepte it be [at] a Rover whereat he shall chaunge at every shoote his marke, uppon [payne] for evye shoote doinge the contrarie fower pence ... And that noe pson under thage of xvij yeres, excepte he or his father or mother have landes or tenements to the yerely value of tenne pound or be worthe in moveables the some of fortie markes sterlinge, shall shote in any bowe of Ewe whiche shalbe bought for him",
+    "url": "https://archive.org/download/the-statutes-of-the-realm-3/The_Statutes_of_the_Realm-3_djvu.txt",
+    "note": "Under-24s: no fixed ('standing') prick at all, only rovers, changing the mark every shot (4d fine per shot). Under-17s: no newly bought yew bow unless family worth GBP 10/yr in land or 40 marks in goods (6s 8d fine)."
+  },
+  {
+    "id": "4c",
+    "claim": "The 1541 Act required butts in every town.",
+    "verdict": "confirmed",
+    "quote": "And also that Butts be made on this syde the feaste of Saincte Michaell Tharchaungell next comynge in everie Cittie Towne or Place, by the Inhabitauntes of everie suche Cittie Towne and Place, accordinge to the Lawe of auncyent tyme used; And that the Inhabitauntes and Dwellers in everie of them be compelled to make and contynue suche butts uppon payne to forfeyt, for everie thre monethes so lackinge, twentye shillinges; and that the saide Inhabitauntes shall exercise them selfes withe longe bowes in shotinge at the same and els where in holye dayes and other tymes convenient.",
+    "url": "https://archive.org/download/the-statutes-of-the-realm-3/The_Statutes_of_the_Realm-3_djvu.txt",
+    "note": "Deadline Michaelmas (29 Sept); fine 20s per three months without butts. Echoes the earlier 3 Hen. VIII c.3 (1511/12) clause 'that Buttes be made in every Citie Towne and Place accordyng to the lawe of auncient tyme used' (same volume)."
+  },
+  {
+    "id": "4d",
+    "claim": "The 1541 Act required men to own a bow.",
+    "verdict": "confirmed",
+    "quote": "every man beinge the Kinges subjecte, not lame decrepitt nor maymed ... beinge within thage of threscore yeres, excepte spiritual men, Justices ... shall ... use and exercise shotinge in long bowes, and also have a bowe and arrowes contynuallye readye in his house ... for everie man childe being of thage of seven yeres and above till he shall come to thage of seventene yeres, a bowe and two shaftes ... after all suche younge men shall come to thage of xvij yeres everie of them shall pvyde and have a bowe and fower arrowes contynually for himselfe",
+    "url": "https://archive.org/download/the-statutes-of-the-realm-3/The_Statutes_of_the_Realm-3_djvu.txt",
+    "note": "Men under 60 (clergy and senior judges excepted); fathers/masters must equip boys 7-17 with bow and two arrows (servants' masters may deduct the cost from wages); 17+ must keep bow and four arrows; fine 6s 8d per month lacking."
+  },
+  {
+    "id": "5a",
+    "claim": "Mary Rose sank 19 July 1545.",
+    "verdict": "confirmed",
+    "quote": "On 19 July 1545, the French galleys advanced on the immobilised English fleet.",
+    "url": "https://en.wikipedia.org/wiki/Mary_Rose",
+    "note": "Battle of the Solent; same summer as Toxophilus was printed."
+  },
+  {
+    "id": "5b",
+    "claim": "Number of longbows and arrows recovered from the Mary Rose.",
+    "verdict": "corrected",
+    "quote": "There are 172 longbows (of 250 listed for the ship), over 2,000 complete arrows and about 7,000 fragments.",
+    "url": "https://maryrose.org/discover/collections/the-weaponry-of-the-mary-rose/longbows-and-arrows/",
+    "note": "Counts differ by what is counted: 172 bows total vs '137 whole bows' (Mary Rose Trust, https://maryrose.org/meet-the-crew/the-archer-royal, and Wikipedia English longbow); arrows given as 'more than 3,500' (archer-royal page), 'almost 4,000' (Wikipedia Mary Rose) or 'over 2,000 complete arrows and about 7,000 fragments' (collections page). Use '172 longbows (137 whole)' and 'over 2,000 complete arrows plus thousands of fragments'. Also: 'Four chests for longbows and seven for arrows were recovered'; bows all 'a single piece of yew'; arrows mostly poplar."
+  },
+  {
+    "id": "5c",
+    "claim": "Estimated draw weights of Mary Rose longbows.",
+    "verdict": "corrected",
+    "quote": "Draw-weights suggested are between 65 and 175 pounds, with a peak at 110 pounds.",
+    "url": "https://maryrose.org/discover/collections/the-weaponry-of-the-mary-rose/longbows-and-arrows/",
+    "note": "Estimates disagree; present as a range of scholarly estimates, not a single number. Mary Rose Trust blog (https://maryrose.org/tag/archery): 'accurately estimating their strength to range between 100-185 lbs', 'Previous estimates were 90-110lbs', 'Hardy and team suggested most common draw weights were 150-160lbs'. Wikipedia English longbow: Hardy 150-160 lbf at 30 in; replicas 100-185 lbf. Stirland (1992) cites Hardy (1991): 'most of the long bows from the ship had a draw weight of >125 lbs'."
+  },
+  {
+    "id": "5d",
+    "claim": "Mary Rose bow lengths.",
+    "verdict": "confirmed",
+    "quote": "The length varies from 1,839mm to 2,113mm.",
+    "url": "https://maryrose.org/discover/collections/the-weaponry-of-the-mary-rose/longbows-and-arrows/",
+    "note": "About 6 ft 0 in to 6 ft 11 in. Average 1.98 m ('an average length of 1.98 metres', https://maryrose.org/meet-the-crew/the-archer-royal). Arrows 667-880 mm, 'predicted draw lengths of 712mm and 762mm (28-30 inches)'."
+  },
+  {
+    "id": "5e",
+    "claim": "Archers' skeletons show os acromiale and spinal changes.",
+    "verdict": "confirmed",
+    "quote": "Stirland (1984) found a high frequency (13.5%) of os acromiale (non-fusion of the final element of the acromion process) in the sample from the Mary Rose. Re-examination of the sample has increased the frequency to >14%. There is a predominance of this condition on the left side. An association was made between os acromiale and the archers on the ship.",
+    "url": "https://discovery.ucl.ac.uk/id/eprint/1317543/1/246214.pdf",
+    "note": "Ann Stirland, UCL PhD thesis (1992), pp. ~13 and ~92. She argued it 'was related to the persistent and long term use of the very heavy long bows found on the ship'. Spine: Mary Rose Trust on the 'Archer Royal' skeleton: 'The centre of his spine was twisted, a feature commonly found in archers' and 'Grooves on his right finger bones may be the result of repeatedly drawing a longbow' (https://maryrose.org/meet-the-crew/the-archer-royal). Wikipedia Mary Rose: 'a disproportionate number of men with a condition known as os acromiale'. Phrase as an association, not proof that each man was an archer."
+  },
+  {
+    "id": "6a",
+    "claim": "How a shot was judged at butts/pricks/rovers (nearest to the mark).",
+    "verdict": "unconfirmed",
+    "quote": "For most marks the winner was simply the closest arrow to the mark.",
+    "url": "http://willscommonplacebook.blogspot.com/2013/12/archery-for-pleasure-or-practice-in.html",
+    "note": "No 1540s rulebook found. 'Nearest arrow wins' is supported only by a secondary blog synthesis (and modern clout rules). Primary support for the vocabulary: Ascham names 'buttes and prickes' and 'a rouynge marke', speaks of 'a payre of ... prickes' (two marks shot back and forth), and frames skill as 'eyther of hittinge the marke alwayes, or elles verye nere shotynge' (https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt). The 1541 Act defines rovers: the shooter 'shall chaunge at every shoote his marke' (https://archive.org/download/the-statutes-of-the-realm-3/The_Statutes_of_the_Realm-3_djvu.txt). Suggested game rule, labelled as a reconstruction: each end, nearest arrow to the mark scores; a hit in the clout/white beats any miss."
+  },
+  {
+    "id": "6b",
+    "claim": "'Score' meant 20 yards and 'clout' was the mark.",
+    "verdict": "confirmed",
+    "quote": "'A would have clapp'd i' th' clout at twelve score, and carried you a forehand shaft a fourteen and fourteen and a half, that it would have done a man's heart good to see.",
+    "url": "https://gutenberg.pglaf.org/cache/epub/1782/pg1782.txt",
+    "note": "Shakespeare, 2 Henry IV III.ii (c.1597, later than 1545). Score-as-distance is confirmed in the 1541 Act ('a leaven score yardes', i.e. 11 x 20 = 220 yd) and Ascham ('the downe winde twelue score marke'). 'Clout' as a cloth mark: secondary blog quote 'a piece of white fabric large enough to be seen from the shooting distance'. 'End' as a term for a round of arrows is attested only in modern rules here (Wikipedia Clout archery: 'shot in ends of 6 arrows'); do not present 'end' as Tudor usage without a better source."
+  },
+  {
+    "id": "7a",
+    "claim": "Henry VIII as an archer: shot with his guard.",
+    "verdict": "confirmed",
+    "quote": "many hearynge of his gooyng a Maiyng, were desirous to se hym shote, for at that tyme hys grace shotte as strong and as greate a length as any of his garde. There came to his grace a certayn man with bowe and arrowes ... the man put his one fote in his bosome, and so did shote, and shote a very good shote, and wel towardes his marke ... So the kynge gaue hym a reward ... whiche person afterwardes ... was called, fote in bosome.",
+    "url": "https://archive.org/download/hallschronicleco00halluoft/hallschronicleco00halluoft_djvu.txt",
+    "note": "Edward Hall's Chronicle, 2nd year of Henry VIII (May Day 1510: the regnal year began 22 April 1510; corrected 2026-12-04), 1809 edition. Same passage: at Windsor he was 'exercisyng hym self daily in shotyng, singing, dausyng, wrastelyng'."
+  },
+  {
+    "id": "7b",
+    "claim": "Henry VIII shot (against Francis I) at the Field of Cloth of Gold, 1520.",
+    "verdict": "unconfirmed",
+    "quote": "",
+    "url": "https://www.gresham.ac.uk/sites/default/files/2020-05-07_Richardson_ClothOfGold-T.pdf",
+    "note": "Glenn Richardson's Gresham lecture on the Field mentions no archery by Henry. Only popular sites claim an archery contest, and the wrestling story it follows is itself doubted. Leave this out. Use the Hall 1511 anecdote and the Privy Purse betting entries (see surprise_2) instead."
+  },
+  {
+    "id": "8",
+    "claim": "Typical longbow arrow flight time at ~220 yards and the effect of wind.",
+    "verdict": "unconfirmed",
+    "quote": "a heavy arrow ... travelling at 47.23 m/s (155.0 ft/s) ... yielded 113.76 joules [Wikipedia, English longbow]; Ascham: 'whan the Plage was in Cambrige, the downe winde twelue score marke for the space of .iii. weekes, was .xiii. score, and an halfe, and into the wynde, beynge not very great, a great deale aboue .xiiii. score.'",
+    "url": "https://en.wikipedia.org/wiki/English_longbow",
+    "note": "No measured Tudor flight time found. Derived estimate (our calculation, not a source): at 47 m/s, even without air drag, a 201 m (220 yd) shot needs ~31 deg elevation and takes ~5.0 s; with drag a 102 g war arrow cannot reach 201 m at that speed, so lighter prick/flight shafts must have been used, with ~4-6 s plausible. Only a forum offers 3-4 s at 200 yd. Present as 'roughly five seconds (estimate)'. Wind effect is primary-sourced: by Ascham's account (https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt), the effective length of a 240 yd mark ran to ~270 yd downwind and well over 280 yd into a light wind. In game terms that is a 12-20%+ distance change, plus side-wind drift and gusts that differ aloft and at ground level."
+  },
+  {
+    "id": "surprise_1",
+    "claim": "Bowyers had to make cheap bows by law.",
+    "verdict": "confirmed",
+    "quote": "everie bowyer dwellinge out of the Cittie and suburbes of London shall ... for every bowe that he maketh of Ewe, make fower other bowes mete to shote in, of Elme wyche hasill ashe or other Wood apte for the same ... noe Bowyer shall sell any bowe of Ewe for any pson beinge betwene thage of eight yeres and fourtene yeres above the price of xijd.",
+    "url": "https://archive.org/download/the-statutes-of-the-realm-3/The_Statutes_of_the_Realm-3_djvu.txt",
+    "note": "33 Hen. VIII c.9 (Statutes of the Realm vol. 3, p.838): four cheap bows per yew bow outside London (two inside London); yew bows for boys 8-14 capped at 12d; the preamble blames 'logatinge in the Feildes, slydethrifte otherwise called shovegrote' and says bowyers and fletchers had emigrated to Scotland for lack of work."
+  },
+  {
+    "id": "surprise_2",
+    "claim": "Henry VIII bet on archery and lost, and bought archery kit for Anne Boleyn.",
+    "verdict": "confirmed",
+    "quote": "paied to Scawseby for bowys Arowys shaftes brode heddes braser and shoting glove for my lady Anne . . . xxiij s. iiij d. ... paied to George Coton for so moche money by him wonne of the kinges grace at bettes in shoting . vij li. ij s.",
+    "url": "https://archive.org/download/privypurseexpen00nicogoog/privypurseexpen00nicogoog_djvu.txt",
+    "note": "Privy Purse Expences of King Henry VIII, 1529-1532 (ed. Nicolas, 1827); the Anne entry is May 1530 (p.47). The editor's note quotes Cavendish finding Henry 'shooting at the rounds in the park on the backside of the garden' after Wolsey's death. Other entries: Antony Kingston won 'iiij bettes ... at shoting at iij Angelles the bett'."
+  },
+  {
+    "id": "surprise_3",
+    "claim": "Ascham's advice for learning to look at the mark: shoot at night.",
+    "verdict": "confirmed",
+    "quote": "Let him take his bowe on the nyght, and shoote at .ii. lightes, and there he shall be compelled to looke alwayes at his marke, & neuer at his shafte",
+    "url": "https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt",
+    "note": "Useful as an on-page note or a bonus night level."
+  },
+  {
+    "id": "myth_1",
+    "claim": "MYTH: The V-sign comes from Agincourt longbowmen showing the French their drawing fingers.",
+    "verdict": "corrected",
+    "quote": "A commonly repeated legend claims that the two-fingered salute or V sign derives from a gesture made by Welsh longbowmen ... but no written historical primary sources support this contention.",
+    "url": "https://en.wikipedia.org/wiki/V_sign",
+    "note": "Wavrin reports a threat to cut off three fingers, not two, and no contemporary source records the gesture."
+  },
+  {
+    "id": "myth_2",
+    "claim": "MYTH: English law still requires men to practise archery.",
+    "verdict": "corrected",
+    "quote": "Repealed: 1 May 1961",
+    "url": "https://en.wikipedia.org/wiki/Unlawful_Games_Act_1541",
+    "note": "The 1541 Act was repealed in part by the Statute Law Revision Act 1948 and the rest by the Betting and Gaming Act 1960 (in force 1 May 1961), per Wikipedia. Some popular sources give 1845 or 1863 for earlier archery statutes; the 1541 Act itself is gone."
+  },
+  {
+    "id": "myth_3",
+    "claim": "MYTH: Longbowmen loosed 10-12 aimed heavy arrows a minute, all day.",
+    "verdict": "corrected",
+    "quote": "A modern war bow archer 'does not like to try for more than six a minute' with the heaviest bows; a Tudor author 'expects eight shots from a longbow in the same time as five from a musket.'",
+    "url": "https://en.wikipedia.org/wiki/English_longbow",
+    "note": "Quoted as summarised by WebFetch from the article. Bows ran 65-185 lb by different estimates, so pace was limited by fatigue."
+  },
+  {
+    "id": "myth_4",
+    "claim": "MYTH: Every Mary Rose bow pulled 150+ lb.",
+    "verdict": "corrected",
+    "quote": "Draw-weights suggested are between 65 and 175 pounds, with a peak at 110 pounds.",
+    "url": "https://maryrose.org/discover/collections/the-weaponry-of-the-mary-rose/longbows-and-arrows/",
+    "note": "The 150-160 lb figure is Hardy's estimate; the Trust's own collection page gives a peak of 110 lb. Present this as a scholarly disagreement."
+  }
+]

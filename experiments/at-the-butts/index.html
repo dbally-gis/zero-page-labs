@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#efe7d4">
+  <title>At the Butts, 1545 — Zero Page Labs</title>
+  <meta name="description" content="Shoot a longbow at twelve score yards, beyond the eleven-score limit the law of 1541 set for grown men. Read the wind the way Roger Ascham taught in Toxophilus, hold briefly, and let the marker measure.">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="butts.css">
+  <script type="module" src="butts.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the range</a>
+<header class="topbar">
+  <a href="/" class="brand"><span aria-hidden="true">ø</span> Zero Page Labs</a>
+  <a href="/experiments/">Experiments ↗</a>
+</header>
+
+<main class="butts">
+  <header class="title-row">
+    <div>
+      <p class="kicker">The marker’s table / 09</p>
+      <h1>At the Butts, <em>1545</em></h1>
+    </div>
+    <p class="plate">TWELVE SCORE YARDS<br>BEYOND THE STATUTE’S ELEVEN</p>
+  </header>
+  <p class="intro">Nearly every Englishman under sixty was bound by law to keep a bow and practise with it. Spend a day at the butts against three rivals, each better than the last. Read the wind as Roger Ascham taught and shoot two arrows each an end. Nearest the prick wins the end; first to five points wins the match.</p>
+
+  <section class="stage-wrap" aria-label="The archery range">
+    <div id="stage" class="stage" tabindex="-1">
+      <svg id="scene" role="img" aria-label="Over the archer’s shoulder, down a long grass range to a distant turf butt"></svg>
+      <svg id="buttview" class="off" role="img" aria-label="Close view of the butt with the arrows of this end"></svg>
+
+      <div id="aim" class="aim">
+        <div class="aim-label">The mark · drag here to aim</div>
+        <svg id="aim-view" role="img" aria-label="Close view of the butt with your point of aim as a red ring"></svg>
+      </div>
+
+      <div id="hud" class="hud" hidden>
+        <div id="gauge" class="gauge" data-state="idle"><span class="fill"></span><span class="hold"></span></div>
+        <span id="gauge-label" class="gauge-label"></span>
+        <button type="button" id="cast" class="cast">Cast up grass <kbd class="ctl-keys">G</kbd></button>
+      </div>
+
+      <div id="banner" class="banner" role="status" aria-live="polite"></div>
+
+      <div id="board" class="board" hidden>
+        <img id="board-face" class="face" alt="" width="56" height="56">
+        <div class="board-text">
+          <span id="board-match" class="board-match"></span>
+          <span id="board-rival" class="board-rival"></span>
+          <span id="board-score" class="board-score"></span>
+        </div>
+      </div>
+
+      <div id="brief" class="overlay">
+        <p class="eyebrow">How to shoot</p>
+        <h2>Keep a length, and shoot straight</h2>
+        <ol class="steps">
+          <li><b>Read the wind.</b> Press <b>Cast up grass</b> and watch which way the blades are carried, and whether they drift away from you or back. The wind comes in gusts, so it shifts while you aim.</li>
+          <li><b>Aim off.</b> The <b class="ring">red ring</b> is where your arrow would strike in still air. <span class="ctl-keys">Drag in the close-up or use the arrow keys</span><span class="ctl-touch">Drag in the close-up</span> to aim into a side wind, and higher into a wind in your face.</li>
+          <li><b>Draw, hold briefly, loose.</b> <span class="ctl-keys">Hold Space (or press and hold on the picture)</span><span class="ctl-touch">Press and hold on the picture</span> to draw; let go to loose. Loose too early and the arrow falls short. Hold too long and the bow shakes.</li>
+        </ol>
+        <p class="mono">Two arrows each an end · nearest the prick wins it · first to five points wins the match · three matches</p>
+        <ul class="rivals" aria-label="Today’s rivals">
+          <li><img src="art/portrait-walter.webp" alt="" width="84" height="84"><b>Walter Byrd</b><span>yeoman of the parish</span></li>
+          <li><img src="art/portrait-hugh.webp" alt="" width="84" height="84"><b>Hugh Stringer</b><span>bowyer’s journeyman</span></li>
+          <li><img src="art/portrait-richard.webp" alt="" width="84" height="84"><b>Richard Lane</b><span>yeoman of the King’s Guard</span></li>
+        </ul>
+        <button type="button" id="ready" class="primary">Take my stand</button>
+      </div>
+
+      <div id="hint" class="hint" hidden><span class="ctl-keys">Tip: cast up grass first (G), then hold Space.</span><span class="ctl-touch">Tip: cast up grass first, then press and hold.</span></div>
+
+      <div id="shot-card" class="overlay small" hidden>
+        <p class="eyebrow" id="shot-who"></p>
+        <p id="shot-call" class="call"></p>
+        <p id="shot-why"></p>
+        <p id="shot-wind" class="muted"></p>
+        <button type="button" id="next" class="primary">Next</button>
+      </div>
+
+      <div id="end-card" class="overlay small" hidden>
+        <p class="eyebrow" id="end-eyebrow">The marker’s call</p>
+        <h2 id="end-title"></h2>
+        <p id="end-reason"></p>
+        <p id="end-score" class="mono"></p>
+        <div class="match-row"><img id="end-face" class="face big" alt="" width="84" height="84" hidden><p id="match-note" class="match-note" hidden></p></div>
+        <div class="row"><button type="button" id="again" class="primary">Shoot the next end</button></div>
+      </div>
+    </div>
+    <p class="controls-hint"><b>Controls:</b> <span class="ctl-keys">G casts up grass · arrow keys aim · hold Space to draw, let go to loose · click during a flight to skip it</span><span class="ctl-touch">tap Cast up grass · drag in the close-up to aim · press and hold the picture to draw, let go to loose</span>. Arrow flights are shown at double speed.</p>
+  </section>
+
+  <div class="lower">
+    <section class="plan-panel" aria-labelledby="plan-h">
+      <h2 id="plan-h">The marker’s plan</h2>
+      <svg id="plan" role="img" aria-label="Plan of the butt and the range with a dot for each arrow of this end, and the score in tally strokes"></svg>
+      <ol id="calls" class="calls"></ol>
+      <p class="small-note"><span class="dot you"></span> your arrows &nbsp; <span class="dot rival"></span> your rival’s. The tally keeps the points across the ends of a match: five strokes, one gate, wins it.</p>
+    </section>
+
+    <section class="history" aria-labelledby="history-h">
+      <h2 id="history-h">Shooting by law</h2>
+      <p>In 1541 Parliament ordered that every man under sixty, unless lame or excused (clergy and judges were), should practise shooting in the longbow and keep a bow and arrows ready in his house. Fathers had to give every boy from seven to seventeen “a bowe and two shaftes”; at seventeen a man kept a bow and four arrows. <a href="https://archive.org/download/the-statutes-of-the-realm-3/The_Statutes_of_the_Realm-3_djvu.txt">[statute]</a></p>
+      <p>Every city, town and place had to make butts, on pain of twenty shillings for every three months without them. <a href="https://archive.org/download/the-statutes-of-the-realm-3/The_Statutes_of_the_Realm-3_djvu.txt">[statute]</a></p>
+      <p><b>Why twelve score?</b> The same Act forbade any man above twenty-four to shoot at “any marke of a leaven score yardes or under” with a prick-shaft or flight arrow, on pain of 6s 8d a shot. A score was twenty yards, so a grown man’s mark had to stand beyond 220 yards. Your mark stands at twelve score, 240 yards, a distance Ascham names below. Men under twenty-four could not shoot at a standing prick at all, only at rovers, changing the mark every shot. <a href="https://archive.org/download/the-statutes-of-the-realm-3/The_Statutes_of_the_Realm-3_djvu.txt">[statute]</a></p>
+      <p>The Act blamed unlawful games for the decline in shooting, and made bowyers outside London build four cheap bows of elm, wych, hazel or ash for every bow of yew. It is sometimes said to be law still. It is not: the last of it was repealed in 1961. <a href="https://archive.org/download/the-statutes-of-the-realm-3/The_Statutes_of_the_Realm-3_djvu.txt">[statute]</a> <a href="https://en.wikipedia.org/wiki/Unlawful_Games_Act_1541">[repeal]</a></p>
+
+      <h3>Ascham’s Toxophilus, 1545</h3>
+      <p>Roger Ascham, a Cambridge scholar, dedicated <i>Toxophilus</i> to “Kyng Henrie the .viii.” in 1545, writing in English on purpose; he thought himself “(I suppose) the firste” to do so on shooting. <a href="https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt">[Toxophilus]</a> <a href="https://en.wikipedia.org/wiki/Roger_Ascham">[Ascham]</a></p>
+      <p>He split good shooting into five points: “Standyng, nockyng, drawyng, holdyng, lowsyng, done as they shoulde be done, make fayre shootynge.” Of holding he wrote: “Holdynge must not be longe … it must be so lytle that it maye be perceyued better in a mans mynde when it is done, than seene with a mans eyes.” That is why your bow shakes if you linger. <a href="https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt">[Toxophilus]</a></p>
+      <p>Ascham named two aims for an archer: to <i>kepe a lengthe</i>, which the weather governs, and to <i>shote streight</i>, which the side wind governs. He learned how wind behaves from snow, riding “betwixt Topcliffe vpon Swale, and Borowe bridge”, and watching the loose snow slide over the crust: “the wind goeth by streames &amp; not hole togither”. To read it at the butts, he cast up light grass or a feather. <a href="https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt">[Toxophilus]</a></p>
+      <p>Wind could change a mark beyond recognition. “Whan the Plage was in Cambrige, the downe winde twelue score marke for the space of .iii. weekes, was .xiii. score, and an halfe, and into the wynde, beynge not very great, a great deale aboue .xiiii. score.” <a href="https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt">[Toxophilus]</a></p>
+      <p>To train his eye on the mark and not the arrow, he advised shooting at night “at .ii. lightes”. <a href="https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt">[Toxophilus]</a></p>
+
+      <h3>The bows of the Mary Rose</h3>
+      <p>The same summer, on 19 July 1545, Henry’s warship <i>Mary Rose</i> sank in the Solent; she was raised in 1982. <a href="https://en.wikipedia.org/wiki/Mary_Rose">[Mary Rose]</a> She held 172 longbows (of 250 listed for the ship) and over 2,000 complete arrows. The bows run from 1,839 to 2,113 mm long. Suggested draw weights range from 65 to 175 pounds, with a peak at 110; other experts have estimated higher, so treat any single figure with care. <a href="https://maryrose.org/discover/collections/the-weaponry-of-the-mary-rose/longbows-and-arrows/">[Mary Rose Trust]</a></p>
+      <p>The crew’s bones bear the strain. Over 14% of the sample show <i>os acromiale</i>, an unfused tip of the shoulder blade, mostly on the left, which Ann Stirland linked to years of drawing very heavy bows. <a href="https://discovery.ucl.ac.uk/id/eprint/1317543/1/246214.pdf">[Stirland]</a></p>
+
+      <h3>The king at the butts</h3>
+      <p>On May Day 1510, in the second year of his reign, crowds came to see Henry shoot, “for at that tyme hys grace shotte as strong and as greate a length as any of his garde.” In the same account an archer shot before him with “one fote in his bosome”, and the king rewarded him. <a href="https://archive.org/download/hallschronicleco00halluoft/hallschronicleco00halluoft_djvu.txt">[Hall]</a></p>
+      <p>Henry’s privy purse accounts record him losing £7 2s to George Coton “at bettes in shoting”, and buying bows, arrows, a bracer and a shooting glove “for my lady Anne”. <a href="https://archive.org/download/privypurseexpen00nicogoog/privypurseexpen00nicogoog_djvu.txt">[Privy Purse]</a></p>
+      <p>The last rival of the day is a yeoman of the King’s Guard. Richard Lane himself is invented, and the game sets him in 1545, thirty-five years after that May Day.</p>
+
+      <h3>How we score: a reconstruction</h3>
+      <p>No Tudor rulebook for shooting at the butts survives that we could find. This game uses the simplest rule that the period evidence fits: for most marks, the closest arrow to the mark won. <a href="http://willscommonplacebook.blogspot.com/2013/12/archery-for-pleasure-or-practice-in.html">[survey]</a> Counting a point for each of the winner’s arrows that lies nearer than the loser’s best is our own addition, borrowed from modern clout and bowls scoring. So are the match to five points, the lead that changes hands each end, and the stiffer wind for later matches.</p>
+
+      <h3>What we simplified</h3>
+      <ul>
+        <li>The pennant and the chimney smoke are scenery. Ascham does not mention them; his test is grass or a feather.</li>
+        <li>The game’s wind is gentler than Ascham’s, and it blows the same aloft as at the ground.</li>
+        <li>The red ring shows where a full-draw arrow would strike in still air. A real archer had no such sight.</li>
+        <li>No measured Tudor flight time survives. At the 47 m/s modern tests give a heavy war arrow, a 240-yard shot would take about six seconds even without air drag. That is our estimate, not a measurement. Flights here run at double speed. <a href="https://en.wikipedia.org/wiki/English_longbow">[longbow]</a></li>
+        <li>The size of the butt and its white and the angle the arrow falls at are invented. So are your three rivals, Walter Byrd, Hugh Stringer and Richard Lane, and how well each reads the wind.</li>
+      </ul>
+
+      <h3>Sources</h3>
+      <ol id="sources" class="sources">
+        <li><a href="https://archive.org/download/the-statutes-of-the-realm-3/The_Statutes_of_the_Realm-3_djvu.txt">Statutes of the Realm, vol. 3: 33 Hen. VIII c. 9 (1541)</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Unlawful_Games_Act_1541">Unlawful Games Act 1541 (Wikipedia)</a></li>
+        <li><a href="https://archive.org/download/englishworks01asch/englishworks01asch_djvu.txt">Roger Ascham, Toxophilus (1545), Cambridge English Classics text</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Roger_Ascham">Roger Ascham (Wikipedia)</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Mary_Rose">Mary Rose (Wikipedia)</a></li>
+        <li><a href="https://maryrose.org/discover/collections/the-weaponry-of-the-mary-rose/longbows-and-arrows/">Longbows and arrows (Mary Rose Trust)</a></li>
+        <li><a href="https://discovery.ucl.ac.uk/id/eprint/1317543/1/246214.pdf">Ann Stirland, PhD thesis on the Mary Rose crew (UCL, 1992)</a></li>
+        <li><a href="https://archive.org/download/hallschronicleco00halluoft/hallschronicleco00halluoft_djvu.txt">Hall’s Chronicle (1809 edition)</a></li>
+        <li><a href="https://archive.org/download/privypurseexpen00nicogoog/privypurseexpen00nicogoog_djvu.txt">The Privy Purse Expences of King Henry VIII, 1529–1532</a></li>
+        <li><a href="http://willscommonplacebook.blogspot.com/2013/12/archery-for-pleasure-or-practice-in.html">Archery for pleasure or practice (Will’s Commonplace Book)</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/English_longbow">English longbow (Wikipedia)</a></li>
+      </ol>
+      <p class="small-note">Quotations keep the original spelling. The Toxophilus, statute, chronicle and accounts texts are OCR transcriptions of printed editions.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>
