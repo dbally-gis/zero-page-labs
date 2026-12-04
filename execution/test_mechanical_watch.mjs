@@ -589,3 +589,35 @@ test('the movement comparison: real calibres, sourced figures, honest unknowns',
   assert.match(html, /60% of its manufacturing cost/);
   assert.match(html, /not how well the watch keeps time/);
 });
+
+test('the quartz page: counter, motor and gear train add up, and its figures are sourced', async () => {
+  const Q = await import('../experiments/mechanical-watch/quartz/quartz.mjs');
+  const { PARTS } = await import('../experiments/mechanical-watch/quartz/qcontent.mjs');
+  const qhtml = readFileSync(new URL('quartz/index.html', dir), 'utf8');
+  assert.equal(Q.F, 2 ** 15);
+  assert.equal(Q.stageHz(Q.STAGES), 1, 'fifteen halvings make one a second');
+  assert.equal(Q.RATIO.rotorToSeconds, 30, 'rotor to seconds wheel 30:1 (US 4,335,454)');
+  assert.equal(Q.RATIO.secondsToMinutes, 60);
+  // the counter: stage 1 flips every cycle, stage 15 every half second
+  assert.deepEqual(Q.dividerBits(0), Array(15).fill(0));
+  assert.deepEqual(Q.dividerBits(Q.F - 1), Array(15).fill(1));
+  assert.equal(Q.dividerBits(Q.F / 2)[14], 1, 'the last stage is high for the second half of each second');
+  // one pulse a second, alternating
+  assert.equal(Q.pulsesBy(0.99), 0); assert.equal(Q.pulsesBy(1), 1); assert.equal(Q.pulsesBy(59.5), 59);
+  assert.notEqual(Q.polarity(1), Q.polarity(2));
+  assert.equal(Q.rotorTurns(3.5), 1.5, 'half a turn per pulse');
+  assert.equal(Q.hands(Q.pulsesBy(10.2)).sec, 60, '6° a step');
+  // low battery: two steps together, every two seconds, and no time lost
+  assert.equal(Q.pulsesBy(1.5, true), 0); assert.equal(Q.pulsesBy(2 + Q.LOW_GAP, true), 2); assert.equal(Q.pulsesBy(3.9, true), 2); assert.equal(Q.pulsesBy(4.5, true), 4);
+  // temperature: −0.035 ppm/°C² about 25 °C → about −1.2 s a day at 5 °C
+  assert.equal(Q.ppmAt(25), 0);
+  assert.ok(Math.abs(Q.secondsPerDay(Q.ppmAt(5)) + 1.21) < 0.01);
+  assert.match(qhtml, /1\.2 seconds a day/);
+  // every part has words; the sources the text leans on are listed
+  for (const [id, p] of Object.entries(PARTS)) assert.ok(p.name && p.text.length > 40, `${id} explained`);
+  for (const u of ['witschi.com', 'escies.org', 'microcrystal.com', 'US4335454', 'vx42e.pdf', 'grand-seiko.com', 'citizenwatch-global.com', 'ethw.org/Milestones', 'museum.seiko.co.jp'])
+    assert.ok(qhtml.includes(u), `quartz page cites ${u}`);
+  assert.match(qhtml, /±20 seconds a month/);
+  assert.doesNotMatch(qhtml, /±15 seconds a month/, 'calibre sheets say ±20');
+  assert.match(html, /href="quartz\/"/, 'the mechanical page links to the quartz page');
+});

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Anatomy of a Quartz Watch — Zero Page Labs</title>
+  <meta name="description" content="A quartz watch movement that runs in your browser. Slow time 32,768 times to watch the crystal ring and the counter halve it fifteen times, see the stepping motor flip, and feel what heat and cold do to the rate.">
+  <link rel="canonical" href="https://zeropagelabs.com/experiments/mechanical-watch/quartz/">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="../watch.css">
+  <link rel="stylesheet" href="quartz.css">
+  <script type="module" src="qwatch.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#q-controls">Skip to the controls</a>
+<header class="topbar">
+  <a href="/" class="brand"><span aria-hidden="true">ø</span> Zero Page Labs</a>
+  <a href="/experiments/">Experiments ↗</a>
+</header>
+
+<main class="watch quartz">
+  <header class="title-row">
+    <div>
+      <p class="kicker">A crystal, a counter and a motor · companion to <a href="../">the mechanical watch</a></p>
+      <h1>Anatomy of a <em>Quartz Watch</em></h1>
+    </div>
+    <div class="title-side">
+      <p class="status" id="q-status" role="status" aria-live="polite">RUNNING</p>
+      <button type="button" id="q-pause" class="round" aria-pressed="false">Pause</button>
+    </div>
+  </header>
+
+  <div class="bench">
+    <div class="left">
+      <figure class="stage-wrap">
+        <svg id="q-stage" class="stage q-stage" role="img" aria-label="An analogue quartz movement seen from the back"></svg>
+        <figcaption>Seen from the back. Click a part to read about it. Time runs from the crystal (lower right) through the chip to the coil and its magnet (top), then down the gear train to the hands.</figcaption>
+      </figure>
+      <div class="reserve">
+        <svg id="q-dial" class="dial" viewBox="-50 -50 100 100" role="img" aria-label="The dial: the seconds hand steps once a second"></svg>
+        <div class="reserve-side">
+          <p class="label">Pulses to the coil, last four seconds</p>
+          <svg id="q-trace" class="q-trace" viewBox="0 0 200 40" aria-hidden="true"><line x1="0" y1="20" x2="200" y2="20" class="q-trace-zero"/><path d="M0 20 L200 20"/></svg>
+          <p class="power-text" id="q-status-note"></p>
+          <div class="q-buttons">
+            <button type="button" id="q-battery" class="ghost" aria-pressed="false">Take out the battery</button>
+            <button type="button" id="q-low" class="ghost" aria-pressed="false">Low battery</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col" id="q-controls" tabindex="-1">
+      <section class="panel" aria-labelledby="count-h">
+        <h2 id="count-h">The count</h2>
+        <label class="q-slider"><span>Slow time</span><input type="range" id="q-slow" min="0" max="15" step="1" value="0" aria-describedby="q-slow-note"><output id="q-slow-out">Real time</output></label>
+        <div class="q-count">
+          <svg id="q-fork" class="q-fork" viewBox="-20 -44 40 104" role="img" aria-label="The tuning fork inside the crystal's can"></svg>
+          <div>
+            <p class="label">Crystal, then 15 halvings (Hz)</p>
+            <ol class="q-chain" id="q-chain" aria-label="Divider stages and their frequencies"></ol>
+            <p class="q-countline">Count this second: <b id="q-count">0</b></p>
+          </div>
+        </div>
+        <p class="note" id="q-slow-note"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="motor-h">
+        <h2 id="motor-h">The motor</h2>
+        <svg id="q-motor" class="q-motor" viewBox="-44 -48 88 82" role="img" aria-label="The coil, stator and magnet rotor, close up"></svg>
+        <p class="note">Each pulse makes the coil a magnet one way, then the next pulse the other way. The magnet between the stator’s poles turns half a turn each time.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="temp-h">
+        <h2 id="temp-h">Heat and cold</h2>
+        <label class="q-slider"><span>Temperature</span><input type="range" id="q-temp" min="-10" max="50" step="1" value="25" aria-describedby="q-temp-note"><output id="q-temp-out">25 °C</output></label>
+        <svg id="q-tchart" class="q-tchart" viewBox="0 0 220 70" aria-hidden="true"></svg>
+        <p class="note" id="q-temp-note"></p>
+      </section>
+
+      <section class="panel q-part" id="q-part" aria-live="polite">
+        <p class="label">Part</p>
+        <h2 id="q-part-name"></h2>
+        <p id="q-part-text"></p>
+        <ul class="q-parts" id="q-parts" aria-label="All parts"></ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="apart-grid q-explain" aria-label="How it keeps time">
+    <article>
+      <h3>Why a crystal keeps time</h3>
+      <p>A balance wheel is set swinging by a spring; a quartz crystal is set ringing by electricity. Because quartz is piezoelectric, the same voltage that bends it can be read back from it, so a chip can keep it ringing with a tiny push each cycle. A tuning fork of quartz rings at one frequency very steadily, 32,768 times a second against a balance wheel’s 3 to 5, and that is its great advantage: a fast, steady beat to count.</p>
+    </article>
+    <article>
+      <h3>Counting in halves</h3>
+      <p>The chip does not measure a second; it counts one. A chain of fifteen dividers each passes on one pulse for every two it receives: 32,768, then 16,384, 8,192 and so on down to 1. When the count rolls over, the chip sends the motor a pulse. Slow time down above and the lamps show it: a binary counter, ticking over once a second.</p>
+    </article>
+    <article>
+      <h3>Setting the rate without touching it</h3>
+      <p>No crystal is cut exactly. Makers cut them a little fast, between 32,768 and 32,771 Hz, and the chip deletes a few counts every minute or two to bring the watch to time; in NXP’s watch chip, deleting one count a minute changes the rate by 0.18 seconds a day. An everyday movement like the Epson VX42E lists its regulation device as “nil (pre-adjusted)”. Some movements use a trimmer capacitor instead.</p>
+    </article>
+    <article>
+      <h3>Heat and cold</h3>
+      <p>A tuning-fork crystal runs fastest near 25 °C and slower either side, by 0.035 millionths times the square of the degrees away. At 5 °C that is about 14 millionths, or 1.2 seconds a day. Makers aim a touch fast, 0.1 to 0.2 seconds a day, to allow for this on the wrist. Ordinary calibres are rated ±20 seconds a month, and Ronda rates its 509 at −10 to +20.</p>
+    </article>
+    <article>
+      <h3>High-accuracy quartz</h3>
+      <p>Thermocompensated movements measure each crystal against temperature at the factory, then carry a sensor and correct the count as the watch warms and cools. Grand Seiko’s 9F measures temperature 540 times a day and is rated ±10 seconds a year; Longines’ VHP ±5; Breitling’s SuperQuartz ±15, with a COSC certificate. Citizen’s Caliber 0100 drops the tuning fork for an AT-cut crystal at 8,388,608 Hz, checks temperature every minute, and is rated ±1 second a year. COSC’s quartz chronometer test allows ±0.07 seconds a day at 23 °C.</p>
+    </article>
+    <article>
+      <h3>How quartz arrived</h3>
+      <p>Seiko’s Quartz Astron 35SQ went on sale in Tokyo on 25 December 1969: a quartz oscillator, a hybrid circuit and a miniature stepping motor, accurate to five seconds a month. It is now an IEEE Milestone. Swiss makers followed: the first 1,000 Beta 21 watches went on sale on 10 April 1970 under 16 brands. By Seiko’s count, employment in the Swiss watch industry fell from 90,000 in 1970 to 33,000 in 1984.</p>
+    </article>
+  </section>
+
+  <section class="about">
+    <div>
+      <h2>What this is</h2>
+      <p>A teaching model of an analogue quartz movement, not a drawing of one maker’s calibre. The counter, the pulses and the gear ratios run as they do in a real one: 32,768 counts a second, fifteen halvings, one alternating pulse a second, 180° of rotor to 6° of seconds hand. Compare it with <a href="../">the mechanical watch</a>, where a balance wheel does the counting.</p>
+    </div>
+    <div>
+      <h2>What’s simplified</h2>
+      <ul>
+        <li>The layout is drawn to be read: the coil, stator, chip, crystal and battery sit where they are easy to see, not where any one calibre puts them.</li>
+        <li>The tooth counts are one plausible choice that gives 30 to 1 from rotor to seconds wheel and 60 to 1 from seconds to minutes; the wheels under the dial are left out.</li>
+        <li>Each pulse is drawn 7.8 milliseconds long, the classic width; modern chips vary it, from about 1 to 7.8 ms, to use less power, and check each step. At real speed the pulse is shown longer than it is, so it can be seen.</li>
+        <li>The crystal’s swing is drawn huge. The low-battery warning follows Seiko’s two-second jumps; the gap between the two pulses is set by eye.</li>
+        <li>Temperature changes the rate in the model by the parabola above, with the crystal set at exactly 32,768 Hz at 25 °C and no inhibition.</li>
+      </ul>
+    </div>
+    <div class="sources">
+      <h2>Sources</h2>
+      <ol id="q-sources">
+        <li>Witschi Electronic, <a href="https://www.witschi.com/wp-content/uploads/firmwares/tZUXd9gL/20251125_witschi_testing-methods-for-electronic-watches_en.pdf"><cite>Testing Methods for Electronic Watches</cite></a> (2025). What the chip does; inhibition between 32,768 and 32,771 Hz every 60 or 120 s; trimmer capacitors; the temperature parabola and setting watches 0.1 to 0.2 s a day fast; the coil (6,700 turns of 23 µm wire, 30.8 m, 130 mg); the stator fixing the rotor’s rest and direction; samarium-cobalt rotors stepping 180°; Lavet’s motor of 1936; four-step battery warnings; thermocompensation; the COSC quartz table.</li>
+        <li>John R. Vig, <a href="https://escies.org/download/webDocumentFile?id=62209"><cite>Quartz Crystal Resonators and Oscillators for Frequency Control and Timing Applications: A Tutorial</cite></a> (US Army, 2004). The piezoelectric effect; why 32,768 = 2<sup>15</sup> is a compromise; why the tuning fork; the oscillator; −0.035 ppm/°C².</li>
+        <li>Micro Crystal, <a href="https://www.microcrystal.com/fileadmin/Media/Products/32kHz/Datasheet/DS-Series.pdf"><cite>DS-Series Watch Crystal 32.768 kHz, datasheet</cite></a> (2024). Vacuum-sealed cans of 2.0 × 6.0 mm and smaller; turnover at 25 ± 5 °C; −0.035 ppm/°C².</li>
+        <li>NXP, <a href="https://static.datasheets.com/doc/16448008-nxp-pca2001u-ds.pdf"><cite>PCA2000/PCA2001, 32 kHz watch circuit with programmable adaptive motor pulse</cite></a> (2009). Alternating motor pulses through an H-bridge; 90 nA between pulses; one deleted count a minute is 2.03 ppm, 0.176 s a day; low-battery bursts of four steps.</li>
+        <li>Google Patents, <a href="https://patents.google.com/patent/US4326278"><cite>US 4,326,278</cite></a>. Motor pulses of 7.8 ms.</li>
+        <li>Google Patents, <a href="https://patents.google.com/patent/US4335454A/en"><cite>US 4,335,454</cite></a>. The rotor turns 180° per pulse and is geared 1/30 to the seconds wheel, 6° a step.</li>
+        <li>Google Patents, <a href="https://patents.google.com/patent/FR823395A/fr"><cite>FR 823 395 (Marius Lavet, 1936)</cite></a>. The stepping motor’s patent.</li>
+        <li>Epson, <a href="https://www2.epson.com.hk/wmfiles/Spec-Sheet/vx42e.pdf"><cite>VX42E specification sheet</cite></a>. 32,768 Hz tuning fork, ±20 s a month, about 1.6 µA, no jewels, regulation “nil (pre-adjusted)”.</li>
+        <li>Citizen Miyota, <a href="https://miyotamovement.com/uploads/product/product_ShDpEJqKnN3APT1j6a.pdf"><cite>2035 specification sheet</cite></a>. ±20 s a month, SR626SW cell, about three years.</li>
+        <li>Ronda, <a href="https://www.cousinsuk.com/pdf/products/9553_datasheet_509_complete_technical_documentation.pdf"><cite>509 technical documentation</cite></a>. −10 to +20 s a month, one jewel, 1.28 µA, 45 months.</li>
+        <li>ETA, <a href="https://eta.ch/en/node/323"><cite>F06.105</cite></a>. Three jewels.</li>
+        <li>Renata, <a href="https://cdn-reichelt.de/documents/datenblatt/D500/RENATA_XXX_DB.pdf"><cite>Silver oxide cells, datasheet</cite></a>. 1.55 V silver-oxide cells.</li>
+        <li>Grand Seiko, <a href="https://www.grand-seiko.com/instructions/html/gs_9f_en/BONDSYgghcatbi.html"><cite>9F instructions: battery life indicator</cite></a>. The seconds hand moves at two-second intervals when the battery runs low.</li>
+        <li>Grand Seiko, <a href="https://grand-seiko.com/ca-en/about/movement/quartz"><cite>Quartz</cite></a>. 9F: ±10 s a year, temperature measured 540 times a day.</li>
+        <li>Citizen, <a href="https://citizenwatch-global.com/news/2019/20190320-1/index.html"><cite>Caliber 0100</cite></a>. ±1 s a year, AT-cut crystal at 8,388,608 Hz, checked every minute.</li>
+        <li>SJX Watches, <a href="https://watchesbysjx.com/2017/03/longines-introduces-the-conquest-v-h-p-an-ultra-accurate-quartz-that-runs-within-5-seconds-a-year.html"><cite>Longines Conquest V.H.P.</cite></a> (2017). ±5 s a year, thermocompensated.</li>
+        <li>Breitling, <a href="https://breitling.com/xk-en/service/faq"><cite>FAQ</cite></a>. SuperQuartz: thermocompensated, ±15 s a year; COSC quartz chronometers ±0.07 s a day.</li>
+        <li>ETHW, <a href="https://ethw.org/Milestones:Electronic_Quartz_Wristwatch%2C_1969"><cite>Milestones: Electronic Quartz Wristwatch, 1969</cite></a>. The Quartz Astron 35SQ, 25 December 1969, five seconds a month; IEEE Milestone dedicated 2004.</li>
+        <li>ETHW, <a href="https://ethw.org/First-Hand:The_First_Quartz_Wrist_Watch"><cite>First-Hand: The First Quartz Wrist Watch</cite></a>. The first 1,000 Beta 21 watches, 10 April 1970, 16 Swiss brands.</li>
+        <li>Seiko Museum, <a href="https://museum.seiko.co.jp/en/knowledge/relation_11/"><cite>The quartz revolution</cite></a>. Swiss watch employment, 90,000 in 1970 to 33,000 in 1984.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,98 @@
+/* quartz page: reuses ../watch.css for the page frame, panels, dial and about */
+.quartz .kicker a { color: inherit; }
+.quartz .q-stage { background: transparent; aspect-ratio: 196 / 120; max-height: 70vh; width: 100%; }
+.q-stage .plate { fill: url(#q-plate); }
+.q-stage .plate-edge { fill: none; stroke: #8d7845; stroke-width: .6; }
+.q-stage .plate-ring { fill: none; stroke: #fff6dc; stroke-width: .4; opacity: .7; }
+.q-stage .brass { fill: url(#q-brass); stroke: #7a6228; stroke-width: .18; }
+.q-stage .steel { fill: url(#q-steel); stroke: #4b5158; stroke-width: .15; }
+.q-stage .cut { fill: #cdb67a; opacity: .55; }
+.q-stage .pivot { fill: #e9ecef; stroke: #6d737a; stroke-width: .2; }
+.q-stage .ruby { fill: #b8264f; }
+.q-stage .iron { fill: url(#q-iron); stroke: #3a3f45; stroke-width: .3; }
+.q-stage .stator-hole { fill: #f0e6c8; stroke: #3a3f45; stroke-width: .3; }
+.q-stage .winding { fill: url(#q-wind); stroke: #6b3412; stroke-width: .3; }
+.coil-glow, .m-glow { fill: #fa4c25; opacity: 0; transition: opacity .08s; }
+.coil-glow.on, .m-glow.on { opacity: .45; }
+.pole, .m-pole { font: 700 3.4px var(--mono); fill: #fa4c25; text-anchor: middle; }
+.m-pole { font-size: 7px; }
+.mag-n { fill: #c8372d; } .mag-s { fill: #3b5a9a; }
+.mag-t { font: 700 2px var(--mono); fill: #fff; text-anchor: middle; }
+.m-mag { font: 700 5px var(--mono); fill: #fff; text-anchor: middle; }
+.q-stage .board { fill: #2f6b4f; stroke: #1d4733; stroke-width: .3; }
+.q-stage .trace { fill: none; stroke: #d6b65a; stroke-width: .5; stroke-linecap: round; }
+.q-stage .pad { fill: #e7cf7d; }
+.q-stage .blob { fill: #17181a; } .q-stage .blob-hi { fill: #fff; opacity: .12; }
+.q-stage .can { fill: url(#q-steel); stroke: #4b5158; stroke-width: .25; } .q-stage .can-hi { fill: #fff; opacity: .6; }
+.q-stage .lead { stroke: #8a8f96; stroke-width: .35; }
+.q-stage .cell { fill: url(#q-cell); stroke: #5d646c; stroke-width: .4; } .q-stage .cell-rim { fill: none; stroke: #fff; stroke-width: .5; opacity: .7; }
+.cell-t { font: 700 7px var(--sans); fill: #4b5158; text-anchor: middle; } .cell-s { font: 3px var(--mono); fill: #4b5158; text-anchor: middle; }
+.q-stage .strap { fill: none; stroke: #d6b65a; stroke-width: 1.2; stroke-linejoin: round; }
+.q-stage .part { cursor: pointer; transition: opacity .25s, filter .25s; }
+.q-stage .part.dim { filter: grayscale(.5) contrast(.5) brightness(1.4); }
+.q-stage .part.hot { filter: url(#q-hot); }
+.q-stage .tag text { font: 3.1px var(--mono); }
+.q-stage .tag .leader { stroke-width: .18; }
+.q-stage .tag.hot text { fill: var(--orange); font-weight: 700; }
+.q-stage .tag.hot .leader { stroke: var(--orange); }
+.q-stage .tag { cursor: pointer; }
+
+.q-trace { width: 100%; height: 40px; display: block; margin: 4px 0 8px; }
+.q-trace path { fill: none; stroke: var(--orange); stroke-width: 1.4; }
+.q-trace-zero { stroke: var(--line); }
+.q-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.q-buttons button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+.quartz .panel { border-top: 1px solid var(--line); padding: 14px 0; }
+.quartz .panel h2 { font-size: 18px; margin: 0 0 8px; }
+.quartz .note { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+.q-slider { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 14px; }
+.q-slider output { font: 13px var(--mono); white-space: nowrap; text-align: right; }
+.q-slider input { width: 100%; accent-color: var(--orange); }
+.q-count { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 10px; }
+.q-fork { width: 70px; display: block; }
+.f-can { fill: #e6e8eb; stroke: #6d737a; stroke-width: 1; }
+.f-tine { fill: #f3f0ff; stroke: #8b86a8; stroke-width: .8; }
+.f-base { fill: #f3f0ff; stroke: #8b86a8; stroke-width: .8; }
+.f-elec { stroke: #d6b65a; stroke-width: 1.2; }
+.f-lead { stroke: #8a8f96; stroke-width: 1.4; }
+#fork.blur .f-tine { stroke-dasharray: 2 1.4; animation: q-buzz .05s linear infinite alternate; }
+@keyframes q-buzz { from { transform: translateX(-.6px); } to { transform: translateX(.6px); } }
+.q-chain { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px 4px; }
+.q-chain li { display: flex; align-items: center; gap: 5px; font: 11px var(--mono); color: var(--muted); }
+.lamp { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--card); flex: none; }
+.lamp.on { background: var(--orange); border-color: var(--orange); box-shadow: 0 0 6px rgba(250,76,37,.6); }
+.lamp.blur { background: linear-gradient(90deg, var(--orange) 50%, var(--card) 50%); border-color: var(--orange); opacity: .75; }
+.q-countline { font: 13px var(--mono); margin: 8px 0 0; }
+.q-motor { width: 100%; max-width: 300px; display: block; margin: 0 auto; }
+.m-core { fill: #6c737a; }
+.m-wind { fill: url(#q-wind); stroke: #6b3412; stroke-width: .5; }
+.m-iron { fill: #8f969d; stroke: #3a3f45; stroke-width: .6; }
+.m-cur { font: 4.5px var(--mono); fill: var(--muted); text-anchor: middle; }
+.q-tchart { width: 100%; max-width: 360px; display: block; margin-top: 8px; }
+.q-tchart .t-axis { stroke: var(--line); }
+.q-tchart .t-curve { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.q-tchart text { font: 8px var(--mono); fill: var(--muted); text-anchor: middle; }
+.q-tchart .t-dot { fill: var(--orange); }
+.q-parts { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.q-parts button { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 10px; font: 13px var(--sans); color: var(--ink); cursor: pointer; }
+.q-parts button[aria-pressed="true"] { border-color: var(--orange); color: var(--orange); font-weight: 600; }
+.q-explain { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 22px; }
+@media (max-width: 560px) { .q-chain { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+#q-dial .hr { stroke: var(--ink); stroke-width: 1.8; }
+#q-dial .mn { stroke: var(--ink); stroke-width: .6; }
+#q-dial .hand.h { stroke-width: 3.2; }
+#q-dial .hand.m { stroke-width: 2.2; }
+#q-dial .hand.s { stroke: var(--orange); stroke-width: .9; }
+.q-tchart .t-lab { text-anchor: start; }
+
+.q-stage .tag .num { display: none; }
+.q-stage.narrow .tag .name, .q-stage.narrow .tag .leader, .q-stage.narrow .tag .leader-dot { display: none; }
+.q-stage.narrow .tag .num { display: inline; }
+.q-stage .tag .num circle { fill: var(--ink); stroke: var(--paper); stroke-width: .5; }
+.q-stage .tag .num text { font: 700 4.2px var(--mono); fill: var(--paper); text-anchor: middle; stroke: none; }
+.q-stage .tag.hot .num circle { fill: var(--orange); }
+.q-parts b { display: inline-grid; place-items: center; width: 17px; height: 17px; margin-right: 5px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 10px var(--mono); }
+.q-parts button[aria-pressed="true"] b { background: var(--orange); }
+@media (max-width: 560px) { .quartz .q-stage { aspect-ratio: 1; } }
