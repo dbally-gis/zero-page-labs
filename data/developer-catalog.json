@@ -1,6 +1,6 @@
 {
   "source": "https://apps.repebble.com/apps/dev/daniel-bally_e8468a0ff28edd5791d1bced",
-  "observedAt": "2026-11-30",
+  "observedAt": "2026-12-04",
   "pagination": {
     "loadedPages": 3,
     "entries": 53,
@@ -291,7 +291,7 @@
       "url": "https://apps.repebble.com/test-pattern_c069ed8a7dfa40b785a29e0e",
       "category": "Faces",
       "description": "Test Pattern turns a vintage calibration card into a crisp digital clock. A bright alignment grid frames a dark circular clock field, with paired color patches in the corners and fine registration marks. A short scan line sweeps across the background after wrist movement while the time stays fixed.\n\nMake it yours\n\u2022 Choose Warm broadcast, Electric, Grayscale, or Night blue.\n\u2022 Follow your watch's 12/24-hour setting, or choose either style directly.\n\u2022 Show no date, YYYY-MM-DD, MM/DD/YYYY, or DD/MM/YYYY.\n\u2022 Show or hide the battery percentage (off by default).\n\u2022 Turn wrist motion off for a completely still face.\n\nMade for Pebble Time 2 and Pebble Round 2. The watchface works offline.",
-      "thumbnail": "https://assets.repebble.com/screenshots/c069ed8a7dfa40b785a29e0e/gabbro/b1962b98-94cb-480b-b487-9b21d84ab250.gif",
+      "thumbnail": "https://assets.repebble.com/screenshots/c069ed8a7dfa40b785a29e0e/emery/9eea4e34-2384-4ecb-b485-cf14520a616b.gif",
       "release_version": "0.1.1",
       "time2_preview": "https://assets.repebble.com/screenshots/c069ed8a7dfa40b785a29e0e/emery/9eea4e34-2384-4ecb-b485-cf14520a616b.gif"
     },
@@ -408,7 +408,7 @@
       "url": "https://apps.repebble.com/since-then_de8ab2e141c64ff2abecaab2",
       "category": "Faces",
       "description": "All of history, mapped to a single 24-hour day. Midnight was the beginning. Tonight at midnight is right now.\n\nSince Then compresses vast spans of time into the rhythm of your day. Choose your perspective from four distinct historical lenses in settings:\n\n- Deep Time (4.54 Billion Years): The cosmic scale. Oxygen fills the atmosphere mid-morning, complex life emerges after 21:00, dinosaurs vanish at 23:39, and all of recorded human history flashes by in the final six seconds. The last minute ticks by the second.\n\n- The Holocene (11,700 Years): The story of human civilization since the end of the last ice age. Watch agriculture emerge at dawn, the pyramids rise before lunch, and modern cities form by evening (~8 years per minute).\n\n- The Common Era (2,000+ Years): Classical antiquity to the space age. The Roman world transforms at breakfast, the Renaissance arrives in mid-afternoon, and your own lifetime unfolds over the final hour of your day (~1.4 years per minute).\n\n- The Second Millennium (1,000 Years): Modern history in fast-forward. The medieval world gives way to print, science, industry, and the digital era right as you get ready for sleep (~0.7 years per minute).\n\nThroughout the day, the face updates every minute (and every second in Deep Time's final minute), advancing the timeline's age or year, the period or century, and the latest historical event with a live counter of how long ago it occurred on this clock. The face works fully offline with no phone connection needed.\n\nFeatures:\n- 24-hour clock keeps every timeline aligned from midnight to midnight\n- Choose your timeline lens and custom colors for time digits\n- Geologic periods follow the ICS International Chronostratigraphic Chart v2024-12 (CC BY 4.0)\n- Historical events sourced and verified from cited records\n\nA Pebble Time 2 and Pebble Time Round watchface by Globe & Atlas.",
-      "thumbnail": "https://assets.repebble.com/screenshots/de8ab2e141c64ff2abecaab2/gabbro/5d0b111e-c0a3-4fee-8133-35b88113571b.gif",
+      "thumbnail": "https://assets.repebble.com/screenshots/de8ab2e141c64ff2abecaab2/emery/0b958859-bba1-4d3d-b925-242db71833bc.gif",
       "release_version": "0.1.3",
       "time2_preview": "https://assets.repebble.com/screenshots/de8ab2e141c64ff2abecaab2/emery/0b958859-bba1-4d3d-b925-242db71833bc.gif"
     },
@@ -435,7 +435,7 @@
       "url": "https://apps.repebble.com/from-here_d9fc15a8f87746b7ba01f6ca",
       "category": "Faces",
       "description": "Watch the place your clock points to change through the day. Your location is the start; at 10:42, the route reaches 10\u00b042\u2032 along your chosen map direction. At midnight, the journey begins at home again.\n\nMake the route yours:\n- Choose one of eight directions, or Auto for a path with more land and towns.\n- Flick your wrist among nearby Now, the default Hour view, the whole Day route, and a Globe.\n\nThe map shows the destination and names the next town ahead. Over open water, it widens to the Day view. After a minute, the default view returns. Your starting location is rounded to about 10 km and stays on the phone.\n\nFor Pebble Time 2 and Pebble Round 2, by Globe & Atlas. The Round 2 animation tours four selectable views. Map data: Natural Earth (public domain) and GeoNames (CC BY 4.0).",
-      "thumbnail": "https://assets.repebble.com/screenshots/d9fc15a8f87746b7ba01f6ca/gabbro/03cb00a8-81fd-49b7-bef8-eb7481706d60.gif",
+      "thumbnail": "https://assets.repebble.com/screenshots/d9fc15a8f87746b7ba01f6ca/emery/27435d5c-f68a-4716-9bfa-b3007a3faae9.gif",
       "release_version": "0.2.2",
       "time2_preview": "https://assets.repebble.com/screenshots/d9fc15a8f87746b7ba01f6ca/emery/27435d5c-f68a-4716-9bfa-b3007a3faae9.gif"
     },
@@ -444,7 +444,7 @@
       "url": "https://apps.repebble.com/straight-ahead_a792f7d2290b4da48bb86ca5",
       "category": "Faces",
       "description": "See what lies ahead when you raise your wrist. Straight Ahead turns its map to your compass heading for 60 seconds. A cyan ring measures how far the day has traveled: one nautical mile outward for every minute since midnight.\n\nThe label names the city, state, country, or sea where the ring meets the direction you face. At noon, the ring is 720 nautical miles away.\n\nWhile the heading view is active, flick to see the whole Earth. After a minute, the face rests north-up to conserve power.\n\nFor Pebble Time 2 and Pebble Round 2, by Globe & Atlas. The Round 2 animated preview speeds the day ring through sample times. Map data: Natural Earth.",
-      "thumbnail": "https://assets.repebble.com/screenshots/a792f7d2290b4da48bb86ca5/gabbro/75c1f69c-4f88-47f1-b076-426e64a20c4d.gif",
+      "thumbnail": "https://assets.repebble.com/screenshots/a792f7d2290b4da48bb86ca5/emery/bcd3c239-2116-434c-8a16-276895bff5cf.gif",
       "release_version": "0.3.2",
       "time2_preview": "https://assets.repebble.com/screenshots/a792f7d2290b4da48bb86ca5/emery/bcd3c239-2116-434c-8a16-276895bff5cf.gif"
     },
@@ -471,7 +471,7 @@
       "url": "https://apps.repebble.com/meridian_ec1162d2415448789ea1ba78",
       "category": "Faces",
       "description": "Wear the day and night. Meridian places a globe beneath two numbered clock hands, with calculated sunlight moving across Earth as UTC and the seasons change. The hands show your local watch time.\n\nChoose your dial:\n- Start with a black-and-white globe, or color the land and water.\n- Pick from 12 numeral fonts and style each hand independently.\n- Show or hide the date, battery, and Bluetooth indicators.\n\nThe globe depicts daylight, not weather. Meridian is made for Pebble Time 2 and Pebble Round 2; physical-watch validation is ongoing.\n\nThe Time 2 animated preview tours globe and hand styles. The Round 2 preview moves the minute hand in five-minute steps through a sample evening while cycling four Custom palettes and a black-and-white style. These are accelerated previews; the installed face keeps your chosen settings and updates once per minute.",
-      "thumbnail": "https://assets.repebble.com/screenshots/ec1162d2415448789ea1ba78/gabbro/b5d9edcb-3673-49df-9048-4a554c650846.gif",
+      "thumbnail": "https://assets.repebble.com/screenshots/ec1162d2415448789ea1ba78/emery/6c157a0f-da4e-4fb7-a791-a281bc51adf1.gif",
       "release_version": "0.1.10",
       "time2_preview": "https://assets.repebble.com/screenshots/ec1162d2415448789ea1ba78/emery/6c157a0f-da4e-4fb7-a791-a281bc51adf1.gif"
     },
