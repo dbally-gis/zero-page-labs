@@ -23,7 +23,8 @@ export function createRunEnding(stage) {
         buttons.append(button);
       }
       overlay.hidden=false;
-      heading.focus({preventScroll:true});
+      overlay.setAttribute('aria-label',title);
+      (buttons.firstElementChild??heading).focus({preventScroll:true});
     },
   };
 }

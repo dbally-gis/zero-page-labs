@@ -306,3 +306,32 @@ body.kids-mode .app{grid-template-rows:auto minmax(0,1fr)}
 .scenario-thumbnail img{display:block;width:100%;height:100%;object-fit:cover}
 .scenario-thumbnail .scenario-icon{position:absolute;bottom:4px;left:4px;width:30px;height:30px;background:var(--tile);border:1px solid #fff9}
 .scenario-thumbnail .scenario-icon svg{width:19px;height:19px}
+
+/* Use the driving workspace for browsing, then reveal the drive on selection. */
+body.library-open .driver-workspace{grid-template-columns:minmax(0,1fr)}
+body.library-open .driver-main{visibility:hidden}
+body.library-open .driver-side{position:absolute;inset:0;z-index:40;width:auto;max-height:none;box-shadow:none;padding:clamp(8px,1.3vw,18px)}
+.library-open .driver-side #scenario-library{padding:0}
+.library-open .library-heading{display:grid;grid-template-columns:auto minmax(120px,380px) auto;justify-content:space-between;align-items:center;gap:8px 14px;margin:0}
+.library-open .driver-side .library-heading h2{font-size:clamp(25px,3vw,38px);line-height:1;margin:0}
+.library-open .scenario-search-label,.library-open .scenario-card-description,.library-open #scenario-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.library-open #scenario-search{width:100%;min-height:40px;margin:0}
+.library-open .scenario-filters{margin:8px 0 10px}
+.library-open .driver-side #scenario-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.library-open .driver-side .scenario-card{padding:5px 5px 7px;gap:6px}
+.library-open .driver-side .scenario-card strong{padding-inline:4px;font-size:clamp(18px,2vw,25px)}
+@media(min-width:1450px){
+  .library-open .driver-side #scenario-cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:930px){
+  .library-open .driver-side #scenario-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .library-open .driver-side #scenario-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .library-open .library-heading{grid-template-columns:auto minmax(0,1fr) auto;gap:6px}
+  .library-open .driver-side .library-heading h2{font-size:23px}
+  .library-open #scenario-search{padding:6px;font-size:13px}
+}
+
+.playground>#drive-key-hint{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:5;margin:0;padding:4px 8px;border-radius:4px;background:#243e41;color:#fff9e8;font-size:clamp(10px,1.2vw,13px);white-space:nowrap;pointer-events:none}
+#drive-key-hint:empty,.kids-mode #drive-key-hint{display:none}

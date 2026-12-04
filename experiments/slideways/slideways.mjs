@@ -1,7 +1,7 @@
 import {kidsInput,mountKidsControls,kidsTireEffects,mountKidsTires,potholePuncture,KIDS_WHEEL_NAMES} from './kids-drive.mjs?v=foley-20261201';
 import {DEFAULT_BIOME,PRACTICE_BIOMES} from './practice-biomes.mjs?v=biomes-20261130';
 import {createWindshieldSplats,addWindshieldSplat} from './windshield-splats.mjs?v=windshield-20261130';
-import {createRunEnding} from './run-ending.mjs?v=run-ending-20261130';
+import {createRunEnding} from './run-ending.mjs?v=keyboard-20261204';
 import {mountBrakingLab} from './braking-lab.mjs?v=free-driver-20261130';
 import {stepSubdivision} from './subdivision-layout.mjs?v=technique-20261130';
 import {createTraffic,advanceTraffic,trafficContact} from './traffic.mjs?v=technique-20261130';
@@ -13,7 +13,7 @@ import {LEARNING_TRUCK,driveModeName,driveModeHint} from './vehicle-profile.mjs?
 import {renderFloodView} from './flood-view.mjs?v=technique-20261130';
 import {createDrivingAudio,hazardImpactSound} from './audio.mjs?v=critter-20261201';
 import {createPedalKeys} from './driving-keys.mjs?v=technique-20261130';
-import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=scenario-renders-20261204';
+import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=keyboard-20261204';
 import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=foley-20261201';
 import {mountHazardLessons} from './hazards.mjs?v=road-panel-20261130';
 import {LESSONS,createLesson,observeLesson,lessonExampleInput} from './lessons.mjs?v=technique-20261130';
@@ -209,6 +209,7 @@ function prepareGuided(id,kind='attempt',autoStart=false){
   $('lesson-label').textContent=`LESSON ${LESSONS.indexOf(d)+1} OF ${LESSONS.length}`;$('lesson-title').textContent=d.name;$('lesson-copy').textContent=d.hint;$('start').textContent='Start lesson';
   scene?.setLesson(d);$('map-start').setAttribute('cx',state.x);$('map-start').setAttribute('cy',-state.y);renderLessonProgress();updateHUD();
   if(autoStart)startGuidedRun();
+  else $('lesson-copy').textContent=d.hint+' Press a driving arrow when ready.';
 }
 function startGuidedRun(){
   focusDriving();
@@ -338,10 +339,24 @@ window.addEventListener('keydown',e=>{
   if(['BUTTON','A','SUMMARY'].includes(e.target.tagName)&&[' ','enter'].includes(e.key.toLowerCase()))return;
   const key=e.key.toLowerCase();
   if(comparison){if(key===' '){e.preventDefault();if(!e.repeat)pauseComparison();}else if(key==='r'&&!e.repeat)replayComparison();return;}
+  if(key==='enter'&&e.target===drivingStage){
+    e.preventDefault();
+    if(!e.repeat){
+      if(demo||guided?.kind==='example')takeControl();
+      else if(completed)restartDriving();
+      else if(!running)start();
+      else if(paused)togglePause();
+    }
+    return;
+  }
   if(key==='b'&&canAdultReverse()){e.preventDefault();holdAdultReverse('b');return;}
-  if(['arrowleft','arrowright','arrowup','arrowdown','a','d',' '].includes(key))e.preventDefault();
+  const driveKey=['arrowleft','arrowright','arrowup','arrowdown','a','d'].includes(key);
+  if(driveKey&&e.target.closest?.('.scenario-menu,.masthead,dialog'))return;
+  if(driveKey||key===' ')e.preventDefault();
   if(e.repeat&&[' ','r'].includes(key))return;
   if(['arrowleft','arrowright','arrowup','arrowdown','a','d','1','2','3','4','5','6'].includes(key))takeControl();
+  if(driveKey&&!running&&!completed)start();
+  else if(driveKey&&paused)togglePause();
   if(['arrowup','arrowdown'].includes(key)){if(running&&!paused)pedalKeys.down(key);return;}
   if(key==='r'){restartDriving();}else if(key===' ')togglePause();
   else if('123'.includes(key)&&key.length===1)setPedal('brake',[0,.5,1][Number(key)-1]);
@@ -472,6 +487,10 @@ function tick(now){
   if(impact)impact.time+=realDt;
   sounds.update(state,input,running&&!paused);
   const driveContext=hazardDrive??drivingWorld;
+  const keyHint=$('drive-key-hint');
+  const hint=drivingEnding.visible?'':completed?'Enter or R to retry':!$('hazard-panel').hidden?'Enter to start the lesson':demo||guided?.kind==='example'?'Enter to take control · Space to pause':
+    paused?'Space or a driving arrow to resume':!running?'Press an arrow when ready':'↑ Gas · ↓ Brake · ← → Steer · R Retry';
+  if(keyHint.textContent!==hint)keyHint.textContent=hint;
   const driverView=driveContext?driveContext.camera!=='outside':mode==='grip'&&!guided&&!demo&&!kidsChase;
   $('cockpit').hidden=!driverView&&!kidsChase;
   const showBackup=driverView&&(kidsMode?kidsActions.has('reverse'):adultReverse);
