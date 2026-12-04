@@ -11,7 +11,7 @@ import {ENVIRONMENTS,createEnvironmentRun,environmentContact} from './environmen
 import {renderEnvironmentMap,environmentDrivingNote} from './environment-view.mjs?v=technique-20261130';
 import {LEARNING_TRUCK,driveModeName,driveModeHint} from './vehicle-profile.mjs?v=technique-20261130';
 import {renderFloodView} from './flood-view.mjs?v=technique-20261130';
-import {createDrivingAudio,hazardImpactSound} from './audio.mjs?v=wildlife-comedy-20261204';
+import {createDrivingAudio,hazardImpactSound} from './audio.mjs?v=wildlife-playback-20261204';
 import {createPedalKeys} from './driving-keys.mjs?v=technique-20261130';
 import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=scenario-shortcut-20261204';
 import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=foley-20261201';

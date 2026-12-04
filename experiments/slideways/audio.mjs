@@ -23,7 +23,7 @@ export function createDrivingAudio(button){
  s.start(startTime);
  s.onended=()=>{
   if(checkWildlife&&wildlifeVoices.includes(name)){
-   performance.mark('slideways:'+name,{detail:{startTime,duration:buffer.duration}});
+   console.info('Slideways wildlife playback completed',name,startTime,buffer.duration);
   }
   s.disconnect();g.disconnect();
  };}
