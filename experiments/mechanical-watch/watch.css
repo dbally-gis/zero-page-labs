@@ -61,10 +61,16 @@ figcaption { margin-top: 6px; font: 12px/1.4 var(--mono); color: var(--muted); }
 .stage path, .stage circle, .inset path, .inset circle { vector-effect: none; }
 .metal, .plate, .well, .recess, .side, .chaton, .ruby, .blue, .pivot, .pin, .arbor, .collet, .steel-plain { stroke: #2b2620; stroke-width: .42; stroke-linejoin: round; }
 .metal { fill-rule: evenodd; }
-.plate-line { fill: url(#p-grain); stroke: rgba(43,38,32,.45); stroke-width: .3; }
+.plate-line { fill: url(#p-grain); fill-opacity: .4; stroke: rgba(43,38,32,.45); stroke-width: .3; }
 .recess { fill: rgba(60,50,30,.07); stroke: rgba(43,38,32,.3); stroke-width: .3; }
 .well { fill: #efe6cd; }
 .chaton { fill: #e3c26c; stroke-width: .3; }
+.glint { fill: #fff; opacity: .75; pointer-events: none; }
+.geneva { stroke: none; pointer-events: none; }
+.bevel { fill: none; stroke: #fffaf0; stroke-width: 1.1; opacity: .9; pointer-events: none; }
+.edge { fill: none; stroke: #2b2620; stroke-width: .42; pointer-events: none; }
+.stage.outlined .cover .geneva, .stage.outlined .cover .bevel, .stage.outlined .cover .edge { display: none; }
+.stage.outlined .cover .lift { filter: none; }
 .pivot { fill: #f4efe2; stroke-width: .2; }
 .arbor { stroke-width: .35; }
 .steel-plain { fill: none; stroke-width: .25; opacity: .5; }
@@ -85,11 +91,14 @@ figcaption { margin-top: 6px; font: 12px/1.4 var(--mono); color: var(--muted); }
 .tag.out { display: none; }
 .part { cursor: pointer; transition: opacity .25s; }
 .part .lift { transition: transform .5s cubic-bezier(.3,.7,.2,1); }
-.part.dim { opacity: .3; }
-.part.dim[data-part="plate"] { opacity: .6; }
-/* a chosen part keeps its own brass, steel and ruby, outlined in orange, while the rest steps back */
-.part.hot .brass, .part.hot .gold, .part.hot .steel.metal, .part.hot .bridge, .part.hot .plate, .part.hot .side-edge { stroke: var(--orange); stroke-width: .55; }
-.part.hot .hairspring, .part.hot .mainspring { stroke: var(--orange); stroke-width: .6; }
+/* stepped back, but still solid: a bridge stays opaque over the wheels it covers */
+.part.dim { filter: grayscale(.5) contrast(.5) brightness(1.4); }
+/* a chosen part keeps its own brass, steel and ruby inside an orange halo (f-hot), while the rest fades to a pale wash: opaque, so nothing shows through */
+/* a chosen part keeps every colour; an orange halo traces its outline */
+.part.hot .lift { filter: url(#f-hot); }
+.part.hot[data-part="hairspring"] .lift { filter: none; }   /* a halo would fill the gaps between its coils */
+.part.hot .hairspring { stroke-width: .5; }
+
 .seats path { fill: none; stroke: var(--ink); stroke-width: .3; stroke-dasharray: 1.4 1.2; opacity: .55; }
 .seats circle { fill: var(--ink); opacity: .55; }
 .tag.num text { fill: var(--paper); stroke: none; font-weight: 700; }

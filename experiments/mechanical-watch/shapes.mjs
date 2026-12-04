@@ -55,7 +55,9 @@ const screw = (c, r = 2.1, turn = 30) => {
   const a = polar(r * 0.8, turn, c), b = polar(r * 0.8, turn + 180, c);
   return `${dot(c, r, 'blue')}<path class="slot" d="M${pt(a)}L${pt(b)}"/>`;
 };
-const jewel = (c, r = 1.5) => `${dot(c, r * 1.55, 'chaton')}${dot(c, r, 'ruby')}${dot(c, r * 0.3, 'pivot')}`;
+const jewel = (c, r = 1.5) => `${dot(c, r * 1.55, 'chaton')}${dot(c, r, 'ruby')}${dot([c[0] - r * 0.38, c[1] - r * 0.38], r * 0.26, 'glint')}${dot(c, r * 0.3, 'pivot')}`;
+// A bridge's finish: Geneva stripes over the plating, then a polished bevel round the edge, then the outline.
+const finish = (d) => el(d, 'geneva') + el(d, 'bevel') + el(d, 'edge');
 
 // A closed curve through points, rounded with quadratic corners.
 function blob(pts, round = 0.5) {
@@ -245,7 +247,7 @@ export function buildParts() {
     const B = A.balance, foot = [...arcPts(97, 146, 116), polar(80, 117), polar(77, 128), polar(80, 143)];
     const arm = [polar(78, 125), polar(80, 119), [B[0] - 4, B[1] + 6.4], [B[0] + 4.8, B[1] + 4.4], [B[0] + 5.6, B[1] - 3.6], [B[0] - 1.5, B[1] - 6.4], polar(79, 136)];
     const d = blob(foot, 0.35) + blob(arm, 0.6);
-    parts.push({ id: 'cock', z: Z.cock, anchor: polar(84, 131), layers: [{ dz: 0, th: 0.8, sides: 4, side: d, top: el(d, 'bridge metal') + jewel(B, 1.5) + screw(polar(88, 131), 2.6, 80) }] });
+    parts.push({ id: 'cock', z: Z.cock, anchor: polar(84, 131), layers: [{ dz: 0, th: 0.8, sides: 4, side: d, top: el(d, 'bridge metal') + finish(d) + jewel(B, 1.5) + screw(polar(88, 131), 2.6, 80) }] });
   }
 
   // 11. train bridge: upper pivots of the third, fourth and escape wheels
@@ -255,7 +257,7 @@ export function buildParts() {
     const d = blob(pts, 0.55);
     parts.push({ id: 'trainBridge', z: Z.trainBridge, anchor: polar(72, 28), layers: [{
       dz: 0, th: 0.8, sides: 4, side: d,
-      top: el(d, 'bridge metal') + jewel(A.third) + jewel(A.fourth) + jewel(A.escape, 1.2) + screw(polar(86, -6), 2.6, 20) + screw(polar(86, 50), 2.6, 115),
+      top: el(d, 'bridge metal') + finish(d) + jewel(A.third) + jewel(A.fourth) + jewel(A.escape, 1.2) + screw(polar(86, -6), 2.6, 20) + screw(polar(86, 50), 2.6, 115),
     }] });
   }
 
@@ -265,7 +267,7 @@ export function buildParts() {
     const d = blob(pts, 0.5);
     parts.push({ id: 'barrelBridge', z: Z.barrelBridge, anchor: polar(80, 198), layers: [{
       dz: 0, th: 0.8, sides: 4, side: d,
-      top: el(d, 'bridge metal') + jewel(A.centre, 1.9) + screw(polar(86, 182), 2.6, 60) + screw(polar(86, 328), 2.6, 5) + screw(polar(84, 250), 2.6, 100),
+      top: el(d, 'bridge metal') + finish(d) + jewel(A.centre, 1.9) + screw(polar(86, 182), 2.6, 60) + screw(polar(86, 328), 2.6, 5) + screw(polar(84, 250), 2.6, 100),
     }] });
   }
 

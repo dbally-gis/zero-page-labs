@@ -22,18 +22,25 @@ const smooth = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3
 
 export const DEFS = `
 <defs>
-  <linearGradient id="g-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dc9c"/><stop offset=".55" stop-color="#d9b55f"/><stop offset="1" stop-color="#b98f3c"/></linearGradient>
-  <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a0"/><stop offset=".6" stop-color="#dcb254"/><stop offset="1" stop-color="#b3862f"/></linearGradient>
-  <linearGradient id="g-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f2f0"/><stop offset=".55" stop-color="#c9ced0"/><stop offset="1" stop-color="#9aa3a8"/></linearGradient>
+  <linearGradient id="g-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e6ad"/><stop offset=".3" stop-color="#d7b363"/><stop offset=".47" stop-color="#f3de9c"/><stop offset=".62" stop-color="#c99c47"/><stop offset="1" stop-color="#a2772b"/></linearGradient>
+  <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e7aa"/><stop offset=".32" stop-color="#d9ae52"/><stop offset=".48" stop-color="#f5dc93"/><stop offset=".64" stop-color="#c4913a"/><stop offset="1" stop-color="#9c6f24"/></linearGradient>
+  <linearGradient id="g-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfcfc"/><stop offset=".38" stop-color="#d3d8da"/><stop offset=".52" stop-color="#8f989e"/><stop offset=".68" stop-color="#c7cdd0"/><stop offset="1" stop-color="#eef0f1"/></linearGradient>
   <linearGradient id="g-bridge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3efe2"/><stop offset=".6" stop-color="#ddd6c2"/><stop offset="1" stop-color="#c3bba4"/></linearGradient>
   <radialGradient id="g-plate" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#f0ebdc"/><stop offset=".7" stop-color="#ddd6c3"/><stop offset="1" stop-color="#c9c1aa"/></radialGradient>
   <radialGradient id="g-ruby" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f08aa5"/><stop offset=".5" stop-color="#c32b55"/><stop offset="1" stop-color="#8a1637"/></radialGradient>
   <radialGradient id="g-blue" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7fa1d0"/><stop offset="1" stop-color="#2f4d7c"/></radialGradient>
   <pattern id="p-hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 1.1H2.2" stroke="#3a2f1c" stroke-width=".22" opacity=".28"/></pattern>
-  <pattern id="p-grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="3.2" fill="none" stroke="#8d8468" stroke-width=".18" opacity=".35"/><circle cx="0" cy="0" r="3.2" fill="none" stroke="#8d8468" stroke-width=".18" opacity=".3"/><circle cx="7" cy="7" r="3.2" fill="none" stroke="#8d8468" stroke-width=".18" opacity=".3"/></pattern>
+  <radialGradient id="g-perl" cx=".36" cy=".34" r=".7"><stop offset="0" stop-color="#fffdf7"/><stop offset=".45" stop-color="#ece6d6"/><stop offset=".85" stop-color="#d6ceb8"/><stop offset="1" stop-color="#c9bfa4"/></radialGradient>
+  <pattern id="p-grain" width="4" height="3.5" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="2.15" fill="url(#g-perl)"/><circle cx="4" cy="0" r="2.15" fill="url(#g-perl)"/><circle cx="2" cy="1.75" r="2.15" fill="url(#g-perl)"/><circle cx="0" cy="3.5" r="2.15" fill="url(#g-perl)"/><circle cx="4" cy="3.5" r="2.15" fill="url(#g-perl)"/></pattern>
+  <linearGradient id="g-stripe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".32" stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset=".78" stop-color="#5a4c30" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <pattern id="p-geneva" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><rect width="8" height="8" fill="url(#g-stripe)"/></pattern>
+  <filter id="f-sh1" x="-15%" y="-15%" width="140%" height="140%"><feDropShadow dx=".45" dy=".7" stdDeviation=".55" flood-color="#2b2010" flood-opacity=".38"/></filter>
+  <filter id="f-sh2" x="-15%" y="-15%" width="140%" height="140%"><feDropShadow dx=".9" dy="1.4" stdDeviation="1" flood-color="#2b2010" flood-opacity=".34"/></filter>
+  <filter id="f-sh3" x="-15%" y="-15%" width="140%" height="140%"><feDropShadow dx="1.4" dy="2.2" stdDeviation="1.5" flood-color="#2b2010" flood-opacity=".3"/></filter>
+  <filter id="f-hot" x="-12%" y="-12%" width="124%" height="124%"><feMorphology in="SourceAlpha" operator="dilate" radius=".42" result="d"/><feFlood flood-color="#fa4c25"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <style>
     .brass{fill:url(#g-brass)} .gold{fill:url(#g-gold)} .steel{fill:url(#g-steel)} .bridge{fill:url(#g-bridge)}
-    .plate{fill:url(#g-plate)} .ruby{fill:url(#g-ruby)} .blue{fill:url(#g-blue)}
+    .plate{fill:url(#g-plate)} .ruby{fill:url(#g-ruby)} .blue{fill:url(#g-blue)} .geneva{fill:url(#p-geneva)}
   </style>
   <marker id="m-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M1 1.5L9 5L1 8.5Z" fill="#fa4c25"/></marker>
 </defs>`;
@@ -60,7 +67,7 @@ export function createStage(svg, names) {
   const covers = new Set(['cock', 'trainBridge', 'barrelBridge', 'winding']);
   let html = DEFS + '<g class="world">';
   for (const p of parts) {
-    html += `<g class="part${covers.has(p.id) ? ' cover' : ''}" data-part="${p.id}"><title>${names[p.id]}</title><g class="lift">`;
+    html += `<g class="part${covers.has(p.id) ? ' cover' : ''}" data-part="${p.id}"><title>${names[p.id]}</title><g class="lift"${p.id === 'plate' ? '' : ` filter="url(#f-sh${p.z < 2 ? 1 : p.z < 4.5 ? 2 : 3})"`}>`;
     p.layers.forEach((L, li) => {
       const inner = (body, k) => {
         const spun = L.spin ? `<g class="spin" data-key="${L.spin.key}" data-layer="${li}">${body}</g>` : body;
