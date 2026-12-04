@@ -6,7 +6,8 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const UNKNOWN = '<span class="unknown">not published</span>';
 
 // chart geometry, in seconds a day
-const LO = -25, HI = 45, W = 640, LEFT = 150, RIGHT = 14, ROW = 26, TOP = 26;
+const LO = -25, HI = 45, RIGHT = 14, ROW = 26, TOP = 26;
+let W = 640, LEFT = 150;   // set to the chart's on-screen width, so its text stays at its CSS size
 const x = (s) => LEFT + ((s - LO) / (HI - LO)) * (W - LEFT - RIGHT);
 
 function chart(a, b) {
@@ -16,7 +17,7 @@ function chart(a, b) {
     `<line class="c-grid${t === 0 ? ' zero' : ''}" x1="${x(t)}" x2="${x(t)}" y1="${TOP - 6}" y2="${h - 6}"/><text class="c-tick" x="${x(t)}" y="${TOP - 12}">${t > 0 ? '+' : t < 0 ? '−' : ''}${Math.abs(t)}</text>`).join('');
   const bars = rows.map((m, i) => {
     const y = TOP + i * ROW;
-    const cls = m.id === a ? 'a' : m.id === b ? 'b' : m.id === 'quartz' ? 'q' : '';
+    const cls = (m.id === a ? 'a' : m.id === b ? 'b' : m.id === 'quartz' ? 'q' : '') + (m.rate.basis === 'reading' ? ' reading' : '');
     const x0 = x(m.rate.lo), x1 = Math.max(x(m.rate.hi), x0 + 2);
     const tag = m.id === a ? 'A ' : m.id === b ? 'B ' : '';
     return `<g class="c-row ${cls}" data-id="${m.id}">
@@ -25,7 +26,8 @@ function chart(a, b) {
       <rect class="c-bar" x="${x0}" y="${y + 4}" width="${x1 - x0}" height="12" rx="2"/>
     </g>`;
   }).join('');
-  return `<svg viewBox="0 0 ${W} ${h + 14}" role="img" aria-labelledby="c-chart-t"><title id="c-chart-t">Official rate limits in seconds a day for each calibre; A is ${esc(byId[a].name)}, B is ${esc(byId[b].name)}</title>${ticks}${bars}<text class="c-axis" x="${W - RIGHT}" y="${h + 8}">seconds gained (+) or lost (−) a day</text></svg>`;
+  const pats = `<defs><pattern id="c-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" class="c-hatch-bg"/><rect width="1.6" height="4" class="c-hatch-ln"/></pattern></defs>`;
+  return `<svg viewBox="0 0 ${W} ${h + 14}" role="img" aria-labelledby="c-chart-t"><title id="c-chart-t">Published rate limits in seconds a day for each calibre; A is ${esc(byId[a].name)}, B is ${esc(byId[b].name)}</title>${pats}${ticks}${bars}<text class="c-axis" x="${W - RIGHT}" y="${h + 8}">seconds gained (+) or lost (−) a day</text></svg>`;
 }
 
 function table(a, b) {
@@ -46,8 +48,11 @@ function verdict(a, b) {
   const A = byId[a], B = byId[b];
   const span = (m) => m.rate.hi - m.rate.lo;
   const [wide, tight] = span(A) >= span(B) ? [A, B] : [B, A];
-  if (span(wide) === span(tight)) return `Both are allowed a ${span(A)}-second spread a day.`;
-  return `${esc(tight.short)} is allowed a spread of ${span(tight)} seconds a day (${rateText(tight.rate)}); ${esc(wide.short)} is allowed ${span(wide)} (${rateText(wide.rate)}), ${Math.round(span(wide) / span(tight) * 10) / 10} times as wide.`;
+  const caveat = A.rate.basis !== B.rate.basis
+    ? ` Not a like-for-like test: ${esc((A.rate.basis === 'reading' ? A : B).short)}’s figure is a short reading of a freshly wound movement, ${esc((A.rate.basis === 'reading' ? B : A).short)}’s an average over days of testing.`
+    : '';
+  if (span(wide) === span(tight)) return `Both are allowed a ${span(A)}-second spread a day.${caveat}`;
+  return `${esc(tight.short)} is allowed a spread of ${span(tight)} seconds a day (${rateText(tight.rate)}); ${esc(wide.short)} is allowed ${span(wide)} (${rateText(wide.rate)}), ${Math.round(span(wide) / span(tight) * 10) / 10} times as wide.${caveat}`;
 }
 
 export function mountCompare(root) {
@@ -63,11 +68,13 @@ export function mountCompare(root) {
     </div>
     <p class="c-verdict" id="c-verdict" aria-live="polite"></p>
     <figure class="c-chart"><div id="c-chart"></div>
-      <figcaption>Each bar is the official limit on the average daily rate, as published. Makers test in different ways, so read the line “Tested as” before comparing: a cased watch on a wearing machine is a harder test than a bare movement on a bench. Quartz, about 15 seconds a month, is drawn for scale.</figcaption>
+      <figcaption>Each bar is the maker’s or certifier’s published rate limit. Solid bars are averages over days of testing; striped bars are short readings on a timing machine of a freshly wound movement, a gentler test. Read “Tested as” before comparing: a cased watch on a wearing machine is a harder test than a bare movement on a bench. Quartz, about 15 seconds a month, is drawn for scale.</figcaption>
     </figure>
     <div class="c-table-wrap" id="c-table"></div>`;
   const selA = root.querySelector('#c-a'), selB = root.querySelector('#c-b');
   const draw = () => {
+    const w = root.querySelector('.c-chart').clientWidth || 640;
+    W = Math.max(330, Math.min(640, Math.round(w))); LEFT = W < 480 ? 142 : 150;
     selA.value = state.a; selB.value = state.b;
     root.querySelector('#c-chart').innerHTML = chart(state.a, state.b);
     root.querySelector('#c-table').innerHTML = table(state.a, state.b);
@@ -88,4 +95,6 @@ export function mountCompare(root) {
     draw();
   });
   draw();
+  let width = root.clientWidth;
+  new ResizeObserver(() => { if (root.clientWidth !== width) { width = root.clientWidth; draw(); } }).observe(root);
 }

@@ -262,6 +262,12 @@ input[type="range"] { width: 100%; accent-color: var(--orange); margin: 0; }
 .c-row.b .c-bar { fill: var(--ink); }
 .c-row.a .c-name, .c-row.b .c-name { font-weight: 700; }
 .c-row.q .c-bar { fill: none; stroke: var(--muted); stroke-dasharray: 2 2; }
+.c-hatch-bg { fill: #ddd9ce; }
+.c-hatch-ln { fill: #a29e93; }
+.c-row.reading .c-bar { fill: url(#c-hatch); }
+.c-row.reading.a .c-bar, .c-row.reading.b .c-bar { fill: url(#c-hatch); stroke-width: 2; }
+.c-row.reading.a .c-bar { stroke: var(--orange); }
+.c-row.reading.b .c-bar { stroke: var(--ink); }
 .c-row.q .c-name { fill: var(--muted); font-style: italic; }
 .c-table-wrap { overflow-x: auto; }
 .c-table { width: 100%; border-collapse: collapse; font-size: 14px; }

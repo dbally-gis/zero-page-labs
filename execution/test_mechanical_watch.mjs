@@ -558,7 +558,9 @@ test('every new claim about jewels and other movements has its source listed', (
 
 test('the movement comparison: real calibres, sourced figures, honest unknowns', async () => {
   const { MOVEMENTS, SOURCES, ROWS, PAIRS, rateText } = await import('../experiments/mechanical-watch/movements.mjs');
-  assert.ok(MOVEMENTS.length >= 6, 'at least six calibres');
+  assert.ok(new Set(MOVEMENTS.map((m) => m.name.split(',')[0])).size >= 6, 'at least six distinct calibres');
+  for (const m of MOVEMENTS) assert.ok(['reading', 'days'].includes(m.rate.basis), `${m.id} says whether its limit is a short reading or a multi-day average`);
+  assert.doesNotMatch(html, /Eight real calibres|hundred-dollar|in a 15,000-gauss field|Since 1 January 2017 a watch/, 'corrected claims stay corrected');
   const ids = new Set(MOVEMENTS.map((m) => m.id));
   assert.equal(ids.size, MOVEMENTS.length, 'ids are unique');
   for (const m of MOVEMENTS) {
