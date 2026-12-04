@@ -3,6 +3,7 @@
 import * as E from './engine.mjs';
 import { createStage, createInset, createDial, LEGEND } from './render.mjs';
 import { STATIONS, PARTS, PHASES, TICK, STATUS, explain, springNote } from './content.mjs';
+import { mountCompare } from './compare.mjs';
 
 const $ = (id) => document.getElementById(id);
 const app = $('app'), stageEl = $('stage');
@@ -275,3 +276,5 @@ requestAnimationFrame((t) => { last = t; tick(t); });
 
 // Handle for tests and for poking at the model from the console.
 window.watch = { sim, ui, E, setMode, setPull, selectStation, selectPart, setPaused };
+
+mountCompare(document.getElementById('compare-app'));

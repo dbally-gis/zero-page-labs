@@ -555,3 +555,35 @@ test('every new claim about jewels and other movements has its source listed', (
   for (const fact of ['26 June 1801', '1974', '32,768', '15 seconds in 30 days', 'eight turns a second', '1902'])
     assert.ok((html.match(new RegExp(fact, 'g')) || []).length >= 2, `${fact} appears in the text and in its source note`);
 });
+
+test('the movement comparison: real calibres, sourced figures, honest unknowns', async () => {
+  const { MOVEMENTS, SOURCES, ROWS, PAIRS, rateText } = await import('../experiments/mechanical-watch/movements.mjs');
+  assert.ok(MOVEMENTS.length >= 6, 'at least six calibres');
+  const ids = new Set(MOVEMENTS.map((m) => m.id));
+  assert.equal(ids.size, MOVEMENTS.length, 'ids are unique');
+  for (const m of MOVEMENTS) {
+    assert.ok(m.src.length > 0, `${m.id} cites a source`);
+    for (const k of m.src) assert.ok(SOURCES[k], `${m.id} cites a known source ${k}`);
+    assert.ok(m.rate.lo < m.rate.hi, `${m.id} rate band runs low to high`);
+    assert.match(m.rate.tested, /movement|cased|watch/, `${m.id} says what was tested`);
+    assert.ok(Number.isInteger(m.vph) && m.vph >= 18000, `${m.id} beat rate`);
+    for (const [label, get] of ROWS) {
+      const v = get(m);
+      assert.ok(v === null || (v !== undefined && v !== ''), `${m.id} ${label} is a value or null, never blank`);
+    }
+  }
+  for (const [a, b] of PAIRS) assert.ok(ids.has(a) && ids.has(b) && a !== b, `pair ${a}/${b}`);
+  for (const s of Object.values(SOURCES)) assert.ok(html.includes(s.url.replace(/&/g, '&amp;')) || html.includes(s.url), `page lists ${s.url}`);
+  // the published limits, as read from the sources on 2026-12-04
+  const rate = (id) => rateText(MOVEMENTS.find((m) => m.id === id).rate);
+  assert.equal(rate('nh35'), '−20 to +40 s a day');
+  assert.equal(rate('eta-std'), '0 to +24 s a day');
+  assert.equal(rate('eta-top'), '0 to +8 s a day');
+  assert.equal(rate('eta-cosc'), '−4 to +6 s a day');
+  assert.equal(rate('rolex'), '−2 to +2 s a day');
+  assert.equal(rate('omega'), '0 to +5 s a day');
+  assert.equal(rate('gs'), '−3 to +5 s a day');
+  assert.equal(rate('patek'), '−1 to +2 s a day');
+  assert.match(html, /60% of its manufacturing cost/);
+  assert.match(html, /not how well the watch keeps time/);
+});
