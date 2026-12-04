@@ -23,7 +23,11 @@
           "label": "Browser edition on GitHub ↗",
           "href": "https://github.com/dbally-gis/zero-page-labs/tree/main/experiments/retro-glitch"
         }
-      ]
+      ],
+      "schema": {
+        "type": "WebApplication",
+        "category": "MultimediaApplication"
+      }
     },
     {
       "slug": "lexical",
@@ -47,7 +51,11 @@
           "label": "Original project on GitHub ↗",
           "href": "https://github.com/globe-and-atlas/lexical"
         }
-      ]
+      ],
+      "schema": {
+        "type": "WebApplication",
+        "category": "MultimediaApplication"
+      }
     },
     {
       "slug": "maritime",
@@ -71,7 +79,12 @@
           "label": "Explore the source on GitHub ↗",
           "href": "https://github.com/dbally-gis/zero-page-labs/tree/main/experiments/maritime"
         }
-      ]
+      ],
+      "schema": {
+        "type": "LearningResource",
+        "learningResourceType": "Interactive map",
+        "about": "Naval battles"
+      }
     },
     {
       "slug": "come-at-me",
@@ -90,7 +103,11 @@
         "height": 720,
         "label": "Open the COME AT ME prototype"
       },
-      "links": []
+      "links": [],
+      "schema": {
+        "type": "Game",
+        "genre": "Card game"
+      }
     },
     {
       "slug": "rack-lab",
@@ -115,7 +132,11 @@
           "href": "/experiments/rack-lab/come-at-me-8-slot.stl",
           "download": true
         }
-      ]
+      ],
+      "schema": {
+        "type": "WebApplication",
+        "category": "DesignApplication"
+      }
     },
     {
       "slug": "bellona",
@@ -135,7 +156,12 @@
         "label": "Open the HMS Bellona cutaway"
       },
       "note": "3D CUTAWAY · GUIDED TACK",
-      "links": []
+      "links": [],
+      "schema": {
+        "type": "LearningResource",
+        "learningResourceType": "Interactive 3D model",
+        "about": "HMS Bellona, a 74-gun ship of the line"
+      }
     },
     {
       "slug": "biblical-travels",
@@ -155,7 +181,12 @@
         "label": "Open Biblical Travels"
       },
       "note": "GOSPELS & ACTS · VERSE LINKS AT EACH STOP",
-      "links": []
+      "links": [],
+      "schema": {
+        "type": "LearningResource",
+        "learningResourceType": "Interactive map",
+        "about": "Journeys in the Gospels and Acts"
+      }
     },
     {
       "slug": "projection",
@@ -174,7 +205,12 @@
         "label": "Open Projection cabinet"
       },
       "note": "24 PROJECTIONS · CONSTRUCTION LAB",
-      "links": []
+      "links": [],
+      "schema": {
+        "type": "LearningResource",
+        "learningResourceType": "Interactive map",
+        "about": "Map projections"
+      }
     },
     {
       "slug": "unveil",
@@ -193,7 +229,14 @@
         "label": "Open UNVEIL"
       },
       "note": "DAILY · SENTINEL-2 IMAGERY",
-      "links": []
+      "links": [],
+      "schema": {
+        "type": "VideoGame",
+        "genre": [
+          "Puzzle",
+          "Geography"
+        ]
+      }
     },
     {
       "slug": "arca",
@@ -212,7 +255,12 @@
         "label": "Open The Composing Ark"
       },
       "note": "KIRCHER 1650 · FOUR VOICES · PLAYS IN YOUR BROWSER",
-      "links": []
+      "links": [],
+      "schema": {
+        "type": "LearningResource",
+        "learningResourceType": "Interactive simulation",
+        "about": "Athanasius Kircher's Arca Musarithmica"
+      }
     },
     {
       "slug": "longitude",
@@ -231,7 +279,14 @@
         "label": "Open Longitude, 1714"
       },
       "note": "DAILY VOYAGE · DEAD RECKONING · HARRISON'S CLOCK",
-      "links": []
+      "links": [],
+      "schema": {
+        "type": "VideoGame",
+        "genre": [
+          "Navigation",
+          "History"
+        ]
+      }
     },
     {
       "slug": "map-monsters",
@@ -250,7 +305,12 @@
         "label": "Open Map Monsters"
       },
       "note": "THREE PLATES · TWO VIEWS · PUBLIC-DOMAIN SCANS",
-      "links": []
+      "links": [],
+      "schema": {
+        "type": "LearningResource",
+        "learningResourceType": "Interactive exhibit",
+        "about": "Sea monsters on historical maps"
+      }
     },
     {
       "slug": "myth-or-record",
@@ -269,7 +329,11 @@
         "label": "Open Real or Not?"
       },
       "note": "28 FLOORS · 1200–1800 · EVERY ANSWER SOURCED",
-      "links": []
+      "links": [],
+      "schema": {
+        "type": "Quiz",
+        "about": "Historic prisons and dungeons"
+      }
     },
     {
       "slug": "places-that-werent",
@@ -288,7 +352,12 @@
         "label": "Open Places That Weren’t"
       },
       "note": "SEVEN CASES · REAL MAP SCANS · VERIFIED SOURCES",
-      "links": []
+      "links": [],
+      "schema": {
+        "type": "LearningResource",
+        "learningResourceType": "Interactive exhibit",
+        "about": "Phantom islands on historical maps"
+      }
     },
     {
       "slug": "westminster-tilt",
@@ -312,7 +381,14 @@
           "label": "The tournament trilogy ↗",
           "href": "/tournament/"
         }
-      ]
+      ],
+      "schema": {
+        "type": "VideoGame",
+        "genre": [
+          "Jousting",
+          "History"
+        ]
+      }
     },
     {
       "slug": "ring-run",
@@ -336,7 +412,14 @@
           "label": "The tournament trilogy ↗",
           "href": "/tournament/"
         }
-      ]
+      ],
+      "schema": {
+        "type": "VideoGame",
+        "genre": [
+          "Tournament",
+          "History"
+        ]
+      }
     },
     {
       "slug": "quintain",
@@ -360,7 +443,14 @@
           "label": "The tournament trilogy ↗",
           "href": "/tournament/"
         }
-      ]
+      ],
+      "schema": {
+        "type": "VideoGame",
+        "genre": [
+          "Tournament",
+          "History"
+        ]
+      }
     },
     {
       "slug": "splat-yourself",
@@ -378,7 +468,11 @@
         "height": 640,
         "label": "Open Splat Yourself"
       },
-      "note": "RUNS IN YOUR BROWSER · PNG EXPORT · 3D SPLATS"
+      "note": "RUNS IN YOUR BROWSER · PNG EXPORT · 3D SPLATS",
+      "schema": {
+        "type": "WebApplication",
+        "category": "MultimediaApplication"
+      }
     },
     {
       "slug": "slideways",
@@ -396,7 +490,11 @@
         "height": 640,
         "label": "Play Slideways"
       },
-      "note": "THREE DRIVING EXPERIMENTS · SIMPLIFIED PHYSICS"
+      "note": "THREE DRIVING EXPERIMENTS · SIMPLIFIED PHYSICS",
+      "schema": {
+        "type": "VideoGame",
+        "genre": "Driving"
+      }
     },
     {
       "slug": "mechanical-watch",
@@ -415,7 +513,12 @@
         "label": "Open Anatomy of a Mechanical Watch"
       },
       "note": "A RUNNING ESCAPEMENT · 13 PARTS · SOURCED",
-      "links": []
+      "links": [],
+      "schema": {
+        "type": "LearningResource",
+        "learningResourceType": "Interactive simulation",
+        "about": "Mechanical watch movements"
+      }
     },
     {
       "slug": "at-the-butts",
@@ -434,7 +537,14 @@
         "label": "Play At the Butts"
       },
       "note": "THREE MATCHES · ASCHAM’S WIND · SOURCES INCLUDED",
-      "links": []
+      "links": [],
+      "schema": {
+        "type": "VideoGame",
+        "genre": [
+          "Archery",
+          "History"
+        ]
+      }
     }
   ]
 }

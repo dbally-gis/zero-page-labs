@@ -25,6 +25,9 @@ SHARE_SIZE = (1200, 630)
 SHARE_DIR = 'assets/share'
 REQUIRED = ('slug', 'title', 'category', 'added', 'status', 'summary', 'tagline', 'cta', 'cover')
 GOATCOUNTER_CODE = re.compile(r'[a-z0-9][a-z0-9-]{0,62}')
+# schema.org types an experiment may declare in its "schema" entry, for the page's structured data.
+SCHEMA_TYPES = {'VideoGame', 'Game', 'Quiz', 'LearningResource', 'WebApplication'}
+AUTHOR = {'@type': 'Person', 'name': 'Daniel Bally'}
 
 
 class ContentError(ValueError):
@@ -55,6 +58,9 @@ def load_experiments(root: Path) -> list[dict]:
         previous = added
         if not (root / 'experiments' / slug / 'index.html').is_file():
             raise ContentError(f'{slug}: experiments/{slug}/index.html does not exist')
+        schema = item.get('schema')
+        if schema is not None and schema.get('type') not in SCHEMA_TYPES:
+            raise ContentError(f"{slug}: schema.type must be one of {', '.join(sorted(SCHEMA_TYPES))}")
         if not (root / item['cover']['src'].lstrip('/')).is_file():
             raise ContentError(f"{slug}: cover {item['cover']['src']} does not exist")
         item['number'] = data['first_number'] + offset
@@ -338,6 +344,51 @@ def head_tags(content: str, path: str, spec: dict, origin: str) -> str:
     return ''.join(tags)
 
 
+def structured_data(path: str, description: str, origin: str, experiments: list[dict]) -> str:
+    """schema.org JSON-LD for the home page, the experiments index and each experiment that declares a type.
+
+    It says what a page is (a game, a quiz, a learning resource, a web app) and who made it. Names and
+    descriptions come from the experiment list and the page's own description, so nothing is added
+    that the page does not already say.
+    """
+    site = {'@type': 'Organization', '@id': f'{origin}/#org', 'name': 'Zero Page Labs', 'url': f'{origin}/', 'founder': AUTHOR}
+    data: dict | None = None
+    if path == '/':
+        data = {'@context': 'https://schema.org', '@graph': [
+            site,
+            {'@type': 'WebSite', 'name': 'Zero Page Labs', 'url': f'{origin}/', 'description': description,
+             'publisher': {'@id': f'{origin}/#org'}, 'inLanguage': 'en'},
+        ]}
+    elif path == '/experiments/':
+        data = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Experiments', 'url': origin + path,
+                'description': description, 'publisher': site,
+                'mainEntity': {'@type': 'ItemList', 'itemListElement': [
+                    {'@type': 'ListItem', 'position': i + 1, 'url': origin + item['href'], 'name': item['title']}
+                    for i, item in enumerate(newest_first(experiments))]}}
+    else:
+        item = next((e for e in experiments if e['href'] == path), None)
+        schema = item and item.get('schema')
+        if schema:
+            kind = schema['type']
+            data = {'@context': 'https://schema.org', '@type': kind, 'name': item['title'], 'description': description,
+                    'url': origin + path, 'image': f"{origin}/{SHARE_DIR}/{item['slug']}.png",
+                    'datePublished': item['added'], 'inLanguage': 'en', 'isAccessibleForFree': True,
+                    'author': AUTHOR, 'publisher': site}
+            if kind in ('VideoGame', 'WebApplication'):
+                data.update(applicationCategory=schema.get('category', 'GameApplication' if kind == 'VideoGame' else 'MultimediaApplication'),
+                            operatingSystem='Any (runs in a web browser)',
+                            offers={'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'})
+            if kind == 'VideoGame':
+                data['gamePlatform'] = 'Web browser'
+            for key in ('genre', 'learningResourceType', 'about'):
+                if schema.get(key):
+                    data[key] = schema[key]
+    if not data:
+        return ''
+    # "</" inside a script would end it early; JSON allows the escaped form
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+
+
 def counter_tag(site: dict) -> str:
     """The visitor counter script, or nothing while no counter is configured."""
     code = site.get('analytics', {}).get('goatcounter', '')
@@ -352,6 +403,7 @@ def finish_pages(root: Path, output: Path) -> None:
     """Add share tags to every listed page and the counter, if any, to every page."""
     site = load_site(root)
     by_path = {path: spec for spec in share_specs(root) for path in spec['paths']}
+    experiments = load_experiments(root)
     counter = counter_tag(site)
     for page in output.rglob('*.html'):
         relative = page.relative_to(output).as_posix()
@@ -360,6 +412,9 @@ def finish_pages(root: Path, output: Path) -> None:
         extra = counter
         if path in by_path and relative.endswith('index.html'):
             extra = head_tags(content, path, by_path[path], site['origin']) + extra
+            if 'application/ld+json' not in content:
+                description = unescape(_first(r'''<meta name=["']description["'] content="(.*?)"''', content))
+                extra = structured_data(path, description, site['origin'], experiments) + extra
         if extra:
             if '</head>' not in content:
                 raise ContentError(f'{relative} has no </head>')

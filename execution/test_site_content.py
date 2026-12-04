@@ -234,3 +234,80 @@ class RealSiteTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def ld(tag: str) -> dict:
+    """The JSON inside a JSON-LD script tag."""
+    assert tag.startswith('<script type="application/ld+json">') and tag.endswith('</script>'), tag[:80]
+    return json.loads(tag[len('<script type="application/ld+json">'):-len('</script>')])
+
+
+class StructuredDataTests(unittest.TestCase):
+    ORIGIN = 'https://example.test'
+    ITEMS = [
+        {'slug': 'game', 'title': 'A Game', 'href': '/experiments/game/', 'added': '2026-12-01', 'schema': {'type': 'VideoGame', 'genre': ['Archery']}},
+        {'slug': 'lesson', 'title': 'A Lesson', 'href': '/experiments/lesson/', 'added': '2026-12-02', 'schema': {'type': 'LearningResource', 'about': 'Watches'}},
+        {'slug': 'plain', 'title': 'Plain', 'href': '/experiments/plain/', 'added': '2026-12-03'},
+    ]
+
+    def test_home_names_the_site_and_its_maker(self):
+        data = ld(site_content.structured_data('/', 'About.', self.ORIGIN, self.ITEMS))
+        kinds = {node['@type']: node for node in data['@graph']}
+        self.assertEqual(kinds['WebSite']['url'], 'https://example.test/')
+        self.assertEqual(kinds['Organization']['founder']['name'], 'Daniel Bally')
+
+    def test_experiments_index_lists_every_experiment_newest_first(self):
+        data = ld(site_content.structured_data('/experiments/', 'All.', self.ORIGIN, self.ITEMS))
+        urls = [e['url'] for e in data['mainEntity']['itemListElement']]
+        self.assertEqual(urls, ['https://example.test/experiments/plain/', 'https://example.test/experiments/lesson/', 'https://example.test/experiments/game/'])
+
+    def test_a_game_is_a_free_browser_game(self):
+        data = ld(site_content.structured_data('/experiments/game/', 'Shoot.', self.ORIGIN, self.ITEMS))
+        self.assertEqual((data['@type'], data['name'], data['description']), ('VideoGame', 'A Game', 'Shoot.'))
+        self.assertEqual(data['offers']['price'], '0')
+        self.assertEqual(data['gamePlatform'], 'Web browser')
+        self.assertEqual(data['genre'], ['Archery'])
+        self.assertEqual(data['image'], 'https://example.test/assets/share/game.png')
+
+    def test_a_learning_resource_is_not_offered_for_sale(self):
+        data = ld(site_content.structured_data('/experiments/lesson/', 'Learn.', self.ORIGIN, self.ITEMS))
+        self.assertEqual(data['@type'], 'LearningResource')
+        self.assertNotIn('offers', data)
+        self.assertEqual(data['about'], 'Watches')
+
+    def test_pages_without_a_declared_type_get_none(self):
+        self.assertEqual(site_content.structured_data('/experiments/plain/', 'P.', self.ORIGIN, self.ITEMS), '')
+        self.assertEqual(site_content.structured_data('/thumbwords/', 'T.', self.ORIGIN, self.ITEMS), '')
+
+    def test_a_closing_tag_in_text_cannot_end_the_script(self):
+        tag = site_content.structured_data('/experiments/game/', 'Bad </script><b>', self.ORIGIN, self.ITEMS)
+        self.assertEqual(tag.count('</script>'), 1)
+        self.assertEqual(ld(tag)['description'], 'Bad </script><b>')
+
+    def test_an_unknown_type_is_rejected(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make_root(root, [experiment('a', '2026-11-07', featured=True, schema={'type': 'Movie'})])
+            with self.assertRaises(site_content.ContentError):
+                site_content.load_experiments(root)
+
+
+class RealSiteSearchTests(unittest.TestCase):
+    """The published pages: every experiment says what it is, and titles and descriptions fit search results."""
+
+    def test_every_experiment_declares_a_type(self):
+        items = json.loads((REPO / 'data/experiments.json').read_text())['experiments']
+        missing = [e['slug'] for e in items if e.get('schema', {}).get('type') not in site_content.SCHEMA_TYPES]
+        self.assertEqual(missing, [])
+
+    def test_titles_and_descriptions_fit_search_results(self):
+        import re
+        items = json.loads((REPO / 'data/experiments.json').read_text())['experiments']
+        for item in items:
+            page = (REPO / 'experiments' / item['slug'] / 'index.html').read_text()
+            title = re.search(r'<title>(.*?)</title>', page, re.S).group(1)
+            description = re.search(r'<meta name="description" content="(.*?)"', page).group(1)
+            self.assertLessEqual(len(title), 80, item['slug'])
+            self.assertTrue(title.endswith('Zero Page Labs'), item['slug'])
+            self.assertLessEqual(len(description), 160, item['slug'])
+            self.assertNotIn('keywords', page.split('</head>')[0].lower(), f"{item['slug']}: no keyword stuffing")
