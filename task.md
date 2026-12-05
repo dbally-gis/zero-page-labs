@@ -43,7 +43,7 @@ Surface: experiments/how-high. Execution: `execution/build_how_high.py` (claims 
 - [x] A charge that fires on the landing step counts as a crash.
 - [x] Dropping the too-low rule from the game's scoring fails the suite.
 - [x] The fresh-context verifier passes. (Wind run 1 FAIL, 9 findings fixed; run 2 FAIL, deploy-below-ground fixed and 30-ft rule added; run 3 FAIL on scoring-test coverage only, fixed with score() in wind.mjs and both scoring mutations confirmed failing, 2026-12-05.)
-- [ ] Published to main and the live page plays a round.
+- [x] Published to main and the live page plays a round. (Commit 9ee0371, deploy run 47570039830; five rounds plus control locks and New game checked live at 1440 and 390, 2026-12-05.)
 
 ## 2026-11-09 — Publish Rack Lab
 
