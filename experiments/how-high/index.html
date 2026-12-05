@@ -24,7 +24,7 @@
       <p class="kicker">Model rockets · A, B and C engines</p>
       <h1>How High Does It <em>Go?</em></h1>
     </div>
-    <p class="plate">3 KITS · 3 ENGINES · REAL THRUST CURVES<br>EVERY NUMBER SOURCED</p>
+    <p class="plate">3 KITS · 3 ENGINES · A WIND GAME<br>REAL THRUST CURVES · EVERY NUMBER SOURCED</p>
   </header>
 
   <p class="lede">Pick a rocket and an engine, then launch. Watch how high it climbs next to things you know, and see whether the parachute comes out at the right moment.</p>
@@ -76,6 +76,29 @@
     <ol class="log" id="log"></ol>
   </section>
 
+  <section class="wind" aria-labelledby="wind-title">
+    <h2 id="wind-title">Wind game: bring it down on the field</h2>
+    <p class="wind-lede">Wind moves a rocket twice. On the way up it turns <em>into</em> the wind, like a weathervane; under its parachute it drifts back <em>with</em> the wind. Tilt the launch rod so it lands inside the field the safety code asks for with that engine. Five rounds, and the wind gets stronger.</p>
+    <div class="wind-grid">
+      <figure class="wind-wrap">
+        <svg id="wind-sky" class="wind-sky" viewBox="0 0 760 420" role="img" aria-labelledby="wind-sky-title"><title id="wind-sky-title">The launch field seen from the side, with the wind, the launch rod and the flight path</title></svg>
+        <figcaption id="w-caption" class="sky-caption" aria-live="polite">Set the rod, then launch.</figcaption>
+      </figure>
+      <div class="wind-console">
+        <p class="w-round"><b id="w-round"></b> <span id="w-wind"></span></p>
+        <label class="w-pick">Rocket <select id="w-kit"></select></label>
+        <label class="w-pick">Engine <select id="w-engine"></select></label>
+        <label class="w-pick">Launch rod <input type="range" id="w-tilt" min="-30" max="30" step="1" value="0"> <output id="w-tilt-out" for="w-tilt"></output></label>
+        <div class="launch-row">
+          <button type="button" id="w-launch" class="launch"><span aria-hidden="true">▲</span> Launch</button>
+          <button type="button" id="w-new" class="ghost" hidden>New game</button>
+        </div>
+        <p class="w-result" id="w-result" aria-live="polite"></p>
+        <ol class="w-rounds" id="w-rounds"></ol>
+      </div>
+    </div>
+  </section>
+
   <section class="code" aria-labelledby="code-title">
     <h2 id="code-title">Reading the engine label</h2>
     <div class="code-grid">
@@ -100,8 +123,9 @@
       <li><b>The flight</b> is worked out a thousandth of a second at a time: engine push up, weight down, air resistance against the motion, straight up from sea level on a still day.</li>
       <li><b>Our assumption:</b> how slippery each rocket is through the air (its drag coefficient) isn't published, so we use 0.75 for all three. With it, our top heights land within about a tenth of the heights Estes projects. Paint, fin shape, wind and a tilted launch rod all change a real flight, so treat the numbers as a good guess, not a promise.</li>
       <li><b>The parachute check</b> compares when the ejection charge fires with when the rocket reaches the top. Within about a second either way counts as good; that window is our rule of thumb.</li>
-      <li><b>The way down</b> is drawn, not worked out: we don't model how fast a parachute or streamer falls.</li>
-      <li><b>Safety first:</b> fly with an adult, on a big open field, under the <a href="https://www.nar.org/safety-information/model-rocket-safety-code/">National Association of Rocketry's Model Rocket Safety Code</a>. Its table says how big a field each engine class needs. Zero Page Labs has no connection to Estes or the NAR.</li>
+      <li><b>The way down</b> in the launcher above is drawn, not worked out. The wind game below does work it out, under the assumptions listed there.</li>
+      <li><b>The wind game</b> uses the same engines, rockets and drag, seen from the side. The rod can tilt up to 30 degrees and the wind tops out at 20 mph, the limits in the safety code; each engine's field is the code's minimum size (100 ft for an A, 200 for a B, 400 for a C), and NASA describes rockets turning into the wind. <b>Our assumptions:</b> the pad sits in the middle of the field; the wind is the same at every height; the rocket turns to face the passing air the moment it leaves a 3-ft rod; the parachute or streamer opens at once and the rocket hanging under it adds no drag; a parachute has a drag coefficient of 0.75; a streamer falls at 7 metres a second and moves with the wind straight away; a parachute or streamer that opens below 30 ft is too low to be safe and scores nothing. Real winds gust and change with height, so treat the game as a way to see the two effects, not a launch planner.</li>
+      <li><b>Safety first:</b> fly with an adult, on a big open field, under the <a href="https://www.nar.org/safety-information/model-rocket-safety-code/">National Association of Rocketry's Model Rocket Safety Code</a>. Its table says how big a field each engine class needs. Zero Page Labs has no connection to Estes, the NAR or NASA.</li>
     </ul>
   </section>
 

@@ -38,10 +38,10 @@ MOTORS = {
 }
 OZ = 28.349523125
 IN = 0.0254
-KITS = [  # name, claim id, weight (oz), diameter (in), length (in), recovery, engines we model (from its recommended list)
-    ('Hi-Flier', 'kit-hi-flier', 1.1, 0.74, 12, 'streamer', ['A8-3', 'A8-5', 'B6-4', 'B6-6', 'C6-5', 'C6-7'], 1500),
-    ('Alpha III', 'kit-alpha-iii', 1.2, 0.98, 12.1, 'parachute', ['A8-3', 'A8-5', 'B6-4', 'B6-6', 'C6-5', 'C6-7'], 1150),
-    ('Big Bertha', 'kit-big-bertha', 2.5, 1.64, 24, 'parachute', ['B6-2', 'B6-4', 'C6-5'], 500),
+KITS = [  # name, claim id, weight (oz), diameter (in), length (in), recovery, engines we model (from its recommended list), projected ft, parachute (in)
+    ('Hi-Flier', 'kit-hi-flier', 1.1, 0.74, 12, 'streamer', ['A8-3', 'A8-5', 'B6-4', 'B6-6', 'C6-5', 'C6-7'], 1500, None),
+    ('Alpha III', 'kit-alpha-iii', 1.2, 0.98, 12.1, 'parachute', ['A8-3', 'A8-5', 'B6-4', 'B6-6', 'C6-5', 'C6-7'], 1150, 12),
+    ('Big Bertha', 'kit-big-bertha', 2.5, 1.64, 24, 'parachute', ['B6-2', 'B6-4', 'C6-5'], 500, 18),
 ]
 LANDMARKS = [  # label, feet, claim id
     ('Statue of Liberty, without its pedestal', 151 + 1 / 12, 'landmark-liberty'),
@@ -53,6 +53,10 @@ LANDMARKS = [  # label, feet, claim id
     ('Empire State Building, top floor', 1250, 'landmark-empire-state'),
     ('Empire State Building, antenna tip', 1454, 'landmark-empire-state'),
 ]
+
+# Wind game: limits and field sizes from the NAR Model Rocket Safety Code, and NASA on weathercocking.
+FIELDS = {'A': ('1.26', '2.50', 100), 'B': ('2.51', '5.00', 200), 'C': ('5.01', '10.00', 400)}
+WIND_SOURCES = ('safety-launcher', 'safety-wind', 'safety-site', 'nasa-weathercock', 'nasa-wind-landing')
 
 
 def norm(text: str) -> str:
@@ -107,21 +111,30 @@ def build() -> dict:
             'url': f"https://www.thrustcurve.org/simfiles/{simfile}/",
         }
     kits = []
-    for name, claim, oz, dia, length, recovery, engines, projected in KITS:
+    for name, claim, oz, dia, length, recovery, engines, projected, chute in KITS:
         quote = claims[claim]['quote']
-        for token in (f'{oz} oz', f'{dia} in', f'Length {length} in', f'{projected} ft'):
+        tokens = [f'{oz} oz', f'{dia} in', f'Length {length} in', f'{projected} ft']
+        tokens.append(f'Recovery System {chute} in.' if chute else 'Recovery System Streamer')
+        for token in tokens:
             if token not in quote:
                 raise ValueError(f'{claim}: {token} is not in its quote')
         for engine in engines:
             if engine not in quote:
                 raise ValueError(f'{claim}: {engine} is not recommended in its quote')
         kits.append({'name': name, 'massKg': round(oz * OZ / 1000, 5), 'diameterM': round(dia * IN, 5), 'lengthIn': length,
-                     'recovery': recovery, 'engines': engines, 'projectedFt': projected, 'source': claim})
+                     'recovery': recovery, 'chuteIn': chute, 'engines': engines, 'projectedFt': projected, 'source': claim})
     landmarks = [{'label': label, 'ft': round(ft, 1), 'source': claim} for label, ft, claim in LANDMARKS]
     landmarks.sort(key=lambda item: item['ft'])
-    used = {k['source'] for k in kits} | {l['source'] for l in landmarks} | {'engine-code'}
+    wind = {'maxTiltDeg': 30, 'maxWindMph': 20, 'fieldFt': {}, 'sources': list(WIND_SOURCES)}
+    if '30 degrees' not in claims['safety-launcher']['quote'] or '20 miles per hour' not in claims['safety-wind']['quote']:
+        raise ValueError('safety-code limits are not in their quotes')
+    for letter, (low, high, ft) in FIELDS.items():
+        if not re.search(rf'{re.escape(low)}–{re.escape(high)} {letter} {ft}(?!\d)', claims['safety-site']['quote']):
+            raise ValueError(f'safety-site: the {letter} row is not in its quote')
+        wind['fieldFt'][letter] = ft
+    used = {k['source'] for k in kits} | {l['source'] for l in landmarks} | {'engine-code'} | set(WIND_SOURCES)
     sources = [{k: claims[i][k] for k in ('id', 'claim', 'url', 'quote')} for i in claims if i in used]
-    return {'kits': kits, 'motors': motors, 'landmarks': landmarks, 'sources': sources}
+    return {'kits': kits, 'motors': motors, 'landmarks': landmarks, 'wind': wind, 'sources': sources}
 
 
 def main() -> int:

@@ -1,4 +1,5 @@
 import { simulate, delayVerdict, impulse, FT } from './model.mjs';
+import { startWindGame } from './wind-game.mjs';
 
 const MPH = 2.236936;
 const NS = 'http://www.w3.org/2000/svg';
@@ -340,6 +341,7 @@ async function main() {
   sync();
   $('launch').addEventListener('click', launch);
   $('clear').addEventListener('click', () => { flights.length = 0; renderLog(); });
+  startWindGame(data);
 }
 
 main().catch((error) => { setCaption(`Couldn't load the flight data (${error.message}).`); });

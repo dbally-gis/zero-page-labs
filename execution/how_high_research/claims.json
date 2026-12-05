@@ -78,5 +78,45 @@
     "unit": "ft",
     "url": "https://www.esbnyc.com/about/facts-figures",
     "quote": "The Empire State Building height is 1,250 feet to its highest occupied floor and 1,454 feet to the top of the building's antenna."
+  },
+  {
+    "id": "safety-launcher",
+    "claim": "NAR Model Rocket Safety Code (August 2012 revision, as reprinted by the Central Ohio Rocketry & Spacemodeling Alliance): the launch rod must point within 30 degrees of vertical.",
+    "value": 30,
+    "unit": "degrees",
+    "url": "https://centralohiorocketry.org/?page_id=140",
+    "quote": "I will launch my rocket from a launch rod, tower, or rail that is pointed to within 30 degrees of the vertical to ensure that the rocket flies nearly straight up"
+  },
+  {
+    "id": "safety-wind",
+    "claim": "NAR Model Rocket Safety Code (August 2012 revision): launch only in winds of 20 mph or less, on a site at least as large as its table shows.",
+    "value": 20,
+    "unit": "mph",
+    "url": "https://centralohiorocketry.org/?page_id=140",
+    "quote": "in an open area at least as large as shown in the accompanying table, and in safe weather conditions with wind speeds no greater than 20 miles per hour"
+  },
+  {
+    "id": "safety-site",
+    "claim": "NAR Model Rocket Safety Code (August 2012 revision) launch-site table: the smallest side of the field is 100 ft for an A engine, 200 ft for a B and 400 ft for a C.",
+    "value": null,
+    "unit": "ft",
+    "url": "https://centralohiorocketry.org/?page_id=140",
+    "quote": "Minimum Site Dimensions (ft.) 0.00–1.25 1/4A, 1/2A 50 1.26–2.50 A 100 2.51–5.00 B 200 5.01–10.00 C 400"
+  },
+  {
+    "id": "nasa-weathercock",
+    "claim": "NASA Glenn: after liftoff a model rocket often turns into the wind (weathercocking), caused by the wind's side force on the rocket.",
+    "value": null,
+    "unit": null,
+    "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-weather-cocking/",
+    "quote": "Following the liftoff of a model rocket, it often turns into the wind."
+  },
+  {
+    "id": "nasa-wind-landing",
+    "claim": "NASA Glenn: in high winds, weathercocking makes it very hard to predict where a rocket will come down.",
+    "value": null,
+    "unit": null,
+    "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/model-rocket-safety/",
+    "quote": "Weather cocking makes it very hard to predict where your rocket will come down in high winds."
   }
 ]

@@ -24,8 +24,26 @@ Surface: experiments/how-high. Execution: `execution/build_how_high.py` (claims 
 - [x] The 390 px page has no horizontal overflow.
 - [x] No console errors on any kit/engine flight.
 - [x] The deep site verifier passes.
-- [ ] The fresh-context verifier passes. (First run FAIL; all 9 findings fixed 2026-12-05; re-review not yet run.)
-- [ ] Daniel approves publishing.
+- [x] The fresh-context verifier passes. (Run 1 FAIL, 9 findings fixed; run 2 FAIL, 3 findings fixed and every mutation from both runs confirmed failing the suite, 2026-12-05.)
+- [x] Daniel approves publishing. ("go ahead, publish first", 2026-12-05; live at /experiments/how-high/, deploy run 47552301816.)
+
+### 2026-12-05 Wind game (same page)
+- [x] Rod tilt limit (30°) comes from a verbatim safety-code quote.
+- [x] Wind limit (20 mph) comes from a verbatim safety-code quote.
+- [x] Field size per engine letter (A 100, B 200, C 400 ft) comes from a verbatim safety-code quote.
+- [x] In still air the side-on model's peak is within 0.5 % of the vertical model.
+- [x] In still air the rocket lands within 0.5 m of the pad.
+- [x] With wind and no tilt, every kit is upwind of the pad when its recovery deploys.
+- [x] Parachute fall speed is within 2 % of drag-equals-weight speed.
+- [x] Every assumption (uniform wind, instant weathercock, 3-ft rod, chute Cd 0.75, streamer 7 m/s) is labelled on the page.
+- [x] At 20 mph at least one kit/engine/tilt lands inside its field.
+- [x] Each deliberate model break tried (7) fails the suite.
+- [x] Chrome 1440 and 390: no console errors, no horizontal overflow, five rounds end in a score.
+- [x] A parachute or streamer that opens below 30 ft scores 0 stars (Daniel kept this rule, 2026-12-05).
+- [x] A charge that fires on the landing step counts as a crash.
+- [x] Dropping the too-low rule from the game's scoring fails the suite.
+- [x] The fresh-context verifier passes. (Wind run 1 FAIL, 9 findings fixed; run 2 FAIL, deploy-below-ground fixed and 30-ft rule added; run 3 FAIL on scoring-test coverage only, fixed with score() in wind.mjs and both scoring mutations confirmed failing, 2026-12-05.)
+- [ ] Published to main and the live page plays a round.
 
 ## 2026-11-09 — Publish Rack Lab
 

@@ -142,13 +142,48 @@ button:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; }
 .sources ol { padding-left: 20px; font-size: 14px; color: var(--muted); }
 .sources li { margin-bottom: 6px; }
 
+/* ---------- wind game ---------- */
+.wind { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 22px; }
+.wind-lede { max-width: 46em; margin: 0 0 16px; }
+.wind-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.wind-wrap { margin: 0; }
+.wind-sky { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+.w-air { fill: #cfe1ec; }
+.w-field { fill: #a9c27a; }
+.w-ring { fill: #c6d99c; }
+.w-label { font: 12px var(--mono); fill: var(--ink); paint-order: stroke; stroke: #e4eef4; stroke-width: 4px; stroke-linejoin: round; }
+.w-scale { stroke: var(--ink); fill: none; }
+.w-sock { fill: var(--red); stroke: var(--ink); stroke-width: 1; }
+.w-rocket { fill: var(--red); stroke: var(--ink); stroke-width: 1.5; }
+.w-land { stroke: var(--ink); stroke-width: 3; }
+.wind-sky .trail { stroke-width: 3; filter: none; stroke: #fff; }
+.wind-console { display: grid; gap: 12px; }
+.w-round { margin: 0; font: 14px/1.4 var(--mono); }
+.w-round b { color: var(--red); margin-right: 6px; }
+.w-pick { display: grid; grid-template-columns: 6.5em 1fr; align-items: center; gap: 8px; font-size: 15px; }
+.w-pick select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); min-width: 0; }
+.w-pick:has(input) { grid-template-columns: 6.5em 1fr 8.5em; }
+.w-pick input { width: 100%; accent-color: var(--red); }
+.w-pick output { font: 13px var(--mono); color: var(--muted); }
+.w-result { margin: 0; min-height: 3em; }
+.w-result b { margin-right: 4px; }
+.w-result .hit { color: var(--good); }
+.w-result .miss { color: var(--red); }
+.w-ghost { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 5 5; opacity: .8; }
+.w-land.ghost { opacity: .45; }
+.w-rounds { margin: 0; padding: 0; list-style: none; font: 13px/1.5 var(--mono); }
+.w-rounds li { display: flex; justify-content: space-between; gap: 8px; border-top: 1px dashed var(--line); padding: 4px 0; }
+.w-stars { color: var(--b); letter-spacing: .1em; white-space: nowrap; }
+
 @media (max-width: 900px) {
   .range { grid-template-columns: 1fr; }
   .sky-wrap { position: static; max-width: 420px; margin: 0 auto; width: 100%; }
   .sky { max-height: 62vh; }
   .code-grid { grid-template-columns: 1fr; }
+  .wind-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
+  .w-pick, .w-pick:has(input) { grid-template-columns: 1fr; gap: 4px; }
   .hh { padding: 4px 16px 48px; }
   .kits { grid-template-columns: 1fr; }
   .kit { grid-template-columns: 34px minmax(0, 1fr); }
@@ -160,3 +195,4 @@ button:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; }
   .label { font-size: 44px; }
   .plate { text-align: left; }
 }
+.launch:disabled, .ghost:disabled { opacity: .45; cursor: default; }
