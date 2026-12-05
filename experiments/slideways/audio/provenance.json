@@ -121,6 +121,46 @@
       "request_hash": "f25cc45eb8458de3ff2ace7be98c5b2f1829ec7e90e066f0c77d5bb5118ddc37",
       "source_sha256": "ec6bfc23d298beba6c42da741fa2a7444c21367b7e89abd0c98af48f1cb2c391",
       "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
+    },
+    "driver-gasp": {
+      "file": "driver-gasp-v1.mp3",
+      "prompt": "Isolated human driver cartoon reaction in English, one crisp startled inhale then a high theatrical double take saying exactly \u201cUh-oh! OH NO!\u201d Comedic, bright, fast. One voice, dry studio recording, no background, music, car or collision.",
+      "model": "eleven_text_to_sound_v3",
+      "loop": false,
+      "seconds_requested": 1.65,
+      "request_hash": "ae88ab089250ebd7a71f0687360f61ae09cc1903443d3027dc57f11a6b4b199e",
+      "source_sha256": "96cc534422abb75394fa3f8b0617233fe3ede1deb985f89b6897a24366b48d31",
+      "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
+    },
+    "driver-whoops": {
+      "file": "driver-whoops-v1.mp3",
+      "prompt": "Isolated human driver voice in English saying exactly \u201cWhoa! Oh NOOO!\u201d An exaggerated comic low-to-high pitch bend on NOOO, slightly frantic but funny. One voice, dry studio recording, no ambience, music, car or collision.",
+      "model": "eleven_text_to_sound_v3",
+      "loop": false,
+      "seconds_requested": 1.85,
+      "request_hash": "c894e88fa8f6c6fbe5bf1cbb61cd7efe96e2e5bbcef0d1920c4eb84e11c77ff7",
+      "source_sha256": "7467734faa2b542928974d62fb639eecc63ab148a43c25319c0b2227bc45b76c",
+      "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
+    },
+    "duck-yell": {
+      "file": "duck-yell-v1.mp3",
+      "prompt": "Isolated cartoon duck surprised with two silly crisp QUACK QUACK bursts, the second squeaks sharply upward. Slapstick, no human speech, injury, background, or music.",
+      "model": "eleven_text_to_sound_v3",
+      "loop": false,
+      "seconds_requested": 0.9,
+      "request_hash": "3f8e45b61a4f36ce3acf0811956317effd9c201758a76a7fe8a916f007cd2914",
+      "source_sha256": "1a19bf9b89e0443432b4dd322a42d9af11252cecc55124500c1f25ebc4846f57",
+      "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
+    },
+    "armadillo-yell": {
+      "file": "armadillo-yell-v1.mp3",
+      "prompt": "Isolated fantasy cartoon armadillo startle sound, a low rubbery snort followed by a short high squeaky yip. Comedic animal vocalization, no speech, injury, background, or music.",
+      "model": "eleven_text_to_sound_v3",
+      "loop": false,
+      "seconds_requested": 0.9,
+      "request_hash": "143218c159371304bb3d99d7f2bf1893f6ab97979e57f53b3b376caf45a8c024",
+      "source_sha256": "270fcc9ca50b627caddcf90089d4febae1a90ab9c30466c701ab2fe060314d8d",
+      "mix": "normalized -23 LUFS target, -2 dBTP ceiling"
     }
   }
 }

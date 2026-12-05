@@ -1,6 +1,6 @@
 import {rainGrip,drivingMetrics,controlFeedback} from './driving-coach.mjs?v=technique-20261130';
 import {floodEffects} from './flood-effects.mjs?v=technique-20261130';
-import {wildlifePlan,wildlifeMotion} from './wildlife-plan.mjs?v=wildlife-motion-20261204';
+import {wildlifePlan,wildlifeMotion} from './wildlife-plan.mjs?v=wildlife-walkers-20261205';
 import {createState,CARS} from './physics.mjs?v=technique-20261130';
 export const WATER_START=0,WATER_END=60,SIGNAL_X=38,STOP_LINE=36,OBSTACLE_X=12;
 export const PARKED_CARS=Array.from({length:6},(_,i)=>[-1,1].map(side=>({x:-25+i*15,y:side*(i%2===(side===1?1:0)?2.1:2.8),length:4.2,width:1.8}))).flat();
@@ -42,7 +42,7 @@ export function advanceFreeHazards(run,state,car){
 export function createHazardDrive({kind='fog',depth=6,current='still',lights='low',density='dense',vehicle='pickup',seed=1,weather='day',wipers='fast',visor=false}={}){
  if(!['rain','glare','fog','flood','tree','debris','wildlife','road','neighborhood'].includes(kind)||![1,6,12,36].includes(Number(depth)))throw new Error('Invalid hazard scenario');
  const wildlife=wildlifePlan(seed);
- return {weather,wipers,visor,roughInputs:0,lastInput:null,minGap:Infinity,hydroTime:0,cutY:2.7,wildlife,wildlifeCount:0,wildlifeHit:false,wildlifeWarningUntil:0,wildlifeFeedback:null,outsideLane:false,road:kind==='road'?roadHazardPlan(seed):null,seed,kind,depth:Number(depth),current,lights,density,vehicle,maxSpeed:0,time:0,leadX:12,leadSpeed:3,entered:false,wetTime:0,brakeTime:0,stopped:0,result:null,revealed:false,revealTime:null,reaction:null,previousThrottle:0,previousBrake:0,anticipatory:false,animalY:wildlife.startY,animalBob:0,start:()=>createState({x:-45,y:kind==='neighborhood'?0:-2,vx:kind==='neighborhood'?2.5:['fog','rain','glare'].includes(kind)?7:6})};
+ return {weather,wipers,visor,roughInputs:0,lastInput:null,minGap:Infinity,hydroTime:0,cutY:2.7,wildlife,wildlifeCount:0,wildlifeHit:false,wildlifeWarningUntil:0,wildlifeFeedback:null,outsideLane:false,road:kind==='road'?roadHazardPlan(seed):null,seed,kind,depth:Number(depth),current,lights,density,vehicle,maxSpeed:0,time:0,leadX:12,leadSpeed:3,entered:false,wetTime:0,brakeTime:0,stopped:0,result:null,revealed:false,revealTime:null,reaction:null,previousThrottle:0,previousBrake:0,anticipatory:false,animalY:wildlife.startY,animalBob:0,animalPhase:0,start:()=>createState({x:-45,y:kind==='neighborhood'?0:-2,vx:kind==='neighborhood'?2.5:['fog','rain','glare'].includes(kind)?7:6})};
 }
 export function advanceHazardTraffic(run,dt){
  if(run.result)return;
@@ -50,7 +50,7 @@ export function advanceHazardTraffic(run,dt){
  if(run.kind==='wildlife'&&run.revealed){
   const pose=wildlifeMotion(run.wildlife,run.time-run.revealTime);
   run.animalY=pose.y;
-  run.animalBob=pose.bob;
+  run.animalBob=pose.bob;run.animalPhase=pose.phase;
  }
  if(['fog','rain','glare'].includes(run.kind)){if(run.kind==='glare')run.cutY=2.7-4.7*Math.min(1,Math.max(0,(run.time-1)/3));run.leadSpeed=Math.max(0,3-run.time*.65);run.leadX+=run.leadSpeed*dt;}
 }
@@ -153,6 +153,7 @@ export function observeHazardDrive(run,s,input,dt){
     run.anticipatory=false;
     run.animalY=run.wildlife.startY;
     run.animalBob=0;
+    run.animalPhase=0;
    }
    return null;
   }
