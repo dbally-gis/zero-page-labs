@@ -1,27 +1,28 @@
+import {continueStreetContact} from './street-contact.mjs?v=neighborhood-crossings-20261205';
 import {kidsInput,mountKidsControls,kidsTireEffects,mountKidsTires,potholePuncture,KIDS_WHEEL_NAMES} from './kids-drive.mjs?v=foley-20261201';
 import {DEFAULT_BIOME,PRACTICE_BIOMES} from './practice-biomes.mjs?v=biomes-20261130';
 import {createWindshieldSplats,addWindshieldSplat} from './windshield-splats.mjs?v=windshield-20261130';
 import {createRunEnding} from './run-ending.mjs?v=keyboard-20261204';
 import {mountBrakingLab} from './braking-lab.mjs?v=shared-art-20261205';
 import {stepSubdivision} from './subdivision-layout.mjs?v=technique-20261130';
-import {createTraffic,advanceTraffic,trafficContact} from './traffic.mjs?v=technique-20261130';
+import {createTraffic,advanceTraffic,trafficContact} from './traffic.mjs?v=neighborhood-crossings-20261205';
 import {drivingMetrics} from './driving-coach.mjs?v=technique-20261130';
 import {drawWeatherGlass} from './weather-view.mjs?v=technique-20261130';
 import {ENVIRONMENTS,createEnvironmentRun,environmentContact} from './environments.mjs?v=technique-20261130';
-import {renderEnvironmentMap,environmentDrivingNote} from './environment-view.mjs?v=technique-20261130';
+import {renderEnvironmentMap,environmentDrivingNote} from './environment-view.mjs?v=neighborhood-crossings-20261205';
 import {LEARNING_TRUCK,driveModeName,driveModeHint} from './vehicle-profile.mjs?v=technique-20261130';
 import {renderFloodView} from './flood-view.mjs?v=technique-20261130';
 import {createDrivingAudio,hazardImpactSound} from './audio.mjs?v=wildlife-walkers-20261205';
 import {createPedalKeys} from './driving-keys.mjs?v=technique-20261130';
 import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=scenario-shortcut-20261204';
-import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=duck-line-20261205';
+import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=neighborhood-crossings-20261205';
 import {mountHazardLessons} from './hazards.mjs?v=wildlife-repeat-20261204';
 import {LESSONS,createLesson,observeLesson,lessonExampleInput} from './lessons.mjs?v=technique-20261130';
 import {unitSystem,speedValue,speedUnit,formatSpeed,formatDistance,formatBrakeEnergy} from './units.mjs?v=technique-20261130';
 import {createComparison, advanceComparison, comparisonFrame, comparisonCameraFrame, panelMetrics} from './comparison.mjs?v=technique-20261130';
 import { DEMOS, demoInput, TECHNIQUE_STEPS } from './demos.mjs?v=technique-20261130';
 import { CARS, ROUTE, createState, step, clamp, wrap, recoveryComplete, roadDistance, overviewFrame, pickupForRange, surfaceAt, OFFROAD, terrainAt, configuredVehicle } from './physics.mjs?v=foley-20261201';
-import { createScene } from './scene.mjs?v=duck-line-20261205';
+import { createScene } from './scene.mjs?v=neighborhood-crossings-20261205';
 const $=id=>document.getElementById(id);
 const sounds=createDrivingAudio($('sound-toggle'));
 let freeHazards=null,freeHazardNotice=null,windshieldSplats=null;
@@ -110,11 +111,6 @@ function restartDriving(){if(drivingWorld)startEnvironment(drivingWorld.id);else
 function focusDriving(){sounds.unlock();$('reset').querySelector('span').textContent='Restart run';document.body.classList.add('driving-session');setUtilityPane('options',false);document.querySelector('.playground').focus({preventScroll:true});}
 function start(){if(guided){startGuidedRun();return;}if(completed){reset();}focusDriving();running=true;paused=false;document.querySelector('.lesson').classList.add('running');$('start').innerHTML='↻ Try again';$('lesson-title').textContent=mode==='grip'?'Follow your curiosity.':mode==='catch'?'Small inputs. Watch the response.':'Five gates. One calm arrival.';$('lesson-copy').textContent=mode==='grip'?'Pedals stay set while you steer. Try changing just one.':mode==='catch'?'Rear moving left? Gently steer left to catch the rear slide. Unwind as it straightens.':'Follow the golden gates in order. Ease off early for the final bay.';}
 function flashImpact(sound='impact'){impact={time:0,severity:Math.min(1,Math.hypot(state.vx,state.vy)/12)};sounds.play(sound);if(!reducedMotion){const p=document.querySelector('.playground');p.classList.remove('impact-pulse');void p.offsetWidth;p.classList.add('impact-pulse');}}
-function impactFeedback(sound){
-  releaseDrivingKeys();
-  flashImpact(sound);
-  $('impact-feedback').hidden=false;
-}
 function potholeFeedback(){
   flashImpact('pothole');
   state.vx*=.82;
@@ -303,7 +299,7 @@ const adultReverseSources=new Set();
 const reverseAction=new Set(['reverse']);
 const adultBackupButton=$('adult-backup');
 function canAdultReverse(){
-  return !kidsMode&&mode==='grip'&&!guided&&!demo&&!hazardDrive&&!drivingWorld&&!comparison;
+  return !kidsMode&&mode==='grip'&&!guided&&!demo&&!hazardDrive&&!comparison;
 }
 function releaseAdultReverse(source){
   adultReverseSources.delete(source);
@@ -413,7 +409,20 @@ function updateHUD(){
       $('cockpit-warning').textContent=hazardDrive.duckLineClear?'LAST DUCK CLEAR · CHECK ROAD':'DUCKS CROSSING · WATCH FOR THE LAST ONE';
     }
   }
-  if(drivingWorld){const note=environmentDrivingNote(drivingWorld,state);$('hazard-driving-status').textContent=note;$('cockpit-warning').textContent=drivingWorld.contact?'CONTACT · RESTART':'STREET PRACTICE';$('objective').textContent=note;return;}
+  if(hazardDrive?.continuingAfterImpact){
+    const recent=hazardDrive.time<hazardDrive.impactNoticeUntil;
+    $('hazard-driving-status').textContent=recent?hazardDrive.impactText:'Keep driving · Slow down and scan the road.';
+    $('cockpit-warning').textContent=recent?'CONTACT · SLOW DOWN':'DRIVE ON · SCAN THE ROAD';
+    objective=$('hazard-driving-status').textContent;
+  }
+  if(drivingWorld){
+    const note=environmentDrivingNote(drivingWorld,state);
+    const actor=drivingWorld.traffic?.neighborhood.active;
+    $('hazard-driving-status').textContent=note;
+    $('cockpit-warning').textContent=drivingWorld.contactNotice?.until>drivingWorld.time?'CONTACT · SLOW DOWN':actor&&!actor.clear?(actor.kind==='ball'?'BALL AHEAD · SCAN BOTH SIDES':'CROSSING AHEAD · YIELD'):'STREET PRACTICE';
+    $('objective').textContent=note;
+    return;
+  }
   updateProfile();
   $('objective').textContent=objective;
   const frame=mapWhole?overviewFrame(state):{x:state.x-45,y:-state.y-30,width:90,height:60,marker:1.2};
@@ -448,6 +457,7 @@ function tick(now){
     if(guided?.kind==='example'){const u=lessonExampleInput(guided.run.definition.id,guided.run.time,state);input.steer=u.steer;input.brake=u.brake;input.throttle=u.throttle;}
     if(demo&&!demo.done)applyDemo();
     if(hazardDrive)advanceHazardTraffic(hazardDrive,1/120);
+    const streetPosition=drivingWorld?{x:state.x,y:state.y,heading:state.heading}:null;
     const integrate=drivingWorld?.id==='suburb'?stepSubdivision.bind(null,step):step;
     const driveInput=adultReverse?(input.brake>0?{...input,throttle:0}:{...kidsInput(reverseAction,state),steer:input.steer}):
       hazardDrive?hazardCommand(hazardDrive,input,state):input;
@@ -461,8 +471,49 @@ function tick(now){
         state.vy*=reverseLimit/speed;
       }
     }
-    if(drivingWorld){drivingWorld.time+=1/120;if(drivingWorld.traffic)advanceTraffic(drivingWorld.traffic,drivingWorld.id,state,1/120,input,car);const contact=trafficContact(drivingWorld.traffic,state,car)??environmentContact(drivingWorld.id,state,car);if(contact){drivingWorld.contact=contact;impactFeedback(contact.kind==='building'?'impact':'car-hit');running=false;completed=true;setPedal('throttle',0);showDrivingEnding('Collision','Your truck stopped at contact. Restart the street drive when you’re ready.',[['Restart street drive',restartDriving],['Free drive',freeDrive]]);break;}continue;}
-    if(hazardDrive){if(hazardDrive.result?.effect==='pothole')continue;const wasWet=hazardDrive.entered;waterForces(hazardDrive,state,1/120);const result=observeHazardDrive(hazardDrive,state,input,1/120);if(!wasWet&&hazardDrive.entered)sounds.play('splash');if(result){if(result.effect==='wildlife-hit'){flashImpact(hazardImpactSound('wildlife',result.species));continue;}if(result.effect==='pothole'){potholeFeedback();$('hazard-driving-status').textContent=result.text;continue;}if(result.effect==='impact')impactFeedback(hazardImpactSound(hazardDrive.kind));else if(result.passed)sounds.play('success');running=false;completed=true;$('hazard-driving-status').textContent=result.title+' · '+result.text;setPedal('throttle',0);showDrivingEnding(result.title,result.text,[['Try again',restartDriving],['Free drive',freeDrive]]);break;}continue;}
+    if(drivingWorld){
+      drivingWorld.time+=1/120;
+      if(drivingWorld.traffic)advanceTraffic(drivingWorld.traffic,drivingWorld.id,state,1/120,input,car);
+      const contact=trafficContact(drivingWorld.traffic,state,car)??environmentContact(drivingWorld.id,state,car);
+      if(continueStreetContact(drivingWorld,state,streetPosition,contact)){
+        if(contact.kind==='sports ball'){
+          const ball=contact.object;
+          ball.clear=true;
+          ball.clearAt=drivingWorld.traffic.time;
+          drivingWorld.traffic.neighborhood.nextAt=ball.clearAt+5;
+          flashImpact('debris-hit');
+        }else if(contact.kind!=='road user'){
+          flashImpact(contact.kind==='building'?'impact':'car-hit');
+        }
+      }
+      continue;
+    }
+    if(hazardDrive){
+      const h=hazardDrive;
+      const wasWet=h.entered;
+      waterForces(h,state,1/120);
+      if(!wasWet&&h.entered)sounds.play('splash');
+      if(h.continuingAfterImpact)continue;
+      const result=observeHazardDrive(h,state,input,1/120);
+      if(!result)continue;
+      if(result.effect==='wildlife-hit'){flashImpact(hazardImpactSound('wildlife',result.species));continue;}
+      if(result.effect==='pothole'||result.effect==='impact'){
+        if(result.effect==='pothole')potholeFeedback();
+        else{flashImpact(hazardImpactSound(h.kind));state.vx*=.75;state.vy*=.75;}
+        h.continuingAfterImpact=true;
+        h.impactNoticeUntil=h.time+4;
+        h.impactText=result.text;
+        h.result=null;
+        continue;
+      }
+      if(result.passed)sounds.play('success');
+      running=false;
+      completed=true;
+      $('hazard-driving-status').textContent=result.title+' · '+result.text;
+      setPedal('throttle',0);
+      showDrivingEnding(result.title,result.text,[['Try again',restartDriving],['Free drive',freeDrive]]);
+      break;
+    }
     if(guided){const result=observeLesson(guided.run,state,input);if(result){completeGuided(result);break;}continue;}
     if(demo){if(elapsed>=DEMOS[demo.id].duration){demo.done=true;running=false;$('lesson-title').textContent='Now try it yourself.';$('lesson-copy').textContent='Replay to compare the inputs, or take control of this car.';showDrivingEnding('Demo complete','Try it yourself or replay the inputs.',[['Take control',takeControl],['Replay demo',startDemo]]);break;}continue;}
     if(mode==='grip'&&area==='lot'){
@@ -571,9 +622,9 @@ function startEnvironment(id){
  const definition=ENVIRONMENTS[id];if(!definition)throw new Error('Unknown environment');
  car=LEARNING_TRUCK.car;range=LEARNING_TRUCK.range;gear=LEARNING_TRUCK.gear;tires=LEARNING_TRUCK.tires;tcEnabled=true;surface='dry';area='lot';mode='grip';profileVisible=false;
  $('car').value=car;$('drive-range').value=range;$('transmission').value=gear;$('tires').value=tires;
- reset();drivingWorld=createEnvironmentRun(id);if(id==='suburb')drivingWorld.traffic=createTraffic();state=drivingWorld.start();$('scenario-select').value=`world:${id}`;describeScenario();
+ reset();drivingWorld=createEnvironmentRun(id);if(id==='suburb')drivingWorld.traffic=createTraffic(crypto.getRandomValues(new Uint32Array(1))[0]);state=drivingWorld.start();$('scenario-select').value=`world:${id}`;describeScenario();
  running=true;paused=false;document.body.classList.add('hazard-driving');$('cockpit').hidden=false;$('hazard-panel').hidden=true;$('hazard-driving-bar').hidden=false;
- $('hazard-driving-title').textContent=definition.name;$('hazard-model-note').textContent=definition.note+(id==='suburb'?' Moving practice traffic: driveway exits, junction approaches and parked-car passing. Drivers use simplified yielding; pedestrians are not simulated.':' Parked traffic only; moving traffic is not simulated.');
+ $('hazard-driving-title').textContent=definition.name;$('hazard-model-note').textContent=definition.note+(id==='suburb'?' Moving traffic, people crossing, riders, and balls rolling into the road. Scan sidewalks and driveways.':' Parked traffic only; moving traffic is not simulated.');
  $('driving-lights').parentElement.hidden=true;$('hazard-camera').textContent='View: Driver’s seat';focusDriving();showRunControls(true);$('reset').querySelector('span').textContent='Return to start';updateHUD();
 }
 

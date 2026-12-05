@@ -88,7 +88,7 @@ export function observeHazardDrive(run,s,input,dt){
    if(refuge){run.stopped=speed<.15&&run.brakeTime>.1?run.stopped+dt:0;if(run.stopped>.6)return done(true,'Stopped in the refuge',`You slowed and stopped clear of the travel lane in the marked practice refuge. ${controlFeedback(run)} In real driving, choose a safe legal place away from moving traffic when you cannot see well enough.`);return null;}
   }
   if(Math.abs(s.y+2)>(run.kind==='fog'?3.3:7.5))return done(false,'Outside the lane','Keep the road markings in view. Retry with less steering and an earlier reduction in speed.');
-  if(Math.abs(s.y-(run.kind==='glare'?run.cutY:-2))<f.halfY+.95&&front>=run.leadX-2.2&&s.x-f.halfX<=run.leadX+2.2)return done(false,'Too close to the car ahead','Your car reached the lead car. The run is paused at contact. Leave more room and brake earlier when visibility is reduced.','impact');
+  if(Math.abs(s.y-(run.kind==='glare'?run.cutY:-2))<f.halfY+.95&&front>=run.leadX-2.2&&s.x-f.halfX<=run.leadX+2.2)return done(false,'Too close to the car ahead','Your car reached the lead car. Leave more room and brake earlier when visibility is reduced.','impact');
   if(front>=STOP_LINE)return done(false,'Passed the red signal','You crossed the stop line while the signal was red. Reduce speed earlier and stop before the line.');
   run.stopped=speed<.15&&run.brakeTime>.1&&(run.kind==='fog'?s.x>-12:true)&&front<run.leadX-3&&Math.abs(s.y+2)<1?run.stopped+dt:0;
   if(run.stopped>.6&&run.kind!=='fog')return done(run.lights==='low',run.lights==='low'?s.x<-12?'Controlled early stop':'Stopped with space':'Stopped — check your lights',`You stopped with room behind the car in this approach exercise. In live traffic, avoid an unnecessary stop in a travel lane; use a safe exit or refuge when visibility is inadequate. ${controlFeedback(run)} ${run.overdrivingTime>1?'Your estimated stopping distance exceeded the illustrative sight range earlier. Slow sooner.':'Your estimated stopping distance stayed within the illustrative sight range.'} ${run.kind==='rain'?run.wipers==='off'?'Switch the wipers on before moving again.':'Wipers improve the windshield view, but spray still hides traffic.':'The entering car was difficult to see against the low sun. A visor helps above its edge; it cannot remove every glare source.'} ${run.lights!=='low'?'Use low beams near other traffic.':''}`);
@@ -129,7 +129,7 @@ export function observeHazardDrive(run,s,input,dt){
   const animalInLane=run.kind!=='wildlife'||contactMember>=0;
   const obstacleHalf=run.kind==='wildlife'?.45:1.5;
   if(run.revealed&&(!run.wildlifeHit||duckLine)&&animalInLane&&front>=obstacleX-obstacleHalf&&s.x-f.halfX<=obstacleX+obstacleHalf){
-   if(run.kind!=='wildlife')return done(false,'Collision — driving paused','You reached the obstacle. Retry and release the throttle or brake earlier while keeping control.','impact');
+   if(run.kind!=='wildlife')return done(false,'Obstacle contact','You reached the obstacle. Retry and release the throttle or brake earlier while keeping control.','impact');
    run.wildlifeHit=true;
    if(duckLine)run.duckHitMembers.push(contactMember);
    run.wildlifeWarningUntil=run.time+3;
