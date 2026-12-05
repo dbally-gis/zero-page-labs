@@ -14,14 +14,14 @@ import {renderFloodView} from './flood-view.mjs?v=technique-20261130';
 import {createDrivingAudio,hazardImpactSound} from './audio.mjs?v=wildlife-walkers-20261205';
 import {createPedalKeys} from './driving-keys.mjs?v=technique-20261130';
 import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=scenario-shortcut-20261204';
-import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=wildlife-walkers-20261205';
+import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=duck-line-20261205';
 import {mountHazardLessons} from './hazards.mjs?v=wildlife-repeat-20261204';
 import {LESSONS,createLesson,observeLesson,lessonExampleInput} from './lessons.mjs?v=technique-20261130';
 import {unitSystem,speedValue,speedUnit,formatSpeed,formatDistance,formatBrakeEnergy} from './units.mjs?v=technique-20261130';
 import {createComparison, advanceComparison, comparisonFrame, comparisonCameraFrame, panelMetrics} from './comparison.mjs?v=technique-20261130';
 import { DEMOS, demoInput, TECHNIQUE_STEPS } from './demos.mjs?v=technique-20261130';
 import { CARS, ROUTE, createState, step, clamp, wrap, recoveryComplete, roadDistance, overviewFrame, pickupForRange, surfaceAt, OFFROAD, terrainAt, configuredVehicle } from './physics.mjs?v=foley-20261201';
-import { createScene } from './scene.mjs?v=wildlife-walkers-20261205';
+import { createScene } from './scene.mjs?v=duck-line-20261205';
 const $=id=>document.getElementById(id);
 const sounds=createDrivingAudio($('sound-toggle'));
 let freeHazards=null,freeHazardNotice=null,windshieldSplats=null;
@@ -407,7 +407,11 @@ function updateHUD(){
     if(hazardDrive.time<hazardDrive.wildlifeWarningUntil){
       $('cockpit-warning').textContent='ANIMAL HIT · SLOW DOWN';
       crossings.textContent='Animal hit. Slow down for the next crossing.';
-    }else if(hazardDrive.outsideLane)crossings.textContent=`Ease off and return to your lane. Crossings: ${hazardDrive.wildlifeCount}.`;
+    }else if(hazardDrive.outsideLane){
+      crossings.textContent=`Ease off and return to your lane. Crossings: ${hazardDrive.wildlifeCount}.`;
+    }else if(hazardDrive.revealed&&hazardDrive.wildlife.duckLine){
+      $('cockpit-warning').textContent=hazardDrive.duckLineClear?'LAST DUCK CLEAR · CHECK ROAD':'DUCKS CROSSING · WATCH FOR THE LAST ONE';
+    }
   }
   if(drivingWorld){const note=environmentDrivingNote(drivingWorld,state);$('hazard-driving-status').textContent=note;$('cockpit-warning').textContent=drivingWorld.contact?'CONTACT · RESTART':'STREET PRACTICE';$('objective').textContent=note;return;}
   updateProfile();

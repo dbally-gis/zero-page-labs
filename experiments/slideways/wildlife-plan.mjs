@@ -1,5 +1,6 @@
 // Seeded plans keep simulation tests reproducible; the UI supplies a fresh seed per attempt.
 const SPECIES=['squirrel','opossum','raccoon','duck','armadillo'];
+export const DUCK_LINE_OFFSETS=[.85,1.7,4.2];
 const speeds={squirrel:[6.2,1.8],raccoon:[3.4,.8],opossum:[1.8,.55],duck:[1.35,.5],armadillo:[2.45,.65]};
 export function wildlifePlan(seed=1,previousSpecies){
  let value=seed>>>0;const random=()=>{value=(value+0x6D2B79F5)>>>0;let t=value;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};
@@ -10,7 +11,7 @@ export function wildlifePlan(seed=1,previousSpecies){
  const pace=random(), hesitation=random();
  const [base,range]=speeds[species];
  const speed=base+pace*range;
- return {species,direction,triggerX,x,startY:direction*-8,speed,pause:species==='raccoon'?.65+hesitation*.65:0};
+ return {species,direction,triggerX,x,duckLine:species==='duck'&&random()<.55,startY:direction*-8,speed,pause:species==='raccoon'?.65+hesitation*.65:0};
 }
 export function wildlifeMotion(plan,elapsed){
  const t=Math.max(0,elapsed);

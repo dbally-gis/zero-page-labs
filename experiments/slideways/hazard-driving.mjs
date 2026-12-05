@@ -1,6 +1,6 @@
 import {rainGrip,drivingMetrics,controlFeedback} from './driving-coach.mjs?v=technique-20261130';
 import {floodEffects} from './flood-effects.mjs?v=technique-20261130';
-import {wildlifePlan,wildlifeMotion} from './wildlife-plan.mjs?v=wildlife-walkers-20261205';
+import {wildlifePlan,wildlifeMotion,DUCK_LINE_OFFSETS} from './wildlife-plan.mjs?v=duck-line-20261205';
 import {createState,CARS} from './physics.mjs?v=technique-20261130';
 export const WATER_START=0,WATER_END=60,SIGNAL_X=38,STOP_LINE=36,OBSTACLE_X=12;
 export const PARKED_CARS=Array.from({length:6},(_,i)=>[-1,1].map(side=>({x:-25+i*15,y:side*(i%2===(side===1?1:0)?2.1:2.8),length:4.2,width:1.8}))).flat();
@@ -42,7 +42,7 @@ export function advanceFreeHazards(run,state,car){
 export function createHazardDrive({kind='fog',depth=6,current='still',lights='low',density='dense',vehicle='pickup',seed=1,weather='day',wipers='fast',visor=false}={}){
  if(!['rain','glare','fog','flood','tree','debris','wildlife','road','neighborhood'].includes(kind)||![1,6,12,36].includes(Number(depth)))throw new Error('Invalid hazard scenario');
  const wildlife=wildlifePlan(seed);
- return {weather,wipers,visor,roughInputs:0,lastInput:null,minGap:Infinity,hydroTime:0,cutY:2.7,wildlife,wildlifeCount:0,wildlifeHit:false,wildlifeWarningUntil:0,wildlifeFeedback:null,outsideLane:false,road:kind==='road'?roadHazardPlan(seed):null,seed,kind,depth:Number(depth),current,lights,density,vehicle,maxSpeed:0,time:0,leadX:12,leadSpeed:3,entered:false,wetTime:0,brakeTime:0,stopped:0,result:null,revealed:false,revealTime:null,reaction:null,previousThrottle:0,previousBrake:0,anticipatory:false,animalY:wildlife.startY,animalBob:0,animalPhase:0,start:()=>createState({x:-45,y:kind==='neighborhood'?0:-2,vx:kind==='neighborhood'?2.5:['fog','rain','glare'].includes(kind)?7:6})};
+ return {weather,wipers,visor,roughInputs:0,lastInput:null,minGap:Infinity,hydroTime:0,cutY:2.7,wildlife,wildlifeCount:0,wildlifeHit:false,duckHitMembers:[],duckWaited:false,duckLineClear:false,duckMovedEarly:false,wildlifeWarningUntil:0,wildlifeFeedback:null,outsideLane:false,road:kind==='road'?roadHazardPlan(seed):null,seed,kind,depth:Number(depth),current,lights,density,vehicle,maxSpeed:0,time:0,leadX:12,leadSpeed:3,entered:false,wetTime:0,brakeTime:0,stopped:0,result:null,revealed:false,revealTime:null,reaction:null,previousThrottle:0,previousBrake:0,anticipatory:false,animalY:wildlife.startY,animalBob:0,animalPhase:0,start:()=>createState({x:-45,y:kind==='neighborhood'?0:-2,vx:kind==='neighborhood'?2.5:['fog','rain','glare'].includes(kind)?7:6})};
 }
 export function advanceHazardTraffic(run,dt){
  if(run.result)return;
@@ -123,22 +123,44 @@ export function observeHazardDrive(run,s,input,dt){
   run.outsideLane=Math.abs(s.y+2)>2.2;
   if(run.outsideLane&&run.kind!=='wildlife')return done(false,'Lane control lost','The car left its lane. Try braking while keeping the wheel steady; do not turn a small-animal encounter into a collision with other traffic.');
   const obstacleX=run.kind==='wildlife'?run.wildlife.x:OBSTACLE_X;
-  const animalInLane=run.kind!=='wildlife'||Math.abs(run.animalY-s.y)<f.halfY+.25;
+  const duckLine=run.kind==='wildlife'&&run.wildlife.duckLine;
+  const animalYs=duckLine?[run.animalY,...DUCK_LINE_OFFSETS.map(offset=>run.animalY-run.wildlife.direction*offset)]:[run.animalY];
+  const contactMember=animalYs.findIndex((y,i)=>Math.abs(y-s.y)<f.halfY+.25&&!run.duckHitMembers.includes(i));
+  const animalInLane=run.kind!=='wildlife'||contactMember>=0;
   const obstacleHalf=run.kind==='wildlife'?.45:1.5;
-  if(run.revealed&&!run.wildlifeHit&&animalInLane&&front>=obstacleX-obstacleHalf&&s.x-f.halfX<=obstacleX+obstacleHalf){
+  if(run.revealed&&(!run.wildlifeHit||duckLine)&&animalInLane&&front>=obstacleX-obstacleHalf&&s.x-f.halfX<=obstacleX+obstacleHalf){
    if(run.kind!=='wildlife')return done(false,'Collision — driving paused','You reached the obstacle. Retry and release the throttle or brake earlier while keeping control.','impact');
    run.wildlifeHit=true;
+   if(duckLine)run.duckHitMembers.push(contactMember);
    run.wildlifeWarningUntil=run.time+3;
    return {effect:'wildlife-hit',species:run.wildlife.species};
   }
   if(run.kind==='wildlife'){
    run.stopped=run.revealed&&!run.outsideLane&&speed<.15&&run.brakeTime>.1&&front<obstacleX-1?run.stopped+dt:0;
-   if(run.stopped>.6)run.wildlifeFeedback='Stopped with room. Continue when the animal clears.';
-   if(s.x>obstacleX+5){
+   const wholeLineClear=duckLine&&animalYs.every((y,i)=>run.duckHitMembers.includes(i)||y*run.wildlife.direction>=6.5);
+   if(run.revealed&&duckLine){
+    run.duckLineClear=wholeLineClear;
+    if(run.stopped>.6)run.duckWaited=true;
+    if(!wholeLineClear&&s.vx>.65&&(front>=obstacleX-1||(run.duckWaited&&front>=obstacleX-8)))run.duckMovedEarly=true;
+    if(wholeLineClear){
+     run.wildlifeFeedback=run.duckMovedEarly?'Wait until the last duck is off the road before driving on.':'The last duck is off the road. Continue when it’s clear.';
+    }else if(run.duckMovedEarly){
+     run.wildlifeFeedback='You moved before the last duck cleared. Wait for the straggler.';
+    }else{
+     run.wildlifeFeedback='Ducks crossing. Wait until the last duck is off the road.';
+    }
+   }else if(run.stopped>.6){
+    run.wildlifeFeedback='Stopped with room. Continue when the animal clears.';
+   }
+   if(s.x>obstacleX+5&&(!duckLine||wholeLineClear)){
     run.wildlifeCount++;
     const response=run.reaction!==null?`Pedal response: ${run.reaction.toFixed(2)} s.`:run.anticipatory?'You were already braking.':'Try easing off sooner.';
-    run.wildlifeFeedback=run.wildlifeHit?'Animal hit. Slow down for the next crossing.':`Crossing cleared. ${response}`;
+    run.wildlifeFeedback=run.wildlifeHit?'Animal hit. Slow down for the next crossing.':duckLine&&run.duckMovedEarly?'Wait until the last duck is off the road before driving on.':duckLine&&run.duckWaited?'Good wait. You let the whole line cross.':`Crossing cleared. ${response}`;
     run.wildlifeHit=false;
+    run.duckHitMembers=[];
+    run.duckWaited=false;
+    run.duckLineClear=false;
+    run.duckMovedEarly=false;
     const gap=Math.max(8,32-(run.wildlifeCount-1)*5);
     run.wildlifeGap=gap;
     const next=wildlifePlan(run.seed+Math.imul(run.wildlifeCount,0x9e3779b9),run.wildlife.species);

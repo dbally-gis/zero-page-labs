@@ -1,3 +1,4 @@
+import {DUCK_LINE_OFFSETS} from './wildlife-plan.mjs?v=duck-line-20261205';
 import {createWalkingWildlife} from './wildlife-models.mjs?v=wildlife-walkers-20261205';
 import {practiceBiome,DEFAULT_BIOME} from './practice-biomes.mjs?v=biomes-20261130';
 import {subdivisionPose} from './subdivision-layout.mjs?v=technique-20261130';
@@ -444,6 +445,12 @@ export function createScene(canvas,{comparison=false}={}) {
         crossingAnimal.userData.fallback=fallback;
         const walkers=Object.fromEntries(['duck','armadillo'].map(species=>[species,createWalkingWildlife(T,species)]));
         crossingAnimal.userData.walkers=walkers;
+        crossingAnimal.userData.duckFollowers=DUCK_LINE_OFFSETS.map(()=>{
+          const follower=createWalkingWildlife(T,'duck');
+          follower.model.visible=false;
+          hazardWorld.add(follower.model);
+          return follower;
+        });
         for(const {model} of Object.values(walkers))crossingAnimal.add(model);
         function ellipsoid(x,y,z,a,b,c,material){const m=new T.Mesh(new T.SphereGeometry(1,12,8),material);m.position.set(x,y,z);m.scale.set(a,b,c);m.castShadow=true;fallback.add(m);return m;}
         ellipsoid(0,.32,0,.2,.25,.42,fur);ellipsoid(0,.53,.35,.18,.19,.19,fur);
@@ -510,7 +517,19 @@ export function createScene(canvas,{comparison=false}={}) {
           applyWildlifeArt();
         }
         crossingAnimal.userData.walkers[h.wildlife.species]?.animate(h.animalPhase);
-        crossingAnimal.visible=h.revealed&&!h.wildlifeHit&&Math.abs(h.animalY)<10;crossingAnimal.position.set(h.wildlife.x,.05+(h.animalBob??0),-h.animalY);}
+        const {duckLine,direction,x}=h.wildlife;
+        const leadHit=duckLine?h.duckHitMembers.includes(0):h.wildlifeHit;
+        crossingAnimal.visible=h.revealed&&!leadHit&&Math.abs(h.animalY)<10;
+        crossingAnimal.position.set(x,.05+(h.animalBob??0),-h.animalY);
+        crossingAnimal.userData.duckFollowers.forEach(({model,animate},i)=>{
+          const y=h.animalY-direction*DUCK_LINE_OFFSETS[i];
+          model.visible=h.revealed&&duckLine&&!h.duckHitMembers.includes(i+1)&&Math.abs(y)<10;
+          if(!model.visible)return;
+          model.position.set(x,.05,-y);
+          model.rotation.y=direction>0?Math.PI:0;
+          animate(h.animalPhase+1.2*(i+1));
+        });
+      }
       if(waterMesh){const p=waterMesh.geometry.attributes.position,amplitude=Math.min(h.depth*.0254*.045,.025);for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),clock=h.time;const swell=Math.sin(x*.58+y*.34+clock*1.5);const chop=Math.sin(x*1.43-y*.8-clock*2.1);p.setZ(i,(swell*.68+chop*.32)*amplitude);}p.needsUpdate=true;waterMesh.geometry.computeVertexNormals();}
       waterRipples.forEach((r,i)=>{r.position.z=h.current==='moving'?((i%5-2)*3-h.time*.9+900)%18-9:(i%5-2)*3+Math.sin(h.time+i)*.04;});
     }else{vehicle.visible=!isDriver;scene.fog=new T.Fog(0xc6d5db,145,330);renderer.setClearColor(0xb9cbd1);if(!isDriver&&(camera.fov!==39||camera.near!==.5)){camera.fov=39;camera.near=.5;camera.updateProjectionMatrix();}}
