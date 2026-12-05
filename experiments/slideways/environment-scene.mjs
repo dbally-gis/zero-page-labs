@@ -1,7 +1,7 @@
 import {subdivisionOffset,subdivisionSlope} from './subdivision-layout.mjs?v=technique-20261130';
 import {createNeighborhoodGeometries,houseParts} from './neighborhood-models.mjs?v=technique-20261130';
 import {createTrafficGeometries,trafficParts} from './vehicle-models.mjs?v=technique-20261130';
-import {createRenderMaterials,softenedBox} from './render-materials.mjs?v=technique-20261130';
+import {createRenderMaterials,softenedBox} from './render-materials.mjs?v=shared-art-20261205';
 import {environmentDefinition,environmentCells,environmentCell,signalPhase} from './environments.mjs?v=technique-20261130';
 // Original modular scenery, using observed street types rather than traced map geometry.
 export function createEnvironmentScenery(T,scene){

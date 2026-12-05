@@ -1,7 +1,7 @@
 import {createRunEnding} from './run-ending.mjs?v=run-ending-20261130';
 import {TRANSFER_LEAD,YIELD_LINE} from './braking-route.mjs?v=learner-path-20261130';
 import {CARS,createState,step} from './physics.mjs?v=brake-lessons-20261130';
-import {BARRIER,BARRIER_LEFT,ESCAPE_EDGE,ROAD_RIGHT,drawBrakingDriver} from './braking-view.mjs?v=brake-lessons-20261130';
+import {BARRIER,BARRIER_LEFT,ESCAPE_EDGE,ROAD_RIGHT,drawBrakingDriver} from './braking-view.mjs?v=shared-art-20261205';
 import {createPedalKeys} from './driving-keys.mjs?v=technique-20261130';
 import {formatDistance} from './units.mjs?v=technique-20261130';
 

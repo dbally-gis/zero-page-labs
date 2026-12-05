@@ -8,7 +8,14 @@ export function createAtmosphere(T,renderer,scene,{comparison=false}={}){
  float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}
  float clouds(vec2 p){return noise(p)*.57+noise(p*2.03)*.28+noise(p*4.11)*.15;}
  void main(){vec3 d=normalize(vSkyWorld-cameraPosition);float up=max(0.,d.y);vec3 sky=mix(horizon,zenith,pow(up,.62));float sun=max(0.,dot(d,sunDirection));sky+=vec3(1.,.75,.45)*pow(sun,24.)*.18;sky+=vec3(1.,.9,.68)*smoothstep(.9992,.99965,sun)*2.;
- vec2 p=d.xz/max(.12,d.y+.12)*2.8+vec2(3.2,8.1);float c=smoothstep(.52,.76,clouds(p))*smoothstep(.02,.19,up);vec3 cloud=mix(vec3(.73,.78,.78),vec3(.98,.96,.90),up);sky=mix(sky,cloud,c*.66);gl_FragColor=vec4(sky,1.);
+ vec2 p=d.xz/max(.12,d.y+.10)*2.9+vec2(3.2,8.1);
+ float wisps=smoothstep(.50,.76,clouds(p*.57+12.))*smoothstep(.05,.35,up);
+ sky=mix(sky,vec3(.86,.89,.91),wisps*.26);
+ float vapor=clouds(p);
+ float cover=smoothstep(.48,.72,vapor)*smoothstep(.018,.17,up);
+ float rim=clamp(.5+(vapor-clouds(p+sunDirection.xz*.14))*3.,0.,1.);
+ vec3 cloud=mix(vec3(.47,.54,.59),vec3(1.,.96,.87),rim);
+ sky=mix(sky,cloud,cover*.77);gl_FragColor=vec4(sky,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`});

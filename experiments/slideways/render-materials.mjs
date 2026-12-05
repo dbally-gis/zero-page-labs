@@ -14,15 +14,16 @@ export function createRenderMaterials(T){
  detailPosition=instanceMatrix*detailPosition;detailNormal=mat3(instanceMatrix)*detailNormal;
  #endif
  vSurfaceWorld=(modelMatrix*detailPosition).xyz;vSurfaceNormal=normalize(mat3(modelMatrix)*detailNormal);`);
-   shader.fragmentShader=`${varying}uniform sampler2D surfaceMap;uniform float surfaceScale;uniform float surfaceStrength;uniform float surfaceVariation;float materialNoise(vec2 p){return fract(sin(dot(floor(p),vec2(12.9898,78.233)))*43758.5453);}\n`+shader.fragmentShader;
+   shader.fragmentShader=`${varying}uniform sampler2D surfaceMap;uniform float surfaceScale;uniform float surfaceStrength;uniform float surfaceVariation;float materialNoise(vec2 p){return fract(sin(dot(floor(p),vec2(12.9898,78.233)))*43758.5453);}
+float materialWeather(vec2 p){vec2 cell=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(materialNoise(cell),materialNoise(cell+vec2(1.,0.)),f.x),mix(materialNoise(cell+vec2(0.,1.)),materialNoise(cell+vec2(1.)),f.x),f.y);}\n`+shader.fragmentShader;
    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
  vec3 detailN=abs(vSurfaceNormal);vec2 detailUV=detailN.y>detailN.x&&detailN.y>detailN.z?vSurfaceWorld.xz:detailN.x>detailN.z?vSurfaceWorld.zy:vSurfaceWorld.xy;
  if(surfaceStrength>0.)diffuseColor.rgb*=mix(vec3(1.),texture2D(surfaceMap,detailUV*surfaceScale).rgb,surfaceStrength);
- float weather=materialNoise(detailUV*.31)*.55+materialNoise(detailUV*29.)*.45;diffuseColor.rgb*=1.-surfaceVariation+weather*surfaceVariation*2.;
+ float weather=materialWeather(detailUV*.24)*.78+materialNoise(detailUV*29.)*.22;diffuseColor.rgb*=1.-surfaceVariation+weather*surfaceVariation*2.;
  diffuseColor.rgb*=mix(.90,1.,smoothstep(0.,2.,vSurfaceWorld.y));`);
-  };m.customProgramCacheKey=()=>`world-surface-v1-${!!map}`;return m;
+  };m.customProgramCacheKey=()=>`world-surface-v2-${!!map}`;return m;
  }
- const road=surface(0xc2c8c5,{map:asphalt,scale:.32,strength:.90,roughness:.94,variation:.045});
+ const road=surface(0xc2c8c5,{map:asphalt,scale:.32,strength:.90,roughness:.94,variation:.12});
  const roof=surface(0x798076,{map:asphalt,scale:1.1,strength:.8,roughness:.97});
  const brickWall=surface(0xf6eade,{map:brick,scale:.8,strength:1,roughness:.94,variation:.025});
  const bricks=[brickWall,surface(0xcdbca9,{map:brick,scale:.8,strength:1}),surface(0xe0c4ad,{map:brick,scale:.8,strength:1})],roofs=[roof,surface(0x565b59,{map:asphalt,scale:1.1,strength:.8}),surface(0x756452,{map:asphalt,scale:1.1,strength:.8})],patch=surface(0x909994,{map:asphalt,scale:.32,strength:.9,variation:.03});

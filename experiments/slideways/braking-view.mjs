@@ -20,12 +20,41 @@ export function drawBrakingDriver(ctx,canvas,run){
     if((x1-run.x)*c+Math.max((y0-run.y)*s,(y1-run.y)*s)<=.6)return;
     polygon([point(x0,y0,z),point(x0,y1,z),point(x1,y1,z),point(x1,y0,z)],color);
   }
-  const wet=run.setup.surface==='wet';
+  const {surface}=run.setup;
+  const wet=surface==='wet', snowy=surface==='snow', icy=surface==='ice';
   const sky=ctx.createLinearGradient(0,0,0,horizon);
   sky.addColorStop(0,wet?'#536877':'#7ba5bd');sky.addColorStop(1,wet?'#a9bac3':'#d7e2e5');
   ctx.fillStyle=sky;ctx.fillRect(0,0,w,horizon+1);
-  ctx.fillStyle=run.setup.surface==='snow'?'#d8e1e4':'#617763';ctx.fillRect(0,horizon,w,h-horizon);
-  road(run.x-8,run.x+360,run.setup.escape?ROAD_RIGHT:-2.3,run.setup.escape?ESCAPE_EDGE:2.3,wet?'#354850':'#454e50');
+  const field=ctx.createLinearGradient(0,horizon,0,h);
+  field.addColorStop(0,snowy?'#cbd7dc':'#8d9a84');
+  field.addColorStop(1,snowy?'#edf2f2':'#5b694b');
+  ctx.fillStyle=field;
+  ctx.fillRect(0,horizon,w,h-horizon);
+  for(let layer=0;layer<2;layer++){
+    const silhouette=[[-w*.1,horizon]];
+    for(let i=-1;i<=21;i++){
+      const x=i*w/20;
+      const skyline=.58+.27*Math.sin(i*1.41+heading*9+layer*2)+.13*Math.sin(i*2.59);
+      silhouette.push([x,horizon-h*(.024+layer*.019)*skyline]);
+    }
+    silhouette.push([w*1.1,horizon]);
+    polygon(silhouette,layer===0?'#a0ada9':snowy?'#9eadae':'#7e917f');
+  }
+
+  const left=run.setup.escape?ROAD_RIGHT:-2.3;
+  const right=run.setup.escape?ESCAPE_EDGE:2.3;
+  const pavement=ctx.createLinearGradient(0,horizon,0,h);
+  pavement.addColorStop(0,wet?'#7e9099':snowy?'#aebdc2':icy?'#a5bac3':'#737e80');
+  pavement.addColorStop(.52,wet?'#425460':snowy?'#798d93':icy?'#678895':'#475155');
+  pavement.addColorStop(1,wet?'#253740':snowy?'#637980':icy?'#51727f':'#343f44');
+  road(run.x-8,run.x+360,left-.5,right+.5,snowy?'#c6d6dc':'#938778');
+  road(run.x-8,run.x+360,left,right,pavement);
+  for(const y of [-.84,.84]){
+    const tracks=ctx.createLinearGradient(0,horizon,0,h);
+    tracks.addColorStop(0,'rgba(23,32,35,0)');
+    tracks.addColorStop(1,snowy?'rgba(28,48,55,.28)':'rgba(23,32,35,.26)');
+    road(run.x-8,run.x+135,y-.22,y+.22,tracks);
+  }
   if(run.setup.escape)road(run.x-8,run.x+145,1.85,ESCAPE_EDGE,'#40675b');
   for(let x=Math.ceil((run.x-5)/8)*8;x<run.x+140;x+=8){
     road(x,x+3,1.75,1.89,'#e4e5cd');
@@ -53,7 +82,11 @@ export function drawBrakingDriver(ctx,canvas,run){
     polygon([point(x,-1.55,0),point(x,BARRIER_LEFT,0),point(x,BARRIER_LEFT,1.05),point(x,-1.55,1.05)],'#eb7139');
     polygon([point(x,-1.49,.58),point(x,BARRIER_LEFT-.06,.58),point(x,BARRIER_LEFT-.06,.76),point(x,-1.49,.76)],'#fff1d7');
   }
-  polygon([[0,h],[w*.16,h*.88],[w*.4,h*.84],[w*.6,h*.84],[w*.84,h*.88],[w,h],[0,h]],'#1c2a30');
+  const hood=ctx.createLinearGradient(0,h*.84,0,h);
+  hood.addColorStop(0,'#41565a');
+  hood.addColorStop(.28,'#34464c');
+  hood.addColorStop(1,'#16272e');
+  polygon([[0,h],[w*.16,h*.88],[w*.4,h*.84],[w*.6,h*.84],[w*.84,h*.88],[w,h]],hood);
   ctx.fillStyle='#e8f0e9';ctx.font='bold 18px system-ui';
   ctx.fillText(run.setup.escape?'GREEN LANE · LEFT':run.setup.lesson==='yield'?'CROSS TRAFFIC':run.setup.lesson==='transfer'?'STOPPED CAR AHEAD':'STOP DISTANCE',16,h-15);
 
