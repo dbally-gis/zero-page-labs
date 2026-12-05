@@ -1,0 +1,478 @@
+{
+ "kits": [
+  {
+   "name": "Hi-Flier",
+   "massKg": 0.03118,
+   "diameterM": 0.0188,
+   "lengthIn": 12,
+   "recovery": "streamer",
+   "engines": [
+    "A8-3",
+    "A8-5",
+    "B6-4",
+    "B6-6",
+    "C6-5",
+    "C6-7"
+   ],
+   "projectedFt": 1500,
+   "source": "kit-hi-flier"
+  },
+  {
+   "name": "Alpha III",
+   "massKg": 0.03402,
+   "diameterM": 0.02489,
+   "lengthIn": 12.1,
+   "recovery": "parachute",
+   "engines": [
+    "A8-3",
+    "A8-5",
+    "B6-4",
+    "B6-6",
+    "C6-5",
+    "C6-7"
+   ],
+   "projectedFt": 1150,
+   "source": "kit-alpha-iii"
+  },
+  {
+   "name": "Big Bertha",
+   "massKg": 0.07087,
+   "diameterM": 0.04166,
+   "lengthIn": 24,
+   "recovery": "parachute",
+   "engines": [
+    "B6-2",
+    "B6-4",
+    "C6-5"
+   ],
+   "projectedFt": 500,
+   "source": "kit-big-bertha"
+  }
+ ],
+ "motors": {
+  "A8": {
+   "name": "A8",
+   "impulseNs": 2.5,
+   "avgThrustN": 3.18,
+   "burnS": 0.73,
+   "totalMassKg": 0.016300000000000002,
+   "propMassKg": 0.0033,
+   "samples": [
+    {
+     "time": 0.041,
+     "thrust": 0.512
+    },
+    {
+     "time": 0.084,
+     "thrust": 2.115
+    },
+    {
+     "time": 0.127,
+     "thrust": 4.358
+    },
+    {
+     "time": 0.166,
+     "thrust": 6.794
+    },
+    {
+     "time": 0.192,
+     "thrust": 8.588
+    },
+    {
+     "time": 0.206,
+     "thrust": 9.294
+    },
+    {
+     "time": 0.226,
+     "thrust": 9.73
+    },
+    {
+     "time": 0.236,
+     "thrust": 8.845
+    },
+    {
+     "time": 0.247,
+     "thrust": 7.179
+    },
+    {
+     "time": 0.261,
+     "thrust": 5.063
+    },
+    {
+     "time": 0.277,
+     "thrust": 3.717
+    },
+    {
+     "time": 0.306,
+     "thrust": 3.205
+    },
+    {
+     "time": 0.351,
+     "thrust": 2.884
+    },
+    {
+     "time": 0.405,
+     "thrust": 2.499
+    },
+    {
+     "time": 0.467,
+     "thrust": 2.371
+    },
+    {
+     "time": 0.532,
+     "thrust": 2.307
+    },
+    {
+     "time": 0.589,
+     "thrust": 2.371
+    },
+    {
+     "time": 0.632,
+     "thrust": 2.371
+    },
+    {
+     "time": 0.652,
+     "thrust": 2.243
+    },
+    {
+     "time": 0.668,
+     "thrust": 1.794
+    },
+    {
+     "time": 0.684,
+     "thrust": 1.153
+    },
+    {
+     "time": 0.703,
+     "thrust": 0.448
+    },
+    {
+     "time": 0.73,
+     "thrust": 0
+    }
+   ],
+   "curveSource": "cert",
+   "url": "https://www.thrustcurve.org/simfiles/5f4294d20002e900000004e3/"
+  },
+  "B6": {
+   "name": "B6",
+   "impulseNs": 4.33,
+   "avgThrustN": 5.03,
+   "burnS": 0.86,
+   "totalMassKg": 0.0191,
+   "propMassKg": 0.0056,
+   "samples": [
+    {
+     "time": 0.036,
+     "thrust": 1.364
+    },
+    {
+     "time": 0.064,
+     "thrust": 2.727
+    },
+    {
+     "time": 0.082,
+     "thrust": 4.215
+    },
+    {
+     "time": 0.111,
+     "thrust": 6.694
+    },
+    {
+     "time": 0.135,
+     "thrust": 9.05
+    },
+    {
+     "time": 0.146,
+     "thrust": 9.545
+    },
+    {
+     "time": 0.172,
+     "thrust": 11.901
+    },
+    {
+     "time": 0.181,
+     "thrust": 12.149
+    },
+    {
+     "time": 0.191,
+     "thrust": 11.901
+    },
+    {
+     "time": 0.211,
+     "thrust": 9.174
+    },
+    {
+     "time": 0.239,
+     "thrust": 7.314
+    },
+    {
+     "time": 0.264,
+     "thrust": 6.074
+    },
+    {
+     "time": 0.275,
+     "thrust": 5.95
+    },
+    {
+     "time": 0.333,
+     "thrust": 5.207
+    },
+    {
+     "time": 0.394,
+     "thrust": 4.835
+    },
+    {
+     "time": 0.445,
+     "thrust": 4.835
+    },
+    {
+     "time": 0.556,
+     "thrust": 4.339
+    },
+    {
+     "time": 0.667,
+     "thrust": 4.587
+    },
+    {
+     "time": 0.723,
+     "thrust": 4.339
+    },
+    {
+     "time": 0.78,
+     "thrust": 4.339
+    },
+    {
+     "time": 0.793,
+     "thrust": 4.091
+    },
+    {
+     "time": 0.812,
+     "thrust": 2.603
+    },
+    {
+     "time": 0.833,
+     "thrust": 1.24
+    },
+    {
+     "time": 0.857,
+     "thrust": 0
+    }
+   ],
+   "curveSource": "cert",
+   "url": "https://www.thrustcurve.org/simfiles/5f4294d20002e90000000414/"
+  },
+  "C6": {
+   "name": "C6",
+   "impulseNs": 8.82,
+   "avgThrustN": 4.74,
+   "burnS": 1.86,
+   "totalMassKg": 0.0241,
+   "propMassKg": 0.0108,
+   "samples": [
+    {
+     "time": 0.031,
+     "thrust": 0.946
+    },
+    {
+     "time": 0.092,
+     "thrust": 4.826
+    },
+    {
+     "time": 0.139,
+     "thrust": 9.936
+    },
+    {
+     "time": 0.192,
+     "thrust": 14.09
+    },
+    {
+     "time": 0.209,
+     "thrust": 11.446
+    },
+    {
+     "time": 0.231,
+     "thrust": 7.381
+    },
+    {
+     "time": 0.248,
+     "thrust": 6.151
+    },
+    {
+     "time": 0.292,
+     "thrust": 5.489
+    },
+    {
+     "time": 0.37,
+     "thrust": 4.921
+    },
+    {
+     "time": 0.475,
+     "thrust": 4.448
+    },
+    {
+     "time": 0.671,
+     "thrust": 4.258
+    },
+    {
+     "time": 0.702,
+     "thrust": 4.542
+    },
+    {
+     "time": 0.723,
+     "thrust": 4.164
+    },
+    {
+     "time": 0.85,
+     "thrust": 4.448
+    },
+    {
+     "time": 1.063,
+     "thrust": 4.353
+    },
+    {
+     "time": 1.211,
+     "thrust": 4.353
+    },
+    {
+     "time": 1.242,
+     "thrust": 4.069
+    },
+    {
+     "time": 1.303,
+     "thrust": 4.258
+    },
+    {
+     "time": 1.468,
+     "thrust": 4.353
+    },
+    {
+     "time": 1.656,
+     "thrust": 4.448
+    },
+    {
+     "time": 1.821,
+     "thrust": 4.448
+    },
+    {
+     "time": 1.834,
+     "thrust": 2.933
+    },
+    {
+     "time": 1.847,
+     "thrust": 1.325
+    },
+    {
+     "time": 1.86,
+     "thrust": 0
+    }
+   ],
+   "curveSource": "cert",
+   "url": "https://www.thrustcurve.org/simfiles/69eb2379c7d63000021d8c29/"
+  }
+ },
+ "landmarks": [
+  {
+   "label": "Statue of Liberty, without its pedestal",
+   "ft": 151.1,
+   "source": "landmark-liberty"
+  },
+  {
+   "label": "Statue of Liberty, ground to torch",
+   "ft": 305.1,
+   "source": "landmark-liberty"
+  },
+  {
+   "label": "Saturn V moon rocket",
+   "ft": 363,
+   "source": "landmark-saturn-v"
+  },
+  {
+   "label": "Hyperion, a coast redwood",
+   "ft": 380.8,
+   "source": "landmark-hyperion"
+  },
+  {
+   "label": "Washington Monument",
+   "ft": 555.4,
+   "source": "landmark-washington"
+  },
+  {
+   "label": "Gateway Arch",
+   "ft": 630,
+   "source": "landmark-gateway-arch"
+  },
+  {
+   "label": "Empire State Building, top floor",
+   "ft": 1250,
+   "source": "landmark-empire-state"
+  },
+  {
+   "label": "Empire State Building, antenna tip",
+   "ft": 1454,
+   "source": "landmark-empire-state"
+  }
+ ],
+ "sources": [
+  {
+   "id": "kit-alpha-iii",
+   "claim": "Estes Alpha III: 0.98 in (25 mm) diameter, 12.1 in long, estimated weight 1.2 oz (34 g), 12 in parachute. Recommended engines 1/2A6-2, A8-3, A8-5, B4-4, B6-4, B6-6, C6-5, C6-7. Estes projects a maximum altitude of 1,150 ft (351 m).",
+   "url": "https://edu.estesrockets.com/products/alpha-iii",
+   "quote": "Recommended Engines 1/2A6-2, A8-3, A8-5, B4-4, B6-4, B6-6, C6-5, C6-7 Projected Max Altitude 1150 ft. (351 m) Recovery System 12 in. (30.5 cm) Parachute Length 12.1 in. (30.7 cm) Diameter 0.98 in. (25 mm) Estimated Weight 1.2 oz. (34 g)"
+  },
+  {
+   "id": "kit-hi-flier",
+   "claim": "Estes Hi-Flier: 0.74 in (19 mm) diameter, 12 in long, weight 1.1 oz (31.2 g), streamer recovery. Recommended engines 1/2A6-2, A8-3, A8-5, B4-4, B6-4, B6-6, C6-5, C6-7. Estes projects a maximum altitude of 1,500 ft (457 m).",
+   "url": "https://edu.estesrockets.com/products/hi-flier",
+   "quote": "Recommended Engines 1/2A6-2, A8-3, A8-5, B4-4, B6-4, B6-6, C6-5, C6-7 Launch System Porta-Pad II Launch Rod Size 1/8 in. (3.18 mm) Projected Max Altitude 1500 ft. (457 m) Recovery System Streamer Length 12 in. (30.5 cm) Diameter 0.74 in. (19 mm) Weight 1.1 oz. (31.2 g)"
+  },
+  {
+   "id": "kit-big-bertha",
+   "claim": "Estes Big Bertha: 1.64 in (42 mm) diameter, 24 in long, weight 2.5 oz (70.9 g), 18 in parachute. Recommended engines B4-2, B4-4, B6-2, B6-4, C6-5 (no A engine). Estes projects a maximum altitude of 500 ft (152 m).",
+   "url": "https://edu.estesrockets.com/products/big-bertha",
+   "quote": "Recommended Engines B4-2, B4-4, B6-2, B6-4, C6-5 Launch System Porta-Pad II Launch Rod Size 1/8 in. (3.18 mm) Projected Max Altitude 500 ft. (152 m) Recovery System 18 in. (45.7 cm) Parachute Length 24 in. (61 cm) Diameter 1.64 in. (42 mm) Weight 2.5 oz. (70.9 g)"
+  },
+  {
+   "id": "engine-code",
+   "claim": "An engine label reads letter, number, dash, number. The first number is the average thrust in newtons; the letter gives the most total impulse its class can have (A 2.5, B 5.0, C 10.0 newton-seconds); the last number is the delay in seconds between burnout and the ejection charge. A B6 and a C6 push equally hard, but the C burns almost twice as long.",
+   "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/model-rocket-engine-designation/",
+   "quote": "The first number indicates the average thrust in Newtons. A C6-4 has an average thrust of 6 Newtons. [...] The letter gives the maximum total impulse of that class of engine. An “A” engine has a maximum impulse of 2.5 Newton-seconds, a “1/2A” has 1.25 N-sec, a “B” has 5.0 N-sec, a “C” has 10.0 N-sec, and a “D” has 20.0 N-sec. If we compare the curves for B6 and the C6, we find that both engines have the same average thrust (6 Newtons), but the “C” engine burns almost twice as long for double the total impulse. The second number indicates the length of the delay time in seconds. A C6-4 has a delay time of 4 seconds between the engine cutoff and the firing of the ejection charge."
+  },
+  {
+   "id": "landmark-liberty",
+   "claim": "The Statue of Liberty stands 151 ft 1 in from the top of its base to the torch, and 305 ft 1 in from the ground to the tip of the torch.",
+   "url": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+   "quote": "Top of base to torch 151'1\" 46.05m Ground to tip of torch 305'1\" 92.99m"
+  },
+  {
+   "id": "landmark-saturn-v",
+   "claim": "The Saturn V that launched Apollo 11 stood 363 ft high.",
+   "url": "https://www.nasa.gov/image-article/moon-bound-apollo-11/",
+   "quote": "The 363-foot-high space vehicle launched Apollo 11 astronauts"
+  },
+  {
+   "id": "landmark-hyperion",
+   "claim": "Hyperion, a coast redwood, measured 116.07 m (381 ft) in 2019.",
+   "url": "https://www.guinnessworldrecords.com/world-records/tallest-tree-living",
+   "quote": "Hyperion, Coast redwood, Sequoia sempervirens What 116.07 metre(s) Where United States When 2019"
+  },
+  {
+   "id": "landmark-washington",
+   "claim": "The Washington Monument stands 555 ft 5 1/8 in.",
+   "url": "https://www.nps.gov/wamo/learn/historyculture/index.htm",
+   "quote": "the tallest building in the world at 555 feet, 5-1/8 inches"
+  },
+  {
+   "id": "landmark-gateway-arch",
+   "claim": "The Gateway Arch is 630 ft (192 m) tall.",
+   "url": "https://www.nps.gov/jeff/faqs.htm",
+   "quote": "The Arch is 630 feet (192 meters) tall"
+  },
+  {
+   "id": "landmark-empire-state",
+   "claim": "The Empire State Building is 1,250 ft to its highest occupied floor and 1,454 ft to the top of its antenna.",
+   "url": "https://www.esbnyc.com/about/facts-figures",
+   "quote": "The Empire State Building height is 1,250 feet to its highest occupied floor and 1,454 feet to the top of the building's antenna."
+  }
+ ]
+}

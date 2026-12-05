@@ -569,6 +569,30 @@
         "learningResourceType": "Interactive simulation",
         "about": "Flooding in Venice"
       }
+    },
+    {
+      "slug": "how-high",
+      "title": "How High Does It Go?",
+      "category": "PHYSICS · ROCKETS",
+      "added": "2026-12-04",
+      "status": "live",
+      "summary": "Pick a starter model rocket and an A, B or C engine, launch it, and watch it climb past the Statue of Liberty and the Washington Monument. Real thrust curves, and a check on whether the parachute or streamer comes out at the top.",
+      "tagline": "Pick a rocket and an engine. Watch it climb.",
+      "cta": "Launch a rocket",
+      "cover": {
+        "src": "/assets/experiment-how-high.svg",
+        "alt": "A model rocket climbing on a white smoke trail past dashed lines for the Statue of Liberty, the Saturn V and the Washington Monument, with a C6-5 engine label",
+        "width": 960,
+        "height": 640,
+        "label": "Open How High Does It Go?"
+      },
+      "note": "REAL THRUST CURVES · EVERY NUMBER SOURCED",
+      "links": [],
+      "schema": {
+        "type": "LearningResource",
+        "learningResourceType": "Interactive simulation",
+        "about": "Model rocket altitude"
+      }
     }
   ]
 }

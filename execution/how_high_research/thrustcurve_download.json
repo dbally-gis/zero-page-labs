@@ -1,0 +1,726 @@
+{
+  "results": [
+    {
+      "motorId": "5f4294d20002310000000015",
+      "simfileId": "69eb2379c7d63000021d8c29",
+      "format": "RASP",
+      "source": "cert",
+      "samples": [
+        {
+          "time": 0.031,
+          "thrust": 0.946
+        },
+        {
+          "time": 0.092,
+          "thrust": 4.826
+        },
+        {
+          "time": 0.139,
+          "thrust": 9.936
+        },
+        {
+          "time": 0.192,
+          "thrust": 14.09
+        },
+        {
+          "time": 0.209,
+          "thrust": 11.446
+        },
+        {
+          "time": 0.231,
+          "thrust": 7.381
+        },
+        {
+          "time": 0.248,
+          "thrust": 6.151
+        },
+        {
+          "time": 0.292,
+          "thrust": 5.489
+        },
+        {
+          "time": 0.37,
+          "thrust": 4.921
+        },
+        {
+          "time": 0.475,
+          "thrust": 4.448
+        },
+        {
+          "time": 0.671,
+          "thrust": 4.258
+        },
+        {
+          "time": 0.702,
+          "thrust": 4.542
+        },
+        {
+          "time": 0.723,
+          "thrust": 4.164
+        },
+        {
+          "time": 0.85,
+          "thrust": 4.448
+        },
+        {
+          "time": 1.063,
+          "thrust": 4.353
+        },
+        {
+          "time": 1.211,
+          "thrust": 4.353
+        },
+        {
+          "time": 1.242,
+          "thrust": 4.069
+        },
+        {
+          "time": 1.303,
+          "thrust": 4.258
+        },
+        {
+          "time": 1.468,
+          "thrust": 4.353
+        },
+        {
+          "time": 1.656,
+          "thrust": 4.448
+        },
+        {
+          "time": 1.821,
+          "thrust": 4.448
+        },
+        {
+          "time": 1.834,
+          "thrust": 2.933
+        },
+        {
+          "time": 1.847,
+          "thrust": 1.325
+        },
+        {
+          "time": 1.86,
+          "thrust": 0
+        }
+      ],
+      "infoUrl": "/simfiles/69eb2379c7d63000021d8c29/",
+      "dataUrl": "/simfiles/69eb2379c7d63000021d8c29/download/data.eng",
+      "source_url": "https://www.thrustcurve.org/simfiles/69eb2379c7d63000021d8c29/"
+    },
+    {
+      "motorId": "5f4294d2000231000000000b",
+      "simfileId": "5f4294d20002e90000000897",
+      "format": "RASP",
+      "source": "cert",
+      "samples": [
+        {
+          "time": 0.016,
+          "thrust": 1.08
+        },
+        {
+          "time": 0.036,
+          "thrust": 0.293
+        },
+        {
+          "time": 0.05,
+          "thrust": 0.259
+        },
+        {
+          "time": 0.06,
+          "thrust": 0.357
+        },
+        {
+          "time": 0.07,
+          "thrust": 0.419
+        },
+        {
+          "time": 0.08,
+          "thrust": 0.355
+        },
+        {
+          "time": 0.102,
+          "thrust": 0.781
+        },
+        {
+          "time": 0.124,
+          "thrust": 1.443
+        },
+        {
+          "time": 0.152,
+          "thrust": 2.966
+        },
+        {
+          "time": 0.17,
+          "thrust": 4.426
+        },
+        {
+          "time": 0.202,
+          "thrust": 7.16
+        },
+        {
+          "time": 0.224,
+          "thrust": 9.051
+        },
+        {
+          "time": 0.246,
+          "thrust": 9.555
+        },
+        {
+          "time": 0.256,
+          "thrust": 9.317
+        },
+        {
+          "time": 0.276,
+          "thrust": 7.958
+        },
+        {
+          "time": 0.294,
+          "thrust": 6.108
+        },
+        {
+          "time": 0.326,
+          "thrust": 4.235
+        },
+        {
+          "time": 0.35,
+          "thrust": 3.813
+        },
+        {
+          "time": 0.376,
+          "thrust": 3.997
+        },
+        {
+          "time": 0.41,
+          "thrust": 3.926
+        },
+        {
+          "time": 0.452,
+          "thrust": 3.724
+        },
+        {
+          "time": 0.474,
+          "thrust": 4.046
+        },
+        {
+          "time": 0.502,
+          "thrust": 4.092
+        },
+        {
+          "time": 0.532,
+          "thrust": 4.146
+        },
+        {
+          "time": 0.534,
+          "thrust": 0
+        }
+      ],
+      "infoUrl": "/simfiles/5f4294d20002e90000000897/",
+      "dataUrl": "/simfiles/5f4294d20002e90000000897/download/data.eng",
+      "source_url": "https://www.thrustcurve.org/simfiles/5f4294d20002e90000000897/"
+    },
+    {
+      "motorId": "5f4294d20002310000000015",
+      "simfileId": "5f4294d20002e90000000833",
+      "format": "RASP",
+      "source": "user",
+      "license": "PD",
+      "samples": [
+        {
+          "time": 0.014,
+          "thrust": 0.633
+        },
+        {
+          "time": 0.026,
+          "thrust": 1.533
+        },
+        {
+          "time": 0.067,
+          "thrust": 2.726
+        },
+        {
+          "time": 0.099,
+          "thrust": 5.136
+        },
+        {
+          "time": 0.15,
+          "thrust": 9.103
+        },
+        {
+          "time": 0.183,
+          "thrust": 11.465
+        },
+        {
+          "time": 0.207,
+          "thrust": 11.635
+        },
+        {
+          "time": 0.219,
+          "thrust": 11.391
+        },
+        {
+          "time": 0.262,
+          "thrust": 6.377
+        },
+        {
+          "time": 0.333,
+          "thrust": 5.014
+        },
+        {
+          "time": 0.349,
+          "thrust": 5.209
+        },
+        {
+          "time": 0.392,
+          "thrust": 4.722
+        },
+        {
+          "time": 0.475,
+          "thrust": 4.771
+        },
+        {
+          "time": 0.653,
+          "thrust": 4.746
+        },
+        {
+          "time": 0.913,
+          "thrust": 4.673
+        },
+        {
+          "time": 1.366,
+          "thrust": 4.625
+        },
+        {
+          "time": 1.607,
+          "thrust": 4.625
+        },
+        {
+          "time": 1.745,
+          "thrust": 4.868
+        },
+        {
+          "time": 1.978,
+          "thrust": 4.795
+        },
+        {
+          "time": 2.023,
+          "thrust": 0.828
+        },
+        {
+          "time": 2.024,
+          "thrust": 0
+        }
+      ],
+      "infoUrl": "/simfiles/5f4294d20002e90000000833/",
+      "dataUrl": "/simfiles/5f4294d20002e90000000833/download/data.eng",
+      "source_url": "https://www.thrustcurve.org/simfiles/5f4294d20002e90000000833/"
+    },
+    {
+      "motorId": "5f4294d2000231000000000b",
+      "simfileId": "5f4294d20002e900000004e3",
+      "format": "RASP",
+      "source": "cert",
+      "samples": [
+        {
+          "time": 0.041,
+          "thrust": 0.512
+        },
+        {
+          "time": 0.084,
+          "thrust": 2.115
+        },
+        {
+          "time": 0.127,
+          "thrust": 4.358
+        },
+        {
+          "time": 0.166,
+          "thrust": 6.794
+        },
+        {
+          "time": 0.192,
+          "thrust": 8.588
+        },
+        {
+          "time": 0.206,
+          "thrust": 9.294
+        },
+        {
+          "time": 0.226,
+          "thrust": 9.73
+        },
+        {
+          "time": 0.236,
+          "thrust": 8.845
+        },
+        {
+          "time": 0.247,
+          "thrust": 7.179
+        },
+        {
+          "time": 0.261,
+          "thrust": 5.063
+        },
+        {
+          "time": 0.277,
+          "thrust": 3.717
+        },
+        {
+          "time": 0.306,
+          "thrust": 3.205
+        },
+        {
+          "time": 0.351,
+          "thrust": 2.884
+        },
+        {
+          "time": 0.405,
+          "thrust": 2.499
+        },
+        {
+          "time": 0.467,
+          "thrust": 2.371
+        },
+        {
+          "time": 0.532,
+          "thrust": 2.307
+        },
+        {
+          "time": 0.589,
+          "thrust": 2.371
+        },
+        {
+          "time": 0.632,
+          "thrust": 2.371
+        },
+        {
+          "time": 0.652,
+          "thrust": 2.243
+        },
+        {
+          "time": 0.668,
+          "thrust": 1.794
+        },
+        {
+          "time": 0.684,
+          "thrust": 1.153
+        },
+        {
+          "time": 0.703,
+          "thrust": 0.448
+        },
+        {
+          "time": 0.73,
+          "thrust": 0
+        }
+      ],
+      "infoUrl": "/simfiles/5f4294d20002e900000004e3/",
+      "dataUrl": "/simfiles/5f4294d20002e900000004e3/download/data.eng",
+      "source_url": "https://www.thrustcurve.org/simfiles/5f4294d20002e900000004e3/"
+    },
+    {
+      "motorId": "5f4294d20002310000000010",
+      "simfileId": "5f4294d20002e90000000414",
+      "format": "RASP",
+      "source": "cert",
+      "samples": [
+        {
+          "time": 0.036,
+          "thrust": 1.364
+        },
+        {
+          "time": 0.064,
+          "thrust": 2.727
+        },
+        {
+          "time": 0.082,
+          "thrust": 4.215
+        },
+        {
+          "time": 0.111,
+          "thrust": 6.694
+        },
+        {
+          "time": 0.135,
+          "thrust": 9.05
+        },
+        {
+          "time": 0.146,
+          "thrust": 9.545
+        },
+        {
+          "time": 0.172,
+          "thrust": 11.901
+        },
+        {
+          "time": 0.181,
+          "thrust": 12.149
+        },
+        {
+          "time": 0.191,
+          "thrust": 11.901
+        },
+        {
+          "time": 0.211,
+          "thrust": 9.174
+        },
+        {
+          "time": 0.239,
+          "thrust": 7.314
+        },
+        {
+          "time": 0.264,
+          "thrust": 6.074
+        },
+        {
+          "time": 0.275,
+          "thrust": 5.95
+        },
+        {
+          "time": 0.333,
+          "thrust": 5.207
+        },
+        {
+          "time": 0.394,
+          "thrust": 4.835
+        },
+        {
+          "time": 0.445,
+          "thrust": 4.835
+        },
+        {
+          "time": 0.556,
+          "thrust": 4.339
+        },
+        {
+          "time": 0.667,
+          "thrust": 4.587
+        },
+        {
+          "time": 0.723,
+          "thrust": 4.339
+        },
+        {
+          "time": 0.78,
+          "thrust": 4.339
+        },
+        {
+          "time": 0.793,
+          "thrust": 4.091
+        },
+        {
+          "time": 0.812,
+          "thrust": 2.603
+        },
+        {
+          "time": 0.833,
+          "thrust": 1.24
+        },
+        {
+          "time": 0.857,
+          "thrust": 0
+        }
+      ],
+      "infoUrl": "/simfiles/5f4294d20002e90000000414/",
+      "dataUrl": "/simfiles/5f4294d20002e90000000414/download/data.eng",
+      "source_url": "https://www.thrustcurve.org/simfiles/5f4294d20002e90000000414/"
+    },
+    {
+      "motorId": "5f4294d20002310000000015",
+      "simfileId": "5f4294d20002e900000004e7",
+      "format": "RASP",
+      "source": "user",
+      "samples": [
+        {
+          "time": 0.031,
+          "thrust": 0.946
+        },
+        {
+          "time": 0.092,
+          "thrust": 4.826
+        },
+        {
+          "time": 0.139,
+          "thrust": 9.936
+        },
+        {
+          "time": 0.192,
+          "thrust": 14.09
+        },
+        {
+          "time": 0.209,
+          "thrust": 11.446
+        },
+        {
+          "time": 0.231,
+          "thrust": 7.381
+        },
+        {
+          "time": 0.248,
+          "thrust": 6.151
+        },
+        {
+          "time": 0.292,
+          "thrust": 5.489
+        },
+        {
+          "time": 0.37,
+          "thrust": 4.921
+        },
+        {
+          "time": 0.475,
+          "thrust": 4.448
+        },
+        {
+          "time": 0.671,
+          "thrust": 4.258
+        },
+        {
+          "time": 0.702,
+          "thrust": 4.542
+        },
+        {
+          "time": 0.723,
+          "thrust": 4.164
+        },
+        {
+          "time": 0.85,
+          "thrust": 4.448
+        },
+        {
+          "time": 1.063,
+          "thrust": 4.353
+        },
+        {
+          "time": 1.211,
+          "thrust": 4.353
+        },
+        {
+          "time": 1.242,
+          "thrust": 4.069
+        },
+        {
+          "time": 1.303,
+          "thrust": 4.258
+        },
+        {
+          "time": 1.468,
+          "thrust": 4.353
+        },
+        {
+          "time": 1.656,
+          "thrust": 4.448
+        },
+        {
+          "time": 1.821,
+          "thrust": 4.448
+        },
+        {
+          "time": 1.834,
+          "thrust": 2.933
+        },
+        {
+          "time": 1.847,
+          "thrust": 1.325
+        },
+        {
+          "time": 1.86,
+          "thrust": 0
+        }
+      ],
+      "infoUrl": "/simfiles/5f4294d20002e900000004e7/",
+      "dataUrl": "/simfiles/5f4294d20002e900000004e7/download/data.eng",
+      "source_url": "https://www.thrustcurve.org/simfiles/5f4294d20002e900000004e7/"
+    },
+    {
+      "motorId": "5f4294d20002310000000007",
+      "simfileId": "5f4294d20002e900000004e1",
+      "format": "RASP",
+      "source": "user",
+      "samples": [
+        {
+          "time": 0.031,
+          "thrust": 0.404
+        },
+        {
+          "time": 0.064,
+          "thrust": 1.258
+        },
+        {
+          "time": 0.096,
+          "thrust": 2.263
+        },
+        {
+          "time": 0.124,
+          "thrust": 3.467
+        },
+        {
+          "time": 0.149,
+          "thrust": 4.72
+        },
+        {
+          "time": 0.172,
+          "thrust": 6.023
+        },
+        {
+          "time": 0.196,
+          "thrust": 7.027
+        },
+        {
+          "time": 0.21,
+          "thrust": 7.528
+        },
+        {
+          "time": 0.225,
+          "thrust": 7.86
+        },
+        {
+          "time": 0.235,
+          "thrust": 7.482
+        },
+        {
+          "time": 0.244,
+          "thrust": 6.683
+        },
+        {
+          "time": 0.254,
+          "thrust": 5.685
+        },
+        {
+          "time": 0.263,
+          "thrust": 4.487
+        },
+        {
+          "time": 0.269,
+          "thrust": 4.087
+        },
+        {
+          "time": 0.279,
+          "thrust": 3.039
+        },
+        {
+          "time": 0.29,
+          "thrust": 1.79
+        },
+        {
+          "time": 0.297,
+          "thrust": 1.042
+        },
+        {
+          "time": 0.306,
+          "thrust": 0.593
+        },
+        {
+          "time": 0.314,
+          "thrust": 0.344
+        },
+        {
+          "time": 0.33,
+          "thrust": 0
+        }
+      ],
+      "infoUrl": "/simfiles/5f4294d20002e900000004e1/",
+      "dataUrl": "/simfiles/5f4294d20002e900000004e1/download/data.eng",
+      "source_url": "https://www.thrustcurve.org/simfiles/5f4294d20002e900000004e1/"
+    }
+  ]
+}

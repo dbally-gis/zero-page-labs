@@ -5,6 +5,28 @@ timestamp: "2026-11-07T16:24:55.330339-06:00"
 
 # Zero Page Labs launch
 
+## 2026-12-04 — How High Does It Go? (model rocket altitude)
+
+Surface: experiments/how-high. Execution: `execution/build_how_high.py` (claims + ThrustCurve → data/flight.json), `node --test execution/test_how_high.mjs`, site build and deep verify.
+
+- [x] A visitor can pick one of three Estes kits.
+- [x] Only engines on Estes's recommended list for the picked kit can be selected.
+- [x] Launch animates the flight against landmark heights.
+- [x] The result shows peak height in feet.
+- [x] The result says whether the ejection is early, on time or late.
+- [x] Every kit spec on the page has a source quote found in its source.
+- [x] Every landmark height has a source quote found in its source.
+- [x] The engine-code explanation has a source quote found in its source.
+- [x] The drag coefficient is labelled as our assumption.
+- [x] With no drag, the coast matches v²/2g within 1 %.
+- [x] On its biggest engine, each kit lands within 15 % of Estes's projected height.
+- [x] The 1440 px page has no horizontal overflow.
+- [x] The 390 px page has no horizontal overflow.
+- [x] No console errors on any kit/engine flight.
+- [x] The deep site verifier passes.
+- [ ] The fresh-context verifier passes. (First run FAIL; all 9 findings fixed 2026-12-05; re-review not yet run.)
+- [ ] Daniel approves publishing.
+
 ## 2026-11-09 — Publish Rack Lab
 
 Surface: Experiments index and the static Rack Lab adaptation. Execution: `execution/build_experiments.py --rack-lab`, `execution/build_site.py`, and the existing Render workflow.

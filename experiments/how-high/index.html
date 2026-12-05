@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#dfeaf2">
+  <title>How High Does It Go? Model rocket engines and altitude — Zero Page Labs</title>
+  <meta name="description" content="Pick a model rocket and an A, B or C engine, launch it, and watch it climb past the Statue of Liberty. Real thrust curves; every number sourced.">
+  <link rel="canonical" href="https://zeropagelabs.com/experiments/how-high/">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="how-high.css">
+  <script type="module" src="how-high.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the launch controls</a>
+<header class="topbar">
+  <a href="/" class="brand"><span aria-hidden="true">ø</span> Zero Page Labs</a>
+  <a href="/experiments/">Experiments ↗</a>
+</header>
+
+<main class="hh">
+  <header class="title-row">
+    <div>
+      <p class="kicker">Model rockets · A, B and C engines</p>
+      <h1>How High Does It <em>Go?</em></h1>
+    </div>
+    <p class="plate">3 KITS · 3 ENGINES · REAL THRUST CURVES<br>EVERY NUMBER SOURCED</p>
+  </header>
+
+  <p class="lede">Pick a rocket and an engine, then launch. Watch how high it climbs next to things you know, and see whether the parachute comes out at the right moment.</p>
+
+  <div class="range">
+    <figure class="sky-wrap">
+      <svg id="sky" class="sky" viewBox="0 0 420 820" role="img" aria-labelledby="sky-title">
+        <title id="sky-title">The flight, drawn to scale against landmark heights</title>
+      </svg>
+      <figcaption id="sky-caption" class="sky-caption" aria-live="polite">Ready on the pad.</figcaption>
+    </figure>
+
+    <div class="console" id="controls">
+      <fieldset class="pick">
+        <legend><span class="step">1</span> Choose a rocket</legend>
+        <div id="kits" class="kits"></div>
+      </fieldset>
+
+      <fieldset class="pick">
+        <legend><span class="step">2</span> Choose an engine</legend>
+        <div id="engines" class="engines"></div>
+        <p class="hint" id="engine-hint"></p>
+      </fieldset>
+
+      <div class="launch-row">
+        <button type="button" id="launch" class="launch"><span aria-hidden="true">▲</span> Launch</button>
+        <label class="speed"><input type="checkbox" id="instant"> Skip the animation</label>
+      </div>
+
+      <section class="readout" id="readout" aria-live="polite" hidden>
+        <div class="big"><span id="r-peak">0</span><small>ft</small></div>
+        <p class="peak-sub" id="r-peak-sub"></p>
+        <dl class="stats">
+          <div><dt>Top speed</dt><dd id="r-speed"></dd></div>
+          <div><dt>Engine burns</dt><dd id="r-burn"></dd></div>
+          <div><dt>Time to the top</dt><dd id="r-top"></dd></div>
+        </dl>
+        <p class="verdict" id="r-verdict"></p>
+        <p class="maker" id="r-maker"></p>
+      </section>
+    </div>
+  </div>
+
+  <section class="log-wrap" id="log-wrap" hidden aria-labelledby="log-title">
+    <div class="log-head">
+      <h2 id="log-title">Your flights</h2>
+      <button type="button" id="clear" class="ghost">Clear</button>
+    </div>
+    <ol class="log" id="log"></ol>
+  </section>
+
+  <section class="code" aria-labelledby="code-title">
+    <h2 id="code-title">Reading the engine label</h2>
+    <div class="code-grid">
+      <p class="label" aria-hidden="true"><b id="c-letter">C</b><b id="c-thrust">6</b><i>–</i><b id="c-delay">5</b></p>
+      <dl class="code-parts">
+        <div><dt>Letter</dt><dd id="c-letter-text"></dd></div>
+        <div><dt>First number</dt><dd id="c-thrust-text"></dd></div>
+        <div><dt>Last number</dt><dd id="c-delay-text"></dd></div>
+      </dl>
+      <figure class="curves">
+        <svg id="curves" viewBox="0 0 360 180" role="img" aria-labelledby="curves-title"><title id="curves-title">Thrust over time for the A8, B6 and C6 engines</title></svg>
+        <figcaption>Measured thrust of each engine, in newtons, over its burn. B6 and C6 push about as hard; the C keeps pushing for twice as long.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="method">
+    <h2>How this was worked out</h2>
+    <ul>
+      <li><b>The engines</b> are real thrust curves, the push measured moment by moment during a test firing, from the ThrustCurve.org motor database. Each curve adds up to within 8&nbsp;% of its engine's published total impulse (the A8's to 2.32 of 2.5 newton-seconds), and the model flies the curve as measured. The engine's weight goes down as its propellant burns.</li>
+      <li><b>The rockets</b> are three Estes kits, with the weight, width and recommended engines Estes lists for each. Only the engines Estes recommends for a kit can be picked.</li>
+      <li><b>The flight</b> is worked out a thousandth of a second at a time: engine push up, weight down, air resistance against the motion, straight up from sea level on a still day.</li>
+      <li><b>Our assumption:</b> how slippery each rocket is through the air (its drag coefficient) isn't published, so we use 0.75 for all three. With it, our top heights land within about a tenth of the heights Estes projects. Paint, fin shape, wind and a tilted launch rod all change a real flight, so treat the numbers as a good guess, not a promise.</li>
+      <li><b>The parachute check</b> compares when the ejection charge fires with when the rocket reaches the top. Within about a second either way counts as good; that window is our rule of thumb.</li>
+      <li><b>The way down</b> is drawn, not worked out: we don't model how fast a parachute or streamer falls.</li>
+      <li><b>Safety first:</b> fly with an adult, on a big open field, under the <a href="https://www.nar.org/safety-information/model-rocket-safety-code/">National Association of Rocketry's Model Rocket Safety Code</a>. Its table says how big a field each engine class needs. Zero Page Labs has no connection to Estes or the NAR.</li>
+    </ul>
+  </section>
+
+  <section class="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources</h2>
+    <ol id="sources"></ol>
+  </section>
+</main>
+</body>
+</html>

@@ -51,3 +51,6 @@ Served directly from experiments/splat-yourself (ES modules, module workers, no 
 
 ## Learnings — 2026-11-30 Splat Yourself in 3D
 The 3D section trains real 3D Gaussian splats (splat3d.mjs: projection, depth-sorted front-to-back compositing, hand-written gradients) on a ray-traced toy scene (scene3d.mjs). The page opens with blobs from `node execution/build_splat3d.mjs` (about 30 s; settings in scene3d-config.mjs). Rerun it and commit `scene3d-splats.bin` after any change to splat3d.mjs, scene3d.mjs or the config; `test_splat.mjs` checks the file's size and its unseen-view score. The WebGL2 viewer (splat3d-gl.mjs) must keep matching the CPU renderer: browser QA compares them (52 dB at 558 px on 2026-11-30).
+
+## Learnings — 2026-12-04 How High Does It Go?
+Served directly from experiments/how-high (no bundler). Facts live in execution/how_high_research/claims.json; motor curves are the saved ThrustCurve API responses there. Run `python3 execution/build_how_high.py --verify` (re-finds every quote; Estes edu rate-limits with 429, so check its kits against the pinned copies on SSD .tmp/how-high-sources), then `python3 execution/build_how_high.py` and `node --test execution/test_how_high.mjs`. The drag coefficient (0.75) is ours and must stay labelled; the model test keeps each kit within 15 % of Estes's projection.

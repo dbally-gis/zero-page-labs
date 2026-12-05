@@ -3,6 +3,23 @@ generated_by: "OpenAI Codex (exact model variant not exposed)"
 timestamp: "2026-11-07T17:04:06.403311-06:00"
 ---
 
+## 2026-12-04 How High Does It Go? (model rocket altitude lab)
+
+Goal: Daniel asked whether Scout-style rocket simulators exist, then picked idea 1 ("render 1"): a kid-friendly page where you pick a kit + A/B/C engine and watch it climb against landmarks.
+Agent: Claude Code CLI
+Handoff-from: none
+Handoff-type: new-project
+Status: built in worktree Git/.tmp/zpl-how-high (branch claude/how-high); not published.
+Verdict: kept — "pretty good"; asked next for a wind game (land it inside your range)
+
+- Data: ThrustCurve.org API (search + download, saved in execution/how_high_research/) — one curve each for Estes A8, B6, C6 whose integral is within 8 % of the listed impulse (A8 curve 2.32 of 2.5 N·s; the other certified A8 file is 2.15, so no better choice). Kits from edu.estesrockets.com (estesrockets.com, rocketreviews and nar.org return 403 to scripts; not bypassed). Estes edu then rate-limited (429); its three pages are pinned on SSD .tmp/how-high-sources with sha256, and the quotes were re-found in those copies.
+- Model: 1 ms Euler, thrust curve, propellant mass burned in proportion to impulse, drag Cd 0.75 (our assumption, labelled), sea-level ISA air. Matches Estes projections within ~10 % (Alpha III C6 1,046 vs 1,150 ft; Hi-Flier 1,435 vs 1,500; Big Bertha 507 vs 500).
+- The NAR launch-site table is not quoted (nar.org 403; copies were unreadable scans); the page links the code instead.
+- First fresh-context verifier FAILED (2026-12-05): page said the A8 curve 'adds up to' 2.5 N·s (it is 2.32); 'average push' showed the label digit against measured averages; tests survived 6 model mutations; 'nearly still' at 22 mph; 'the Hyperion'; 'A A engine'; 'tallest living tree' not in the quote. All fixed; new tests drive real flights. Second review: the pad hold was dead code (the ground clamp already holds the rocket), so it was removed; the verdict now uses the tenth the page shows (Big Bertha B6-4, 1.035 s, had read '1.0 s … Late'); a descent-drag test was added. Every mutation from both reviews now fails the suite. Lesson: a test that reads a value the code computes from its own input (ejectT = burnout + delay) proves nothing — record the event inside the loop and test that.
+- Checks: JS 657/657 (13 new); after fixes 781/781 (18 in how-high); Python 72 OK; build_site; verify_site --deep PASS 47 pages; Chrome 1440/390 overflow 0, no errors, all 15 kit/engine flights.
+- S.D.G.: serves Scout leaders, kids and parents choosing an engine, by showing how high it will go and whether the delay fits, in sizes they can picture.
+- Feynman gap: Cd is assumed, not measured; descent is drawn, not modelled; the field-size table is linked, not shown.
+
 ## 2026-11-30 Splat Yourself: real 3D splats, accuracy fixes
 
 Agent: Claude Code CLI
@@ -363,6 +380,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-11-30 07:03 — commit: Splat Yourself: real 3D Gaussian splats you can orbit, and technical-accuracy fixes | assets/share/splat-yourself.png,data/experiments.json,data/share-cards.json,directives/publish_experiments.md,execution/build_splat3d.mjs
 - 2026-11-30 07:12 — commit: Splat Yourself 3D: verifier fixes | data/experiments.json,execution/test_splat.mjs,experiments/splat-yourself/index.html,experiments/splat-yourself/splat3d-gl.mjs,experiments/splat-yourself/splat3d-view.mjs
 - 2026-12-03 22:29 — commit: Add Anatomy of a Mechanical Watch | .github/workflows/sync-pebble.yml,assets/experiment-mechanical-watch.jpg,assets/share/experiments.png,assets/share/mechanical-watch.png,data/experiments.json
+- 2026-12-05 11:22 — commit: Add How High Does It Go? model rocket altitude experiment | .github/workflows/sync-pebble.yml,assets/experiment-how-high.svg,assets/share/experiments.png,assets/share/how-high.png,data/experiments.json
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 

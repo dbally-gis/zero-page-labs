@@ -1,0 +1,82 @@
+[
+  {
+    "id": "kit-alpha-iii",
+    "claim": "Estes Alpha III: 0.98 in (25 mm) diameter, 12.1 in long, estimated weight 1.2 oz (34 g), 12 in parachute. Recommended engines 1/2A6-2, A8-3, A8-5, B4-4, B6-4, B6-6, C6-5, C6-7. Estes projects a maximum altitude of 1,150 ft (351 m).",
+    "value": null,
+    "unit": null,
+    "url": "https://edu.estesrockets.com/products/alpha-iii",
+    "quote": "Recommended Engines 1/2A6-2, A8-3, A8-5, B4-4, B6-4, B6-6, C6-5, C6-7 Projected Max Altitude 1150 ft. (351 m) Recovery System 12 in. (30.5 cm) Parachute Length 12.1 in. (30.7 cm) Diameter 0.98 in. (25 mm) Estimated Weight 1.2 oz. (34 g)"
+  },
+  {
+    "id": "kit-hi-flier",
+    "claim": "Estes Hi-Flier: 0.74 in (19 mm) diameter, 12 in long, weight 1.1 oz (31.2 g), streamer recovery. Recommended engines 1/2A6-2, A8-3, A8-5, B4-4, B6-4, B6-6, C6-5, C6-7. Estes projects a maximum altitude of 1,500 ft (457 m).",
+    "value": null,
+    "unit": null,
+    "url": "https://edu.estesrockets.com/products/hi-flier",
+    "quote": "Recommended Engines 1/2A6-2, A8-3, A8-5, B4-4, B6-4, B6-6, C6-5, C6-7 Launch System Porta-Pad II Launch Rod Size 1/8 in. (3.18 mm) Projected Max Altitude 1500 ft. (457 m) Recovery System Streamer Length 12 in. (30.5 cm) Diameter 0.74 in. (19 mm) Weight 1.1 oz. (31.2 g)"
+  },
+  {
+    "id": "kit-big-bertha",
+    "claim": "Estes Big Bertha: 1.64 in (42 mm) diameter, 24 in long, weight 2.5 oz (70.9 g), 18 in parachute. Recommended engines B4-2, B4-4, B6-2, B6-4, C6-5 (no A engine). Estes projects a maximum altitude of 500 ft (152 m).",
+    "value": null,
+    "unit": null,
+    "url": "https://edu.estesrockets.com/products/big-bertha",
+    "quote": "Recommended Engines B4-2, B4-4, B6-2, B6-4, C6-5 Launch System Porta-Pad II Launch Rod Size 1/8 in. (3.18 mm) Projected Max Altitude 500 ft. (152 m) Recovery System 18 in. (45.7 cm) Parachute Length 24 in. (61 cm) Diameter 1.64 in. (42 mm) Weight 2.5 oz. (70.9 g)"
+  },
+  {
+    "id": "engine-code",
+    "claim": "An engine label reads letter, number, dash, number. The first number is the average thrust in newtons; the letter gives the most total impulse its class can have (A 2.5, B 5.0, C 10.0 newton-seconds); the last number is the delay in seconds between burnout and the ejection charge. A B6 and a C6 push equally hard, but the C burns almost twice as long.",
+    "value": null,
+    "unit": null,
+    "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/model-rocket-engine-designation/",
+    "quote": "The first number indicates the average thrust in Newtons. A C6-4 has an average thrust of 6 Newtons. [...] The letter gives the maximum total impulse of that class of engine. An “A” engine has a maximum impulse of 2.5 Newton-seconds, a “1/2A” has 1.25 N-sec, a “B” has 5.0 N-sec, a “C” has 10.0 N-sec, and a “D” has 20.0 N-sec. If we compare the curves for B6 and the C6, we find that both engines have the same average thrust (6 Newtons), but the “C” engine burns almost twice as long for double the total impulse. The second number indicates the length of the delay time in seconds. A C6-4 has a delay time of 4 seconds between the engine cutoff and the firing of the ejection charge."
+  },
+  {
+    "id": "landmark-liberty",
+    "claim": "The Statue of Liberty stands 151 ft 1 in from the top of its base to the torch, and 305 ft 1 in from the ground to the tip of the torch.",
+    "value": null,
+    "unit": "ft",
+    "url": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+    "quote": "Top of base to torch 151'1\" 46.05m Ground to tip of torch 305'1\" 92.99m"
+  },
+  {
+    "id": "landmark-saturn-v",
+    "claim": "The Saturn V that launched Apollo 11 stood 363 ft high.",
+    "value": 363,
+    "unit": "ft",
+    "url": "https://www.nasa.gov/image-article/moon-bound-apollo-11/",
+    "quote": "The 363-foot-high space vehicle launched Apollo 11 astronauts"
+  },
+  {
+    "id": "landmark-hyperion",
+    "claim": "Hyperion, a coast redwood, measured 116.07 m (381 ft) in 2019.",
+    "value": 116.07,
+    "unit": "m",
+    "url": "https://www.guinnessworldrecords.com/world-records/tallest-tree-living",
+    "quote": "Hyperion, Coast redwood, Sequoia sempervirens What 116.07 metre(s) Where United States When 2019"
+  },
+  {
+    "id": "landmark-washington",
+    "claim": "The Washington Monument stands 555 ft 5 1/8 in.",
+    "value": 555.43,
+    "unit": "ft",
+    "url": "https://www.nps.gov/wamo/learn/historyculture/index.htm",
+    "quote": "the tallest building in the world at 555 feet, 5-1/8 inches"
+  },
+  {
+    "id": "landmark-gateway-arch",
+    "claim": "The Gateway Arch is 630 ft (192 m) tall.",
+    "value": 630,
+    "unit": "ft",
+    "url": "https://www.nps.gov/jeff/faqs.htm",
+    "quote": "The Arch is 630 feet (192 meters) tall"
+  },
+  {
+    "id": "landmark-empire-state",
+    "claim": "The Empire State Building is 1,250 ft to its highest occupied floor and 1,454 ft to the top of its antenna.",
+    "value": 1250,
+    "unit": "ft",
+    "url": "https://www.esbnyc.com/about/facts-figures",
+    "quote": "The Empire State Building height is 1,250 feet to its highest occupied floor and 1,454 feet to the top of the building's antenna."
+  }
+]
