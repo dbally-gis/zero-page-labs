@@ -5,9 +5,30 @@ export function wildlifePlan(seed=1,previousSpecies){
  const choices=previousSpecies?SPECIES.filter(species=>species!==previousSpecies):SPECIES;
  const species=choices[Math.floor(random()*choices.length)],direction=random()<.5?1:-1;
  const triggerX=-34+random()*20;
- return {species,direction,triggerX,x:triggerX+26+random()*12,startY:direction*-8,speed:species==='opossum'?2.4+random():3.4+random()*1.5,pause:random()<.4?.2+random()*.35:0};
+ const x=triggerX+26+random()*12;
+ const pace=random(), hesitation=random();
+ const speed=species==='squirrel'?6.2+pace*1.8:species==='raccoon'?3.4+pace*.8:1.8+pace*.55;
+ return {species,direction,triggerX,x,startY:direction*-8,speed,pause:species==='raccoon'?.65+hesitation*.65:0};
 }
-export function wildlifePosition(plan,elapsed){
- const edgeTime=2/plan.speed,travel=Math.max(0,elapsed)-Math.min(plan.pause,Math.max(0,elapsed-edgeTime));
- return plan.startY+plan.direction*travel*plan.speed;
+export function wildlifeMotion(plan,elapsed){
+ const t=Math.max(0,elapsed);
+ let distance,bob;
+ if(plan.species==='squirrel'){
+  // A short launch into a sprint. The exponential acceleration starts from rest.
+  distance=plan.speed*(t-.26*(1-Math.exp(-t/.26)));
+  bob=Math.abs(Math.sin(t*24))*.082*(1-Math.exp(-t/.16));
+ }else if(plan.species==='raccoon'){
+  const edgeTime=2/plan.speed;
+  const waiting=t>=edgeTime&&t<edgeTime+plan.pause;
+  const moving=t-Math.min(plan.pause,Math.max(0,t-edgeTime));
+  distance=moving*plan.speed;
+  bob=waiting?0:Math.abs(Math.sin(moving*15))*.045;
+ }else{
+  const cadence=2*Math.PI*2.4;
+  distance=plan.speed*(t-.64*Math.sin(t*cadence)/cadence);
+  bob=(1-Math.cos(t*cadence))*.018;
+ }
+ return {y:plan.startY+plan.direction*distance,bob};
 }
+
+export function wildlifePosition(plan,elapsed){return wildlifeMotion(plan,elapsed).y;}

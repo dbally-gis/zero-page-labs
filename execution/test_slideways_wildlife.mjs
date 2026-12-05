@@ -65,3 +65,16 @@ test('a single run changes species and mixes the crossing sides',()=>{
  assert.equal(new Set(plans.map(plan=>plan.direction)).size,2);
  assert.ok(plans.some((p,i)=>i>0&&p.direction===plans[i-1].direction));
 });
+
+test('wildlife gaits require different timing at the same crossing',()=>{
+ const plans=Array.from({length:30},(_,i)=>wildlifePlan(i));
+ const find=species=>plans.find(plan=>plan.species===species);
+ const squirrel=find('squirrel'),raccoon=find('raccoon'),opossum=find('opossum');
+ const traveled=(plan,t)=>Math.abs(wildlifePosition(plan,t)-plan.startY);
+ assert.ok(traveled(squirrel,1.2)>traveled(opossum,1.2)*2);
+ const edge=2/raccoon.speed;
+ assert.ok(Math.abs(traveled(raccoon,edge+.05)-traveled(raccoon,edge+raccoon.pause-.05))<1e-9);
+ assert.ok(traveled(raccoon,edge+raccoon.pause+.2)>2);
+ const step=1/(2.4*4);
+ assert.ok(traveled(opossum,2*step)-traveled(opossum,step)>traveled(opossum,step));
+});

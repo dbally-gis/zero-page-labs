@@ -262,17 +262,96 @@ export function createScene(canvas,{comparison=false}={}) {
     freeRoadMesh=object?makeRoadObject(object,heightAt(object.x,object.y)+.035):null;
     if(freeRoadMesh)scene.add(freeRoadMesh);
   }
+  const wildlifeRoadPeriod=192;
+  function buildWildlifeRoad(){
+    const group=new T.Group();
+    const length=wildlifeRoadPeriod*3;
+    let seed=712;
+    const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+    function strip(width,y,z,material,map,scale=4){
+      const geometry=new T.PlaneGeometry(length,width);
+      if(map){
+        const uv=geometry.attributes.uv;
+        for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*length/(scale*map.repeat.x),uv.getY(i)*width/(scale*map.repeat.y));
+      }
+      const mesh=new T.Mesh(geometry,material);
+      mesh.rotation.x=-Math.PI/2;
+      mesh.position.set(25,y,z);
+      mesh.receiveShadow=true;
+      group.add(mesh);
+    }
+    const asphalt=new T.MeshStandardMaterial({color:0x929392,map:asphaltArt,bumpMap:asphaltArt,bumpScale:.014,roughness:.95});
+    const shoulder=new T.MeshStandardMaterial({color:0x9a8970,map:gravelArt,roughness:1});
+    const grass=new T.MeshStandardMaterial({color:0x748357,map:gravelArt,roughness:1});
+    strip(132,.045,0,grass,gravelArt,12);
+    strip(15.2,.075,0,shoulder,gravelArt);
+    strip(12,.11,0,asphalt,asphaltArt);
+    for(const side of [-1,1]){
+      strip(.105,.116,side*5.55,mat(0xd2cec0));
+      strip(.09,.117,side*.12,mat(0xd9ad50));
+      // Seal-coated wheel paths are broad and subdued at driver height.
+      strip(.55,.114,side*1.8,new T.MeshStandardMaterial({color:0x292d2b,transparent:true,opacity:.09,depthWrite:false,roughness:1}));
+      strip(.55,.114,side*3.6,new T.MeshStandardMaterial({color:0x292d2b,transparent:true,opacity:.09,depthWrite:false,roughness:1}));
+    }
+    const treeTrunks=[],treeCrowns=[],brush=[];
+    const transform=new T.Object3D();
+    function instanceList(geometry,material,placements,shadow){
+      const mesh=new T.InstancedMesh(geometry,material,placements.length);
+      const tint=new T.Color();
+      placements.forEach(([x,y,z,sx,sy,angle,shade],i)=>{
+        transform.position.set(x,y,z);
+        transform.scale.set(sx,sy,sx);
+        transform.rotation.y=angle;
+        transform.updateMatrix();
+        mesh.setMatrixAt(i,transform.matrix);
+        mesh.setColorAt(i,tint.setRGB(shade,shade,shade));
+      });
+      mesh.castShadow=shadow;
+      group.add(mesh);
+    }
+    for(const side of [-1,1]){
+      for(let i=0;i<38;i++){
+        const x=25-wildlifeRoadPeriod/2+(i+.15+random()*.7)*wildlifeRoadPeriod/38;
+        const z=side*(i%2===0?14+random()*9:29+random()*29);
+        const height=5+random()*7;
+        const shade=.74+random()*.26;
+        const rotation=random()*Math.PI;
+        for(const tile of [-wildlifeRoadPeriod,0,wildlifeRoadPeriod]){
+          treeTrunks.push([x+tile,height*.25,z,height*.023,height*.52,rotation,shade]);
+          for(let k=0;k<3;k++)treeCrowns.push([x+tile,height*.68,z,height*.82,height*.74,rotation+k*Math.PI/3,shade]);
+        }
+      }
+      for(let i=0;i<43;i++){
+        const x=25-wildlifeRoadPeriod/2+(i+random())*wildlifeRoadPeriod/43;
+        const z=side*(10.4+random()*7);
+        const width=.7+random()*2.25;
+        const shade=.6+random()*.4;
+        const rotation=random()*Math.PI;
+        for(const tile of [-wildlifeRoadPeriod,0,wildlifeRoadPeriod])brush.push([x+tile,width*.23,z,width,width*.42,rotation,shade]);
+      }
+    }
+    const foliage=new T.MeshStandardMaterial({color:0xb3bf91,map:foliageArt,alphaTest:.45,side:T.DoubleSide,roughness:1});
+    instanceList(new T.CylinderGeometry(.6,1,1,7),mat(0x5d4a3c),treeTrunks,true);
+    instanceList(new T.PlaneGeometry(1,1),foliage,treeCrowns,true);
+    instanceList(new T.IcosahedronGeometry(.5,1),mat(0x68794b),brush,false);
+    return group;
+  }
+
   function setHazard(h){
     const oldGeometry=new Set(),oldMaterials=new Set(),oldMaps=new Set();hazardWorld.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)oldGeometry.add(o.geometry);if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material]){oldMaterials.add(m);if(m.map&&![asphaltArt,gravelArt,foliageArt,...Object.values(wildlifeArt),...Object.values(mirroredWildlifeArt)].includes(m.map))oldMaps.add(m.map);}});oldGeometry.forEach(g=>g.dispose());oldMaterials.forEach(m=>m.dispose());oldMaps.forEach(t=>t.dispose());hazardWorld.clear();hazardPbr?.dispose();hazardPbr=null;leadCar=null;tailLights=[];waterRipples=[];waterMesh=null;fallingTree=null;roadDebris=null;squirrel=null;signalCue=null;wildlifeRoad=null;
     if(!h)return;
     const asphalt=new T.MeshStandardMaterial({color:h.kind==='rain'?0x5c707a:0xffffff,map:asphaltArt,roughness:h.kind==='rain'?.12:.93,metalness:h.kind==='rain'?.28:0}),mark=mat(0xf5ead0),edge=mat(0xe8dfc4),post=mat(0x24383d),verge=mat(0x738b79);
-    const roadGroup=h.kind==='wildlife'?new T.Group():hazardWorld;
-    if(h.kind==='wildlife'){wildlifeRoad=roadGroup;hazardWorld.add(roadGroup);}
-    const roadExtra=wildlifeRoad?96:0,roadLength=190+roadExtra*2;
-    box(roadLength,.08,h.kind==='neighborhood'?8:['fog','rain','glare'].includes(h.kind)?9:12,asphalt,roadGroup,25,.07,0);box(roadLength,.12,9,verge,roadGroup,25,.02,-10.5);box(roadLength,.12,9,verge,roadGroup,25,.02,10.5);
-    for(const z of h.kind==='neighborhood'?[-3.8,3.8]:['fog','rain','glare'].includes(h.kind)?[-3.6,3.6]:[-5.4,5.4])box(roadLength,.018,.12,edge,roadGroup,25,.125,z);
-    for(let x=-65-roadExtra;x<115+roadExtra;x+=6)box(3,.02,.12,mark,roadGroup,x,.13,0);
-    for(let x=-55-roadExtra;x<105+roadExtra;x+=12)for(const z of [-6.4,6.4]){box(.1,.9,.1,post,roadGroup,x,.5,z);box(.13,.18,.13,mark,roadGroup,x,.9,z);}
+    if(h.kind==='wildlife'){
+      wildlifeRoad=buildWildlifeRoad();
+      hazardWorld.add(wildlifeRoad);
+    }else{
+      const roadLength=190;
+      box(roadLength,.08,h.kind==='neighborhood'?8:['fog','rain','glare'].includes(h.kind)?9:12,asphalt,hazardWorld,25,.07,0);
+      for(const z of [-10.5,10.5])box(roadLength,.12,9,verge,hazardWorld,25,.02,z);
+      for(const z of h.kind==='neighborhood'?[-3.8,3.8]:['fog','rain','glare'].includes(h.kind)?[-3.6,3.6]:[-5.4,5.4])box(roadLength,.018,.12,edge,hazardWorld,25,.125,z);
+      for(let x=-65;x<115;x+=6)box(3,.02,.12,mark,hazardWorld,x,.13,0);
+      for(let x=-55;x<105;x+=12)for(const z of [-6.4,6.4]){box(.1,.9,.1,post,hazardWorld,x,.5,z);box(.13,.18,.13,mark,hazardWorld,x,.9,z);}
+    }
     if(['fog','rain','glare'].includes(h.kind)){
       const bark=mat(0x655c4b),leaf=new T.MeshStandardMaterial({color:0x819377,map:foliageArt,alphaTest:.4,side:T.DoubleSide,roughness:1}),trunkGeo=new T.CylinderGeometry(.13,.22,4,9),crownGeo=new T.PlaneGeometry(2,2);
       for(let i=0;i<26;i++){const x=-62+i*7.2,side=i%2?1:-1,z=side*(12+(i%4)*2);const tree=new T.Group();tree.position.set(x,0,z);hazardWorld.add(tree);const trunk=new T.Mesh(trunkGeo,bark);trunk.position.y=2;trunk.castShadow=true;tree.add(trunk);for(let k=0;k<3;k++){const crown=new T.Mesh(crownGeo,leaf);crown.position.set(Math.sin(i+k)*1.3,4.5+k*.7,Math.cos(k*2)*.9);crown.scale.set(2.3,2,2.4);crown.rotation.y=k*Math.PI/3+Math.PI/2;crown.castShadow=true;tree.add(crown);}}
@@ -350,7 +429,7 @@ export function createScene(canvas,{comparison=false}={}) {
     sun.position.set(state.x-40,57,-state.y+30);sun.target.position.set(state.x,0,-state.y);sun.target.updateMatrixWorld();
     const flatRoad=!!environment||hazard?.kind==='wildlife';
     const terrain=flatRoad?{height:0,gx:0,gy:0}:terrainAt(state),alt=terrain.height;
-    trainingObjects.forEach(o=>o.visible=!environment&&!o.userData.biomeHidden);if(hazard?.kind==='wildlife')gravel.visible=mountain.visible=mountainLines.visible=false;
+    trainingObjects.forEach(o=>o.visible=!environment&&!o.userData.biomeHidden);if(hazard?.kind==='wildlife')for(const object of [pad,gravel,mountain,mountainLines,...trees,...banks])object.visible=false;
     worldScenery.update(environment?.id??null,state,environment?.time??0);movingTraffic.update(environment?.traffic??null);
     if(environment?.id==='suburb')state={...state,...subdivisionPose(state.x,state.y,state.heading)};
     vehicle.position.set(state.x,alt,-state.y);vehicle.rotation.y=state.heading;vehicle.rotation.z=Math.atan(terrain.gx*Math.cos(state.heading)+terrain.gy*Math.sin(state.heading));vehicle.rotation.x=Math.atan(-terrain.gx*Math.sin(state.heading)+terrain.gy*Math.cos(state.heading));frontWheels.forEach(w=>w.rotation.y=state.steer);
@@ -372,14 +451,14 @@ export function createScene(canvas,{comparison=false}={}) {
       tailLights.forEach(m=>m.emissiveIntensity=h.leadSpeed<2.7?3:.35);if(leadCar){leadCar.position.x=h.leadX;leadCar.position.z=h.kind==='glare'?-h.cutY:2;}
       if(fallingTree)fallingTree.rotation.x=h.revealed?Math.min(Math.PI/2,(h.time-h.revealTime)*.8):0;
       if(roadDebris)roadDebris.visible=true;
-      if(wildlifeRoad)wildlifeRoad.position.x=Math.round((state.x-25)/96)*96;
+      if(wildlifeRoad)wildlifeRoad.position.x=Math.round((state.x-25)/wildlifeRoadPeriod)*wildlifeRoadPeriod;
       if(squirrel){
         if(squirrel.userData.species!==h.wildlife.species||squirrel.userData.direction!==h.wildlife.direction){
           squirrel.userData.species=h.wildlife.species;
           squirrel.userData.direction=h.wildlife.direction;
           applySquirrelArt();
         }
-        squirrel.visible=h.revealed&&!h.wildlifeHit&&Math.abs(h.animalY)<10;squirrel.position.set(h.wildlife.x,.05,-h.animalY);squirrel.position.y+=Math.abs(Math.sin(h.time*20))*.05;}
+        squirrel.visible=h.revealed&&!h.wildlifeHit&&Math.abs(h.animalY)<10;squirrel.position.set(h.wildlife.x,.05+(h.animalBob??0),-h.animalY);}
       if(waterMesh){const p=waterMesh.geometry.attributes.position,amplitude=Math.min(h.depth*.0254*.04,.02);for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*.8+h.time*1.3)*Math.cos(p.getY(i)*.7-h.time)*amplitude);p.needsUpdate=true;waterMesh.geometry.computeVertexNormals();}
       waterRipples.forEach((r,i)=>{r.position.z=h.current==='moving'?((i%5-2)*3-h.time*.9+900)%18-9:(i%5-2)*3+Math.sin(h.time+i)*.04;});
     }else{vehicle.visible=!isDriver;scene.fog=new T.Fog(0xc6d5db,145,330);renderer.setClearColor(0xb9cbd1);if(!isDriver&&(camera.fov!==39||camera.near!==.5)){camera.fov=39;camera.near=.5;camera.updateProjectionMatrix();}}
