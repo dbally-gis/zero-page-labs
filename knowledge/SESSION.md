@@ -1383,3 +1383,18 @@ Verdict: pending
 S.D.G.: serves visitors to the Experiments page, who now meet the whole seven-part series through one door instead of finding six pages only by the mechanical watch's header links.
 Feynman gap: no independent verifier ran on the index page or the gallery change; checked by tests, the deep site check and live browser loads.
 - 2026-12-06 review fixes (Daniel: "run a verifier on the index page", then "Yes" to fixing): verifier verdict ship-worthy with 8 findings, all fixed in 396b1b3 and 0bb8eae (runs 47689555255 → 47700349096 success, live checked). The mechanical page had lost its LearningResource JSON-LD (site.json pages may now carry `schema` and `added`; structured_items keeps them out of the /experiments/ ItemList, which my first fix wrongly added them to); the ladder is role="group" so its links reach assistive tech; rows/anchors placed so no stem crosses a label (cover redrawn the same way); phone ladder links are not tap targets; lede "almost every clock", the sundial "counts nothing"; anchor c. 1670 on the grandfather card; card text orange #b3330d (5.8:1); the mechanical share card drops "23 /"; the index page explains its 3 December date (status_note does not show on tiles). load_experiments now requires each companion folder to have a site.json page. 74 Python tests.
+
+## 2026-12-06 The Tournament: one gallery tile for the jousting games
+
+Goal: "condense the Henry VIII jousting games into one collection and tile for Experiments tab like we did for the various clocks"; Daniel chose stable catalogue numbers and to leave At the Butts separate; then "run a verifier, fix what it finds, then push to zpl".
+Agent: Claude Code CLI
+Handoff-from: Claude Code CLI
+Handoff-type: continuation
+Status: Live. Commits 26097d0 and 721f140 on main; workflow run 47717776510 succeeded; live deployment.json 721f140; /experiments/ shows …21, 18–20, 17… with no game tiles; /, /tournament/ and the three game pages load at 1440/390 with no errors or overflow.
+Verdict: pending
+
+- Cover assets/experiment-tournament.jpg: the Westminster Tilt painting (left, the charging knight and herald) with Ring Run and The Quintain stacked right. Share cards rebuilt: tournament (18–20 / GAMES · HISTORY), experiments (count), and the three games (numbers dropped).
+- Verifier: ready to ship, five minor findings, all fixed in 721f140 (number range, prototype note, game header links now "← The Tournament", path validation, CollectionPage). Not re-verified independently; checked by 76 Python tests, CI 726/726, verify_site --deep 53 pages, and live loads.
+- The scratchpad QA server (qa.py) now uses request_queue_size = 128, so the Experiments page no longer resets connections locally.
+S.D.G.: serves visitors browsing the Experiments page, who now find the jousting trilogy as the single collection it is, with every other experiment's number unchanged.
+Feynman gap: the post-verifier fixes were not independently re-reviewed.
