@@ -1331,3 +1331,21 @@ Verdict: pending
 - Browser QA: the permission classifier refused a background `python3 -m http.server` even after Daniel approved; a QA script that serves the repo from a ThreadingHTTPServer thread for its own run worked (scratchpad shot.py, /Users/danielbally/Git/.venv/bin/python3, channel="chrome").
 S.D.G.: serves curious readers of the watch series, who can now watch an escapement at the speed it really ticks and see why a pendulum clock needed a tall case, a falling weight and a small swing.
 Feynman gap: the pallet shapes and the unpowered decay rate are set by eye, not measured from a real clock; quotes from non-archive web pages were checked through the fetch tool, not against raw HTML; the post-verifier fixes were not independently re-reviewed.
+
+## 2026-12-06 Anatomy of an Atomic Clock (fourth companion page)
+
+Goal: "another companion piece about how atomic clocks work, maybe how the radio signals get sent to the Casio watches, and then also maybe GPS satellite timing" (Daniel said "cobalt or cesium"; it is caesium-133). One page, three parts. Then "fix what the verifier finds, then push to zpl".
+Agent: Claude Code CLI
+Handoff-from: Claude Code CLI
+Handoff-type: continuation
+Status: Live. Commit 3ffb9ea on main; workflow run 47668664702 succeeded; live deployment.json source_commit 3ffb9ea; live page at 1440/390: no console errors, overflow 0, no external requests, the watch decoded the live WWVB frame; mechanical, quartz and grandfather clock pages link to it.
+Verdict: pending
+
+- Surface: experiments/mechanical-watch/atomic-clock/ (atomic.mjs model, acontent.mjs words, aclock.mjs page, atomic.css). Not in the sitemap (same share-card limit as the other companions).
+- Model: Ramsey fringes under a sinc² envelope, central fringe 1/(2T) wide; beam T 5 ms (≈100 Hz, NIST's beam figure), fountain 0.5 s (≈1 Hz); the beam is averaged over a ±40% speed spread so its outer fringes fade (verifier: otherwise the caesium line could not be told from its neighbours). Servo probes ±half a linewidth. WWVB encoder/decoder per SP 250-67 and the Enhanced Format table; DST bits: bit 57 flips at 0000 UTC on the change day, bit 58 a day later (first draft had this wrong: sent 11 on the start day). GPS: 2D Gauss–Newton for x, y and clock bias.
+- Facts: execution/atomic_research/claims.json (18: 15 supported, 3 partly). Corrections taken: Casio's antenna is "amorphous material", not ferrite; the 28th CGPM (15 Oct 2026) made UTC continuous from 20 May 2027; reception time is model-specific (2–10 min one Casio module, 3–8 another). Unsourced and so kept off the page: the WWVB phase code's on-air date, rubidium on GPS satellites, Δf = 1/(2T) as a quoted formula (NIST's numbers fit it).
+- Tests: 4 new in execution/test_mechanical_watch.mjs (70 in file); the worked WWVB frame for 14:32 UTC 2026-12-06 was checked by hand against NIST's table. CI line 721/721; Python 72 OK; verify_site --deep 49 pages PASS.
+- Independent verifier: all 26 contract items PASS; 6 defects (fringe ambiguity, knock slider vs label, "live" in fast mode, hyphen minus, model-specific Casio time, tick labels) fixed and rechecked by tests and browser, not re-verified independently.
+S.D.G.: serves readers who have wondered how a radio watch or a phone already knows the time, by letting them watch caesium steer quartz, read the bits WWVB sends, and see a nanosecond become 30 cm.
+Feynman gap: the envelope, speed spread and servo gain are set by eye; HTML-page quotes (Casio, NIST web pages) were taken from fetch-tool excerpts, not raw HTML; post-verifier fixes not independently re-reviewed.
+
