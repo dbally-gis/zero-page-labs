@@ -159,7 +159,7 @@
     {
       "path": "/experiments/mechanical-watch/",
       "share": "mechanical-watch",
-      "eyebrow": "23 / SCIENCE · MECHANISMS",
+      "eyebrow": "SCIENCE · MECHANISMS",
       "title": "Anatomy of a Mechanical Watch",
       "deck": "See why a watch keeps time.",
       "alt": "Anatomy of a Mechanical Watch: Top-down drawing of a hand-wound watch movement, its barrel, gear train, escape wheel, pallet fork and balance labelled, with an orange arrow tracing the power from barrel to balance",
@@ -167,6 +167,12 @@
         "kind": "cover",
         "src": "/assets/experiment-mechanical-watch.jpg",
         "background": "#141714"
+      },
+      "added": "2026-12-03",
+      "schema": {
+        "type": "LearningResource",
+        "learningResourceType": "Interactive simulation",
+        "about": "Mechanical watch movements"
       }
     }
   ]

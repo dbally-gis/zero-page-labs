@@ -325,3 +325,17 @@ class RealSiteSearchTests(unittest.TestCase):
             self.assertTrue(title.endswith('Zero Page Labs'), item['slug'])
             self.assertLessEqual(len(description), 160, item['slug'])
             self.assertNotIn('keywords', page.split('</head>')[0].lower(), f"{item['slug']}: no keyword stuffing")
+
+
+class CompanionPageTests(unittest.TestCase):
+    """A series' companion folder has no gallery card but keeps its share card and structured data through data/site.json."""
+
+    def test_companion_pages_keep_structured_data(self):
+        site = site_content.load_site(REPO)
+        experiments = site_content.load_experiments(REPO)
+        companions = json.loads((REPO / "data/experiments.json").read_text()).get('companion_folders', [])
+        self.assertIn('mechanical-watch', companions)
+        for name in companions:
+            tag = site_content.structured_data(f'/experiments/{name}/', 'D.', site['origin'], experiments + site_content.schema_pages(site))
+            self.assertIn('LearningResource', tag, name)
+            self.assertIn(f'{site["origin"]}/assets/share/{name}.png', tag)

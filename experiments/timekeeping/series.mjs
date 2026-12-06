@@ -2,13 +2,13 @@
 // source, on the page it links to.
 export const PAGES = [
   { slug: 'sundial', title: 'Sundial', beat: 'The turning Earth', hz: 1 / 86400, hzText: 'once a day',
-    count: 'A shadow on hour lines', era: 'Shadow clocks by about 1500 BC',
+    count: 'Nothing: its shadow reads the turning Earth directly off the hour lines', era: 'Shadow clocks by about 1500 BC',
     line: 'Right by the sun and wrong by your watch, by up to 16 minutes, more if your time zone is far off.' },
   { slug: 'water-clock', title: 'Water and sand', beat: 'A steady flow, or Su Song’s wheel stepping once a scoop', hz: 1 / 24, hzText: 'a step every 24 s',
     count: 'A falling level, a rising float, a pile of sand', era: 'Karnak, about 1400 BC; Su Song, 1088–1094',
     line: 'Shape a vessel so its level falls evenly, and see why sand doesn’t care how much is left.' },
   { slug: 'grandfather-clock', title: 'Grandfather clock', beat: 'A pendulum, one second a swing', hz: 0.5, hzText: 'one swing a second',
-    count: 'An anchor and a gear train', era: 'Huygens’ pendulum clock, 1656',
+    count: 'An anchor and a gear train', era: 'Huygens’ pendulum clock, 1656; the anchor, about 1670',
     line: 'Watch the anchor catch, recoil and drop at real speed, and let the weight run down.' },
   { slug: '', title: 'Mechanical watch', beat: 'A balance wheel and hairspring', hz: 2.5, hzText: '18,000 beats an hour',
     count: 'A lever escapement', era: 'The hand-wound lever watch',

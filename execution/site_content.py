@@ -70,6 +70,8 @@ def load_experiments(root: Path) -> list[dict]:
     for name in companions:
         if name in seen or not (root / 'experiments' / name / 'index.html').is_file():
             raise ContentError(f'companion folder {name} must be an unlisted folder with an index.html')
+        if not any(page['path'] == f'/experiments/{name}/' for page in load_site(root)['pages']):
+            raise ContentError(f'companion folder {name} needs a page in data/site.json for its share card')
     unlisted = sorted(page.parent.name for page in (root / 'experiments').glob('*/index.html') if page.parent.name not in seen | companions)
     if unlisted:
         raise ContentError(f"Published but not in data/experiments.json: {', '.join(unlisted)}")
@@ -404,6 +406,12 @@ def counter_tag(site: dict) -> str:
     return f'<script data-goatcounter="https://{code}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
 
 
+def schema_pages(site: dict) -> list[dict]:
+    """Site pages that declare a schema (such as a series' companion pages), shaped like experiments for structured_data."""
+    return [{'href': p['path'], 'title': p['title'], 'slug': p['share'], 'added': p['added'], 'schema': p['schema']}
+            for p in site['pages'] if p.get('schema')]
+
+
 def finish_pages(root: Path, output: Path) -> None:
     """Add share tags to every listed page and the counter, if any, to every page."""
     site = load_site(root)
@@ -419,7 +427,7 @@ def finish_pages(root: Path, output: Path) -> None:
             extra = head_tags(content, path, by_path[path], site['origin']) + extra
             if 'application/ld+json' not in content:
                 description = unescape(_first(r'''<meta name=["']description["'] content="(.*?)"''', content))
-                extra = structured_data(path, description, site['origin'], experiments) + extra
+                extra = structured_data(path, description, site['origin'], experiments + schema_pages(site)) + extra
         if extra:
             if '</head>' not in content:
                 raise ContentError(f'{relative} has no </head>')

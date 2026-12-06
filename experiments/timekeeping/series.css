@@ -9,7 +9,7 @@
 .t-ladder .l-stem { stroke: var(--line); }
 .t-ladder .l-dot { fill: var(--orange); }
 .t-ladder .l-name { fill: var(--ink); font-size: 11px; text-decoration: underline; }
-.t-ladder a:hover .l-name, .t-ladder a:focus .l-name { fill: var(--orange); }
+.t-ladder a:hover .l-name, .t-ladder a:focus .l-name { fill: #b3330d; }
 .t-list { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
 .t-card a { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 18px 18px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
 .t-card a:hover, .t-card a:focus-visible { border-color: var(--orange); transform: translateY(-2px); }
@@ -19,11 +19,12 @@
 .t-card dl { margin: 0 0 14px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 10px; font-size: 13px; }
 .t-card dt { font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
 .t-card dd { margin: 0; }
-.t-hz { display: block; font: 600 12px var(--mono); color: var(--orange); }
-.t-go { margin-top: auto; font: 600 13px var(--sans); color: var(--orange); }
+.t-hz { display: block; font: 600 12px var(--mono); color: #b3330d; }
+.t-go { margin-top: auto; font: 600 13px var(--sans); color: #b3330d; }
 .t-ladder .l-num { display: none; }
 @media (max-width: 560px) {
   .t-ladder text { font-size: 18px; }
   .t-ladder .l-name { display: none; }
+  .t-ladder a { pointer-events: none; }   /* too close together to tap; the cards below carry the same links */
   .t-ladder .l-num { display: inline; font: 700 26px var(--mono); fill: var(--ink); text-decoration: underline; }
 }
