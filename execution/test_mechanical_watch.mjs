@@ -937,13 +937,13 @@ test('every companion page links to every other', () => {
 });
 
 test('the series index links all seven pages, and each links back', async () => {
-  const { PAGES, href } = await import('../experiments/mechanical-watch/series/series.mjs');
+  const { PAGES, href } = await import('../experiments/timekeeping/series.mjs');
   assert.equal(PAGES.length, 7);
   const ladderOrder = PAGES.map((p) => p.hz);
   assert.deepEqual([...ladderOrder].sort((a, b) => a - b), ladderOrder, 'cards run in order of the beat');
-  const sh = readFileSync(new URL('series/index.html', dir), 'utf8');
+  const sh = readFileSync(new URL('../timekeeping/index.html', dir), 'utf8');
   for (const p of PAGES) {
-    assert.ok(readFileSync(new URL(`${p.slug ? `${p.slug}/` : ''}index.html`, dir), 'utf8').includes(p.slug ? 'href="../series/"' : 'href="series/"'), `${p.title} links to the series`);
+    assert.ok(readFileSync(new URL(`${p.slug ? `${p.slug}/` : ''}index.html`, dir), 'utf8').includes(p.slug ? 'href="../../timekeeping/"' : 'href="../timekeeping/"'), `${p.title} links to the series`);
     assert.ok(sh.includes(`href="${href(p)}"`), `the no-script list links ${p.title}`);
   }
   // the figures on the cards are the ones their pages state

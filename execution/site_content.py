@@ -65,7 +65,12 @@ def load_experiments(root: Path) -> list[dict]:
             raise ContentError(f"{slug}: cover {item['cover']['src']} does not exist")
         item['number'] = data['first_number'] + offset
         item['href'] = f'/experiments/{slug}/'
-    unlisted = sorted(page.parent.name for page in (root / 'experiments').glob('*/index.html') if page.parent.name not in seen)
+    # A companion folder belongs to a listed series (its pages link from the series' entry), so it has no card of its own.
+    companions = set(data.get('companion_folders', []))
+    for name in companions:
+        if name in seen or not (root / 'experiments' / name / 'index.html').is_file():
+            raise ContentError(f'companion folder {name} must be an unlisted folder with an index.html')
+    unlisted = sorted(page.parent.name for page in (root / 'experiments').glob('*/index.html') if page.parent.name not in seen | companions)
     if unlisted:
         raise ContentError(f"Published but not in data/experiments.json: {', '.join(unlisted)}")
     if not any(item.get('featured') for item in experiments):

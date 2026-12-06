@@ -1,4 +1,4 @@
-@import url("../shared.css");
+@import url("../mechanical-watch/shared.css");
 .series-page .title-row { border-bottom: 0; }
 .t-ladder-wrap { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
 .t-ladder-wrap h2 { font-size: 18px; margin: 0 0 8px; }

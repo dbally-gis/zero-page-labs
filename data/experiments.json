@@ -1,5 +1,8 @@
 {
   "first_number": 4,
+  "companion_folders": [
+    "mechanical-watch"
+  ],
   "experiments": [
     {
       "slug": "retro-glitch",
@@ -497,27 +500,27 @@
       }
     },
     {
-      "slug": "mechanical-watch",
-      "title": "Anatomy of a Mechanical Watch",
+      "slug": "timekeeping",
+      "title": "Anatomy of Timekeeping",
       "category": "SCIENCE · MECHANISMS",
       "added": "2026-12-03",
       "status": "live",
-      "summary": "A hand-wound watch movement that really runs: slow the escapement to a hundredth of its speed, pull a part out and see what stops, then take it apart layer by layer. Every part is named and every claim sourced.",
-      "tagline": "See why a watch keeps time.",
-      "cta": "Open the movement",
+      "summary": "Seven pages that run in your browser, in order of the beat: a sundial, water clocks and an hourglass, a grandfather clock, a mechanical watch, a tuning-fork watch, quartz and the caesium atom. Every part is named and every claim sourced.",
+      "tagline": "Seven ways to keep time, taken apart.",
+      "cta": "Open the series",
       "cover": {
-        "src": "/assets/experiment-mechanical-watch.jpg",
-        "alt": "Top-down drawing of a hand-wound watch movement, its barrel, gear train, escape wheel, pallet fork and balance labelled, with an orange arrow tracing the power from barrel to balance",
+        "src": "/assets/experiment-timekeeping.jpg",
+        "alt": "The seven timekeepers, from sundial to atomic clock, placed on one scale of beats a second",
         "width": 960,
         "height": 640,
-        "label": "Open Anatomy of a Mechanical Watch"
+        "label": "Open Anatomy of Timekeeping"
       },
-      "note": "A RUNNING ESCAPEMENT · 13 PARTS · SOURCED",
+      "note": "SEVEN RUNNING MODELS · SOURCED",
       "links": [],
       "schema": {
         "type": "LearningResource",
         "learningResourceType": "Interactive simulation",
-        "about": "Mechanical watch movements"
+        "about": "Timekeeping: sundials, water clocks, pendulum clocks, watches, quartz and atomic clocks"
       }
     },
     {

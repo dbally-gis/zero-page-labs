@@ -23,4 +23,4 @@ export const PAGES = [
     count: 'A quartz oscillator, locked to the atoms; then radio to your wrist and GPS from orbit', era: 'Essen and Parry’s caesium standard, 1955',
     line: 'Steer quartz with caesium, read the time code a radio watch hears, and see why GPS needs relativity.' },
 ];
-export const href = (p) => (p.slug ? `../${p.slug}/` : '../');
+export const href = (p) => (p.slug ? `../mechanical-watch/${p.slug}/` : '../mechanical-watch/');
