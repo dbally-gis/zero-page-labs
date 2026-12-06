@@ -621,3 +621,138 @@ test('the quartz page: counter, motor and gear train add up, and its figures are
   assert.doesNotMatch(qhtml, /±15 seconds a month/, 'calibre sheets say ±20');
   assert.match(html, /href="quartz\/"/, 'the mechanical page links to the quartz page');
 });
+
+// --- the grandfather clock companion page ---------------------------------------
+const gdir = new URL('grandfather-clock/', dir);
+const ghtml = readFileSync(new URL('index.html', gdir), 'utf8');
+const gload = async () => ({
+  C: await import('../experiments/mechanical-watch/grandfather-clock/clock.mjs'),
+  T: await import('../experiments/mechanical-watch/grandfather-clock/gcontent.mjs'),
+});
+// run the escapement for `secs` of clock time with the pendulum at amplitude `amp`
+function runEscape(C, secs, { amp = C.A0, driven = true, dt = 0.0002, phi = C.REST_PHI, onStep } = {}) {
+  let s = C.newEscape(phi), t = 0;
+  const trace = [];
+  while (t < secs - 1e-12) {
+    t += dt;
+    const alpha = C.pendulumAngle(amp, Math.PI * t);
+    const prev = s.phi;
+    s = C.stepEscape(s, alpha, dt, driven);
+    trace.push({ t, alpha, phi: s.phi, phase: C.phaseOf(prev, s.phi, s.held) });
+    onStep?.(s, alpha);
+  }
+  return trace;
+}
+
+test('longcase train: barrel once in 12 hours, centre once an hour, escape once a minute', async () => {
+  const { C } = await gload();
+  assert.equal(C.centreTurnS(), 3600);
+  near(C.greatTurnS(), 43200, 1e-6);
+  assert.equal(C.ESCAPE_TURN_S, 60);
+  assert.equal(C.BEATS_PER_ESCAPE_TURN, 60, 'one tooth per two beats on a 30-tooth wheel');
+  near(C.FULL_TURNS, 16, 1e-9, 'sixteen key turns for eight days');
+});
+
+test('longcase pendulum: one-second beats at about 994 mm, and the rate formulas', async () => {
+  const { C } = await gload();
+  near(C.L0, 0.994, 0.0005);
+  near(C.beatAt(), 1, 1e-12, 'set to beat once a second');
+  // rating nut: −ΔL/2L × 86,400, within 1%
+  for (const mm of [-5, -1, 0.5, 3]) {
+    const dL = mm / 1000, want = -dL / (2 * C.L_SET) * 86400;
+    near(C.rateAt({ dL }), want, Math.max(0.05, Math.abs(want) * 0.01), `${mm} mm`);
+  }
+  // temperature: −α·ΔT/2 × 86,400 per rod
+  for (const rod of Object.keys(C.RODS)) for (const T of [0, 12, 31, 40]) {
+    const want = -C.RODS[rod].alpha * (T - C.T_SET) / 2 * 86400;
+    near(C.rateAt({ rod, T }), want, Math.max(0.02, Math.abs(want) * 0.01), `${rod} at ${T}`);
+  }
+  near(C.rateAt({ rod: 'steel', T: 21 }), -0.5, 0.01, 'steel: about half a second a day per degree');
+  near(C.rateAt({ rod: 'comp', T: 35 }), 0, 1e-6);
+  // circular error: θ²/16
+  near(C.arcRate(40 * C.DEG), -86400 * (1 - 1 / (1 + (40 * C.DEG) ** 2 / 16)), 1e-9);
+  assert.ok(C.arcRate(40 * C.DEG) < C.arcRate(2.5 * C.DEG) - 2000, 'a verge-wide swing loses thousands of seconds a day');
+});
+
+test('anchor escapement: half a tooth a beat, with recoil and drop every beat', async () => {
+  const { C } = await gload();
+  const tr = runEscape(C, 12);
+  const at = (t) => tr.find((p) => p.t >= t - 1e-9).phi;
+  for (let k = 3; k < 12; k++) near(at(k) - at(k - 2), 12, 0.05, `beats ${k - 1}–${k}`);
+  for (let k = 3; k < 12; k++) near(at(k) - at(k - 1), 6, 0.5, `beat ${k}`);
+  near(at(11) - at(1), 60, 0.1, 'one tooth (12°) per two beats');
+  // in beat: the ticks (drops) come evenly, within 5 ms
+  const drops = tr.filter((p, i) => i && p.phase === 'drop' && tr[i - 1].phase !== 'drop' && p.t > 2).map((p) => p.t);
+  for (let i = 1; i < drops.length; i++) near(drops[i] - drops[i - 1], 1, 0.005, `tick ${i}`);
+  // each beat after the first has a recoil, an impulse and a drop
+  for (let k = 2; k < 11; k++) {
+    const beat = tr.filter((p) => p.t > k - 0.5 && p.t <= k + 0.5);
+    for (const ph of ['recoil', 'impulse', 'drop']) assert.ok(beat.some((p) => p.phase === ph), `${ph} in beat ${k}`);
+  }
+  // the wheel goes backwards by a visible amount each beat
+  let peak = -Infinity, back = 0;
+  for (const p of tr.filter((q) => q.t > 2)) { peak = Math.max(peak, p.phi); back = Math.max(back, peak - p.phi); }
+  assert.ok(back > 1 && back < 4, `recoil ${back.toFixed(2)}°`);
+});
+
+test('anchor escapement: no tooth tip ever enters a pallet', async () => {
+  const { C } = await gload();
+  const { escapeTeeth, palletShape } = await import('../experiments/mechanical-watch/grandfather-clock/gshapes.mjs');
+  const inside = (pt, poly) => {
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i], [xj, yj] = poly[j];
+      if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < ((xj - xi) * (pt[1] - yi)) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  };
+  const tips = Array.from({ length: C.TEETH.escape }, (_, i) => i * C.ESC.pitch);
+  let checked = 0;
+  runEscape(C, 6, { onStep: (s, alpha) => {
+    const pal = ['entry', 'exit'].map((w) => palletShape(w).map((p) => C.anchorPoint(p, alpha)));
+    for (const a of tips) {
+      // a tip nudged 0.02 units inward along its radius, so a tip resting on a face does not count
+      const tip = C.polar(C.ESC.R - 0.02, a + s.phi);
+      for (const poly of pal) assert.ok(!inside(tip, poly), `tooth at ${(a + s.phi).toFixed(2)}° inside a pallet at α ${alpha.toFixed(2)}`);
+      checked++;
+    }
+  } });
+  assert.ok(checked > 10000);
+  void escapeTeeth;
+});
+
+test('anchor escapement: no weight, no advance; too small a swing lets no tooth go', async () => {
+  const { C } = await gload();
+  const idle = runEscape(C, 4, { driven: false });
+  assert.ok(Math.max(...idle.map((p) => p.phi)) <= C.REST_PHI + 1e-9, 'an undriven wheel never goes forward');
+  const small = runEscape(C, 6, { amp: 1.0 });   // inside both pallets' release angles
+  const at = (t) => small.find((p) => p.t >= t - 1e-9).phi;
+  near(at(5), at(1), 1e-6, 'below both release angles the wheel rocks on one pallet but gains nothing');
+  assert.ok(small.every((p) => p.phase !== 'drop'), 'and never drops');
+});
+
+test('the grandfather clock page: parts explained, links both ways, figures sourced', async () => {
+  const { T } = await gload();
+  for (const [id, p] of Object.entries(T.PARTS)) assert.ok(p.name && p.text.length > 40, `${id} explained`);
+  for (const id of ['recoil', 'impulse', 'drop', 'locked']) assert.ok(T.PHASES[id]?.text, `phase ${id}`);
+  const js = readFileSync(new URL('gclock.mjs', gdir), 'utf8');
+  for (const id of js.matchAll(/data-part="([a-z]+)"/g)) assert.ok(T.PARTS[id[1]], `drawn part ${id[1]} has words`);
+  assert.match(ghtml, /teaching model/);
+  assert.match(ghtml, /drawn about twice as large/);
+  assert.match(html, /href="grandfather-clock\/"/, 'the mechanical page links to the clock page');
+  const qh = readFileSync(new URL('quartz/index.html', dir), 'utf8');
+  assert.match(qh, /href="\.\.\/grandfather-clock\/"/, 'the quartz page links to the clock page');
+  assert.match(js, /prefers-reduced-motion/);
+  for (const s of ['0.1', '1', '60', '3600', '86400']) assert.match(ghtml, new RegExp(`data-speed="${s}"`));
+  for (const r of ['steel', 'brass', 'wood', 'comp']) assert.match(ghtml, new RegExp(`data-rod="${r}"`));
+  // every source URL in the research file that the page leans on is listed, and the corrected facts are the ones shown
+  const claims = JSON.parse(readFileSync(new URL('clock_research/claims.json', import.meta.url), 'utf8'));
+  const urls = new Set(claims.flatMap((c) => c.sources.map((x) => x.url)));
+  const onPage = (u) => u.replace(/^https?:\/\/archive\.org\/download\/([^/]+)\/.*$/, 'https://archive.org/details/$1');
+  for (const u of urls) if (!/rmg\.co\.uk|hyperphysics|abbeyclock/.test(u)) assert.ok(ghtml.includes(onPage(u)), `page lists ${onPage(u)}`);
+  assert.match(ghtml, /96, 8, 64, 8, 60, 8 and 30/);
+  assert.match(ghtml, /Hooke, William Clement and Joseph Knibb/);
+  assert.match(ghtml, /80° to 100°/);
+  assert.equal(T.PARTS.weight.text.includes('gut'), false);
+  assert.match(T.NOTES.arc(45, -3207), /3\.86% longer/, 'beat lengthening is θ²/16, not the rate');
+});

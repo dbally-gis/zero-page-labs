@@ -1,0 +1,120 @@
+/* longcase page: reuses ../watch.css for the page frame and ../quartz/quartz.css ideas for panels */
+.longcase .kicker a { color: inherit; }
+.longcase .bench { grid-template-columns: minmax(0, .9fr) minmax(320px, 1.1fr); }
+.longcase .g-stage { aspect-ratio: 224 / 368; max-height: 92vh; width: 100%; }
+.longcase .g-stage.narrow { aspect-ratio: 120 / 368; max-height: none; width: min(100%, 360px); margin: 0 auto; }
+.longcase .title-side { grid-template-areas: "status status" "pause modes"; }
+.longcase .modes button { padding: 6px 10px; font-size: 13px; }
+
+.g-stage .case { fill: url(#g-wood); stroke: #2e190f; stroke-width: .6; }
+.g-stage .case-in { fill: #efe7d3; stroke: #2e190f; stroke-width: .5; }
+.g-stage .case-line { stroke: #2e190f; stroke-width: .8; fill: none; }
+.g-stage .plate-outline { fill: rgba(212,178,92,.12); stroke: #8d7845; stroke-width: .5; stroke-dasharray: 2 1.4; }
+.g-stage .pillar { fill: url(#g-brass); stroke: #7a6228; stroke-width: .3; }
+.g-stage .brass, .g-inset .brass { fill: url(#g-brass); stroke: #7a6228; stroke-width: .2; }
+.g-stage .steel, .g-inset .steel { fill: url(#g-steel); stroke: #3f454c; stroke-width: .2; }
+.g-inset .brass { fill: #dcbd6c; stroke-width: .1; }
+.g-inset .steel { fill: #b4bbc3; stroke-width: .12; }
+.g-stage .cut, .g-inset .cut { fill: #efe7d3; opacity: .85; }
+.g-stage .spoke, .g-inset .spoke { stroke: none; }
+.g-stage .pivot, .g-inset .pivot { fill: #e9ecef; stroke: #6d737a; stroke-width: .2; }
+.anchor-bar { fill: none !important; stroke: #6f7780; stroke-width: 2.2; stroke-linecap: round; }
+.g-inset .anchor-bar { stroke-width: 1.3; }
+.face-line { fill: none; stroke: #fa4c25; stroke-width: .25; opacity: 0; }
+.g-inset .face-line { opacity: .9; stroke-width: .15; }
+.g-stage .barrel { fill: #c9a957; stroke: #7a6228; stroke-width: .3; }
+.g-stage .barrel-line { fill: none; stroke: #e7dcc0; stroke-width: .5; stroke-dasharray: .6 .5; }
+.g-stage .square { fill: #3f454c; }
+.g-stage .rod { stroke: #6f7780; stroke-width: 1.3; stroke-linecap: round; }
+.g-stage .bob { fill: url(#g-bob); stroke: #6e5320; stroke-width: .5; }
+.g-stage .bob-hi { fill: #fff; opacity: .35; }
+.g-stage .nut { fill: #b4bbc3; stroke: #3f454c; stroke-width: .3; }
+.g-stage .spring { fill: #3d5876; }
+.g-stage .crutch { stroke: #6f7780; stroke-width: 1; stroke-linecap: round; }
+.g-stage .crutch-fork { fill: none; stroke: #6f7780; stroke-width: .8; }
+.g-stage .line { fill: none; stroke: #8a6a3a; stroke-width: .6; }
+.g-stage .pulley { fill: url(#g-brass); stroke: #7a6228; stroke-width: .3; }
+.g-stage .weight { fill: url(#g-lead); stroke: #2f3237; stroke-width: .4; }
+.g-stage .weight-cap { fill: #d4b25c; stroke: #7a6228; stroke-width: .3; }
+.g-stage .hook { fill: #3f454c; }
+#pend.blur { opacity: .55; filter: blur(.6px); }
+.g-stage .part { cursor: pointer; transition: opacity .25s, filter .25s; }
+.g-stage .part.dim { filter: grayscale(.5) contrast(.55) brightness(1.35); }
+.g-stage .part.hot { filter: url(#g-hot); }
+.g-stage .part[data-part="case"] { cursor: default; }
+.g-stage .tag text { font: 4.2px var(--mono); }
+.g-stage .tag .leader { stroke-width: .25; }
+.g-stage .tag { cursor: pointer; }
+.g-stage .tag.hot text { fill: var(--orange); font-weight: 700; }
+.g-stage .tag.hot .leader { stroke: var(--orange); }
+.g-stage .tag .num { display: none; }
+.g-stage.narrow .tag .name, .g-stage.narrow .tag .leader, .g-stage.narrow .tag .leader-dot { display: none; }
+.g-stage.narrow .tag .num { display: inline; }
+.g-stage .tag .num circle { fill: var(--ink); stroke: var(--paper); stroke-width: .6; }
+.g-stage .tag .num text { font: 700 4.6px var(--mono); fill: var(--paper); text-anchor: middle; stroke: none; }
+.g-stage .tag.hot .num circle { fill: var(--orange); }
+
+.g-inset { width: 100%; display: block; background: #f7f2e4; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line); }
+.g-inset .part { pointer-events: none; }
+.phase { font-size: 14px; margin: 10px 0 0; min-height: 4.5em; }
+.phase b { font: 700 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--ink); color: var(--paper); margin-right: 6px; }
+.phase b[data-phase="drop"] { background: var(--orange); }
+.phase b[data-phase="impulse"] { background: #5a9a5a; }
+.phase b[data-phase="recoil"] { background: #d9a23a; }
+
+.longcase .panel { border-top: 1px solid var(--line); padding: 14px 0; }
+.longcase .panel h2 { font-size: 18px; margin: 0 0 8px; }
+.longcase .note { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+.longcase .label { margin: 0 0 4px; font: 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.g-power-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: start; }
+.g-dial { width: 150px; display: block; }
+.g-dial .dial-plate { fill: #f6efdc; stroke: #8d7845; stroke-width: 1; }
+.g-dial .dial-ring { fill: none; stroke: var(--ink); stroke-width: .3; }
+.g-dial .sub { fill: none; stroke: var(--ink); stroke-width: .3; }
+.g-dial .hr { stroke: var(--ink); stroke-width: 1; }
+.g-dial .mn { stroke: var(--ink); stroke-width: .35; }
+.g-dial .roman { font: 6.4px var(--serif); fill: var(--ink); text-anchor: middle; }
+.g-dial .hand { fill: var(--ink); stroke: none; }
+.g-dial .hand.s { stroke: var(--orange); stroke-width: .7; }
+.g-dial .hand-cap { fill: var(--ink); }
+.gauge { height: 10px; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
+.gauge i { display: block; height: 100%; width: var(--fill, 100%); background: var(--orange); }
+.g-left { font: 13px var(--mono); margin: 6px 0; }
+.power-text { font-size: 14px; color: var(--muted); margin: 6px 0 10px; }
+.g-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.q-slider { display: grid; grid-template-columns: 52px minmax(0, 1fr) 64px; gap: 10px; align-items: center; font-size: 14px; margin-top: 8px; }
+.q-slider output { font: 13px var(--mono); white-space: nowrap; text-align: right; }
+.q-slider input { width: 100%; accent-color: var(--orange); }
+.g-readout { font-size: 14px; margin: 10px 0 0; }
+.g-readout b { font: 600 13px var(--mono); }
+.link { border: 0; background: none; color: var(--orange); text-decoration: underline; padding: 0 2px; font-size: 13px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pills button { padding: 5px 12px; font-size: 13px; }
+.pills button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.q-tchart { width: 100%; max-width: 380px; display: block; margin-top: 8px; overflow: visible; }
+.q-tchart .t-axis { stroke: var(--line); }
+.q-tchart .t-curve { fill: none; stroke: var(--line); stroke-width: 1; }
+.q-tchart .t-curve.on { stroke: var(--ink); stroke-width: 1.5; }
+.q-tchart text { font: 8px var(--mono); fill: var(--muted); text-anchor: middle; }
+.q-tchart .t-lab, .q-tchart .a-lab { text-anchor: start; }
+.q-tchart .t-dot { fill: var(--orange); }
+.q-tchart .a-mark { stroke: var(--orange); stroke-dasharray: 2 2; stroke-width: .8; }
+.q-parts { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.q-parts button { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 10px; font: 13px var(--sans); color: var(--ink); cursor: pointer; }
+.q-parts button[aria-pressed="true"] { border-color: var(--orange); color: var(--orange); font-weight: 600; }
+.q-parts b { display: inline-grid; place-items: center; width: 17px; height: 17px; margin-right: 5px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 10px var(--mono); }
+.q-parts button[aria-pressed="true"] b { background: var(--orange); }
+.q-explain { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 22px; }
+
+@media (max-width: 960px) { .longcase .bench { grid-template-columns: minmax(0, 1fr); } .longcase .g-stage { max-height: 80vh; } }
+@media (max-width: 560px) {
+  .g-power-row { grid-template-columns: 110px minmax(0, 1fr); gap: 12px; }
+  .g-dial { width: 110px; }
+  .longcase .title-side { grid-template-areas: "status pause" "modes modes"; justify-items: start; }
+  .longcase .modes button { padding: 6px 8px; font-size: 12px; }
+}
+.q-tchart .a-verge { fill: var(--orange-soft); opacity: .6; }
+.longcase .pills button::after { content: none; }
+.q-tchart .t-grid { stroke: var(--line); stroke-dasharray: 2 3; }
+/* the numbered dots are markers only: taps go to the part underneath */
+.g-stage .tag .num { pointer-events: none; }

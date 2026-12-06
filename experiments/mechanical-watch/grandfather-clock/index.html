@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Anatomy of a Grandfather Clock: how a pendulum clock works — Zero Page Labs</title>
+  <meta name="description" content="A longcase clock that runs in your browser: watch the anchor escapement at real speed, let the weight run down, and see what heat does to the pendulum.">
+  <link rel="canonical" href="https://zeropagelabs.com/experiments/mechanical-watch/grandfather-clock/">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="../watch.css">
+  <link rel="stylesheet" href="clock.css">
+  <script type="module" src="gclock.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#g-controls">Skip to the controls</a>
+<header class="topbar">
+  <a href="/" class="brand"><span aria-hidden="true">ø</span> Zero Page Labs</a>
+  <a href="/experiments/">Experiments ↗</a>
+</header>
+
+<main class="watch longcase">
+  <header class="title-row">
+    <div>
+      <p class="kicker">A weight, a pendulum and an anchor · companion to <a href="../">the mechanical watch</a> and <a href="../quartz/">the quartz watch</a></p>
+      <h1>Anatomy of a <em>Grandfather Clock</em></h1>
+    </div>
+    <div class="title-side">
+      <p class="status" id="g-status" role="status" aria-live="polite">RUNNING</p>
+      <button type="button" id="g-pause" class="round" aria-pressed="false">Pause</button>
+      <div class="modes" id="g-speed" role="group" aria-label="Speed">
+        <button type="button" data-speed="0.1" aria-pressed="false">⅒</button>
+        <button type="button" data-speed="1" aria-pressed="true">Real</button>
+        <button type="button" data-speed="60" aria-pressed="false">×60</button>
+        <button type="button" data-speed="3600" aria-pressed="false">×3,600</button>
+        <button type="button" data-speed="86400" aria-pressed="false">×86,400</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="bench">
+    <div class="left">
+      <figure class="stage-wrap">
+        <svg id="g-stage" class="stage g-stage" role="img" aria-label="A longcase clock with the hood glass, dial and trunk door taken away: the movement at the top, the pendulum and the weight below"></svg>
+        <figcaption>The dial and the front of the case are taken off. Power runs from the weight (left) up its line to the barrel, through the wheels to the escape wheel at the top, where the anchor lets it go one beat at a time. The movement is drawn about twice as large as the case and pendulum. Click a part to read about it; on a phone the parts are numbered, and the numbers match the part list further down.</figcaption>
+      </figure>
+    </div>
+
+    <div class="col" id="g-controls" tabindex="-1">
+      <section class="panel" aria-labelledby="esc-h">
+        <h2 id="esc-h">The escapement, close up</h2>
+        <svg id="g-inset" class="g-inset" viewBox="-20 -23.5 40 27" role="img" aria-label="The anchor and the top of the escape wheel, enlarged"></svg>
+        <p class="phase"><b id="g-phase" data-phase="locked">Held</b> <span id="g-phase-note"></span></p>
+      </section>
+
+      <section class="panel g-power" aria-labelledby="pow-h">
+        <h2 id="pow-h">Power and time</h2>
+        <div class="g-power-row">
+          <svg id="g-dial" class="g-dial" viewBox="-51 -51 102 102" role="img" aria-label="The dial: hours, minutes, and a small seconds dial driven by the escape wheel"></svg>
+          <div>
+            <p class="label">Weight</p>
+            <div class="gauge" id="g-gauge" aria-hidden="true"><i></i></div>
+            <p class="g-left" id="g-left"></p>
+            <p class="power-text" id="g-status-note"></p>
+            <div class="g-buttons">
+              <button type="button" id="g-key" class="ghost">Turn the key once</button>
+              <button type="button" id="g-full" class="ghost">Wind fully</button>
+              <button type="button" id="g-swing" class="ghost">Stop the pendulum</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="pend-h">
+        <h2 id="pend-h">The rating nut</h2>
+        <label class="q-slider"><span>Bob</span><input type="range" id="g-nut" min="-5" max="5" step="0.5" value="0" aria-describedby="g-nut-note"><output id="g-nut-out">0 mm</output></label>
+        <p class="note" id="g-nut-note"></p>
+        <p class="g-readout">Rate now <b id="g-rate">Keeps time</b> · against true time <b id="g-drift">+0.00 s</b> <button type="button" id="g-reset" class="link">Reset</button></p>
+      </section>
+
+      <section class="panel" aria-labelledby="temp-h">
+        <h2 id="temp-h">Heat and cold</h2>
+        <div class="pills" id="g-rods" role="group" aria-label="Pendulum rod">
+          <button type="button" data-rod="steel" aria-pressed="true">Steel</button>
+          <button type="button" data-rod="brass" aria-pressed="false">Brass</button>
+          <button type="button" data-rod="wood" aria-pressed="false">Wood</button>
+          <button type="button" data-rod="comp" aria-pressed="false">Compensated</button>
+        </div>
+        <label class="q-slider"><span>Room</span><input type="range" id="g-temp" min="0" max="40" step="1" value="20" aria-describedby="g-temp-note"><output id="g-temp-out">20 °C</output></label>
+        <svg id="g-tchart" class="q-tchart" viewBox="0 0 240 72" aria-hidden="true"></svg>
+        <p class="note" id="g-temp-note"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="arc-h">
+        <h2 id="arc-h">Wide swings and narrow</h2>
+        <label class="q-slider"><span>Swing</span><input type="range" id="g-arc" min="1" max="50" step="1" value="45" aria-describedby="g-arc-note"><output id="g-arc-out">45°</output></label>
+        <svg id="g-achart" class="q-tchart" viewBox="0 0 240 72" aria-hidden="true"></svg>
+        <p class="note" id="g-arc-note"></p>
+      </section>
+
+      <section class="panel q-part" id="g-part" aria-live="polite">
+        <p class="label">Part</p>
+        <h2 id="g-part-name"></h2>
+        <p id="g-part-text"></p>
+        <ul class="q-parts" id="g-parts" aria-label="All parts"></ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="apart-grid q-explain" aria-label="How it keeps time" id="g-explain">
+    <article>
+      <h3>Gravity keeps the time</h3>
+      <p>In a watch, a balance wheel and a hairspring set the beat; here gravity does. A pendulum’s swing takes a time set by its length alone: π√(L/g) from one side to the other. For a swing of exactly one second it must be about 994 mm long. That is why the case is tall: it is a box built round a metre of pendulum.</p>
+    </article>
+    <article>
+      <h3>A weight instead of a spring</h3>
+      <p>A mainspring pulls hardest when fully wound and weakens as it runs down, so a watch’s swing, and its rate, change through the day. A weight pulls the same from top to bottom. Here it turns a barrel geared to go round once in 12 hours; the key fits that barrel, so sixteen turns wind it for eight days.</p>
+    </article>
+    <article>
+      <h3>Slow enough to see</h3>
+      <p>A typical watch balance beats five times a second, too fast to follow; the mechanical watch page has to slow it down. A seconds pendulum beats once a second, so you can watch the anchor work at real speed: one pallet lets a tooth go, the wheel drops onto the other pallet, and the seconds hand jumps, then kicks back a little.</p>
+    </article>
+    <article>
+      <h3>The kick back</h3>
+      <p>The anchor is a recoil escapement. After a pallet catches a tooth, the pendulum swings on, and the pallet’s slope pushes the wheel, and the whole train, backwards. It is the price of a simple shape. The deadbeat escapement, which lets the tooth rest on a curved face that neither pushes nor gives, removed it and became the escapement of precision clocks.</p>
+    </article>
+    <article>
+      <h3>Why a small swing</h3>
+      <p>A pendulum is only nearly isochronous: a wider swing takes a little longer, about θ²/16 longer for a swing of θ radians. A constant arc would not matter, since the rating nut takes it out; it is changes in the arc that change the rate. The verge escapement swung its pendulum through 80° to 100°; the anchor, with its pallets far from the pivot, needs only 4° to 6°. Huygens knew a wide swing ran slow. Move the slider to see how much.</p>
+    </article>
+    <article>
+      <h3>Summer and winter</h3>
+      <p>Warmth lengthens the pendulum rod, so a clock loses in summer and gains in winter. For a steel rod it is about half a second a day for each degree. A rod of straight-grained deal grows less than half as much. Compensated pendulums cancel the growth: George Graham’s of 1721 carried a jar of mercury that rises as the rod grows; John Harrison’s gridiron of about 1726 set rods of brass and steel against each other.</p>
+    </article>
+    <article>
+      <h3>Where it came from</h3>
+      <p>Christiaan Huygens had a working pendulum clock by 25 December 1656, and in June 1657 he patented it; Salomon Coster of The Hague had the sole right to make them. Their verge clocks swung wide. The anchor came about 1670 in England, and who invented it is still argued over: Robert Hooke, William Clement and Joseph Knibb all have claims, and the oldest known anchor clock, at Wadham College, Oxford, of 1670, is probably Knibb’s. The tall case had appeared a few years before, to give the weights a long fall; the long “royal” pendulum followed about 1676. The deadbeat came from Richard Towneley about 1675 and George Graham about 1715. The name “grandfather clock” comes from Henry Clay Work’s 1876 song, “My Grandfather’s Clock”.</p>
+    </article>
+  </section>
+
+  <section class="about">
+    <div>
+      <h2>What this is</h2>
+      <p>A teaching model of an eight-day longcase clock with an anchor escapement and a seconds pendulum, not a drawing of one maker’s clock. The train runs on its tooth counts, 96, 8, 64, 8, 60, 8 and 30, so the barrel turns once in 12 hours, the minute hand once an hour and the escape wheel once a minute. The escape wheel’s angle comes from the pallet faces: each face is a wall its tooth cannot pass, and the weight drives the wheel up to it. Compare it with <a href="../">the mechanical watch</a>, where a balance wheel and a mainspring do these jobs, and <a href="../quartz/">the quartz watch</a>, where a crystal does.</p>
+    </div>
+    <div>
+      <h2>What’s simplified</h2>
+      <ul>
+        <li>The movement is drawn about twice as large as the case and pendulum, so the wheels can be seen.</li>
+        <li>The pendulum is treated as a simple pendulum, a point bob on a weightless rod. A real one is a little longer to the bob’s centre, because the rod has weight too.</li>
+        <li>The pendulum swings 2.5° each side, 5° in all, inside the 4° to 6° usually given for the anchor. The pallets are shaped by eye so a tooth escapes past 1.34° either way, which keeps the clock in beat, and the wheel recoils about 2° and drops about 2° each beat; real anchors vary.</li>
+        <li>The pendulum is the master: it swings as a sine, and the wheel follows its pallets. When the weight runs out, the swing dies away over a few minutes, at a rate set by eye; a real one can swing on much longer.</li>
+        <li>Many eight-day longcase clocks also strike the hours, with a second train and its own weight; it is left out here, and so are the wheels under the dial.</li>
+        <li>The rod materials use round figures for their expansion, and the clock is set to time at 20 °C. The arc chart uses only the first term of the series.</li>
+      </ul>
+    </div>
+    <div class="sources">
+      <h2>Sources</h2>
+      <ol id="g-sources">
+        <li>Edmund Beckett (Lord Grimthorpe), <a href="https://archive.org/details/arudimentarytre01grimgoog"><cite>A Rudimentary Treatise on Clocks, Watches and Bells</cite></a>, 6th ed. (1874). Pinions of 8 and wheels of 96, 64 and 60 for an escape wheel turning in a minute; the 30-tooth escape wheel carrying the seconds hand; the double line through a pulley; the barrel arbor squared for the key; the rating nut, one turn a minute a day; rods of white deal, growing about 4 millionths of their length per °C; light pendulums in common recoil clocks; the change of arc.</li>
+        <li>F. J. Britten, <a href="https://archive.org/details/watchclockmaker01britgoog"><cite>The Watch &amp; Clock Makers’ Handbook, Dictionary and Guide</cite></a> (1896). The barrel’s 16 turns in eight days and the fall of the weight; the seconds pendulum of 39.14 inches; long arcs slower than short; the recoil escapement; Graham’s deadbeat; the rating nut; the crutch; Graham’s mercury pendulum; Harrison’s gridiron.</li>
+        <li>F. J. Britten, <a href="https://archive.org/details/oldclockswatches00britten"><cite>Old Clocks and Watches and Their Makers</cite></a>, 5th ed. (1922). The long case between 1660 and 1670, for the fall of the weights; the “royal” pendulum about 1676; Clement and the anchor; count-wheel striking.</li>
+        <li>Science Museum Group, <a href="https://collection.sciencemuseumgroup.org.uk/objects/co1031/early-pendulum-clock-by-salomon-coster-c-1657-spring-driven-pendulum-clocks-verge-escapements"><cite>Early pendulum clock by Salomon Coster, c. 1657</cite></a>. Huygens’ first clock of December 1656; Coster’s sole right; the wide arc and Huygens’ knowledge that it ran slow.</li>
+        <li>Linda Hall Library, <a href="https://lindahall.org/christian-huygens"><cite>Christiaan Huygens</cite></a>. 25 December 1656; the patent of June 1657.</li>
+        <li>Victoria and Albert Museum, <a href="https://collections.vam.ac.uk/item/O165205/longcase-clock-clement-william"><cite>Longcase clock, William Clement</cite></a>. Clement and the anchor about 1670, with the doubts; an eight-day, two-train movement with anchor recoil escapement and count-wheel striking.</li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Anchor_escapement"><cite>Anchor escapement</cite></a>. Verge swings of 80° to 100° and anchor swings of 4° to 6°; the Wadham College clock of 1670, probably by Joseph Knibb; Towneley and Graham’s deadbeat; recoil.</li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Verge_escapement"><cite>Verge escapement</cite></a>. A verge pendulum’s swing of about 80° to 100°.</li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Seconds_pendulum"><cite>Seconds pendulum</cite></a>. 0.994 m, each swing one second.</li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Pendulum_(mechanics)"><cite>Pendulum (mechanics)</cite></a>. T ≈ T<sub>0</sub>(1 + θ<sub>0</sub>²/16).</li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Pendulum_clock"><cite>Pendulum clock</cite></a>. The period formula; the crutch and fork; the suspension spring; the adjustment nut; the mercury pendulum of 1721 and the gridiron of 1726.</li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Gridiron_pendulum"><cite>Gridiron pendulum</cite></a>. Expansion of steel (11.5), brass (about 19) and wood (about 4.9) millionths per °C; a steel rod’s half a second a day per degree.</li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Grandfather_clock"><cite>Grandfather clock</cite></a>. The OED on the 1876 song and the name; eight-day clocks wound once a week; two weights, one for the strike.</li>
+        <li>Anthony Gray Clocks, <a href="https://www.anthonygrayclocks.com/how-to-set-up-a-longcase-grandfather-clock"><cite>How to set up a longcase clock</cite></a>, and Howard Miller, <a href="https://support.howardmiller.com/portal/en/kb/articles/what-if-my-mechanical-floor-clock-will-not-operate-16-6-2021"><cite>What if my mechanical floor clock will not operate?</cite></a> Starting the clock by swinging the pendulum.</li>
+        <li>Witschi Electronic, <a href="https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf"><cite>Testing Methods for Mechanical Watches</cite></a> (2025). A watch at 18,000 beats an hour beats five times a second.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+</body>
+</html>
