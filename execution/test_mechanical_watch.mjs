@@ -756,3 +756,93 @@ test('the grandfather clock page: parts explained, links both ways, figures sour
   assert.equal(T.PARTS.weight.text.includes('gut'), false);
   assert.match(T.NOTES.arc(45, -3207), /3\.86% longer/, 'beat lengthening is θ²/16, not the rate');
 });
+
+// --- the atomic clock companion page -----------------------------------------------
+const adir = new URL('atomic-clock/', dir);
+const ahtml = readFileSync(new URL('index.html', adir), 'utf8');
+const aload = async () => ({
+  A: await import('../experiments/mechanical-watch/atomic-clock/atomic.mjs'),
+  T: await import('../experiments/mechanical-watch/atomic-clock/acontent.mjs'),
+});
+
+test('caesium: the resonance peaks on the line, its width goes as 1/2T, and the servo pulls quartz back', async () => {
+  const { A } = await aload();
+  assert.equal(A.F_CS, 9192631770);
+  assert.match(ahtml, /9,192,631,770 hertz/);
+  for (const M of Object.values(A.MODES)) {
+    // the peak is at zero detuning
+    let best = -Infinity, at = null;
+    for (let i = -400; i <= 400; i++) { const d = (i / 400) / M.T, p = A.flipped(d, M); if (p > best) { best = p; at = d; } }
+    near(at, 0, 1e-12, `${M.name} peak`);
+    // full width at half height of the central fringe ≈ 1/(2T)
+    let lo = 0; while (A.flipped(lo, M) > 0.5) lo += 1e-4 / M.T;
+    near(2 * lo, A.linewidth(M), A.linewidth(M) * 0.03, `${M.name} width`);
+    // the servo locks from 40% of a fringe away
+    let d = 0.4 / M.T;
+    for (let k = 0; k < 60; k++) d = A.servoStep(d, M, 0.18);
+    assert.ok(Math.abs(d) < A.linewidth(M) * 1e-4, `${M.name} locks: ${d}`);
+  }
+  near(A.linewidth(A.MODES.beam) / A.linewidth(A.MODES.fountain), A.MODES.fountain.T / A.MODES.beam.T, 1e-9, 'width in proportion to free time');
+  near(A.linewidth(A.MODES.beam), 100, 1, 'NIST: ~100 Hz for beams');
+  assert.ok(A.flipped(1 / A.MODES.beam.T, A.MODES.beam) < 0.85, 'the beam’s speed spread lets its central fringe stand out');
+  near(A.linewidth(A.MODES.fountain), 1, 0.01, 'NIST: ~1 Hz for fountains');
+});
+
+test('WWVB: the frame follows NIST’s layout and decodes to the minute it was given', async () => {
+  const { A } = await aload();
+  // a worked example, checked by hand against the bit table in NIST SP 250-67:
+  // 14:32 UTC on 6 December 2026, day 340, year 26, UT1 +0.0, not a leap year, standard time
+  const bits = A.wwvbFrame(new Date(Date.UTC(2026, 11, 6, 14, 32))).join('');
+  assert.equal(bits, 'M01100010M000100100M001100100M000000101M000000010M011000000M');
+  for (const s of A.MARKERS) assert.equal(A.wwvbFrame(new Date())[s], 'M');
+  for (const s of [4, 10, 11, 14, 20, 21, 24, 34, 35, 44, 54]) assert.equal(A.wwvbFrame(new Date(Date.UTC(2024, 11, 31, 23, 59)))[s], 0, `second ${s} is always 0`);
+  assert.deepEqual([A.LOW[0], A.LOW[1], A.LOW.M], [0.2, 0.5, 0.8]);
+  // round trip over many minutes, including a leap-year day 366
+  for (const t of [Date.UTC(2024, 11, 31, 23, 59), Date.UTC(2026, 0, 1, 0, 0), Date.UTC(2031, 6, 4, 9, 47), Date.UTC(2099, 1, 28, 12, 1)]) {
+    const d = new Date(t), g = A.decodeWWVB(A.wwvbFrame(d, { dut1: -0.3 }));
+    assert.equal(g.min, d.getUTCMinutes()); assert.equal(g.hour, d.getUTCHours());
+    assert.equal(g.day, A.dayOfYear(d)); assert.equal(g.year, d.getUTCFullYear() % 100);
+    assert.equal(g.dut1, -0.3);
+  }
+  assert.equal(A.decodeWWVB(A.wwvbFrame(new Date(Date.UTC(2024, 11, 31, 23, 59)))).day, 366);
+  assert.equal(A.decodeWWVB(A.wwvbFrame(new Date(Date.UTC(2024, 1, 1)))).leapYear, true);
+  // DST bits (NIST SP 250-67): bit 57 flips at 0000 UTC on the day of the change, bit 58 a day later
+  const dst = (m, d) => A.dstBits(new Date(Date.UTC(2026, m, d, 12))).join('');
+  assert.equal(dst(2, 7), '00'); assert.equal(dst(2, 8), '10'); assert.equal(dst(2, 9), '11');
+  assert.equal(dst(6, 4), '11'); assert.equal(dst(10, 1), '01'); assert.equal(dst(10, 2), '00');
+  // the carrier is down for the bit's length at the start of each second
+  const fr = A.wwvbFrame(new Date(Date.UTC(2026, 11, 6, 14, 32)));
+  assert.equal(A.carrierLow(fr, 0.75), true, 'marker down 0.8 s'); assert.equal(A.carrierLow(fr, 1.3), false, 'a 0 is back up after 0.2 s');
+  assert.equal(A.carrierLow(fr, 2.45), true, 'a 1 is down for 0.5 s');
+});
+
+test('GPS: nanoseconds to metres, the relativistic drift, and solving for the clock', async () => {
+  const { A } = await aload();
+  near(A.rangeError(1), 0.3, 0.001, '1 ns ≈ 30 cm');
+  near(A.driftMetres(1) / 1000, 11.4, 0.05, 'about 38 µs a day ≈ more than 11 km (Ashby)');
+  const sats = [[-15e6, 20e6], [0, 22e6], [14e6, 19e6]], p = [1200, -300];
+  for (const bias of [-80e-9, 0, 37e-9]) {
+    const rho = sats.map(([x, y]) => Math.hypot(p[0] - x, p[1] - y) + bias * A.C_LIGHT);
+    const r = A.solve2D(sats, rho);
+    near(r.x, p[0], 1e-3); near(r.y, p[1], 1e-3); near(r.bias, bias, 1e-15);
+  }
+  assert.match(ahtml, /needs four satellites/);
+});
+
+test('the atomic clock page: stations, links, sources and corrections', async () => {
+  const { T } = await aload();
+  assert.equal(T.STATIONS.length, 6);
+  for (const k of ['60', '77.5', '40', '68.5']) assert.ok(T.STATIONS.some((s) => s.khz === k), `${k} kHz station`);
+  assert.match(T.NOTES.stations, /between midnight and 5 a\.m\., up to six times/);
+  assert.match(T.NOTES.stations, /amorphous/);
+  assert.match(ahtml, /steers|keeps checking the quartz/);
+  assert.match(ahtml, /20 May 2027/);
+  for (const page of ['index.html', 'quartz/index.html', 'grandfather-clock/index.html']) {
+    const h = readFileSync(new URL(page, dir), 'utf8');
+    assert.match(h, /atomic-clock\/"/, `${page} links to the atomic clock page`);
+  }
+  const js = readFileSync(new URL('aclock.mjs', adir), 'utf8');
+  assert.match(js, /prefers-reduced-motion/);
+  const claims = JSON.parse(readFileSync(new URL('atomic_research/claims.json', import.meta.url), 'utf8'));
+  for (const u of new Set(claims.flatMap((c) => c.sources.map((x) => x.url)))) assert.ok(ahtml.includes(u), `page lists ${u}`);
+});

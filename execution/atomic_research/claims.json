@@ -1,0 +1,888 @@
+[
+ {
+  "id": 1,
+  "claim": "The SI second is defined by the caesium-133 ground-state hyperfine transition frequency, exactly 9,192,631,770 Hz; adopted 1967 (13th CGPM).",
+  "verdict": "supported",
+  "correction": "Correct. 13th CGPM (1967/68) Resolution 1 defined the second as 9 192 631 770 periods of the Cs-133 ground-state hyperfine transition. Since 2019 (26th CGPM, 2018) it is worded as fixing the numerical value of the caesium frequency ΔνCs = 9 192 631 770 Hz; the value is unchanged.",
+  "sources": [
+   {
+    "title": "Resolution 1 of the 13th CGPM (1967)",
+    "author": "BIPM / CGPM",
+    "year": "1967",
+    "url": "https://www.bipm.org/en/committees/cg/cgpm/13-1967/resolution-1",
+    "quote": "The second is the duration of 9 192 631 770 periods of the radiation corresponding to the transition between the two hyperfine levels of the ground state of the caesium 133 atom"
+   },
+   {
+    "title": "SI base unit: second",
+    "author": "BIPM",
+    "year": "2019",
+    "url": "https://www.bipm.org/en/si-base-units/second",
+    "quote": "the unperturbed ground-state hyperfine transition frequency of the caesium-133 atom, to be 9 192 631 770"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "claim": "First practical caesium clock: Louis Essen and Jack Parry, NPL, 1955.",
+  "verdict": "supported",
+  "correction": "Correct: Essen with J. V. L. (Jack) Parry at NPL; NIST says the clock was unveiled in May 1955 and was the first atomic clock stable enough to serve as a time standard. Its two Ramsey microwave fields were nearly 50 cm apart.",
+  "sources": [
+   {
+    "title": "A Brief History of Atomic Time",
+    "author": "NIST",
+    "year": "n.d.",
+    "url": "https://www.nist.gov/atomic-clocks/brief-history-atomic-time",
+    "quote": "Unveiled in May 1955, the timepiece was the first atomic clock stable enough to be used as a time standard."
+   },
+   {
+    "title": "A Brief History of Atomic Time",
+    "author": "NIST",
+    "year": "n.d.",
+    "url": "https://www.nist.gov/atomic-clocks/brief-history-atomic-time",
+    "quote": "Essen's device sent a beam of hot cesium atoms through two successive microwave fields separated by nearly 50 centimeters."
+   },
+   {
+    "title": "Louis Essen (Famous NPL scientists)",
+    "author": "National Physical Laboratory",
+    "year": "n.d.",
+    "url": "https://www.npl.co.uk/about-us/history/famous/louis-essen",
+    "quote": "Louis Essen built the world's first working caesium clock and paved the way for a new and better definition of the second."
+   },
+   {
+    "title": "Louis Essen (Famous NPL scientists)",
+    "author": "National Physical Laboratory",
+    "year": "n.d.",
+    "url": "https://www.npl.co.uk/about-us/history/famous/louis-essen",
+    "quote": "he worked alongside J.V.L Parry to design and operate a novel caesium clock"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "claim": "How a caesium beam clock works: oven -> atoms state-selected by magnets -> microwave cavity (Ramsey's separated oscillatory fields) -> second magnet -> detector; a feedback loop steers a quartz oscillator to maximise the detector signal; the output is the steered quartz frequency.",
+  "verdict": "supported",
+  "correction": "Correct. NIST: oven -> Stern-Gerlach A-magnet selects |4,0> (discarding ~15/16 of atoms) -> U-shaped Ramsey cavity with two separated interaction regions -> B-magnet -> hot-wire ionizer/ion collector; maximising the detector current puts the microwaves on resonance. The detector feedback continually tunes the quartz oscillator, whose output is the clock output.",
+  "sources": [
+   {
+    "title": "The Realization of the SI Second and Generation of UTC(NIST) at the Time and Frequency Division of NIST (2007 NCSL Workshop) (PDF text; line breaks collapsed)",
+    "author": "T. P. Heavner, S. R. Jefferts et al. (NIST)",
+    "year": "2007",
+    "url": "https://tf.nist.gov/general/pdf/2228.pdf",
+    "quote": "On the left of Fig. 3 is a cesium oven from which a beam of cesium atoms emerges when the oven is heated."
+   },
+   {
+    "title": "The Realization of the SI Second and Generation of UTC(NIST) at the Time and Frequency Division of NIST (2007 NCSL Workshop) (PDF text; line breaks collapsed)",
+    "author": "T. P. Heavner, S. R. Jefferts et al. (NIST)",
+    "year": "2007",
+    "url": "https://tf.nist.gov/general/pdf/2228.pdf",
+    "quote": "most (15/16) of the flux of cesium atoms from the oven. The remaining atomic beam next enters the first microwave interaction region (cavity)"
+   },
+   {
+    "title": "The Realization of the SI Second and Generation of UTC(NIST) at the Time and Frequency Division of NIST (2007 NCSL Workshop) (PDF text; line breaks collapsed)",
+    "author": "T. P. Heavner, S. R. Jefferts et al. (NIST)",
+    "year": "2007",
+    "url": "https://tf.nist.gov/general/pdf/2228.pdf",
+    "quote": "The atoms then leave the magnetically shielded region at the right edge in the figure and pass through another Stern- Gerlach magnet (B-magnet)."
+   },
+   {
+    "title": "The Realization of the SI Second and Generation of UTC(NIST) at the Time and Frequency Division of NIST (2007 NCSL Workshop) (PDF text; line breaks collapsed)",
+    "author": "T. P. Heavner, S. R. Jefferts et al. (NIST)",
+    "year": "2007",
+    "url": "https://tf.nist.gov/general/pdf/2228.pdf",
+    "quote": "Maximizing this current, all other things being equal, maximizes the number of atoms making the transition and thus assures that the frequency of the microwaves is on resonance."
+   },
+   {
+    "title": "The Realization of the SI Second and Generation of UTC(NIST) at the Time and Frequency Division of NIST (2007 NCSL Workshop) (PDF text; line breaks collapsed)",
+    "author": "T. P. Heavner, S. R. Jefferts et al. (NIST)",
+    "year": "2007",
+    "url": "https://tf.nist.gov/general/pdf/2228.pdf",
+    "quote": "The form of Ramsey interrogation involves a U-shaped microwave cavity (the Ramsey cavity) where the microwave interrogation fields are spatially separated."
+   },
+   {
+    "title": "Time and Frequency from A to Z, C to Ce (cesium oscillator)",
+    "author": "NIST",
+    "year": "n.d.",
+    "url": "https://www.nist.gov/node/427376",
+    "quote": "The detector produces a feedback signal that continually tunes the quartz oscillator"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "claim": "Ramsey method: linewidth ≈ 1/(2T) where T is the free time between the two interactions; Norman Ramsey's 1949 method, Nobel 1989.",
+  "verdict": "partly",
+  "correction": "History confirmed: Ramsey's separated-oscillatory-fields paper is Phys. Rev. 76, 996 (1949) and the method was cited in his 1989 Nobel Prize (shared). The formula Δf ≈ 1/(2T) was not found verbatim in a fetched source; NIST states the resonance width scales as 1/T and gives numbers consistent with 1/(2T) (≈0.5 s interaction -> 1 Hz linewidth). Present 1/(2T) as an approximation, or cite a textbook.",
+  "sources": [
+   {
+    "title": "Norman Ramsey and his method, Physics Today, January 2013, p. 25-26 (PDF text)",
+    "author": "Daniel Kleppner",
+    "year": "2013",
+    "url": "https://kleppner.mit.edu/wp-content/uploads/2025/12/49-Norman-Ramsey-and-his-method.pdf",
+    "quote": "the separated oscillatory fields method— which was cited in his 1989 Nobel Prize award"
+   },
+   {
+    "title": "Norman Ramsey and his method, Physics Today, January 2013, p. 25-26 (PDF text)",
+    "author": "Daniel Kleppner",
+    "year": "2013",
+    "url": "https://kleppner.mit.edu/wp-content/uploads/2025/12/49-Norman-Ramsey-and-his-method.pdf",
+    "quote": "N. F. Ramsey, Phys. Rev. 76, 996 (1949)"
+   },
+   {
+    "title": "Norman Ramsey and his method, Physics Today, January 2013, p. 25-26 (PDF text)",
+    "author": "Daniel Kleppner",
+    "year": "2013",
+    "url": "https://kleppner.mit.edu/wp-content/uploads/2025/12/49-Norman-Ramsey-and-his-method.pdf",
+    "quote": "immediately opened the way to the creation of the cesium atomic clock."
+   },
+   {
+    "title": "The Realization of the SI Second and Generation of UTC(NIST) at the Time and Frequency Division of NIST (2007 NCSL Workshop) (PDF text; line breaks collapsed)",
+    "author": "T. P. Heavner, S. R. Jefferts et al. (NIST)",
+    "year": "2007",
+    "url": "https://tf.nist.gov/general/pdf/2228.pdf",
+    "quote": "typical fountains use more like ≈ 0.5 second interaction times, which leads to a 1 Hz linewidth"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "claim": "Caesium fountain clocks (NIST-F1 1999, NIST-F2 2014): laser-cooled atoms tossed ~1 m up, ~1 s between passes; linewidth ~1 Hz; uncertainty ~1e-16, 'neither gain nor lose a second in about 300 million years'. Beam clocks: ~100 m/s atoms, ~10 ms interaction, ~100 Hz linewidth.",
+  "verdict": "supported",
+  "correction": "Mostly correct with wording fixes. NIST-F1 became the US primary standard in Dec 1999 (uncertainty then 1.7e-15; ~5e-16 by 2007; '1 s in ~100 million years' by 2013). NIST-F2 introduced early 2014: NIST's wording is 'plus or minus 1 second in about 300 million years' (≈1e-16). Atoms tossed ~1 m; round trip ~1 s (NIST's fountain page says ~0.5 s through the cavity; typical fountains ~0.5 s Ramsey time) -> ~1 Hz line. Thermal beams: atoms ~100 m/s (mean thermal ~130 m/s), ~10 ms interaction, ~100 Hz linewidth. Essen's 1955 clock had its two fields nearly 50 cm apart; a commercial tube's cavity separation was not verified.",
+  "sources": [
+   {
+    "title": "NIST-F1 Cesium Fountain Clock (news release)",
+    "author": "NIST",
+    "year": "1999",
+    "url": "https://www.nist.gov/news-events/news/1999/12/nist-f1-cesium-fountain-clock",
+    "quote": "The entire round trip for the ball of atoms takes about a second."
+   },
+   {
+    "title": "NIST-F1 Cesium Fountain Clock (news release)",
+    "author": "NIST",
+    "year": "1999",
+    "url": "https://www.nist.gov/news-events/news/1999/12/nist-f1-cesium-fountain-clock",
+    "quote": "began its role as the nation's primary frequency standard."
+   },
+   {
+    "title": "A New Era for Atomic Clocks",
+    "author": "NIST",
+    "year": "2014",
+    "url": "https://www.nist.gov/news-events/news/2014/02/new-era-atomic-clocks",
+    "quote": "NIST-F2, introduced in early 2014, is about three times better at plus or minus 1 second in about 300 million years."
+   },
+   {
+    "title": "NIST's Cesium Fountain Atomic Clocks",
+    "author": "NIST",
+    "year": "n.d.",
+    "url": "https://www.nist.gov/pml/time-and-frequency-division/time-realization/cesium-fountain-atomic-clocks",
+    "quote": "The controlled cloud velocity is just enough to send the cloud about a meter high through a microwave-filled cavity."
+   },
+   {
+    "title": "NIST's Cesium Fountain Atomic Clocks",
+    "author": "NIST",
+    "year": "n.d.",
+    "url": "https://www.nist.gov/pml/time-and-frequency-division/time-realization/cesium-fountain-atomic-clocks",
+    "quote": "It is expected to reach an accuracy approaching the 10-16 level in fractional frequency."
+   },
+   {
+    "title": "The Realization of the SI Second and Generation of UTC(NIST) at the Time and Frequency Division of NIST (2007 NCSL Workshop) (PDF text; line breaks collapsed)",
+    "author": "T. P. Heavner, S. R. Jefferts et al. (NIST)",
+    "year": "2007",
+    "url": "https://tf.nist.gov/general/pdf/2228.pdf",
+    "quote": "The fountain arrangement results in a line-width, af∆ B, of order 1 Hz (compared to the ~100 Hz linewidth of thermal beam standards)."
+   },
+   {
+    "title": "The Realization of the SI Second and Generation of UTC(NIST) at the Time and Frequency Division of NIST (2007 NCSL Workshop) (PDF text; line breaks collapsed)",
+    "author": "T. P. Heavner, S. R. Jefferts et al. (NIST)",
+    "year": "2007",
+    "url": "https://tf.nist.gov/general/pdf/2228.pdf",
+    "quote": "a ballistic flight traveling only a meter upwards would give interaction times approaching one second instead of the 10 ms typical of thermal beam clocks up to that time."
+   },
+   {
+    "title": "The Realization of the SI Second and Generation of UTC(NIST) at the Time and Frequency Division of NIST (2007 NCSL Workshop) (PDF text; line breaks collapsed)",
+    "author": "T. P. Heavner, S. R. Jefferts et al. (NIST)",
+    "year": "2007",
+    "url": "https://tf.nist.gov/general/pdf/2228.pdf",
+    "quote": "The relatively high speed of the thermal atoms (≈ 100 m/s) fundamentally limited the ultimate accuracy of these devices."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "claim": "Commercial caesium beam standard (Microchip/Symmetricom/HP 5071A) accuracy (e.g. 5e-13 / 1e-12).",
+  "verdict": "supported",
+  "correction": "Correct: 5071A accuracy ±1e-12 with the standard tube, ±5e-13 with the optional high-performance tube (Agilent product overview; Microchip's own 5071A page refused automated fetch). Typical commercial beam stability: ~5e-12 at 1 s, a few parts in 1e14 after a day.",
+  "sources": [
+   {
+    "title": "Agilent 5071A Primary Frequency Standard, Product Overview (PDF text; the multiplication sign is rendered as '3' by the PDF font)",
+    "author": "Agilent Technologies",
+    "year": "c. 2000s",
+    "url": "https://ilrs.gsfc.nasa.gov/docs/timing/HP5071A.pdf",
+    "quote": "Accuracy: ±1 3 10-12"
+   },
+   {
+    "title": "Agilent 5071A Primary Frequency Standard, Product Overview (PDF text; the multiplication sign is rendered as '3' by the PDF font)",
+    "author": "Agilent Technologies",
+    "year": "c. 2000s",
+    "url": "https://ilrs.gsfc.nasa.gov/docs/timing/HP5071A.pdf",
+    "quote": "Accuracy: ±5 3 10-13"
+   },
+   {
+    "title": "Time and Frequency from A to Z, C to Ce (cesium oscillator)",
+    "author": "NIST",
+    "year": "n.d.",
+    "url": "https://www.nist.gov/node/427376",
+    "quote": "The stability at 1 second is typically 5 × 10-12"
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "claim": "Rubidium (6.834682610904 GHz) and hydrogen maser (1.420405751 GHz) frequencies; optical clocks (strontium ~429 THz, ytterbium ~518 THz) reaching ~1e-18; plans to redefine the second (CGPM ~2030).",
+  "verdict": "supported",
+  "correction": "Correct. NIST lists Rb 6 834 682 610.904 Hz and H maser 1 420 405 751.768 Hz (NIST also rounds the latter to 1,420,405,752 Hz). BIPM's recommended-frequency list has 87Sr at 429 THz and 171Yb at 518 THz. JILA's Sr lattice clock reached 8.1e-19 total systematic uncertainty (2024). Redefinition: 28th CGPM (Oct 2026) Resolution 4 lays the groundwork for a new definition to be presented for adoption at the 29th CGPM in 2030.",
+  "sources": [
+   {
+    "title": "Time and Frequency from A to Z, Re to Ru (resonance frequency table)",
+    "author": "NIST",
+    "year": "n.d.",
+    "url": "https://www.nist.gov/node/449331",
+    "quote": "6 834 682 610.904"
+   },
+   {
+    "title": "Time and Frequency from A to Z, Re to Ru (resonance frequency table)",
+    "author": "NIST",
+    "year": "n.d.",
+    "url": "https://www.nist.gov/node/449331",
+    "quote": "1 420 405 751.768"
+   },
+   {
+    "title": "Time and Frequency from A to Z, Re to Ru",
+    "author": "NIST",
+    "year": "n.d.",
+    "url": "https://www.nist.gov/node/449331",
+    "quote": "rubidium oscillators operate near 6.83 GHz, the resonance frequency of the rubidium atom (87Rb)"
+   },
+   {
+    "title": "Time and Frequency from A to Z, H",
+    "author": "NIST",
+    "year": "n.d.",
+    "url": "https://www.nist.gov/time-and-frequency-services/time-and-frequency-z-h",
+    "quote": "Masers operate at the resonance frequency of the hydrogen atom, which is 1,420,405,752 Hz."
+   },
+   {
+    "title": "Recommended values of standard frequencies",
+    "author": "BIPM",
+    "year": "2025",
+    "url": "https://www.bipm.org/en/publications/mises-en-pratique/standard-frequencies",
+    "quote": "429 THz – 87Sr"
+   },
+   {
+    "title": "Recommended values of standard frequencies",
+    "author": "BIPM",
+    "year": "2025",
+    "url": "https://www.bipm.org/en/publications/mises-en-pratique/standard-frequencies",
+    "quote": "518 THz – 171Yb"
+   },
+   {
+    "title": "Clock with 8 x 10^-19 Systematic Uncertainty, Phys. Rev. Lett. 133, 023401 (NIST-hosted PDF)",
+    "author": "A. Aeppli, K. Kim, W. Warfield, M. S. Safronova, J. Ye (JILA/NIST)",
+    "year": "2024",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=957640",
+    "quote": "We report an optical lattice clock with a total systematic uncertainty of 8.1 × 10−19 in fractional frequency units, representing the lowest uncertainty of any clock to date."
+   },
+   {
+    "title": "Statement by the CCTF President, 28th CGPM, Versailles, 15 October 2026 (PDF text)",
+    "author": "Noël Dimarcq (BIPM CCTF)",
+    "year": "2026",
+    "url": "https://www.bipm.org/documents/d/guest/statement-cctf-president-cgpm-2026",
+    "quote": "Resolution 4 On the future deﬁnition of the second lays the groundwork for a new deﬁnition of the second to be presented for adoption at the 29th meeting of the CGPM in 2030."
+   },
+   {
+    "title": "Statement by the CCTF President, 28th CGPM, Versailles, 15 October 2026 (PDF text)",
+    "author": "Noël Dimarcq (BIPM CCTF)",
+    "year": "2026",
+    "url": "https://www.bipm.org/documents/d/guest/statement-cctf-president-cgpm-2026",
+    "quote": "Some of these optical standards have achieved systematic uncertainties around two orders of magnitude lower than those of caesium fountain clocks, and progress is continuing."
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "claim": "UTC is computed by BIPM from about 450 clocks in about 80 laboratories (via TAI); TAI−UTC = 37 s since 2017; CGPM 2022 Resolution 4: leap seconds to be stopped / UT1−UTC tolerance increased by or before 2035.",
+  "verdict": "partly",
+  "correction": "Numbers correct but the leap-second story has moved on. ~450 clocks (BIPM FAQ), ~80 contributing institutes (BIPM Circular T page); UTC−TAI = −37 s since 1 Jan 2017 and no leap second at end of December 2026 (IERS Bulletin C 72). CGPM 2022 Res. 4 did decide the UT1−UTC limit would be increased in or before 2035, BUT the 28th CGPM (15 Oct 2026) adopted Resolution 5: continuous UTC (no more leap seconds) takes effect on 20 May 2027, with a long-term |UT1−UTC| limit of one hour. Update the page accordingly.",
+  "sources": [
+   {
+    "title": "FAQ: Redefinition of the second",
+    "author": "BIPM",
+    "year": "n.d.",
+    "url": "https://www.bipm.org/en/faq-redefinition-second",
+    "quote": "The pool of ~ 450 clocks contributing to UTC already mixes commercial thermal beam caesium clocks with hydrogen masers"
+   },
+   {
+    "title": "Circular T",
+    "author": "BIPM",
+    "year": "n.d.",
+    "url": "https://www.bipm.org/en/time-ftp/circular-t",
+    "quote": "for about 80 institutes regularly contributing clock and clock comparison data to the BIPM"
+   },
+   {
+    "title": "IERS Bulletin C 72",
+    "author": "IERS Earth Orientation Center, Paris Observatory",
+    "year": "2026",
+    "url": "https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.dat",
+    "quote": "from 2017 January 1, 0h UTC, until further notice : UTC-TAI = -37 s"
+   },
+   {
+    "title": "Resolution 4 of the 27th CGPM (2022)",
+    "author": "BIPM / CGPM",
+    "year": "2022",
+    "url": "https://www.bipm.org/en/cgpm-2022/resolution-4",
+    "quote": "decides that the maximum value for the difference (UT1-UTC) will be increased in, or before, 2035"
+   },
+   {
+    "title": "Statement by the CCTF President, 28th CGPM, Versailles, 15 October 2026 (PDF text)",
+    "author": "Noël Dimarcq (BIPM CCTF)",
+    "year": "2026",
+    "url": "https://www.bipm.org/documents/d/guest/statement-cctf-president-cgpm-2026",
+    "quote": "As a direct result, Resolution 5 states that continuous UTC will take effect on 20 May 2027."
+   },
+   {
+    "title": "Statement by the CCTF President, 28th CGPM, Versailles, 15 October 2026 (PDF text)",
+    "author": "Noël Dimarcq (BIPM CCTF)",
+    "year": "2026",
+    "url": "https://www.bipm.org/documents/d/guest/statement-cctf-president-cgpm-2026",
+    "quote": "The resolution also sets a long-term limit of one hour for the difference between UTC and UT1."
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "claim": "WWVB: 60 kHz near Fort Collins, Colorado; NIST; ERP ~70 kW; 1 bit/s; carrier reduced 17 dB at the start of each second; low for 0.2 s = 0, 0.5 s = 1, 0.8 s = marker; one-minute frame beginning at the minute; markers at seconds 0, 9, 19, 29, 39, 49, 59; BCD minutes (s1-8), hours (s12-18), day of year (s22-33), UT1 sign and value, year (s45-53), leap-year indicator (s55), leap-second warning (s56), DST (s57-58); phase-modulated (BPSK) code added 2012.",
+  "verdict": "supported",
+  "correction": "All confirmed by NIST. Note: the 17 dB reduction is current (SP 960-14, 2009); SP 250-67 (2005) gave 10 dB, before the modulation depth was increased. BCD 8-4-2-1, most-significant bit first. Frame reference = markers at 59 and 0. Bit map (legacy AM): 0 marker; 1-3 min 40,20,10; 4 zero; 5-8 min 8,4,2,1; 9 marker; 10-11 zero; 12-13 hour 20,10; 14 zero; 15-18 hour 8,4,2,1; 19 marker; 20-21 zero; 22-23 day 200,100; 24 zero; 25-28 day 80,40,20,10; 29 marker; 30-33 day 8,4,2,1; 34-35 zero; 36-38 UT1 sign (1 on 36 and 38 = +, 1 on 37 = −); 39 marker; 40-43 UT1 correction 0.8,0.4,0.2,0.1 s; 44 zero; 45-48 year 80,40,20,10; 49 marker; 50-53 year 8,4,2,1; 54 zero; 55 leap-year indicator; 56 leap-second warning; 57-58 DST bits; 59 marker. DST: 00 = standard time; at 0000 UTC on the changeover day bit 57 goes to 1, bit 58 follows 24 h later (so 10 = DST begins today, 11 = DST in effect, 01 = DST ends today). PM: NIST's BPSK spec was first published as a draft on 7 Dec 2012 (Rev 1.01 Nov 2013); the exact on-air start date was not found verbatim, so say 'since 2012' only loosely.",
+  "sources": [
+   {
+    "title": "Radio Station WWVB",
+    "author": "NIST",
+    "year": "n.d.",
+    "url": "https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwvb",
+    "quote": "NIST radio station WWVB is located near Fort Collins, Colorado."
+   },
+   {
+    "title": "Radio Station WWVB",
+    "author": "NIST",
+    "year": "n.d.",
+    "url": "https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwvb",
+    "quote": "each transmitter has to produce a forward power of about 51 kW to produce an effective radiated power of 70 kW."
+   },
+   {
+    "title": "WWVB Radio Controlled Clocks: Recommended Practices for Manufacturers and Consumers (NIST SP 960-14, 2009 ed.) (PDF text; line breaks collapsed)",
+    "author": "M. A. Lombardi, A. N. Novick, J. P. Lowe et al. (NIST)",
+    "year": "2009",
+    "url": "https://tf.nist.gov/general/pdf/2422.pdf",
+    "quote": "The station continuously broadcasts a 70 kW signal at a frequency of 60 kHz that covers the Continental United States (CONUS), and also reaches Alaska and Hawaii during the nighttime hours."
+   },
+   {
+    "title": "WWVB Radio Controlled Clocks: Recommended Practices for Manufacturers and Consumers (NIST SP 960-14, 2009 ed.) (PDF text; line breaks collapsed)",
+    "author": "M. A. Lombardi, A. N. Novick, J. P. Lowe et al. (NIST)",
+    "year": "2009",
+    "url": "https://tf.nist.gov/general/pdf/2422.pdf",
+    "quote": "The WWVB time code includes 60 bits of information, transmitted at 1 bit per second."
+   },
+   {
+    "title": "WWVB Radio Controlled Clocks: Recommended Practices for Manufacturers and Consumers (NIST SP 960-14, 2009 ed.) (PDF text; line breaks collapsed)",
+    "author": "M. A. Lombardi, A. N. Novick, J. P. Lowe et al. (NIST)",
+    "year": "2009",
+    "url": "https://tf.nist.gov/general/pdf/2422.pdf",
+    "quote": "An on-time marker (OTM) is sent every second by reducing the power of the 60 kHz carrier frequency by 17 dB at a time that coincides with the arrival of the Coordinated Universal Time (UTC) second."
+   },
+   {
+    "title": "WWVB Radio Controlled Clocks: Recommended Practices for Manufacturers and Consumers (NIST SP 960-14, 2009 ed.) (PDF text; line breaks collapsed)",
+    "author": "M. A. Lombardi, A. N. Novick, J. P. Lowe et al. (NIST)",
+    "year": "2009",
+    "url": "https://tf.nist.gov/general/pdf/2422.pdf",
+    "quote": "A 0 bit is sent by holding the power low for 200 ms, a 1 bit is sent by holding the power low for 500 ms. Frame markers are sent every 10 s by holding the power low for 800 ms."
+   },
+   {
+    "title": "NIST Time and Frequency Radio Stations: WWV, WWVH, and WWVB (NIST SP 250-67) (PDF text; line breaks collapsed)",
+    "author": "G. K. Nelson, M. A. Lombardi, D. T. Okayama (NIST)",
+    "year": "2005",
+    "url": "https://tf.nist.gov/general/pdf/1969.pdf",
+    "quote": "the WWVB code weighting scheme is 8-4-2-1; the most significant digit is sent first."
+   },
+   {
+    "title": "NIST Time and Frequency Radio Stations: WWV, WWVH, and WWVB (NIST SP 250-67) (PDF text; line breaks collapsed)",
+    "author": "G. K. Nelson, M. A. Lombardi, D. T. Okayama (NIST)",
+    "year": "2005",
+    "url": "https://tf.nist.gov/general/pdf/1969.pdf",
+    "quote": "The beginning of each minute is indicated by a frame reference marker consisting of two adjacent 800 ms position markers at seconds 59 and 0, and minutes are expressed in bits 1-3 and 5-8."
+   },
+   {
+    "title": "NIST Time and Frequency Radio Stations: WWV, WWVH, and WWVB (NIST SP 250-67) (PDF text; line breaks collapsed)",
+    "author": "G. K. Nelson, M. A. Lombardi, D. T. Okayama (NIST)",
+    "year": "2005",
+    "url": "https://tf.nist.gov/general/pdf/1969.pdf",
+    "quote": "Hours are transmitted on bits 12, 13, and 15-18."
+   },
+   {
+    "title": "NIST Time and Frequency Radio Stations: WWV, WWVH, and WWVB (NIST SP 250-67) (PDF text; line breaks collapsed)",
+    "author": "G. K. Nelson, M. A. Lombardi, D. T. Okayama (NIST)",
+    "year": "2005",
+    "url": "https://tf.nist.gov/general/pdf/1969.pdf",
+    "quote": "Since the day of year indicator uses three decimal digits, three sets of bits are required: 22 and 23, 25-28, and 30-33."
+   },
+   {
+    "title": "NIST Time and Frequency Radio Stations: WWV, WWVH, and WWVB (NIST SP 250-67) (PDF text; line breaks collapsed)",
+    "author": "G. K. Nelson, M. A. Lombardi, D. T. Okayama (NIST)",
+    "year": "2005",
+    "url": "https://tf.nist.gov/general/pdf/1969.pdf",
+    "quote": "The last two digits of the current year are broadcast on bits 45-48 and bits 50-53. Position markers are transmitted every 10 s (on the seconds ending with 9)."
+   },
+   {
+    "title": "NIST Time and Frequency Radio Stations: WWV, WWVH, and WWVB (NIST SP 250-67) (PDF text; line breaks collapsed)",
+    "author": "G. K. Nelson, M. A. Lombardi, D. T. Okayama (NIST)",
+    "year": "2005",
+    "url": "https://tf.nist.gov/general/pdf/1969.pdf",
+    "quote": "If ones are transmitted on bits 36 and 38, the sign is positive; if a one is present on bit 37, the sign is negative. The amount of correction (in tenths of a second) is transmitted on bits 40 through 43."
+   },
+   {
+    "title": "NIST Time and Frequency Radio Stations: WWV, WWVH, and WWVB (NIST SP 250-67) (PDF text; line breaks collapsed)",
+    "author": "G. K. Nelson, M. A. Lombardi, D. T. Okayama (NIST)",
+    "year": "2005",
+    "url": "https://tf.nist.gov/general/pdf/1969.pdf",
+    "quote": "Leap second warning bits are indicated on the WWVB time code on bit 56."
+   },
+   {
+    "title": "NIST Time and Frequency Radio Stations: WWV, WWVH, and WWVB (NIST SP 250-67) (PDF text; line breaks collapsed)",
+    "author": "G. K. Nelson, M. A. Lombardi, D. T. Okayama (NIST)",
+    "year": "2005",
+    "url": "https://tf.nist.gov/general/pdf/1969.pdf",
+    "quote": "Leap years are indicated on bit 55."
+   },
+   {
+    "title": "NIST Time and Frequency Radio Stations: WWV, WWVH, and WWVB (NIST SP 250-67) (PDF text; line breaks collapsed)",
+    "author": "G. K. Nelson, M. A. Lombardi, D. T. Okayama (NIST)",
+    "year": "2005",
+    "url": "https://tf.nist.gov/general/pdf/1969.pdf",
+    "quote": "During standard time, both bits are set to zero. At 0000 UTC on the day ST changes to DST, bit 57 is set to a one, and bit 58 is set to a one at 0000 UTC the following day."
+   },
+   {
+    "title": "Enhanced WWVB Broadcast Format, Revision 1.01 (PDF text; table cells space-separated)",
+    "author": "John Lowe (NIST)",
+    "year": "2013",
+    "url": "https://www.nist.gov/document/nist-enhanced-wwvb-broadcast-format-101-2013-11-06pdf",
+    "quote": "Second 40 41 42 43 44 45 46 47 48 49 Legacy AM/PWM UT1_C_0.8 UT1_C_0.4 UT1_C_0.2 UT1_C_0.1 0 year_80 year_40 year_20 year_10 Marker"
+   },
+   {
+    "title": "Enhanced WWVB Broadcast Format, Revision 1.01 (PDF text; table cells space-separated)",
+    "author": "John Lowe (NIST)",
+    "year": "2013",
+    "url": "https://www.nist.gov/document/nist-enhanced-wwvb-broadcast-format-101-2013-11-06pdf",
+    "quote": "Second 50 51 52 53 54 55 56 57 58 59 Legacy AM/PWM year_8 year_4 year_2 year_1 0 LYI LSW DST[1] DST[0] Marker"
+   },
+   {
+    "title": "Enhanced WWVB Broadcast Format, Revision 1.01 (PDF text; table cells space-separated)",
+    "author": "John Lowe (NIST)",
+    "year": "2013",
+    "url": "https://www.nist.gov/document/nist-enhanced-wwvb-broadcast-format-101-2013-11-06pdf",
+    "quote": "Bits 4, 14, 24, 34, 44 and 54 in the legacy AM system were historically reserved for future use, but have been set permanently to 0"
+   },
+   {
+    "title": "Enhanced WWVB Broadcast Format, Revision 1.01 (PDF text; table cells space-separated)",
+    "author": "John Lowe (NIST)",
+    "year": "2013",
+    "url": "https://www.nist.gov/document/nist-enhanced-wwvb-broadcast-format-101-2013-11-06pdf",
+    "quote": "The PM format is based on antipodal binary phase shift keying (BPSK)"
+   },
+   {
+    "title": "Enhanced WWVB Broadcast Format, Revision 1.01 (PDF text; table cells space-separated)",
+    "author": "John Lowe (NIST)",
+    "year": "2013",
+    "url": "https://www.nist.gov/document/nist-enhanced-wwvb-broadcast-format-101-2013-11-06pdf",
+    "quote": "*This revision replaces the preliminary draft published on Dec. 7th, 2012"
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "claim": "Other stations: MSF 60 kHz Anthorn UK (NPL); DCF77 77.5 kHz Mainflingen Germany (PTB), carrier reduced to ~15%, 0.1 s = 0, 0.2 s = 1, no reduction in second 59; JJY 40 kHz Ohtakadoya-yama (Fukushima) and 60 kHz Hagane-yama (Kyushu), NICT; BPC 68.5 kHz Shangqiu, China.",
+  "verdict": "supported",
+  "correction": "Correct. MSF: 60 kHz from Anthorn, Cumbria, transmitted by Babcock under contract to NPL. DCF77: 77.5 kHz (NIST table), Mainflingen; amplitude lowered to approx 15% for 0.1 s (0) or 0.2 s (1); no mark in the last second of each minute. JJY: 40 kHz Ohtakadoyayama (Tamura, Fukushima) and 60 kHz Haganeyama (Saga city, Saga prefecture - on the Saga/Fukuoka border in Kyushu), NICT. BPC: 68.5 kHz, NTSC (Chinese Academy of Sciences), Shangqiu, Henan.",
+  "sources": [
+   {
+    "title": "MSF signal",
+    "author": "National Physical Laboratory",
+    "year": "n.d.",
+    "url": "https://www.npl.co.uk/msf-signal",
+    "quote": "The MSF signal is transmitted from Anthorn Radio Station in Cumbria by Babcock International, under contract to NPL."
+   },
+   {
+    "title": "MSF signal",
+    "author": "National Physical Laboratory",
+    "year": "n.d.",
+    "url": "https://www.npl.co.uk/msf-signal",
+    "quote": "The signal operates on a frequency of 60 kHz"
+   },
+   {
+    "title": "DCF77 amplitude modulation",
+    "author": "PTB",
+    "year": "n.d.",
+    "url": "https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-442/dissemination-of-legal-time/dcf77/dcf77-amplitude-modulation.html",
+    "quote": "the amplitude is lowered for 0.1 s or 0.2 s phase-synchronously with the carrier oscillation to approx 15%."
+   },
+   {
+    "title": "DCF77 amplitude modulation",
+    "author": "PTB",
+    "year": "n.d.",
+    "url": "https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-442/dissemination-of-legal-time/dcf77/dcf77-amplitude-modulation.html",
+    "quote": "except for the last second of each minute to identify the beginning of the next minute"
+   },
+   {
+    "title": "DCF77 time code",
+    "author": "PTB",
+    "year": "n.d.",
+    "url": "https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-442/dissemination-of-legal-time/dcf77/dcf77-time-code.html",
+    "quote": "a second mark with a duration of 0.1 s correspond to a binary zero"
+   },
+   {
+    "title": "DCF77 time code",
+    "author": "PTB",
+    "year": "n.d.",
+    "url": "https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-442/dissemination-of-legal-time/dcf77/dcf77-time-code.html",
+    "quote": "a second mark with a duration of 0.2 s to a binary one"
+   },
+   {
+    "title": "WWVB Radio Controlled Clocks: Recommended Practices for Manufacturers and Consumers (NIST SP 960-14, 2009 ed.) (PDF text; line breaks collapsed)",
+    "author": "M. A. Lombardi, A. N. Novick, J. P. Lowe et al. (NIST)",
+    "year": "2009",
+    "url": "https://tf.nist.gov/general/pdf/2422.pdf",
+    "quote": "DCF77 Germany Physikalisch-Technische 77.5 kHz Bundesanstalt (PTB)"
+   },
+   {
+    "title": "WWVB Radio Controlled Clocks: Recommended Practices for Manufacturers and Consumers (NIST SP 960-14, 2009 ed.) (PDF text; line breaks collapsed)",
+    "author": "M. A. Lombardi, A. N. Novick, J. P. Lowe et al. (NIST)",
+    "year": "2009",
+    "url": "https://tf.nist.gov/general/pdf/2422.pdf",
+    "quote": "BPC China National Time Service Center (NTSC), 68.5 kHz Chinese Academy of Sciences"
+   },
+   {
+    "title": "JJY transmitting stations",
+    "author": "NICT",
+    "year": "n.d.",
+    "url": "https://jjy.nict.go.jp/jjy/trans/index-e.html",
+    "quote": "Ohtakadoyayama LF station"
+   },
+   {
+    "title": "JJY transmitting stations",
+    "author": "NICT",
+    "year": "n.d.",
+    "url": "https://jjy.nict.go.jp/jjy/trans/index-e.html",
+    "quote": "Haganeyama LF station"
+   },
+   {
+    "title": "Time Calibration Signal Reception Ranges, Module No. 5728 (OCEANUS)",
+    "author": "CASIO",
+    "year": "n.d.",
+    "url": "https://support.casio.com/global/en/wat/manual/5728_en/UQIDSYzdvpdpwr.html",
+    "quote": "Shangqiu, Henan Province"
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "claim": "Casio Multi-Band 6 receives six stations; automatic reception at night (midnight to 5 a.m., up to 5-6 tries); reception takes ~2-10 minutes; place near a window, away from electronics; night reception is better.",
+  "verdict": "supported",
+  "correction": "Casio: Japan (2 stations: Mt. Otakadoya, Fukushima; Mt. Hagane, Fukuoka/Saga), China (BPC, Shangqiu), USA (WWVB, Fort Collins), UK (MSF, Anthorn), Germany (DCF77, Mainflingen). Auto receive between midnight and 5:00 a.m., up to 6 times a night, stopping after the first success. Duration is module-specific: OCEANUS 5728 says ~2-10 min (up to 20); G-SHOCK 3495 says ~3-8 min (up to 16). The 'up to 5 for China' detail was not verified. Placement: near a window, 12 o'clock side facing it, away from metal and appliances/phones. Why night: NIST says the signal is strongest and easiest to receive when the path to the transmitter is dark (Casio gives no reason).",
+  "sources": [
+   {
+    "title": "Technology - Standard time radio wave reception (Multiband 6)",
+    "author": "CASIO G-SHOCK",
+    "year": "n.d.",
+    "url": "https://gshock.casio.com/intl/technology/radio/",
+    "quote": "Compatible with standard time radio wave transmissions in Japan (2 stations), North America, the UK, Germany and China."
+   },
+   {
+    "title": "Technology - Standard time radio wave reception (Multiband 6)",
+    "author": "CASIO G-SHOCK",
+    "year": "n.d.",
+    "url": "https://gshock.casio.com/intl/technology/radio/",
+    "quote": "Keeps the correct time at night with automatic reception (up to 6 times)."
+   },
+   {
+    "title": "Auto Time Calibration Signal Receive, Module No. 5728 (OCEANUS)",
+    "author": "CASIO",
+    "year": "n.d.",
+    "url": "https://support.casio.com/global/en/wat/manual/5728_en/UQIDSYaoudqaqt.html",
+    "quote": "Reception takes anywhere from about two minutes to about 10 minutes."
+   },
+   {
+    "title": "Auto Time Calibration Signal Receive, Module No. 3495 (G-SHOCK)",
+    "author": "CASIO",
+    "year": "n.d.",
+    "url": "https://support.casio.com/global/en/wat/manual/3495_en/UQIDSYvmzlnwch.html",
+    "quote": "The receive operation typically takes anywhere from about three minutes to about eight minutes."
+   },
+   {
+    "title": "Auto Time Calibration Signal Receive, Module No. 3495 (G-SHOCK)",
+    "author": "CASIO",
+    "year": "n.d.",
+    "url": "https://support.casio.com/global/en/wat/manual/3495_en/UQIDSYvmzlnwch.html",
+    "quote": "Once a signal receive operation is successful, no more auto receive operations are performed that day."
+   },
+   {
+    "title": "Auto Time Calibration Signal Receive, Module No. 5728 (OCEANUS)",
+    "author": "CASIO",
+    "year": "n.d.",
+    "url": "https://support.casio.com/global/en/wat/manual/5728_en/UQIDSYaoudqaqt.html",
+    "quote": "between midnight and 5:00 a.m."
+   },
+   {
+    "title": "Appropriate Signal Reception Location, Module No. 5728 (OCEANUS)",
+    "author": "CASIO",
+    "year": "n.d.",
+    "url": "https://support.casio.com/global/en/wat/manual/5728_en/UQIDSYypkkdtxs.html",
+    "quote": "Position the watch so its 12 o'clock side is facing the window."
+   },
+   {
+    "title": "Appropriate Signal Reception Location, Module No. 5728 (OCEANUS)",
+    "author": "CASIO",
+    "year": "n.d.",
+    "url": "https://support.casio.com/global/en/wat/manual/5728_en/UQIDSYypkkdtxs.html",
+    "quote": "Keep metal objects away from the watch."
+   },
+   {
+    "title": "WWVB Radio Controlled Clocks: Recommended Practices for Manufacturers and Consumers (NIST SP 960-14, 2009 ed.) (PDF text; line breaks collapsed)",
+    "author": "M. A. Lombardi, A. N. Novick, J. P. Lowe et al. (NIST)",
+    "year": "2009",
+    "url": "https://tf.nist.gov/general/pdf/2422.pdf",
+    "quote": "If only one synchronization attempt is made, it should be made at night when the signal is the strongest. The signal is generally easiest to receive when it is dark at both the transmitter site in Fort Collins, Colorado, and at the site where the RCC is located"
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "claim": "Radio-controlled watches use a small ferrite-rod antenna.",
+  "verdict": "partly",
+  "correction": "Generally true but not for Casio specifically. NIST: WWVB clocks use a ferrite bar antenna, under 60 mm in most clocks and about 15 mm in most wristwatches. Casio's own Multiband 6 page describes a tiny antenna 'constructed of an amorphous material' (an amorphous-metal core), not ferrite. Say 'a tiny coil wound on a magnetic core (ferrite in most watches; amorphous metal in Casio's)'.",
+  "sources": [
+   {
+    "title": "NIST Time and Frequency Radio Stations: WWV, WWVH, and WWVB (NIST SP 250-67) (PDF text; line breaks collapsed)",
+    "author": "G. K. Nelson, M. A. Lombardi, D. T. Okayama (NIST)",
+    "year": "2005",
+    "url": "https://tf.nist.gov/general/pdf/1969.pdf",
+    "quote": "the length of the ferrite bar antenna is less than 60 mm in most WWVB clocks, and about 15 mm in most wristwatches"
+   },
+   {
+    "title": "Technology - Standard time radio wave reception (Multiband 6)",
+    "author": "CASIO G-SHOCK",
+    "year": "n.d.",
+    "url": "https://gshock.casio.com/intl/technology/radio/",
+    "quote": "A tiny shock-resistant antenna constructed of an amorphous material."
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "claim": "GPS satellites carry atomic clocks (rubidium and/or caesium); constellation of at least 24 satellites at about 20,200 km altitude; orbital period about 12 hours (11 h 58 min).",
+  "verdict": "supported",
+  "correction": "Correct: at least 24 operational satellites committed (31 operational as of July 2023), ~20,200 km altitude, two orbits a day, period 11 h 58 min (half a sidereal day). Each satellite carries multiple atomic clocks; Ashby mentions the satellites' cesium clock. Rubidium was not confirmed by a fetched source (the gps.gov archive just says 'atomic clocks'), so say 'atomic clocks (caesium or rubidium)' only with an added source, or just 'atomic clocks'.",
+  "sources": [
+   {
+    "title": "Space Segment (archived gps.gov)",
+    "author": "U.S. government, gps.gov",
+    "year": "2023",
+    "url": "https://archive.gps.gov/systems/gps/space/",
+    "quote": "The United States is committed to maintaining the availability of at least 24 operational GPS satellites, 95% of the time."
+   },
+   {
+    "title": "Space Segment (archived gps.gov)",
+    "author": "U.S. government, gps.gov",
+    "year": "2023",
+    "url": "https://archive.gps.gov/systems/gps/space/",
+    "quote": "GPS satellites fly in medium Earth orbit (MEO) at an altitude of approximately 20,200 km (12,550 miles)."
+   },
+   {
+    "title": "Space Segment (archived gps.gov)",
+    "author": "U.S. government, gps.gov",
+    "year": "2023",
+    "url": "https://archive.gps.gov/systems/gps/space/",
+    "quote": "Each satellite circles the Earth twice a day."
+   },
+   {
+    "title": "Timing (archived gps.gov)",
+    "author": "U.S. government, gps.gov",
+    "year": "n.d.",
+    "url": "https://archive.gps.gov/applications/timing/",
+    "quote": "Each GPS satellite contains multiple atomic clocks that contribute very precise time data to the GPS signals."
+   },
+   {
+    "title": "Relativity and the Global Positioning System, Physics Today 55(5) 41-47 (PDF text; line breaks/hyphenation collapsed)",
+    "author": "Neil Ashby",
+    "year": "2002",
+    "url": "https://aip.brightspotcdn.com/PTO.v55.i5.41_1.online.pdf",
+    "quote": "Orbiting about 20 000 km above Earth’s surface, all the satellites have periods of 11 hours and 58 minutes."
+   },
+   {
+    "title": "Relativity and the Global Positioning System, Physics Today 55(5) 41-47 (PDF text; line breaks/hyphenation collapsed)",
+    "author": "Neil Ashby",
+    "year": "2002",
+    "url": "https://aip.brightspotcdn.com/PTO.v55.i5.41_1.online.pdf",
+    "quote": "After the satellite’s cesium atomic clock was turned on, it was operated for three weeks to measure its rate."
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "claim": "A receiver needs signals from at least four satellites to solve for three position coordinates and its own clock offset.",
+  "verdict": "supported",
+  "correction": "Correct.",
+  "sources": [
+   {
+    "title": "Relativity in the Global Positioning System, Living Reviews in Relativity 6:1 (PMC full text)",
+    "author": "Neil Ashby",
+    "year": "2003",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5253894/",
+    "quote": "The possible existence of this local clock bias is the reason why measurements from four satellites are needed for navigation, as from four measurements the three components of the receiver’s position vector, and the local clock bias, can be determined."
+   },
+   {
+    "title": "Space Segment (archived gps.gov)",
+    "author": "U.S. government, gps.gov",
+    "year": "2023",
+    "url": "https://archive.gps.gov/systems/gps/space/",
+    "quote": "This 24-slot arrangement ensures users can view at least four satellites from virtually any point on the planet."
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "claim": "Light travels about 30 cm (about one foot) in a nanosecond, so 1 ns of timing error ≈ 30 cm of range error.",
+  "verdict": "supported",
+  "correction": "Correct (c × 1 ns = 29.98 cm). Ashby states the 1 ns ≈ 30 cm rule directly.",
+  "sources": [
+   {
+    "title": "Relativity in the Global Positioning System, Living Reviews in Relativity 6:1 (PMC full text)",
+    "author": "Neil Ashby",
+    "year": "2003",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5253894/",
+    "quote": "Timing errors of one ns will lead to positioning errors of the order of 30 cm."
+   },
+   {
+    "title": "Relativity and the Global Positioning System, Physics Today 55(5) 41-47 (PDF text; line breaks/hyphenation collapsed)",
+    "author": "Neil Ashby",
+    "year": "2002",
+    "url": "https://aip.brightspotcdn.com/PTO.v55.i5.41_1.online.pdf",
+    "quote": "A radio wave travels 1 cm in 0.03 ns."
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "claim": "Relativity: GPS satellite clocks run fast by about 38 µs/day (≈ +45 µs/day gravity, ≈ −7 µs/day speed); clock frequency set to 10.22999999543 MHz before launch instead of 10.23 MHz; uncorrected errors would grow ~10 km per day.",
+  "verdict": "supported",
+  "correction": "Correct with refinements. The official spec (IS-GPS-200) sets the offset at Δf/f = −4.4647e-10, i.e. 10.2299999954326 MHz (10.22999999543 MHz rounded); −4.4647e-10 × 86 400 s = 38.6 µs/day. The +45/−7/net 38 µs/day breakdown comes from a university lecture (Pogge, Ohio State), consistent with that offset. Error growth: Ashby says navigation errors of 'more than 11 km' in one day; Pogge says 'about 10 kilometers each day'. Prefer Ashby's >11 km, or say 'roughly 10 km'.",
+  "sources": [
+   {
+    "title": "Proposed Change Notice PCN-IS-200N-RFC544 to IS-GPS-200 Rev N, section 3.3.1.1 'IS' text (PDF text)",
+    "author": "U.S. Space Force / GPS Directorate (gps.gov)",
+    "year": "2026",
+    "url": "https://www.gps.gov/sites/default/files/2026-05/PCN_IS-200N-RFC544_20260507.pdf",
+    "quote": "The clock rates are offset by Δf/f = -4.4647 × 10-10, equivalent to a change in the P-code chipping rate of 10.23 MHz offset by a Δf = -4.5674 × 10-3 Hz. This is equal to 10.2299999954326 MHz."
+   },
+   {
+    "title": "Relativity and the Global Positioning System, Physics Today 55(5) 41-47 (PDF text; line breaks/hyphenation collapsed)",
+    "author": "Neil Ashby",
+    "year": "2002",
+    "url": "https://aip.brightspotcdn.com/PTO.v55.i5.41_1.online.pdf",
+    "quote": "If these rela- tivistic effects were not corrected for, satellite clock errors building up in just one day would cause navigational errors of more than 11 km, quickly rendering the system useless."
+   },
+   {
+    "title": "Real-World Relativity: The GPS Navigation System (Astronomy 162 lecture notes)",
+    "author": "Richard W. Pogge, Ohio State University",
+    "year": "n.d.",
+    "url": "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps",
+    "quote": "should get ahead of ground-based clocks by 45 microseconds per day"
+   },
+   {
+    "title": "Real-World Relativity: The GPS Navigation System (Astronomy 162 lecture notes)",
+    "author": "Richard W. Pogge, Ohio State University",
+    "year": "n.d.",
+    "url": "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps",
+    "quote": "fall behind clocks on the ground by about 7 microseconds per day"
+   },
+   {
+    "title": "Real-World Relativity: The GPS Navigation System (Astronomy 162 lecture notes)",
+    "author": "Richard W. Pogge, Ohio State University",
+    "year": "n.d.",
+    "url": "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps",
+    "quote": "tick faster than identical clocks on the ground by about 38 microseconds per day (45-7=38)"
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "claim": "GPS time is not adjusted for leap seconds; it began 6 January 1980 and is currently 18 s ahead of UTC.",
+  "verdict": "supported",
+  "correction": "Correct. GPS time starts 0h UTC on 6 January 1980, when TAI−UTC was 19 s; it has no leap seconds, so GPS−UTC = (TAI−UTC) − 19 s = 37 − 19 = 18 s, unchanged since 1 Jan 2017 (Bulletin C 72: no leap second at end of Dec 2026). The 18 s value is derived from these sources; the USNO page that states it outright refused automated fetch. With continuous UTC from 20 May 2027 (claim 8), it should stay at 18 s.",
+  "sources": [
+   {
+    "title": "How is UTC(NIST) related to ... GPS time ...? (FAQ)",
+    "author": "NIST",
+    "year": "n.d.",
+    "url": "https://www.nist.gov/node/1861406",
+    "quote": "Since GPS time does not adjust for leap seconds, it is ahead of UTC(USNO) by the integer number of leap seconds that have occurred since January 6, 1980 plus or minus a small number of nanoseconds."
+   },
+   {
+    "title": "Time References in GNSS (Navipedia)",
+    "author": "European Space Agency",
+    "year": "n.d.",
+    "url": "https://gssc.esa.int/navipedia/index.php/Time_References_in_GNSS",
+    "quote": "It starts at 0h UTC (midnight) of January 5th to 6th 1980 (6.d0)."
+   },
+   {
+    "title": "Time References in GNSS (Navipedia)",
+    "author": "European Space Agency",
+    "year": "n.d.",
+    "url": "https://gssc.esa.int/navipedia/index.php/Time_References_in_GNSS",
+    "quote": "the difference TAI−UTC was 19 seconds"
+   },
+   {
+    "title": "IERS Bulletin C 72",
+    "author": "IERS Earth Orientation Center, Paris Observatory",
+    "year": "2026",
+    "url": "https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.dat",
+    "quote": "from 2017 January 1, 0h UTC, until further notice : UTC-TAI = -37 s"
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "claim": "GPS provides timing for networks (cell phones, power grid, finance) - a gps.gov statement.",
+  "verdict": "supported",
+  "correction": "Correct (archived gps.gov Timing page; the live gps.gov URL now returns 404).",
+  "sources": [
+   {
+    "title": "Timing (archived gps.gov)",
+    "author": "U.S. government, gps.gov",
+    "year": "n.d.",
+    "url": "https://archive.gps.gov/applications/timing/",
+    "quote": "wireless telephone and data networks use GPS time to keep all of their base stations in perfect synchronization"
+   },
+   {
+    "title": "Timing (archived gps.gov)",
+    "author": "U.S. government, gps.gov",
+    "year": "n.d.",
+    "url": "https://archive.gps.gov/applications/timing/",
+    "quote": "Major financial institutions use GPS to obtain precise time for setting internal clocks"
+   },
+   {
+    "title": "Timing (archived gps.gov)",
+    "author": "U.S. government, gps.gov",
+    "year": "n.d.",
+    "url": "https://archive.gps.gov/applications/timing/",
+    "quote": "improved time synchronization throughout the power grid"
+   }
+  ]
+ }
+]

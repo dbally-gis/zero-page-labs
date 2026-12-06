@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Anatomy of an Atomic Clock: caesium, radio watches and GPS — Zero Page Labs</title>
+  <meta name="description" content="Steer a quartz oscillator with caesium atoms, watch the WWVB time code a radio watch hears, and see why GPS needs atomic clocks and relativity.">
+  <link rel="canonical" href="https://zeropagelabs.com/experiments/mechanical-watch/atomic-clock/">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="../watch.css">
+  <link rel="stylesheet" href="atomic.css">
+  <script type="module" src="aclock.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#cs">Skip to the caesium clock</a>
+<header class="topbar">
+  <a href="/" class="brand"><span aria-hidden="true">ø</span> Zero Page Labs</a>
+  <a href="/experiments/">Experiments ↗</a>
+</header>
+
+<main class="watch atomic">
+  <header class="title-row">
+    <div>
+      <p class="kicker">An atom, a radio mast and a satellite · companion to <a href="../">the mechanical watch</a>, <a href="../quartz/">the quartz watch</a> and <a href="../grandfather-clock/">the grandfather clock</a></p>
+      <h1>Anatomy of an <em>Atomic Clock</em></h1>
+      <p class="lede">A quartz watch counts a crystal’s vibrations, and no two crystals ring quite alike. An atomic clock still counts quartz, but it keeps checking the quartz against caesium atoms, which are all the same. This page follows that time out of the laboratory: by radio to a watch, and from orbit to a GPS receiver.</p>
+    </div>
+    <div class="title-side">
+      <p class="status" id="a-status" role="status" aria-live="polite">RUNNING</p>
+      <button type="button" id="a-pause" class="round" aria-pressed="false">Pause</button>
+    </div>
+  </header>
+
+  <nav class="a-steps" aria-label="Parts of this page">
+    <a href="#cs"><b>1</b> The caesium clock</a>
+    <a href="#radio"><b>2</b> The radio signal</a>
+    <a href="#gps"><b>3</b> GPS</a>
+  </nav>
+
+  <!-- 1. caesium -->
+  <section class="a-part" id="cs" aria-labelledby="cs-h">
+    <header class="a-head">
+      <p class="kicker">1 · The caesium clock</p>
+      <h2 id="cs-h">Quartz, kept honest by atoms</h2>
+      <p>Every caesium-133 atom has the same two lowest energy states, and microwaves at exactly the right frequency flip an atom from one to the other. That frequency defines the second. The clock sends atoms through microwaves made from a quartz oscillator, counts how many flip, and nudges the quartz until as many flip as possible.</p>
+    </header>
+    <div class="bench a-bench">
+      <figure class="stage-wrap">
+        <div class="modes" id="a-mode" role="group" aria-label="Kind of caesium clock">
+          <button type="button" data-mode="beam" aria-pressed="true">Beam</button>
+          <button type="button" data-mode="fountain" aria-pressed="false">Fountain</button>
+        </div>
+        <svg id="a-tube" class="a-tube" viewBox="0 0 320 170" role="img" aria-label="Atoms passing through the microwave cavity; flipped atoms shown in orange"></svg>
+        <figcaption id="a-tube-cap"></figcaption>
+      </figure>
+      <div class="col">
+        <section class="panel" aria-labelledby="res-h">
+          <h3 id="res-h">How many atoms flip</h3>
+          <svg id="a-res" class="a-chart" viewBox="0 0 320 150" role="img" aria-label="The share of atoms flipped against how far the microwaves are from the caesium frequency"></svg>
+          <p class="note" id="a-res-note"></p>
+        </section>
+        <section class="panel" aria-labelledby="xo-h">
+          <h3 id="xo-h">The quartz oscillator</h3>
+          <p class="note a-out">This is the clock’s output: its ticks come from the quartz, and the atoms only keep correcting it.</p>
+          <p class="a-big"><span class="label">Microwaves now</span><b id="a-freq">9,192,631,770 Hz</b></p>
+          <label class="q-slider"><span>Knock it</span><input type="range" id="a-knock" min="-0.45" max="0.45" step="0.01" value="0.3" aria-describedby="a-xo-note"><output id="a-knock-out"></output></label>
+          <div class="g-buttons">
+            <button type="button" id="a-servo" class="ghost" aria-pressed="true">Servo on</button>
+            <button type="button" id="a-kick" class="ghost">Knock the quartz off</button>
+          </div>
+          <p class="note" id="a-xo-note"></p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. radio -->
+  <section class="a-part" id="radio" aria-labelledby="radio-h">
+    <header class="a-head">
+      <p class="kicker">2 · The radio signal</p>
+      <h2 id="radio-h">One bit a second, from Colorado</h2>
+      <p>NIST’s station WWVB sends the time on a 60 kHz carrier. At the start of every second the carrier drops in strength; how long it stays down says what the bit is. Sixty bits make a minute’s frame, giving the minute, hour, day, year and a few flags. <span id="a-live">This is this minute’s frame, live, in UTC.</span></p>
+    </header>
+    <div class="bench a-bench">
+      <div>
+        <svg id="a-carrier" class="a-carrier" viewBox="0 0 320 64" role="img" aria-label="The strength of the carrier over the last few seconds"></svg>
+        <ol class="a-frame" id="a-frame" aria-label="The sixty bits of this minute's frame"></ol>
+        <ul class="a-legend" aria-label="What each part of the frame carries">
+          <li><i style="background:#3b5a9a"></i>minute</li><li><i style="background:#5a9a5a"></i>hour</li><li><i style="background:#d9a23a"></i>day of year</li><li><i style="background:#8a8577"></i>UT1 correction</li><li><i style="background:#8b5aa8"></i>year</li><li><i style="background:#b8563a"></i>leap year, leap second, daylight time</li><li><i style="background:var(--orange)"></i>marker</li>
+        </ul>
+        <ul class="a-key">
+          <li><i class="k0"></i>0: down 0.2 s</li><li><i class="k1"></i>1: down 0.5 s</li><li><i class="kM"></i>marker: down 0.8 s</li>
+        </ul>
+      </div>
+      <div class="col">
+        <section class="panel" aria-labelledby="rx-h">
+          <h3 id="rx-h">What the watch hears</h3>
+          <div class="a-rx">
+            <svg id="a-watch" class="a-watch" viewBox="-50 -50 100 100" role="img" aria-label="A radio-controlled watch receiving the signal"></svg>
+            <div>
+              <p class="a-decoded" id="a-decoded"></p>
+              <p class="note" id="a-rx-note"></p>
+              <div class="g-buttons"><button type="button" id="a-fast" class="ghost" aria-pressed="false">Ten times faster</button></div>
+            </div>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="st-h">
+          <h3 id="st-h">Six stations, one watch</h3>
+          <table class="a-table" id="a-stations">
+            <thead><tr><th>Station</th><th>Where</th><th>kHz</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="note" id="a-st-note"></p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GPS -->
+  <section class="a-part" id="gps" aria-labelledby="gps-h">
+    <header class="a-head">
+      <p class="kicker">3 · GPS</p>
+      <h2 id="gps-h">Position is time</h2>
+      <p>Each GPS satellite carries atomic clocks and broadcasts the time it sent each signal. A receiver turns each delay into a distance at the speed of light. Its own clock is only quartz, so it treats its clock error as one more unknown: three for position and one for time, so it needs four satellites. In this flat drawing two unknowns of position and one of time take three.</p>
+    </header>
+    <div class="bench a-bench">
+      <figure class="stage-wrap">
+        <svg id="a-gps" class="a-gps" viewBox="-160 -136 320 226" role="img" aria-label="Three satellites and a receiver, with the distance each satellite's signal implies"></svg>
+        <figcaption>Not to scale. Each ring is the distance the receiver works out to one satellite. If its clock is wrong, every ring is wrong by the same amount.</figcaption>
+      </figure>
+      <div class="col">
+        <section class="panel" aria-labelledby="ce-h">
+          <h3 id="ce-h">The receiver’s clock</h3>
+          <label class="q-slider"><span>Error</span><input type="range" id="a-bias" min="-100" max="100" step="1" value="40" aria-describedby="a-bias-note"><output id="a-bias-out"></output></label>
+          <div class="g-buttons"><button type="button" id="a-solve" class="ghost" aria-pressed="false">Solve for the clock too</button></div>
+          <p class="note" id="a-bias-note"></p>
+        </section>
+        <section class="panel" aria-labelledby="rel-h">
+          <h3 id="rel-h">Relativity</h3>
+          <label class="q-slider"><span>Days</span><input type="range" id="a-days" min="0" max="7" step="0.25" value="1" aria-describedby="a-rel-note"><output id="a-days-out"></output></label>
+          <p class="note" id="a-rel-note"></p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="apart-grid q-explain" aria-label="More about atomic time" id="a-explain">
+    <article>
+      <h3>The second, by definition</h3>
+      <p>Since 1967 the second has been defined by caesium-133: the frequency of the transition between the two hyperfine levels of its ground state is exactly 9,192,631,770 hertz. The 2018 rewording of the SI kept the number. Louis Essen and Jack Parry built the first caesium standard at the National Physical Laboratory, unveiled in 1955; its two microwave fields were nearly 50 cm apart.</p>
+    </article>
+    <article>
+      <h3>An evolution of quartz</h3>
+      <p>The quartz page counts a crystal at 32,768 Hz, set by its cut and its temperature. A caesium clock keeps a quartz oscillator too, but multiplies its frequency up to the caesium line and checks it against the atoms, again and again; the detector, as NIST puts it, continually tunes the quartz. A commercial beam standard such as the 5071A is specified to 5 parts in 10<sup>13</sup> with its high-performance tube.</p>
+    </article>
+    <article>
+      <h3>Beams and fountains</h3>
+      <p>In a beam clock, atoms from an oven fly at about 100 m/s; a magnet sorts them by state, a U-shaped cavity gives them two pulses of microwaves (Norman Ramsey’s method of 1949, cited in his 1989 Nobel Prize) and a second magnet sends the flipped ones to a detector. A fountain slows the atoms with lasers and tosses them a metre up, so they take about half a second between passes and the line narrows to about 1 Hz. NIST-F2, from 2014, is rated at plus or minus one second in about 300 million years.</p>
+    </article>
+    <article>
+      <h3>Beyond caesium</h3>
+      <p>Rubidium clocks work the same way at 6,834,682,610.904 Hz and hydrogen masers at 1,420,405,751.768 Hz. Optical clocks use light instead of microwaves, at about 429 THz for strontium and 518 THz for ytterbium; a strontium clock at JILA has been rated at 8 parts in 10<sup>19</sup>. A new definition of the second, based on optical clocks, is to be put to the General Conference in 2030.</p>
+    </article>
+    <article>
+      <h3>From many clocks, one time</h3>
+      <p>No single clock keeps the world’s time. The BIPM combines about 450 clocks in about 80 laboratories into International Atomic Time; UTC is TAI less 37 seconds, held in step with the Earth’s rotation by leap seconds. That is ending: in October 2026 the General Conference decided that UTC will be continuous, with no more leap seconds, from 20 May 2027.</p>
+    </article>
+    <article>
+      <h3>The other stations</h3>
+      <p>Germany’s DCF77 on 77.5 kHz codes its bits differently: its carrier drops to about 15% for 0.1 s for a 0 and 0.2 s for a 1, and not at all in the last second of the minute. WWVB’s carrier drops by 17 dB, and it now also carries a second, phase-modulated time code that newer receivers can use. GPS time has no leap seconds at all: it started on 6 January 1980 and now runs 18 seconds ahead of UTC.</p>
+    </article>
+  </section>
+
+  <section class="about">
+    <div>
+      <h2>What this is</h2>
+      <p>A teaching model, not a drawing of any one clock or receiver. The resonance is Ramsey’s fringe pattern under a single-pulse envelope, with the central fringe one over twice the time between passes wide, and the servo probes either side of it. The WWVB frame is built from the current UTC minute by the bit layout in NIST’s documents and decoded by the same rules a receiver uses. The GPS picture solves for position and clock error by least squares, as a receiver does, in two dimensions instead of three. Compare <a href="../quartz/">the quartz watch</a>, the oscillator an atomic clock steers.</p>
+    </div>
+    <div>
+      <h2>What’s simplified</h2>
+      <ul>
+        <li>The atoms, cavity and fountain are drawn not to scale, and the atoms are slowed down so they can be followed; one fountain toss is shown in about 1.2 s.</li>
+        <li>All the fringes in a fountain stand equally tall; real fountain clocks pick out the central one by other means, which this page leaves out. The beam’s fringes are averaged over a spread of atom speeds, set by eye, so its outer fringes fade as they do in a real beam. The beam’s time between passes is set at 5 ms and the fountain’s at 0.5 s, so the lines come out near NIST’s figures of about 100 Hz and about 1 Hz. The pulse envelope and the servo’s gain are set by eye.</li>
+        <li>The broadcast frame always sends a UT1 correction of +0.0 s and no leap-second warning; WWVB sends the current values. The phase-modulated code is left out.</li>
+        <li>The watch here waits for one clean frame. Real receivers check several frames and cope with noise; Casio gives two to ten minutes for a reception on one model and three to eight on another.</li>
+        <li>The GPS drawing is flat and not to scale: three satellites stand in for four, and the rings are drawn 0.35 units per nanosecond so a few nanoseconds show. The ranges themselves use the true 30 cm per nanosecond.</li>
+        <li>The relativity drift uses the round 38 µs a day; the GPS specification’s offset, 4.4647 parts in 10<sup>10</sup>, is 38.6 µs a day.</li>
+      </ul>
+    </div>
+    <div class="sources">
+      <h2>Sources</h2>
+      <ol id="a-sources">
+        <li>BIPM, <a href="https://www.bipm.org/en/committees/cg/cgpm/13-1967/resolution-1"><cite>Resolution 1 of the 13th CGPM</cite></a> (1967), and <a href="https://www.bipm.org/en/si-base-units/second"><cite>SI base unit: second</cite></a>. The caesium definition of the second.</li>
+        <li>NIST, <a href="https://www.nist.gov/atomic-clocks/brief-history-atomic-time"><cite>A Brief History of Atomic Time</cite></a>, and National Physical Laboratory, <a href="https://www.npl.co.uk/about-us/history/famous/louis-essen"><cite>Louis Essen</cite></a>. Essen and Parry’s clock of 1955.</li>
+        <li>T. P. Heavner, S. R. Jefferts et al., <a href="https://tf.nist.gov/general/pdf/2228.pdf"><cite>The Realization of the SI Second and Generation of UTC(NIST)</cite></a> (NIST, 2007). How a beam clock works; the detector tuning the quartz; atoms at about 100 m/s; beam linewidths of about 100 Hz and fountain linewidths of about 1 Hz; tossing atoms a metre up.</li>
+        <li>NIST, <a href="https://www.nist.gov/node/427376"><cite>Time and Frequency from A to Z: cesium oscillator</cite></a>. The beam tube and its quartz.</li>
+        <li>Daniel Kleppner, <a href="https://kleppner.mit.edu/wp-content/uploads/2025/12/49-Norman-Ramsey-and-his-method.pdf"><cite>Norman Ramsey and his method</cite></a>, Physics Today (2013). Ramsey’s method of 1949 and his Nobel Prize; half-second interaction times giving a 1 Hz line.</li>
+        <li>NIST, <a href="https://www.nist.gov/news-events/news/1999/12/nist-f1-cesium-fountain-clock"><cite>NIST-F1 Cesium Fountain Clock</cite></a> (1999), <a href="https://www.nist.gov/news-events/news/2014/02/new-era-atomic-clocks"><cite>A New Era for Atomic Clocks</cite></a> (2014) and <a href="https://www.nist.gov/pml/time-and-frequency-division/time-realization/cesium-fountain-atomic-clocks"><cite>NIST’s Cesium Fountain Atomic Clocks</cite></a>. Fountains; NIST-F2’s one second in about 300 million years.</li>
+        <li>Agilent Technologies, <a href="https://ilrs.gsfc.nasa.gov/docs/timing/HP5071A.pdf"><cite>5071A Primary Frequency Standard, Product Overview</cite></a>. Accuracy of 1 part in 10<sup>12</sup>, or 5 in 10<sup>13</sup> with the high-performance tube.</li>
+        <li>NIST, <a href="https://www.nist.gov/node/449331"><cite>Time and Frequency from A to Z: resonance frequency</cite></a> and <a href="https://www.nist.gov/time-and-frequency-services/time-and-frequency-z-h"><cite>H</cite></a>; BIPM, <a href="https://www.bipm.org/en/publications/mises-en-pratique/standard-frequencies"><cite>Recommended values of standard frequencies</cite></a>. Rubidium, hydrogen, strontium and ytterbium frequencies.</li>
+        <li>A. Aeppli et al., <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=957640"><cite>Clock with 8 × 10<sup>−19</sup> Systematic Uncertainty</cite></a>, Phys. Rev. Lett. 133 (2024).</li>
+        <li>Noël Dimarcq, <a href="https://www.bipm.org/documents/d/guest/statement-cctf-president-cgpm-2026"><cite>Statement by the CCTF President, 28th CGPM</cite></a> (15 October 2026). A new definition to be presented in 2030; UTC continuous from 20 May 2027.</li>
+        <li>BIPM, <a href="https://www.bipm.org/en/faq-redefinition-second"><cite>FAQ: Redefinition of the second</cite></a>, <a href="https://www.bipm.org/en/time-ftp/circular-t"><cite>Circular T</cite></a> and <a href="https://www.bipm.org/en/cgpm-2022/resolution-4"><cite>Resolution 4 of the 27th CGPM</cite></a> (2022); IERS, <a href="https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.dat"><cite>Bulletin C 72</cite></a>. About 450 clocks in about 80 laboratories; TAI − UTC = 37 s.</li>
+        <li>NIST, <a href="https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwvb"><cite>Radio Station WWVB</cite></a>. 60 kHz near Fort Collins; 70 kW; the 17 dB drop.</li>
+        <li>G. K. Nelson, M. A. Lombardi and D. T. Okayama, <a href="https://tf.nist.gov/general/pdf/1969.pdf"><cite>NIST Time and Frequency Radio Stations: WWV, WWVH, and WWVB</cite></a> (NIST SP 250-67, 2005). The time code: pulse lengths, markers, the BCD fields, the DST bits; ferrite antennas about 15 mm long in most wristwatches.</li>
+        <li>John Lowe, <a href="https://www.nist.gov/document/nist-enhanced-wwvb-broadcast-format-101-2013-11-06pdf"><cite>Enhanced WWVB Broadcast Format</cite></a>, Revision 1.01 (NIST, 2013). The amplitude code’s bit table; the phase-modulated code.</li>
+        <li>M. A. Lombardi, A. N. Novick and J. P. Lowe, <a href="https://tf.nist.gov/general/pdf/2422.pdf"><cite>WWVB Radio Controlled Clocks: Recommended Practices</cite></a> (NIST SP 960-14, 2009). The other stations; reception easiest when it is dark at both ends.</li>
+        <li>National Physical Laboratory, <a href="https://www.npl.co.uk/msf-signal"><cite>MSF signal</cite></a>; PTB, <a href="https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-442/dissemination-of-legal-time/dcf77/dcf77-amplitude-modulation.html"><cite>DCF77 amplitude modulation</cite></a> and <a href="https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-442/dissemination-of-legal-time/dcf77/dcf77-time-code.html"><cite>time code</cite></a>; NICT, <a href="https://jjy.nict.go.jp/jjy/trans/index-e.html"><cite>JJY transmitting stations</cite></a>.</li>
+        <li>Casio G-SHOCK, <a href="https://gshock.casio.com/intl/technology/radio/"><cite>Standard time radio wave reception</cite></a>; Casio support, module <a href="https://support.casio.com/global/en/wat/manual/5728_en/UQIDSYzdvpdpwr.html"><cite>5728: reception ranges</cite></a>, <a href="https://support.casio.com/global/en/wat/manual/5728_en/UQIDSYaoudqaqt.html"><cite>auto receive</cite></a> and <a href="https://support.casio.com/global/en/wat/manual/5728_en/UQIDSYypkkdtxs.html"><cite>reception location</cite></a>, and module <a href="https://support.casio.com/global/en/wat/manual/3495_en/UQIDSYvmzlnwch.html"><cite>3495: auto receive</cite></a>. The six stations; reception between midnight and 5 a.m., up to six times; two to ten minutes; the amorphous antenna.</li>
+        <li>gps.gov (archived), <a href="https://archive.gps.gov/systems/gps/space/"><cite>Space Segment</cite></a> and <a href="https://archive.gps.gov/applications/timing/"><cite>Timing</cite></a>. At least 24 satellites at about 20,200 km, two orbits a day; timing for phone networks, power grids and banks.</li>
+        <li>Neil Ashby, <a href="https://aip.brightspotcdn.com/PTO.v55.i5.41_1.online.pdf"><cite>Relativity and the Global Positioning System</cite></a>, Physics Today (2002), and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5253894/"><cite>Relativity in the Global Positioning System</cite></a>, Living Reviews in Relativity (2003). Four satellites for position and clock; one nanosecond is about 30 cm; more than 11 km of error a day without the relativistic correction.</li>
+        <li>GPS Directorate, <a href="https://www.gps.gov/sites/default/files/2026-05/PCN_IS-200N-RFC544_20260507.pdf"><cite>Proposed Change Notice to IS-GPS-200N</cite></a> (2026). The clock offset of −4.4647 × 10<sup>−10</sup>: 10.2299999954326 MHz.</li>
+        <li>Richard W. Pogge, <a href="https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps"><cite>Real-World Relativity: The GPS Navigation System</cite></a> (Ohio State University). +45 µs a day from gravity, −7 from speed, 38 net.</li>
+        <li>NIST, <a href="https://www.nist.gov/node/1861406"><cite>How is UTC(NIST) related to GPS time?</cite></a>; ESA, <a href="https://gssc.esa.int/navipedia/index.php/Time_References_in_GNSS"><cite>Time References in GNSS</cite></a>. GPS time from 6 January 1980, without leap seconds.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+</body>
+</html>
