@@ -935,3 +935,19 @@ test('every companion page links to every other', () => {
     if (from !== '') assert.ok(h.includes('href="../"'), `${from} → mechanical`);
   }
 });
+
+test('the series index links all seven pages, and each links back', async () => {
+  const { PAGES, href } = await import('../experiments/mechanical-watch/series/series.mjs');
+  assert.equal(PAGES.length, 7);
+  const ladderOrder = PAGES.map((p) => p.hz);
+  assert.deepEqual([...ladderOrder].sort((a, b) => a - b), ladderOrder, 'cards run in order of the beat');
+  const sh = readFileSync(new URL('series/index.html', dir), 'utf8');
+  for (const p of PAGES) {
+    assert.ok(readFileSync(new URL(`${p.slug ? `${p.slug}/` : ''}index.html`, dir), 'utf8').includes(p.slug ? 'href="../series/"' : 'href="series/"'), `${p.title} links to the series`);
+    assert.ok(sh.includes(`href="${href(p)}"`), `the no-script list links ${p.title}`);
+  }
+  // the figures on the cards are the ones their pages state
+  const pageText = (p) => readFileSync(new URL(`${p.slug ? `${p.slug}/` : ''}index.html`, dir), 'utf8');
+  assert.match(pageText(PAGES[0]), /1500 BC/); assert.match(pageText(PAGES[1]), /1400 BC/); assert.match(pageText(PAGES[2]), /1656/);
+  assert.match(pageText(PAGES[4]), /1960/); assert.match(pageText(PAGES[5]), /1969/); assert.match(pageText(PAGES[6]), /1955/);
+});
