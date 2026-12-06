@@ -521,8 +521,7 @@
         "type": "LearningResource",
         "learningResourceType": "Interactive simulation",
         "about": "Timekeeping: sundials, water clocks, pendulum clocks, watches, quartz and atomic clocks"
-      },
-      "status_note": "series begun 3 Dec, index 6 Dec"
+      }
     },
     {
       "slug": "at-the-butts",

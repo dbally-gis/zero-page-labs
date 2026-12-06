@@ -339,3 +339,12 @@ class CompanionPageTests(unittest.TestCase):
             tag = site_content.structured_data(f'/experiments/{name}/', 'D.', site['origin'], experiments + site_content.schema_pages(site))
             self.assertIn('LearningResource', tag, name)
             self.assertIn(f'{site["origin"]}/assets/share/{name}.png', tag)
+
+    def test_companion_pages_stay_out_of_the_experiments_list(self):
+        site = site_content.load_site(REPO)
+        experiments = site_content.load_experiments(REPO)
+        for path in ('/', '/experiments/'):
+            items = site_content.structured_items(path, experiments, site)
+            self.assertNotIn('/experiments/mechanical-watch/', [item['href'] for item in items], path)
+        tag = site_content.structured_data('/experiments/', 'All.', site['origin'], site_content.structured_items('/experiments/', experiments, site))
+        self.assertNotIn('/experiments/mechanical-watch/"', tag)

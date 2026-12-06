@@ -412,6 +412,11 @@ def schema_pages(site: dict) -> list[dict]:
             for p in site['pages'] if p.get('schema')]
 
 
+def structured_items(path: str, experiments: list[dict], site: dict) -> list[dict]:
+    """What structured_data may describe at a path. Companion pages describe themselves only; they are not items in the experiments list."""
+    return experiments if path in ('/', '/experiments/') else experiments + schema_pages(site)
+
+
 def finish_pages(root: Path, output: Path) -> None:
     """Add share tags to every listed page and the counter, if any, to every page."""
     site = load_site(root)
@@ -427,7 +432,7 @@ def finish_pages(root: Path, output: Path) -> None:
             extra = head_tags(content, path, by_path[path], site['origin']) + extra
             if 'application/ld+json' not in content:
                 description = unescape(_first(r'''<meta name=["']description["'] content="(.*?)"''', content))
-                extra = structured_data(path, description, site['origin'], experiments + schema_pages(site)) + extra
+                extra = structured_data(path, description, site['origin'], structured_items(path, experiments, site)) + extra
         if extra:
             if '</head>' not in content:
                 raise ContentError(f'{relative} has no </head>')
