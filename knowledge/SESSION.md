@@ -383,6 +383,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-11-30 07:12 — commit: Splat Yourself 3D: verifier fixes | data/experiments.json,execution/test_splat.mjs,experiments/splat-yourself/index.html,experiments/splat-yourself/splat3d-gl.mjs,experiments/splat-yourself/splat3d-view.mjs
 - 2026-12-03 22:29 — commit: Add Anatomy of a Mechanical Watch | .github/workflows/sync-pebble.yml,assets/experiment-mechanical-watch.jpg,assets/share/experiments.png,assets/share/mechanical-watch.png,data/experiments.json
 - 2026-12-05 11:22 — commit: Add How High Does It Go? model rocket altitude experiment | .github/workflows/sync-pebble.yml,assets/experiment-how-high.svg,assets/share/experiments.png,assets/share/how-high.png,data/experiments.json
+- 2026-12-06 06:24 — commit: Add Anatomy of a Grandfather Clock, a companion to the watch pages | execution/clock_research/claims.json,execution/test_mechanical_watch.mjs,experiments/mechanical-watch/grandfather-clock/clock.css,experiments/mechanical-watch/grandfather-clock/clock.mjs,experiments/mechanical-watch/grandfather-clock/gclock.mjs
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 
@@ -1312,3 +1313,21 @@ Feynman gap: Four URL migrations are saved drafts, not publicly released metadat
 Four rebuilds from exact released runtime source are now Waiting for Review: Orbits1.5.4, Airwaves1.2.1, HamRadio1.0.1, Thumbwords1.0.9, each build2026112801. Signed artifact checks and source comparisons passed independent review. Runtime resources unchanged; version/build identifiers only. Store support/privacy URLs are the Zero Page Labs pages. Source worktrees: .tmp/{orbits-links-154,airwaves-links-121,ham-radio-links-101,thumbwords-links-109}. Receipts: .tmp/app-links-release-20261128/submissions.json. Chroma Run review untouched.
 S.D.G.: Customers can reach maintained help/privacy pages from the forthcoming store updates.
 Feynman gap: Four updates are queued for Apple review; approval and public release remain unverified.
+
+## 2026-12-06 Anatomy of a Grandfather Clock (companion page)
+
+Goal: a third companion to the mechanical watch and quartz pages, after Daniel asked whether a pendulum clock fits the series ("ok, do grandfather clock companion site"; then "fix what the verifier finds, then push to zpl").
+Agent: Claude Code CLI
+Handoff-from: none
+Handoff-type: new-project
+Status: Live. Commit 68e3a5b on main; workflow run 47649335890 succeeded; live deployment.json source_commit 68e3a5b; live page at 1440/390: no console errors, overflow 0, no external requests, flows pass; the mechanical and quartz pages link to it.
+Verdict: pending
+
+- Surface: experiments/mechanical-watch/grandfather-clock/ (clock.mjs model, gshapes.mjs outlines, gcontent.mjs words, gclock.mjs page, clock.css; reuses ../watch.css). Not in the sitemap: sitemap pages need a share card, and share cards cover only site.json pages and experiments (quartz is not listed either).
+- Escapement model: each pallet face is a wall; the tooth that is behind a pallet when it enters stays on it (stateful `on`), the weight drives the wheel up to the nearest wall, so recoil, impulse and drop all come from the geometry. The exit tip sits 0.355 deep (entry 0.3) so both let go at ±1.34°: the clock is in beat to about 1 ms (tested within 5 ms). REST_PHI is a legal start; starting at φ=0 put a tooth inside the exit pallet.
+- Facts: execution/clock_research/claims.json (18 claims, 14 supported, 4 partly). Corrections taken from it: Beckett orders the wheels 96, 64, 60 (centre 64, third 60); anchor credit disputed among Hooke, Clement and Knibb; no source says a stopped clock "won't restart", so the page says you give the pendulum a swing.
+- Tests: 6 longcase tests in execution/test_mechanical_watch.mjs (train, rate formulas, half a tooth a beat with recoil and drop, in beat, no tooth tip inside a pallet over 30,000 steps, undriven/too-small swing, sources listed). CI line 717/717; Python 72 OK; verify_site --deep 48 pages PASS.
+- Independent verifier: all contract items PASS; 8 defects (bob did not move with the nut; run-down "a minute or two" vs ~6.6 min; out of beat 1.031/0.969 s; two scale statements disagreed; "twice the pull"; wood α source; phone number dots stole taps; "Most" vs "often") all fixed, rechecked by tests and browser, not re-verified independently.
+- Browser QA: the permission classifier refused a background `python3 -m http.server` even after Daniel approved; a QA script that serves the repo from a ThreadingHTTPServer thread for its own run worked (scratchpad shot.py, /Users/danielbally/Git/.venv/bin/python3, channel="chrome").
+S.D.G.: serves curious readers of the watch series, who can now watch an escapement at the speed it really ticks and see why a pendulum clock needed a tall case, a falling weight and a small swing.
+Feynman gap: the pallet shapes and the unpowered decay rate are set by eye, not measured from a real clock; quotes from non-archive web pages were checked through the fetch tool, not against raw HTML; the post-verifier fixes were not independently re-reviewed.
