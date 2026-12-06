@@ -1,0 +1,35 @@
+@import url("../shared.css");
+.w-part { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 18px; scroll-margin-top: 12px; }
+.w-head h2 { font-size: clamp(22px, 3vw, 30px); margin: 0 0 6px; }
+.w-head p:not(.kicker) { max-width: 760px; margin: 0; }
+.water .w-bench { grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr); }
+.water .panel h3 { font-size: 17px; margin: 0 0 6px; }
+.w-svg { width: 100%; max-width: 460px; display: block; margin: 0 auto; background: #f7f2e4; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line); }
+.v-wall, .h-wall { fill: none; stroke: #6d5a3a; stroke-width: 2; stroke-linejoin: round; }
+.v-wall-r { fill: rgba(255,255,255,.4); stroke: #6d5a3a; stroke-width: 1.4; }
+.v-water { fill: rgba(70,130,190,.55); }
+.v-stream { fill: none; stroke: rgba(70,130,190,.8); stroke-width: 1.6; stroke-linecap: round; }
+.v-pipe { stroke: #6d5a3a; stroke-width: 3; }
+.v-mark { stroke: #3a2f1c; stroke-width: .8; }
+.v-num { font: 7px var(--mono); fill: #3a2f1c; }
+.v-cap, .v-small { font: 8px var(--mono); fill: var(--muted); text-anchor: middle; }
+.v-float { fill: #c9a957; stroke: #6d5a3a; stroke-width: .6; }
+.v-rod { stroke: #6d5a3a; stroke-width: 1; }
+.v-scale { stroke: #3a2f1c; stroke-width: .8; }
+.v-pointer { stroke: var(--orange); stroke-width: 1.2; }
+.c-even { stroke: var(--orange); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+.c-curve.alt { stroke: rgba(70,130,190,.9); }
+.c-curve.faint { opacity: .25; }
+.s-chart .alt-t { fill: rgba(70,130,190,1); }
+.h-frame { fill: #6d4a2a; }
+.h-sand { fill: #d9b56a; }
+.w-run { font: 600 15px var(--mono); margin: 8px 0 0; }
+.s-spoke { stroke: #6d4a2a; stroke-width: 1.2; }
+.s-rim { fill: none; stroke: #6d4a2a; stroke-width: 2; }
+.s-hub { fill: #6d4a2a; }
+.s-bucket { fill: #b9874d; stroke: #5a3c1e; stroke-width: .6; }
+.s-bucket.hot { fill: #e0b071; stroke: var(--orange); }
+.s-yard { stroke: #3a2f1c; stroke-width: 2.2; stroke-linecap: round; }
+.s-weight { fill: #555; }
+.s-pivot { fill: var(--orange); }
+.s-lock { fill: none; stroke: var(--orange); stroke-width: 2; stroke-linecap: round; }

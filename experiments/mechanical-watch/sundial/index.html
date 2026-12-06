@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Anatomy of a Sundial: why sun time and clock time differ — Zero Page Labs</title>
+  <meta name="description" content="A sundial for any place and date. Watch its shadow, and see why it disagrees with your clock: the equation of time, your longitude, and daylight saving.">
+  <link rel="canonical" href="https://zeropagelabs.com/experiments/mechanical-watch/sundial/">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="../watch.css">
+  <link rel="stylesheet" href="sundial.css">
+  <script type="module" src="sundial.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#s-controls">Skip to the controls</a>
+<header class="topbar">
+  <a href="/" class="brand"><span aria-hidden="true">ø</span> Zero Page Labs</a>
+  <a href="/experiments/">Experiments ↗</a>
+</header>
+
+<main class="watch sundial">
+  <header class="title-row">
+    <div>
+      <p class="kicker">The Earth as the clock · <span class="series">companion to <a href="../">the mechanical watch</a>, <a href="../quartz/">quartz</a>, <a href="../grandfather-clock/">the grandfather clock</a>, <a href="../atomic-clock/">the atomic clock</a>, <a href="../water-clock/">water and sand</a> and <a href="../tuning-fork/">the tuning-fork watch</a></span></p>
+      <h1>Anatomy of a <em>Sundial</em></h1>
+      <p class="lede">Every other clock in this series makes its own beat and counts it. A sundial counts nothing: it reads the turning Earth directly. That makes it right in its own way and wrong by your watch, by up to 16 minutes, or far more if your time zone is a long way off.</p>
+    </div>
+  </header>
+
+  <div class="bench s-bench">
+    <div>
+      <figure class="stage-wrap">
+        <svg id="s-dial" class="s-dial" viewBox="-130 -130 260 270" role="img" aria-label="A horizontal sundial seen from above, with the gnomon's shadow"></svg>
+        <figcaption>A horizontal sundial seen from above, hour lines laid out for this latitude. <span id="s-night" class="s-night"></span></figcaption>
+      </figure>
+      <div class="s-side-row">
+        <svg id="s-side" class="s-side" viewBox="0 -14 170 100" role="img" aria-label="The gnomon seen from the side: it slopes up at the latitude, parallel to the Earth's axis"></svg>
+        <p class="note">The gnomon’s sloping edge points at the celestial pole, parallel to the Earth’s axis, so it stands at the latitude. Then its shadow turns at an even 15° an hour round the axis, and the hour lines are where that shadow lands on a flat dial.</p>
+      </div>
+    </div>
+
+    <div class="col" id="s-controls" tabindex="-1">
+      <section class="panel" aria-labelledby="pl-h">
+        <h2 id="pl-h">Place and date</h2>
+        <div class="pills" id="s-places" role="group" aria-label="Place"></div>
+        <p class="note" id="s-place-note"></p>
+        <label class="q-slider"><span>Date</span><input type="range" id="s-date" min="1" max="365" step="1" value="1"><output id="s-date-out"></output></label>
+        <label class="q-slider"><span>Clock</span><input type="range" id="s-time" min="0" max="1435" step="5" value="720"><output id="s-time-out"></output></label>
+        <div class="g-buttons"><button type="button" id="s-play" class="ghost" aria-pressed="false">Run the day</button></div>
+      </section>
+
+      <section class="panel" aria-labelledby="gap-h">
+        <h2 id="gap-h">Clock and sundial</h2>
+        <div class="s-pair">
+          <p><span class="label">Clock</span><b id="s-clock">12:00</b></p>
+          <p><span class="label">Sundial</span><b id="s-sun">12:00</b></p>
+          <p><span class="label">Sun highest at</span><b id="s-noon">12:00</b></p>
+        </div>
+        <p class="s-total" id="s-total" role="status" aria-live="polite"></p>
+        <table class="s-gap">
+          <caption class="s-cap">What each part adds to clock time minus sundial time</caption>
+          <tr><th>Equation of time</th><td id="s-g-eot"></td><td id="s-n-eot"></td></tr>
+          <tr><th>Longitude</th><td id="s-g-lon"></td><td id="s-n-lon"></td></tr>
+          <tr><th>Daylight saving</th><td id="s-g-dst"></td><td id="s-n-dst"></td></tr>
+        </table>
+      </section>
+
+      <section class="panel" aria-labelledby="sky-h">
+        <h2 id="sky-h">The sun’s path today</h2>
+        <svg id="s-sky" class="s-chart" viewBox="0 0 320 118" role="img" aria-label="The sun's altitude against its compass direction through the day"></svg>
+      </section>
+
+      <section class="panel" aria-labelledby="eot-h">
+        <h2 id="eot-h">The equation of time</h2>
+        <svg id="s-eot" class="s-chart" viewBox="0 0 320 118" role="img" aria-label="How far the real sun is ahead of or behind the average sun, through the year"></svg>
+      </section>
+    </div>
+  </div>
+
+  <section class="apart-grid q-explain" aria-label="More about sun time" id="s-explain">
+    <article><h3>Two kinds of time</h3><p>A sundial shows apparent solar time: noon is when the sun crosses your meridian. A clock shows mean time for a zone. Between them sit three corrections: the equation of time, four minutes for every degree you are east or west of the zone’s meridian, and daylight saving.</p></article>
+    <article><h3>Why the sun runs fast and slow</h3><p>The equation of time has two causes. The Earth’s orbit is an ellipse, with an eccentricity of 0.0167, and the Earth moves fastest near perihelion in early January. And its axis is tilted by about 23.4°, so the sun’s motion along the ecliptic does not carry it evenly eastward. Together they leave a sundial about 14 minutes slow in February and about 16 minutes fast in November.</p></article>
+    <article><h3>Days that aren’t 24 hours</h3><p>So the solar day, noon to noon, is not always 24 hours. Around late December it runs almost half a minute long; in mid-September it is about 21 seconds short. Clocks keep an average day instead, and the difference piles up into the equation-of-time chart.</p></article>
+    <article><h3>From local time to zones</h3><p>Towns once kept their own time, set by the sun. The railways made that unworkable: in Britain the Railway Clearing House adopted Greenwich time in December 1847, and it became the legal time in 1880. American railroads went over to standard time zones on 18 November 1883, and the International Meridian Conference of 1884 chose Greenwich as the prime meridian.</p></article>
+    <article><h3>Zones far from the sun</h3><p>Spain has kept Central European Time since 1940, though Madrid lies 3° 42′ west of Greenwich, so its winter noon falls around one o’clock and its summer noon after two. China keeps one time zone from coast to Kashgar; there, many people keep an unofficial Xinjiang time two hours behind Beijing’s.</p></article>
+    <article><h3>Older than any clock</h3><p>Egyptians had portable shadow clocks by about 1500 BC, and obelisks were used as shadow markers far earlier. The Greek hemicycle followed around 300 BC, and Vitruvius described thirteen styles of sundial. The Earth itself turned out to be an imperfect clock: its rotation is irregular, which is why atomic time needed leap seconds.</p></article>
+  </section>
+
+  <section class="about">
+    <div><h2>What this is</h2><p>A teaching model, not a drawing of one dial. The sun’s declination and the equation of time come from NOAA’s published approximations; the hour lines follow tan θ = sin φ · tan(15° × hours from noon), for a gnomon parallel to the Earth’s axis. Compare it with <a href="../">the mechanical watch</a>, which keeps the clock’s even hours that this page measures the sundial against, and <a href="../atomic-clock/">the atomic clock</a>, which keeps time better than the Earth does.</p></div>
+    <div><h2>What’s simplified</h2><ul>
+        <li>NOAA’s short series for the equation of time is within about a minute of its fuller calculation through the year (0.8 minutes at worst, in January) and within a third of a minute at this year’s turning points: −14.2 minutes on 11 February and +16.5 on 3 November.</li>
+        <li>Daylight saving is switched by date, not at the hour it really changes, and only for Europe, the United States and New South Wales.</li>
+        <li>The shadow is drawn from the gnomon’s sloping edge; its length is drawn by eye from the sun’s altitude. Refraction near the horizon is ignored.</li>
+        <li>The year is fixed at 2026, and the dial is a flat, level, correctly aligned horizontal dial.</li>
+      </ul></div>
+    <div class="sources"><h2>Sources</h2><ol id="s-sources">
+        <li>U.S. Naval Observatory, <a href="https://aa.usno.navy.mil/faq/eqtime"><cite>The Equation of Time</cite></a>. Apparent and mean time; 4 minutes a degree; as much as 16 minutes; days almost half a minute long.</li>
+        <li>Anna Sajina, Physics Today (2008), <a href="https://physicstoday.aip.org/quick-study/on-ships-trains-and-the-equation-of-time"><cite>On ships, trains, and the equation of time</cite></a>. 14 minutes slow in February, 16 fast in November; the two causes.</li>
+        <li>NOAA Global Monitoring Laboratory, <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF"><cite>General Solar Position Calculations</cite></a>. The fractional year, the equation of time and the declination formulas used here; the time offset.</li>
+        <li>NOAA, <a href="https://gml.noaa.gov/grad/solcalc/main.js"><cite>Solar Calculator source code</cite></a>. The fuller calculation: obliquity and eccentricity, used to check the short series.</li>
+        <li>NOAA, <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html"><cite>Solar Calculation Details</cite></a>. How the calculator works.</li>
+        <li>Frank H. King, British Sundial Society (1998), <a href="https://sundialsoc.org.uk/documents/sph_triangles/TimeLines.pdf"><cite>The Angles of the Time Lines on a Sundial</cite></a>. A gnomon parallel to the Earth’s axis.</li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Sundial"><cite>Sundial</cite></a>. The hour-line formula and the gnomon at the latitude.</li>
+        <li>NIST, <a href="https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/walk-through-time-world-time-scales"><cite>A Walk Through Time: World Time Scales</cite></a>. Local time by the sun; railway time zones of 1883; the 1884 conference.</li>
+        <li>NIST, <a href="https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/walk-through-time-early-clocks"><cite>A Walk Through Time: Early Clocks</cite></a>. Egyptian shadow clocks, obelisks, the hemicycle, Vitruvius’ thirteen styles.</li>
+        <li>Royal Museums Greenwich, <a href="https://www.rmg.co.uk/stories/topics/greenwich-mean-time-gmt"><cite>What is Greenwich Mean Time?</cite></a>. The Railway Clearing House, 1847; legal time, 1880.</li>
+        <li>timeanddate.com, <a href="https://www.timeanddate.com/time/change/spain?year=1940"><cite>Time Change 1940 in Spain</cite></a>. Spain moved to Central European Time in 1940.</li>
+        <li>timeanddate.com, <a href="https://www.timeanddate.com/worldclock/spain/madrid"><cite>Madrid</cite></a>. Solar noon in Madrid.</li>
+        <li>timeanddate.com, <a href="https://www.timeanddate.com/worldclock/china/kashgar"><cite>Kashgar</cite></a>. Solar noon in Kashgar by Beijing time.</li>
+        <li>Clifford Coonan, The Irish Times (2009), <a href="https://www.irishtimes.com/news/great-leap-forward-in-time-is-hours-too-fast-for-china-s-uighurs-1.784427"><cite>Great Leap Forward in time is hours too fast for China’s Uighurs</cite></a>. One time zone for China; unofficial Xinjiang time.</li>
+        <li>NIST, <a href="https://www.nist.gov/pml/time-and-frequency-division/leap-seconds-faqs"><cite>Leap Seconds FAQs</cite></a>. The Earth’s rotation is irregular; leap seconds.</li>
+              <li>US Code, 15 U.S.C. § 260a, <a href="https://www.law.cornell.edu/uscode/text/15/260a"><cite>Advancement of time</cite></a>. US daylight saving: the second Sunday in March to the first Sunday in November.</li>
+        <li>US Code, 15 U.S.C. § 261, <a href="https://www.law.cornell.edu/uscode/text/15/261"><cite>Standard time zones</cite></a>. Eastern time and the zones’ meridians.</li>
+        <li>Directive 2000/84/EC, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084"><cite>on summer-time arrangements</cite></a>. EU summer time: the last Sunday in March to the last Sunday in October.</li>
+        <li>GOV.UK, <a href="https://www.gov.uk/when-do-the-clocks-change"><cite>When do the clocks change?</cite></a>. GMT in winter; the UK’s change dates.</li>
+        <li>NSW Government, <a href="https://www.nsw.gov.au/about-nsw/daylight-saving"><cite>Daylight saving</cite></a>. The first Sunday in October to the first Sunday in April.</li>
+        <li>timeanddate.com, <a href="https://www.timeanddate.com/time/zones/aest"><cite>AEST</cite></a>. Sydney’s standard time, UTC+10.</li>
+        <li>timeanddate.com, <a href="https://www.timeanddate.com/time/zones/est"><cite>EST</cite></a>. New York’s standard time, UTC−5.</li>
+        <li>timeanddate.com, <a href="https://www.timeanddate.com/time/zones/cet"><cite>CET</cite></a>. Central European Time, UTC+1.</li>
+        <li>timeanddate.com, <a href="https://www.timeanddate.com/time/time-zones.html"><cite>Time zones</cite></a>. Zones 15° wide, about their meridians.</li>
+      </ol></div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+@import url("../shared.css");
+.fork .f-bench { grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr); }
+.f-figs { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 12px; }
+.f-svg, .f-wheel { width: 100%; display: block; background: #f7f2e4; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line); }
+.f-tine, .f-base, .f-u { fill: url(#f-steel); stroke: #4b5158; stroke-width: .6; }
+.f-mag { fill: #c8372d; stroke: #7a1f19; stroke-width: .5; }
+.f-coil rect { fill: #b9652d; stroke: #6b3412; stroke-width: .6; }
+.f-glow { fill: #fa4c25; opacity: 0; transition: opacity .05s; }
+#f-glow.on .f-glow { opacity: .55; }
+.f-t { font: 6px var(--mono); fill: var(--muted); text-anchor: middle; }
+.f-wheel .f-t { font-size: 8px; text-anchor: start; }
+.f-finger { fill: #a7aeb6; stroke: #4b5158; stroke-width: .5; }
+.f-jewel { fill: #b8264f; }
+.f-cell { fill: #c9cdd2; stroke: #6d737a; stroke-width: .6; }
+.f-chip { fill: #2f3b4a; } .f-chip + .f-t { fill: #fff; font-size: 5px; }
+#f-svg.blur #tine-l, #f-svg.blur #tine-r { filter: blur(.9px); }
+.iw { fill: #d4b25c; stroke: #7a6228; stroke-width: .5; }
+.iw-hub { fill: #c9a957; stroke: #7a6228; stroke-width: .5; } .iw-pin { fill: #6d737a; }
+.f-dialrow { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 14px; align-items: center; }
+.f-dial { width: 130px; display: block; }
+.f-dial .dial-face { fill: #fbf8ef; stroke: var(--ink); stroke-width: .8; }
+.f-dial .hr { stroke: var(--ink); stroke-width: 1.6; } .f-dial .mn { stroke: var(--ink); stroke-width: .5; }
+.f-dial .hand { stroke: var(--ink); stroke-linecap: round; } .f-dial .hand.h { stroke-width: 3; } .f-dial .hand.m { stroke-width: 2; }
+.f-dial .hand.s { stroke: var(--orange); stroke-width: .9; } .f-dial .hand-cap { fill: var(--ink); }
+.f-ladder { width: 100%; display: block; overflow: visible; }
+.f-ladder text { font: 8px var(--mono); fill: var(--muted); }
+.l-axis { stroke: var(--ink); stroke-width: .8; } .l-tick { stroke: var(--ink); stroke-width: .6; }
+.l-stem { stroke: var(--line); } .l-stem.here { stroke: var(--orange); }
+.l-dot { fill: var(--ink); } .l-dot.here { fill: var(--orange); }
+.l-band { fill: var(--orange-soft); }
+.f-ladder .l-name { fill: var(--ink); font-size: 8.5px; } .f-ladder .l-name.here { fill: var(--orange); font-weight: 700; }
+.f-ladder a .l-name { text-decoration: underline; }
+.f-count { font: 13px var(--mono); margin: 8px 0 0; }
+@media (max-width: 560px) { .f-figs { grid-template-columns: minmax(0, 1fr); } .f-dialrow { grid-template-columns: 100px minmax(0, 1fr); } .f-dial { width: 100px; } }

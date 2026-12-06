@@ -1,0 +1,35 @@
+@import url("../shared.css");
+.sundial .s-bench { grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr); }
+.s-dial { width: 100%; max-width: 560px; display: block; margin: 0 auto; }
+.d-plate { fill: #e9e1c9; stroke: #8d7845; stroke-width: 1; }
+.d-ring { fill: #f3ecd6; stroke: #8d7845; stroke-width: .6; }
+.d-hour { stroke: #5d4a26; stroke-width: .6; }
+.d-hour.noon { stroke-width: 1.2; }
+.d-q { stroke: #5d4a26; stroke-width: .4; }
+.d-num { font: 8px var(--serif); fill: #5d4a26; text-anchor: middle; }
+.d-shadow { fill: rgba(32,33,30,.55); }
+.d-gnomon { fill: #8f6f2c; stroke: #5d4a26; stroke-width: .5; }
+.d-root { fill: #5d4a26; }
+.d-compass { font: 700 9px var(--mono); fill: var(--muted); text-anchor: middle; }
+.s-night { color: var(--orange); }
+.s-side-row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 10px; }
+.s-side { width: 190px; display: block; }
+.d-base { stroke: #5d4a26; stroke-width: 1.4; }
+.d-arc { fill: none; stroke: var(--orange); stroke-width: .8; }
+.d-lab { font: 9px var(--mono); fill: var(--muted); }
+.d-halo { fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; } .d-end { text-anchor: end; }
+.d-axis { stroke: var(--muted); stroke-width: .6; stroke-dasharray: 3 2; }
+.s-pair { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.s-pair p { margin: 0; }
+.s-pair b { font: 600 clamp(18px, 2.4vw, 26px) var(--mono); }
+.s-total { font-weight: 700; margin: 10px 0 6px; }
+.s-gap { width: 100%; border-collapse: collapse; font-size: 13px; }
+.s-gap th { text-align: left; font-weight: 600; padding: 5px 8px 5px 0; white-space: nowrap; vertical-align: top; }
+.s-gap td { padding: 5px 8px 5px 0; vertical-align: top; color: var(--muted); border-top: 1px solid var(--line); }
+.s-gap th { border-top: 1px solid var(--line); }
+.s-gap td:nth-child(2) { font: 600 13px var(--mono); color: var(--ink); white-space: nowrap; }
+.k-ground { fill: #d8cfb5; } .k-hor { stroke: var(--ink); stroke-width: .6; }
+.k-path { fill: none; stroke: #d9a23a; stroke-width: 1.4; stroke-dasharray: 3 2; }
+.k-sun { fill: #f2b632; stroke: var(--orange); stroke-width: 1; }
+@media (max-width: 560px) { .s-side-row { grid-template-columns: 110px minmax(0, 1fr); } .s-side { width: 110px; } .s-gap td:nth-child(3) { display: none; } }
+.s-cap { caption-side: top; text-align: left; font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-bottom: 4px; }

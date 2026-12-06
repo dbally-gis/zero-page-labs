@@ -846,3 +846,92 @@ test('the atomic clock page: stations, links, sources and corrections', async ()
   const claims = JSON.parse(readFileSync(new URL('atomic_research/claims.json', import.meta.url), 'utf8'));
   for (const u of new Set(claims.flatMap((c) => c.sources.map((x) => x.url)))) assert.ok(ahtml.includes(u), `page lists ${u}`);
 });
+
+// --- the sundial, water-and-sand and tuning-fork companion pages --------------------
+const pageHtml = (p) => readFileSync(new URL(`${p}/index.html`, dir), 'utf8');
+const claimUrls = (d) => new Set(JSON.parse(readFileSync(new URL(`${d}_research/claims.json`, import.meta.url), 'utf8')).flatMap((c) => c.sources.map((x) => x.url)));
+
+test('sundial: NOAA’s equation of time, hour lines, the gnomon and the clock gap', async () => {
+  const S = await import('../experiments/mechanical-watch/sundial/sun.mjs');
+  // NOAA’s fuller calculation gives −14.23, +3.64, −6.56 and +16.49 min at these turning points (2026)
+  for (const [m, d, want] of [[1, 11, -14.23], [4, 14, 3.64], [6, 26, -6.56], [10, 3, 16.49]]) {
+    near(S.eqTime(S.gamma(S.doyOf(2026, m, d), 12, 2026)), want, 1, `EoT ${m + 1}/${d}`);
+  }
+  // hour lines: tan θ = sin φ · tan H; noon on the noon line, 6 a.m. and 6 p.m. at right angles
+  for (const lat of [10, 40.42, 51.48, -33.87]) {
+    near(S.hourLine(lat, 0), 0, 1e-12);
+    near(Math.abs(S.hourLine(lat, 90)), 90, 1e-9);
+    near(Math.tan(S.hourLine(lat, 30) * S.DEG), Math.sin(Math.abs(lat) * S.DEG) * Math.tan(30 * S.DEG), 1e-12);
+    assert.equal(S.gnomonAngle(lat), Math.abs(lat));
+  }
+  // the shadow at solar noon falls on the noon line, and the sun is due south from the north
+  const g = S.gamma(80, 12, 2026), dec = S.declination(g);
+  const ha = S.hourAngle(S.solarMinutes(12 * 60 - S.eqTime(g), S.eqTime(g), 0, 0));
+  near(ha, 0, 1e-9); near(S.sunPosition(51.48, dec, ha).az, 180, 1e-6);
+  assert.ok(S.sunPosition(51.48, dec, S.hourAngle(0)).alt < 0, 'below the horizon at midnight');
+  // the gap: 4 minutes a degree from the zone meridian, plus the equation of time and DST
+  const gp = S.gap({ eot: 9, lon: -3.7, zone: 1, dst: 0 });
+  near(gp.longitude, 4 * 18.7, 1e-9); near(gp.eot, -9, 1e-12); near(gp.total, 4 * 18.7 - 9, 1e-9);
+  assert.equal(S.gap({ eot: 0, lon: 0, zone: 0, dst: 1 }).dst, 60);
+  // daylight-saving rules switch on the right Sundays in 2026
+  assert.equal(S.dstOn('us', 2026, S.doyOf(2026, 2, 7)), 0); assert.equal(S.dstOn('us', 2026, S.doyOf(2026, 2, 8)), 1);
+  assert.equal(S.dstOn('eu', 2026, S.doyOf(2026, 2, 28)), 0); assert.equal(S.dstOn('eu', 2026, S.doyOf(2026, 2, 29)), 1);
+  assert.equal(S.dstOn('au', 2026, S.doyOf(2026, 0, 10)), 1); assert.equal(S.dstOn('au', 2026, S.doyOf(2026, 5, 10)), 0);
+  const h = pageHtml('sundial');
+  for (const u of claimUrls('sundial')) assert.ok(h.includes(u), `sundial page lists ${u}`);
+});
+
+test('water and sand: Torricelli, the even-falling shape, the steady inflow, sand and Su Song', async () => {
+  const F = await import('../experiments/mechanical-watch/water-clock/flow.mjs');
+  // a straight-sided vessel falls fastest when full
+  assert.ok(F.rate(0.5, 12, 0) > 3 * F.rate(11, 12, 0), 'cylinder: fast at first');
+  near(F.level(6, 12, 0), 0.25, 1e-12, 'cylinder at half time: a quarter full (h = (1 − t/T)²)');
+  // radius ∝ h^¼: even fall
+  const m = F.marks(12, F.EVEN_K);
+  for (let i = 1; i <= 12; i++) near(m[i - 1] - m[i], 1 / 12, 1e-12, `even mark ${i}`);
+  assert.ok(F.rate(1, 12, 1) < F.rate(11, 12, 1), 'cone: slow at first');
+  // inflow: constant head rises evenly, a draining supply does not
+  near(F.inflowLevel(3, 12, true), 0.25, 1e-12); near(F.inflowLevel(6, 12, true), 0.5, 1e-12);
+  assert.ok(F.inflowLevel(3, 12, false) > 0.25 + 0.1);
+  // sand: a straight line, and run time as (D − kd)^−2.5
+  near(F.sandLeft(30, 60), 0.5, 1e-12);
+  near(F.sandRunTime(4, 0.2), 60, 1e-9);
+  near(F.sandRunTime(3, 0.2) / F.sandRunTime(4, 0.2), ((4 - 0.3) / (3 - 0.3)) ** 2.5, 1e-9);
+  // Su Song: one step per filled scoop, 36 scoops a ke of 864 s
+  assert.equal(F.WHEEL.buckets * F.WHEEL.fillS, 864);
+  assert.equal(F.wheel(23.9).steps, 0); assert.equal(F.wheel(24.1).steps, 1); assert.equal(F.wheel(24.1).stepping, true);
+  near(F.wheel(30).angle, 10, 1e-9, 'one spoke is 10°');
+  near(F.wheel(5 * 24 + 10).angle, 50, 1e-9);
+  const h = pageHtml('water-clock');
+  for (const u of claimUrls('flow')) assert.ok(h.includes(u), `water page lists ${u}`);
+});
+
+test('tuning fork: 360 Hz, a tooth per vibration, a minute a turn, and the ladder', async () => {
+  const K = await import('../experiments/mechanical-watch/tuning-fork/fork.mjs');
+  assert.equal(K.F_FORK, 360); assert.equal(K.INDEX_TEETH, 300);
+  near(K.indexTeeth(10), 10, 1e-12); near(K.indexTeeth(10.5), 11, 1e-12); near(K.indexTeeth(10.75), 11, 1e-12, 'the pawl holds on the way back');
+  near(K.secondsHand(360 * 15), 90, 1e-9, '15 s → 90°');
+  near(K.secondsHand(360 * 60), 0, 1e-9, 'one turn a minute');
+  near(K.TRAIN_RATIO, 72, 1e-12);
+  const hz = K.LADDER.map((r) => r.hz);
+  assert.deepEqual([...hz].sort((a, b) => a - b), hz, 'the ladder climbs');
+  assert.equal(K.LADDER.find((r) => r.id === 'caesium').hz, 9192631770);
+  const h = pageHtml('tuning-fork');
+  for (const u of claimUrls('fork')) assert.ok(h.includes(u), `fork page lists ${u}`);
+  assert.match(h, /1\.3 volts/); assert.doesNotMatch(h, /1\.35/);
+  const js = readFileSync(new URL('tuning-fork/fclock.mjs', dir), 'utf8');
+  assert.match(js, /AudioContext/); assert.match(js, /prefers-reduced-motion/);
+  assert.doesNotMatch(js.slice(0, js.indexOf('function hum')), /new \(window\.AudioContext/, 'no audio until the button');
+});
+
+test('every companion page links to every other', () => {
+  const pages = { '': 'index.html', quartz: 'quartz/index.html', 'grandfather-clock': 'grandfather-clock/index.html', 'atomic-clock': 'atomic-clock/index.html', sundial: 'sundial/index.html', 'water-clock': 'water-clock/index.html', 'tuning-fork': 'tuning-fork/index.html' };
+  for (const [from, file] of Object.entries(pages)) {
+    const h = readFileSync(new URL(file, dir), 'utf8');
+    for (const to of Object.keys(pages)) {
+      if (to === from || to === '') continue;
+      assert.ok(h.includes(from === '' ? `href="${to}/"` : `href="../${to}/"`), `${from || 'mechanical'} → ${to}`);
+    }
+    if (from !== '') assert.ok(h.includes('href="../"'), `${from} → mechanical`);
+  }
+});

@@ -1,0 +1,376 @@
+[
+ {
+  "id": 1,
+  "claim": "The Karnak water clock (outflow clepsydra), reign of Amenhotep III, c. 1400–1350 BC: an alabaster vessel with sloping sides and scales inside; Egyptian Museum, Cairo.",
+  "verdict": "supported",
+  "correction": "Correct. Needham: from Karnak, c. 1400 BC, translucent alabaster, about 14 in. (≈36 cm) high, decan-star list outside, markings inside. Wikipedia dates it to c. 1417–1379 BC (reign of Amenhotep III). Location: Egyptian Museum, Cairo, inv. JE 37525, found 1904 by Georges Legrain (French Wikipedia only; no museum page reachable). Truncated-cone (tronconique) form. Use 'c. 1400 BC' as the safe headline date.",
+  "sources": [
+   {
+    "title": "Science and Civilisation in China, Vol. 3 (archive.org djvu.txt OCR, Digital Library of India scan)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1959",
+    "url": "https://archive.org/download/cftri.9621sciencecivilisat0000jose/cftri.9621sciencecivilisat0000jose_djvu.txt",
+    "quote": "A particularly well-known one from Karnak, dating from c. —1400, and made of translucent alabaster about 14 in. high, bears on its outer surface an illustrated list of decan-stars"
+   },
+   {
+    "title": "Science and Civilisation in China, Vol. 3 (archive.org djvu.txt OCR, Digital Library of India scan)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1959",
+    "url": "https://archive.org/download/cftri.9621sciencecivilisat0000jose/cftri.9621sciencecivilisat0000jose_djvu.txt",
+    "quote": "Both types had markings carved on the interior walls, from which time could be read off."
+   },
+   {
+    "title": "Water clock (Wikipedia; partly)",
+    "author": "Wikipedia contributors",
+    "year": "2026",
+    "url": "https://en.wikipedia.org/wiki/Water_clock",
+    "quote": "The oldest water clock of which there is physical evidence dates to c. 1417–1379 BC in the New Kingdom of Egypt, during the reign of the pharaoh Amenhotep III, where it was used in the Precinct of Amun-Re at Karnak."
+   },
+   {
+    "title": "Clepsydre dans l'Égypte antique (French Wikipedia; partly)",
+    "author": "Wikipédia contributors",
+    "year": "2026",
+    "url": "https://fr.wikipedia.org/wiki/Clepsydre_dans_l%27%C3%89gypte_antique",
+    "quote": "La clepsydre de Karnak est une vasque en albâtre de forme tronconique découverte en 1904 par Georges Legrain (Musée égyptien du Caire no 37525)."
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "claim": "Torricelli's law v = √(2gh): a cylindrical outflow vessel's level falls fastest when full; sloping (tapered) sides help even out the fall.",
+  "verdict": "supported",
+  "correction": "Correct. OpenStax gives v = √(2gh) as Torricelli's theorem. The faster-when-full behaviour follows directly (outflow ∝ √h, so in a cylinder dh/dt ∝ −√h); this is derived, not quoted. Needham: the Egyptian 'flower-pot' (tapered) shape was a rough compensation for slower delivery as the head fell; a constant rate for the first two-thirds of the outflow can be had with a paraboloid or a frustum of 77° (citing Borchardt). Say 'nearly constant', not constant.",
+  "sources": [
+   {
+    "title": "College Physics 2e, 12.3 The Most General Applications of Bernoulli's Equation",
+    "author": "OpenStax (Urone, Hinrichs et al.)",
+    "year": "2022",
+    "url": "https://openstax.org/books/college-physics-2e/pages/12-3-the-most-general-applications-of-bernoullis-equation",
+    "quote": "In fluids, this last equation is called Torricelli’s theorem."
+   },
+   {
+    "title": "College Physics 2e, 12.3 The Most General Applications of Bernoulli's Equation",
+    "author": "OpenStax (Urone, Hinrichs et al.)",
+    "year": "2022",
+    "url": "https://openstax.org/books/college-physics-2e/pages/12-3-the-most-general-applications-of-bernoullis-equation",
+    "quote": "if resistance is negligible, the speed is just what it would be if the water fell a distance"
+   },
+   {
+    "title": "Science and Civilisation in China, Vol. 3 (archive.org djvu.txt OCR, Digital Library of India scan)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1959",
+    "url": "https://archive.org/download/cftri.9621sciencecivilisat0000jose/cftri.9621sciencecivilisat0000jose_djvu.txt",
+    "quote": "The adoption of the flower-pot shape by the ancient Egyptians had undoubtedly been a rough attempt to compensate for the slower delivery as the pressure- head fell. A constant rate, at least for the first two-thirds of the outflow, can be attained by a paraboloid or a frustum of 77°; Borchardt (1)."
+   },
+   {
+    "title": "A Walk Through Time: Early Clocks",
+    "author": "NIST Physical Measurement Laboratory",
+    "year": "n.d.",
+    "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/walk-through-time-early-clocks",
+    "quote": "these were stone vessels with sloping sides that allowed water to drip at a nearly constant rate from a small hole near the bottom."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "claim": "Inflow clepsydra with a float and a constant-head (overflow) tank: Ctesibius of Alexandria, c. 270 BC; described by Vitruvius, Book IX.",
+  "verdict": "partly",
+  "correction": "Float: yes — Vitruvius IX.8.4–6 credits Ctesibius with water dials using a gem/gold orifice and a float (phellos/tympanum) driving a rule and toothed drums; flow regulated by a pair of nested cones. Vitruvius does NOT describe a constant-head overflow tank for Ctesibius; Needham says the inflow was regulated by a conical float valve (Diels' reconstruction). Date: Needham gives 'about the middle of the 3rd century BC' / 'c. 250 BC', not 270 BC. Write: 'Ctesibius (fl. mid-3rd century BC) put a float in an inflow vessel; a conical valve kept the inflow steady.'",
+  "sources": [
+   {
+    "title": "Vitruvius, De Architectura Book IX, ch. 8 (Gwilt translation, LacusCurtius)",
+    "author": "Vitruvius, tr. Joseph Gwilt",
+    "year": "1826 tr.",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/9*.html",
+    "quote": "but principally to water dials. First he made a perforation in a piece of gold or a smooth gem, because these materials are not liable to be worn by the action of the water, nor to collect filth, by which the passage of the water might be obstructed: 5. the water flowing through the hole equably, raises an inverted bowl, called by the workmen phellos, or the tympanum, with which are connected a rule and revolving drum wheels with perfectly equal teeth"
+   },
+   {
+    "title": "Vitruvius, De Architectura Book IX, ch. 8 (Gwilt translation, LacusCurtius)",
+    "author": "Vitruvius, tr. Joseph Gwilt",
+    "year": "1826 tr.",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/9*.html",
+    "quote": "To regulate the flow of the water, stoppers are thus formed. Two cones are prepared, one convex, the other concave, and rounded so as to fit exactly into each other."
+   },
+   {
+    "title": "Science and Civilisation in China, Vol. 3 (archive.org djvu.txt OCR, Digital Library of India scan)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1959",
+    "url": "https://archive.org/download/cftri.9621sciencecivilisat0000jose/cftri.9621sciencecivilisat0000jose_djvu.txt",
+    "quote": "Ctesibius (about the middle of the — 3rd century—a contemporary of Chhin Shih Huang Ti) seems to have been the first to introduce a float (phellos sive tympanum) into an inflow vessel"
+   },
+   {
+    "title": "Science and Civilisation in China, Vol. 3 (archive.org djvu.txt OCR, Digital Library of India scan)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1959",
+    "url": "https://archive.org/download/cftri.9621sciencecivilisat0000jose/cftri.9621sciencecivilisat0000jose_djvu.txt",
+    "quote": "the inflow of water was regulated by a conical float valve."
+   },
+   {
+    "title": "Science and Civilisation in China, Vol. 4 Pt 2: Mechanical Engineering (archive.org djvu.txt OCR)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1965",
+    "url": "https://archive.org/download/Science-and-Civilisation-in-China/Vol.4-2%201965%20Physics%20and%20Physical%20Technology%2C%20Mechanical%20Engineering_djvu.txt",
+    "quote": "Ctesibius (c. — 250)"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "claim": "Chinese multi-vessel inflow clepsydrae used compensating tanks (e.g. Lü Cai, Yan Su).",
+  "verdict": "supported",
+  "correction": "Correct, with precision: tradition credits Lü Cai (Lü Tshai, d. AD 665) with three compensating tanks between reservoir and receiver (four vessels). Yan Su's 'lotus clepsydra' (presented AD 1030) used the overflow / constant-level principle instead. Needham: each successive compensating tank more fully corrects the slowing caused by a falling head. The Canton clepsydra (AD 1316) has two compensating tanks.",
+  "sources": [
+   {
+    "title": "Science and Civilisation in China, Vol. 3 (archive.org djvu.txt OCR, Digital Library of India scan)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1959",
+    "url": "https://archive.org/download/cftri.9621sciencecivilisat0000jose/cftri.9621sciencecivilisat0000jose_djvu.txt",
+    "quote": "later iconographic tradition ascribes to Lii Tshai3 (d. +665) the system of three compensating tanks between the reservoir and the receiver."
+   },
+   {
+    "title": "Science and Civilisation in China, Vol. 3 (archive.org djvu.txt OCR, Digital Library of India scan)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1959",
+    "url": "https://archive.org/download/cftri.9621sciencecivilisat0000jose/cftri.9621sciencecivilisat0000jose_djvu.txt",
+    "quote": "for at each successive stage the retardation of flow due to diminishing pressure-head is more and more fully compensated."
+   },
+   {
+    "title": "Science and Civilisation in China, Vol. 3 (archive.org djvu.txt OCR, Digital Library of India scan)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1959",
+    "url": "https://archive.org/download/cftri.9621sciencecivilisat0000jose/cftri.9621sciencecivilisat0000jose_djvu.txt",
+    "quote": "the overflow principle was adopted in the ‘lotus clepsydra’ (en hua lou\") of Yen Su, ' so called because the top of the receiver was shaped in the form of this Buddhist emblem.8 That ingenious man first presented it in + 1030"
+   },
+   {
+    "title": "Science and Civilisation in China, Vol. 3 (archive.org djvu.txt OCR, Digital Library of India scan)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1959",
+    "url": "https://archive.org/download/cftri.9621sciencecivilisat0000jose/cftri.9621sciencecivilisat0000jose_djvu.txt",
+    "quote": "It is of the polyvascular type, with two compensating tanks. Made in the Yuan period (+1316)"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "claim": "Su Song's astronomical clock tower, Kaifeng, completed 1088–1092, about 12 m (40 ft) tall; water wheel with buckets; steelyard 'heavenly scale' escapement let the wheel advance one bucket at a time; treatise Xin Yixiang Fayao (1092/1094); Needham called it an escapement.",
+  "verdict": "partly",
+  "correction": "Dates: wooden working pilot model set up at Kaifeng 1088; bronze sphere and globe cast 1090; treatise being written 1092, presented 1094. Height: Needham's caption 'some 40 ft. high' but his text says 'between 30 and 40 ft' (NIST: 'over 30 feet') — say about 9–12 m. Wheel: 11 ft diameter, 36 scoops, fed from a constant-level tank. Mechanism (the 'celestial balance', thien heng): two steelyards/weighbridges; each scoop held until full, then the wheel steps one spoke. Timing: the whole cycle of 36 scoops filled once per kho (1/100 day = 14 min 24 s), so each step ≈ 24 s (derived: 864 s / 36). Needham calls it an escapement and the first of all escapements. Name: 'celestial balance' is Needham's rendering of the term (the 'heavenly scale' wording is not his).",
+  "sources": [
+   {
+    "title": "Science and Civilisation in China, Vol. 4 Pt 2: Mechanical Engineering (archive.org djvu.txt OCR)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1965",
+    "url": "https://archive.org/download/Science-and-Civilisation-in-China/Vol.4-2%201965%20Physics%20and%20Physical%20Technology%2C%20Mechanical%20Engineering_djvu.txt",
+    "quote": "set up in the form of a working wooden pilot model in the imperial palace at Khaiféng in +1088."
+   },
+   {
+    "title": "Science and Civilisation in China, Vol. 4 Pt 2: Mechanical Engineering (archive.org djvu.txt OCR)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1965",
+    "url": "https://archive.org/download/Science-and-Civilisation-in-China/Vol.4-2%201965%20Physics%20and%20Physical%20Technology%2C%20Mechanical%20Engineering_djvu.txt",
+    "quote": "The writing of the explanatory monograph must have been well under way in +1092, and it was finally presented to the throne in + 1094."
+   },
+   {
+    "title": "Science and Civilisation in China, Vol. 4 Pt 2: Mechanical Engineering (archive.org djvu.txt OCR)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1965",
+    "url": "https://archive.org/download/Science-and-Civilisation-in-China/Vol.4-2%201965%20Physics%20and%20Physical%20Technology%2C%20Mechanical%20Engineering_djvu.txt",
+    "quote": "Within the building, some 40 ft. high, the driving-wheel was provided with a special form of escape- ment"
+   },
+   {
+    "title": "Science and Civilisation in China, Vol. 4 Pt 2: Mechanical Engineering (archive.org djvu.txt OCR)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1965",
+    "url": "https://archive.org/download/Science-and-Civilisation-in-China/Vol.4-2%201965%20Physics%20and%20Physical%20Technology%2C%20Mechanical%20Engineering_djvu.txt",
+    "quote": "The great driving-wheel (shu lun*), 11 ft. in diameter (Fig. 653), carries 36 scoops (shou shui hu?) on its circum- ference, into each of which in turn water pours at uniform rate from the constant- level tank"
+   },
+   {
+    "title": "Science and Civilisation in China, Vol. 4 Pt 2: Mechanical Engineering (archive.org djvu.txt OCR)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1965",
+    "url": "https://archive.org/download/Science-and-Civilisation-in-China/Vol.4-2%201965%20Physics%20and%20Physical%20Technology%2C%20Mechanical%20Engineering_djvu.txt",
+    "quote": "The whole cycle of scoops filled once in every kho"
+   },
+   {
+    "title": "Science and Civilisation in China, Vol. 4 Pt 2: Mechanical Engineering (archive.org djvu.txt OCR)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1965",
+    "url": "https://archive.org/download/Science-and-Civilisation-in-China/Vol.4-2%201965%20Physics%20and%20Physical%20Technology%2C%20Mechanical%20Engineering_djvu.txt",
+    "quote": "The kko was thus equivalent to 14 min. 24 sec. of our time."
+   },
+   {
+    "title": "Science and Civilisation in China, Vol. 4 Pt 2: Mechanical Engineering (archive.org djvu.txt OCR)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1965",
+    "url": "https://archive.org/download/Science-and-Civilisation-in-China/Vol.4-2%201965%20Physics%20and%20Physical%20Technology%2C%20Mechanical%20Engineering_djvu.txt",
+    "quote": "The whole mechanism was called the ‘celestial balance’"
+   },
+   {
+    "title": "Science and Civilisation in China, Vol. 4 Pt 2: Mechanical Engineering (archive.org djvu.txt OCR)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1965",
+    "url": "https://archive.org/download/Science-and-Civilisation-in-China/Vol.4-2%201965%20Physics%20and%20Physical%20Technology%2C%20Mechanical%20Engineering_djvu.txt",
+    "quote": "depend upon two steelyards or weighbridges upon which each of the scoops acted in turn."
+   },
+   {
+    "title": "Science and Civilisation in China, Vol. 4 Pt 2: Mechanical Engineering (archive.org djvu.txt OCR)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1965",
+    "url": "https://archive.org/download/Science-and-Civilisation-in-China/Vol.4-2%201965%20Physics%20and%20Physical%20Technology%2C%20Mechanical%20Engineering_djvu.txt",
+    "quote": "The essential invention was the escapement. In what follows we shall show that the first of all escapements arose in China"
+   },
+   {
+    "title": "A Walk Through Time: Early Clocks",
+    "author": "NIST Physical Measurement Laboratory",
+    "year": "n.d.",
+    "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/walk-through-time-early-clocks",
+    "quote": "The Su Sung clock tower, over 30 feet tall, possessed a bronze power-driven armillary sphere for observations"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "claim": "Earliest secure European hourglass evidence is 14th century (Lorenzetti, Allegory of Good Government, Siena, 1338); used at sea with the log line for speed and half-hour glasses for watches.",
+  "verdict": "partly",
+  "correction": "Supported only by Wikipedia (no museum/scholarly page fetched). Lorenzetti 1338 fresco is the first depiction; earliest certain written marine reference c. 1345 (twelve 'glass horologes' bought at Sluys for Edward III's ship La George). Half-hour glass = one 'glass'; eight glasses = a four-hour watch. Chip-log speed use is flagged '[citation needed]' on the Hourglass page but stated on Marine sandglass. Met holds a German half-hour sandglass, ca. 1500–25.",
+  "sources": [
+   {
+    "title": "Hourglass (Wikipedia; partly — cites Mills, Day & Parkes 1996, Eur. J. Phys. 17:97)",
+    "author": "Wikipedia contributors",
+    "year": "2026",
+    "url": "https://en.wikipedia.org/wiki/Hourglass",
+    "quote": "the first documented example dates from the 14th century, a depiction in the 1338 fresco Allegory of Good Government by Ambrogio Lorenzetti."
+   },
+   {
+    "title": "Hourglass (Wikipedia; partly — cites Mills, Day & Parkes 1996, Eur. J. Phys. 17:97)",
+    "author": "Wikipedia contributors",
+    "year": "2026",
+    "url": "https://en.wikipedia.org/wiki/Hourglass",
+    "quote": "The earliest recorded reference that can be said with certainty to refer to a marine sandglass dates from c. 1345, in a receipt of Thomas de Stetesham, clerk of the King's ship La George, in the reign of Edward III of England"
+   },
+   {
+    "title": "Marine sandglass (Wikipedia; partly)",
+    "author": "Wikipedia contributors",
+    "year": "2026",
+    "url": "https://en.wikipedia.org/wiki/Marine_sandglass",
+    "quote": "Filled with the amount of sand suitable for measuring a lapse of half an hour, each time the sand emptied was also called a \"glass\"; eight glasses (four hours) defined a \"watch\"."
+   },
+   {
+    "title": "Marine sandglass (Wikipedia; partly)",
+    "author": "Wikipedia contributors",
+    "year": "2026",
+    "url": "https://en.wikipedia.org/wiki/Marine_sandglass",
+    "quote": "Used together with the chip log, smaller marine sandglasses were also used to measure the boat speed through the water in knots."
+   },
+   {
+    "title": "Half-hour sandglass, ca. 1500–25, acc. no. 12.23.1 (Met Open Access API record)",
+    "author": "The Metropolitan Museum of Art",
+    "year": "n.d.",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/191871",
+    "quote": "\"title\":\"Half-hour sandglass\""
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "claim": "Granular discharge through an orifice is nearly independent of fill height (unlike a liquid) because of the Janssen effect; Beverloo law W ∝ ρ g^0.5 (D − kd)^2.5.",
+  "verdict": "supported",
+  "correction": "Correct. Mankoc et al. (2007): unlike fluids, flow rate does not depend on layer height once the layer exceeds ~1.2 silo diameters, because bottom pressure saturates (Janssen effect). Beverloo law W = C ρb √g (D0 − k dp)^5/2, k typically 1–2 (2.9 for sand). Original: Beverloo, Leniger & van de Velde, Chem. Eng. Sci. 15, 260 (1961) — not fetched.",
+  "sources": [
+   {
+    "title": "The flow rate of granular materials through an orifice (arXiv:0707.4550; Granular Matter 9, 407 (2007))",
+    "author": "C. Mankoc, A. Janda, R. Arévalo, J.M. Pastor, I. Zuriguel, A. Garcimartín, D. Maza",
+    "year": "2007",
+    "url": "https://arxiv.org/pdf/0707.4550",
+    "quote": "Contrary to the fluids, when a silo is discharged by gravity, the flow rate does not depend on the height of the granular layer. Indeed, when the thickness of the layer is greater than a value close to 1.2 times the diameter of the silo, the pressure at the bottom of the silo saturates due to the Janssen effect and hence, the flow rate remains about constant."
+   },
+   {
+    "title": "The flow rate of granular materials through an orifice (arXiv:0707.4550; Granular Matter 9, 407 (2007))",
+    "author": "C. Mankoc, A. Janda, R. Arévalo, J.M. Pastor, I. Zuriguel, A. Garcimartín, D. Maza",
+    "year": "2007",
+    "url": "https://arxiv.org/pdf/0707.4550",
+    "quote": "was proposed by Beverloo et al. [5] and has the form: W = Cρb √g(D0 − kdp)5/2 (1)"
+   },
+   {
+    "title": "The flow rate of granular materials through an orifice (arXiv:0707.4550; Granular Matter 9, 407 (2007))",
+    "author": "C. Mankoc, A. Janda, R. Arévalo, J.M. Pastor, I. Zuriguel, A. Garcimartín, D. Maza",
+    "year": "2007",
+    "url": "https://arxiv.org/pdf/0707.4550",
+    "quote": "in a range of 1 < k < 2 depending on the particle and hopper properties. Yet there are some exceptions, like the flow of sand, where the value of k turns to be 2.9."
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "claim": "Hourglass 'sand' was often not sand: ground marble, eggshell, lead/tin dust.",
+  "verdict": "partly",
+  "correction": "Wikipedia quotes Mills, Day & Parkes (1996, Eur. J. Phys.): 'powdered marble, tin/lead oxides, [or] pulverized, burnt eggshell' — oxides, not metal dust. Primary paper not fetched; treat as secondary.",
+  "sources": [
+   {
+    "title": "Hourglass (Wikipedia; partly — cites Mills, Day & Parkes 1996, Eur. J. Phys. 17:97)",
+    "author": "Wikipedia contributors",
+    "year": "2026",
+    "url": "https://en.wikipedia.org/wiki/Hourglass",
+    "quote": "The material used in most bulbs was \"powdered marble, tin/lead oxides, [or] pulverized, burnt eggshell\"."
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "claim": "Athenian law courts timed speeches by klepsydra; the Agora Museum klepsydra holds about 6.4 litres (2 choes) and runs about 6 minutes.",
+  "verdict": "supported",
+  "correction": "Correct. Agora Museum P 2084, late 5th century BC, H. 0.172 m, inscribed ΧΧ (2 choes ≈ 6.4 L, ~6 min) and ΑΝΤΙΟ (tribe Antiochis). Aristotle Ath. Pol. 67 gives allowances in choes (Kenyon renders 'gallons'): 10 + 3 for cases over 5,000 drachmas, etc.; an official stops the tube while documents are read.",
+  "sources": [
+   {
+    "title": "Birth of Democracy: The Speakers (agathe.gr, ASCSA Agora Excavations; Wayback Machine copy, live page now 404)",
+    "author": "American School of Classical Studies at Athens",
+    "year": "2022 capture",
+    "url": "http://web.archive.org/web/20221107191241/http://www.agathe.gr/democracy/the_speakers.html",
+    "quote": "Fragmentary waterclock (klepsydra), late 5th century B.C. H.: 0.172 m. Athens, Agora Museum P 2084."
+   },
+   {
+    "title": "Birth of Democracy: The Speakers (agathe.gr, ASCSA Agora Excavations; Wayback Machine copy, live page now 404)",
+    "author": "American School of Classical Studies at Athens",
+    "year": "2022 capture",
+    "url": "http://web.archive.org/web/20221107191241/http://www.agathe.gr/democracy/the_speakers.html",
+    "quote": "Since the pot held two choes, its total capacity was about 6.4 liters, which takes about six minutes to run out."
+   },
+   {
+    "title": "Aristotle, The Athenian Constitution, ch. 67 (Kenyon translation; Project Gutenberg text via archive.org)",
+    "author": "Aristotle, tr. Frederic G. Kenyon",
+    "year": "1891 tr.",
+    "url": "https://archive.org/download/theathenianconst26095gut/pg26095.txt",
+    "quote": "Water-clocks are provided, having small supply-tubes, into which the water is poured by which the length of the pleadings is regulated. Ten gallons are allowed for a case in which an amount of more than five thousand drachmas is involved, and three for the second speech on each side."
+   },
+   {
+    "title": "Aristotle, The Athenian Constitution, ch. 67 (Kenyon translation; Project Gutenberg text via archive.org)",
+    "author": "Aristotle, tr. Frederic G. Kenyon",
+    "year": "1891 tr.",
+    "url": "https://archive.org/download/theathenianconst26095gut/pg26095.txt",
+    "quote": "The official chosen by lot to superintend the water-clock places his hand on the supply tube whenever the clerk is about to read a resolution or law or affidavit or treaty."
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "claim": "Al-Jazari described water clocks in his treatise of 1206.",
+  "verdict": "supported",
+  "correction": "Correct: al-Jazari's Book of Knowledge of Ingenious Mechanical Devices, written AD 1206; Needham calls him an outstanding engineer and horologist and figures water-power devices from his treatise on striking clepsydras.",
+  "sources": [
+   {
+    "title": "Science and Civilisation in China, Vol. 4 Pt 2: Mechanical Engineering (archive.org djvu.txt OCR)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1965",
+    "url": "https://archive.org/download/Science-and-Civilisation-in-China/Vol.4-2%201965%20Physics%20and%20Physical%20Technology%2C%20Mechanical%20Engineering_djvu.txt",
+    "quote": "This was written in +1206 at the command of his Sultan by Aba’l-’Izz Isma‘il ibn al-Razzaz al-Jazari, an outstanding engineer and horologist."
+   },
+   {
+    "title": "Science and Civilisation in China, Vol. 4 Pt 2: Mechanical Engineering (archive.org djvu.txt OCR)",
+    "author": "Joseph Needham (with Wang Ling)",
+    "year": "1965",
+    "url": "https://archive.org/download/Science-and-Civilisation-in-China/Vol.4-2%201965%20Physics%20and%20Physical%20Technology%2C%20Mechanical%20Engineering_djvu.txt",
+    "quote": "from al-Jazari’s treatise on striking clepsydras"
+   }
+  ]
+ }
+]

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Anatomy of a Water Clock and Hourglass: time from flow — Zero Page Labs</title>
+  <meta name="description" content="Shape a water clock so its level falls evenly, keep an inflow clock steady, see why sand runs at one speed, and watch Su Song's wheel step a bucket at a time.">
+  <link rel="canonical" href="https://zeropagelabs.com/experiments/mechanical-watch/water-clock/">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="../watch.css">
+  <link rel="stylesheet" href="water.css">
+  <script type="module" src="wclock.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#out">Skip to the water clock</a>
+<header class="topbar">
+  <a href="/" class="brand"><span aria-hidden="true">ø</span> Zero Page Labs</a>
+  <a href="/experiments/">Experiments ↗</a>
+</header>
+
+<main class="watch water">
+  <header class="title-row">
+    <div>
+      <p class="kicker">Water and sand · <span class="series">companion to <a href="../">the mechanical watch</a>, <a href="../quartz/">quartz</a>, <a href="../grandfather-clock/">the grandfather clock</a>, <a href="../atomic-clock/">the atomic clock</a>, <a href="../sundial/">the sundial</a> and <a href="../tuning-fork/">the tuning-fork watch</a></span></p>
+      <h1>Anatomy of a <em>Water Clock</em></h1>
+      <p class="lede">Before anything oscillated, people measured time by letting something run out. The trouble is that water does not run out evenly. Four answers to that problem, from Egypt, Alexandria and China to the sandglass; one of them, Su Song’s water wheel, Needham called the first escapement.</p>
+    </div>
+    <div class="title-side">
+      <p class="status" id="w-status" role="status" aria-live="polite">RUNNING</p>
+      <button type="button" id="w-pause" class="round" aria-pressed="false">Pause</button>
+    </div>
+  </header>
+
+  <section class="w-part" id="out" aria-labelledby="out-h">
+    <header class="w-head"><p class="kicker">1 · The outflow clock</p><h2 id="out-h">Water runs out fastest when the vessel is full</h2>
+      <p>Water leaves a hole at a speed set by the depth above it, so a straight-sided vessel loses its first hour’s water much faster than its last. The answer is the shape of the vessel.</p></header>
+    <div class="bench w-bench">
+      <figure class="stage-wrap"><svg id="w-vessel" class="w-svg" viewBox="-110 0 220 196" role="img" aria-label="An outflow water clock with twelve hour marks"></svg>
+        <figcaption>Twelve hours, run in 24 seconds. The ticks inside the wall are the hour marks.</figcaption></figure>
+      <div class="col">
+        <section class="panel"><h3>Shape of the vessel</h3>
+          <label class="q-slider"><span>Taper</span><input type="range" id="w-k" min="0" max="1" step="0.05" value="0" aria-describedby="w-k-note"><output id="w-k-out"></output></label>
+          <p class="note" id="w-k-note"></p>
+          <svg id="w-lchart" class="s-chart" viewBox="0 0 320 118" role="img" aria-label="Water level against time, with an even fall for comparison"></svg>
+          <div class="g-buttons"><button type="button" class="ghost" data-restart="t1">Fill it again</button></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="w-part" id="in" aria-labelledby="in-h">
+    <header class="w-head"><p class="kicker">2 · The inflow clock</p><h2 id="in-h">Keep the push constant</h2>
+      <p>Turn the problem round: measure the water coming in, with a float to read it, and keep the supply always full so it pushes the same at every hour. The float goes back to Ctesibius; the overflow tank shown here is the method of Yan Su’s clock of 1030.</p></header>
+    <div class="bench w-bench">
+      <figure class="stage-wrap"><svg id="w-inflow" class="w-svg" viewBox="-140 -14 240 176" role="img" aria-label="A supply tank feeding a cylinder with a float and pointer"></svg>
+        <figcaption>Supply tank on the left, receiving vessel with float and pointer on the right. Twelve hours in 24 seconds.</figcaption></figure>
+      <div class="col">
+        <section class="panel"><h3>The supply</h3>
+          <div class="g-buttons"><button type="button" id="w-head" class="ghost" aria-pressed="true">Overflow on</button><button type="button" class="ghost" data-restart="t2">Start again</button></div>
+          <p class="note" id="w-in-note"></p>
+          <svg id="w-ichart" class="s-chart" viewBox="0 0 320 118" role="img" aria-label="Float height against time, with and without the overflow"></svg>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="w-part" id="sand" aria-labelledby="sand-h">
+    <header class="w-head"><p class="kicker">3 · The hourglass</p><h2 id="sand-h">Sand doesn’t care how much is left</h2>
+      <p>A sandglass needs no clever shape. Grains wedge against each other and the walls, which carry the weight of the sand above, so the stream through the neck runs at the same rate from full to empty.</p></header>
+    <div class="bench w-bench">
+      <figure class="stage-wrap"><svg id="w-glass" class="w-svg" viewBox="-110 0 220 180" role="img" aria-label="An hourglass running"></svg>
+        <figcaption>Whatever the neck, the run is shown in 20 seconds.</figcaption></figure>
+      <div class="col">
+        <section class="panel"><h3>The neck</h3>
+          <label class="q-slider"><span>Neck</span><input type="range" id="w-d" min="2" max="6" step="0.1" value="4"><output id="w-d-out"></output></label>
+          <p class="w-run" id="w-run"></p>
+          <p class="note">Beverloo’s rule: the flow of grains goes as (D − k·d)<sup>2.5</sup>, with D the neck, d the grain and k between 1 and 2. Here the grain is 0.2 mm, k is 1.5, and a 4 mm neck is set to run an hour, so a neck half as wide runs about seven times as long.</p>
+          <svg id="w-hchart" class="s-chart" viewBox="0 0 320 118" role="img" aria-label="Sand left against time, beside water from a straight-sided vessel"></svg>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="w-part" id="su" aria-labelledby="su-h">
+    <header class="w-head"><p class="kicker">4 · Su Song’s clock tower</p><h2 id="su-h">A water wheel that waits</h2>
+      <p>Su Song’s astronomical clock tower at Kaifeng, between about 9 and 12 metres tall, turned a bronze armillary sphere and a celestial globe. Its power came from a water wheel 11 feet across with 36 scoops, fed from a constant-level tank. A wooden pilot model was built in 1088 and the treatise describing it was presented in 1094.</p></header>
+    <div class="bench w-bench">
+      <figure class="stage-wrap"><svg id="w-wheel" class="w-svg" viewBox="-110 -140 250 230" role="img" aria-label="A water wheel with buckets, held by a steelyard until a bucket is full"></svg>
+        <figcaption>The wheel and its stepping linkage, drawn simply. Four times fast.</figcaption></figure>
+      <div class="col">
+        <section class="panel"><h3>One bucket at a time</h3>
+          <p class="w-run" id="w-steps" role="status" aria-live="off"></p>
+          <p class="note">The wheel cannot simply turn: a pair of steelyards, which Needham calls the “celestial balance”, holds each scoop until it has filled. Then it tips, a lock lifts, the wheel moves on one spoke and is locked again. All 36 scoops fill in one <i>ke</i> of 14 minutes 24 seconds, so each step comes about every 24 seconds. Needham called it the first of all escapements: the same idea of letting the power go in equal, counted steps that the anchor and the lever use.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="apart-grid q-explain" aria-label="More about water clocks and sandglasses" id="w-explain">
+    <article><h3>The Karnak clock</h3><p>The oldest surviving water clock comes from the temple of Karnak and dates from about 1400 BC, the reign of Amenhotep III. It is an alabaster vessel about 14 inches high, shaped like a cut-off cone, with its hour scales inside. Needham saw its sloping sides as a rough attempt to make up for the water running out faster when the vessel was full.</p></article>
+    <article><h3>Ctesibius and the float</h3><p>Vitruvius credits Ctesibius of Alexandria, in the middle of the 3rd century BC, with a better clock: water through a hole bored in gold or a gem, so it would not wear or clog, filling a vessel with a float that turned toothed drums and moved a pointer. A pair of fitted cones, one closing into the other as the float rose, regulated the inflow. Measuring the water coming in, not going out, was the key step; a constant-level tank came later.</p></article>
+    <article><h3>Water in court</h3><p>Athens timed speeches with a water clock. One from the Agora, of the late 5th century BC and 17 cm high, is marked to hold 2 choes, about 6.4 litres, which runs for about six minutes. Aristotle’s Athenian Constitution says how much water each kind of case was allowed, and that an official stopped the flow while documents were read.</p></article>
+    <article><h3>Compensating tanks</h3><p>Chinese clockmakers chained vessels together, each topping up the next, so that the last one’s level hardly changed. Later tradition credits Lü Cai, who died in AD 665, with three compensating tanks above the receiving vessel; Yan Su’s lotus clepsydra of 1030 used an overflow tank instead, and the Canton clepsydra of 1316 has two compensating tanks. Al-Jazari’s treatise of 1206 describes striking water clocks in the Islamic world.</p></article>
+    <article><h3>The sandglass</h3><p>Ambrogio Lorenzetti painted one in Siena in 1338, the first known picture, and Edward III’s ship <i>La George</i> bought twelve “glass horologes” about 1345. At sea a half-hour glass was one “glass” and eight made a four-hour watch; with the log line it timed a ship’s speed. Glasses were filled with powdered marble, tin and lead oxides, or burnt eggshell.</p></article>
+    <article><h3>Why sand runs steadily</h3><p>A liquid’s pressure grows with depth, so it drains faster from a full vessel. Grains wedge into arches and lean on the walls, which take the weight of the sand above (the Janssen effect). Once the sand is deeper than about 1.2 times the width of its container, the flow through the neck no longer depends on how much is left.</p></article>
+  </section>
+
+  <section class="about">
+    <div><h2>What this is</h2><p>A teaching model. The outflow vessel follows Torricelli’s law, water leaving at √(2gh), and its shape is the one free choice: a radius growing as height to the power k. The level then falls as (1 − t/T)<sup>1/(½ + 2k)</sup>, which is even only for k = ¼. The hourglass follows Beverloo’s rule. Su Song’s wheel steps once per filled scoop. The anchor of <a href="../grandfather-clock/">the grandfather clock</a> and the lever of <a href="../">the mechanical watch</a> do the same job with a swinging oscillator instead of a filling bucket.</p></div>
+    <div><h2>What’s simplified</h2><ul>
+        <li>The vessels are idealised: a vessel of the chosen shape with a narrow floor, water leaving at Torricelli’s speed and no viscosity. The Karnak vessel, a truncated cone (frustum), is not one of the shapes on the slider.</li>
+        <li>Every outflow and inflow run is scaled to twelve hours and shown in 24 seconds. The draining supply in the inflow clock is a straight-sided tank sized to deliver the same water in the same time.</li>
+        <li>The sandglass is drawn simply; the sand in each bulb is not a true cone. Beverloo’s k is set at 1.5 and the 4 mm, one-hour reference is ours.</li>
+        <li>Su Song’s wheel is reduced to one scoop, one steelyard and one lock, run four times fast; the real linkage had two steelyards and more parts. The 24-second step is worked out from 36 scoops a ke.</li>
+      </ul></div>
+    <div class="sources"><h2>Sources</h2><ol id="w-sources">
+        <li>Joseph Needham, <i>Science and Civilisation in China</i>, vol. 3 (1959), <a href="https://archive.org/download/cftri.9621sciencecivilisat0000jose/cftri.9621sciencecivilisat0000jose_djvu.txt"><cite>archive.org text</cite></a>. The Karnak clock; the flower-pot shape as compensation; Ctesibius; Lü Cai, Yan Su and the Canton clepsydra.</li>
+        <li>Joseph Needham, <i>Science and Civilisation in China</i>, vol. 4 pt 2 (1965), <a href="https://archive.org/download/Science-and-Civilisation-in-China/Vol.4-2%201965%20Physics%20and%20Physical%20Technology%2C%20Mechanical%20Engineering_djvu.txt"><cite>archive.org text</cite></a>. Su Song’s tower, its dates and height; the 11-foot wheel and 36 scoops; the celestial balance; one ke; the first of all escapements; al-Jazari.</li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Water_clock"><cite>Water clock</cite></a>. The Karnak clock’s date.</li>
+        <li>Wikipédia, <a href="https://fr.wikipedia.org/wiki/Clepsydre_dans_l%27%C3%89gypte_antique"><cite>Clepsydre dans l’Égypte antique</cite></a>. The Karnak clock in the Egyptian Museum, Cairo.</li>
+        <li>OpenStax, <i>College Physics 2e</i>, <a href="https://openstax.org/books/college-physics-2e/pages/12-3-the-most-general-applications-of-bernoullis-equation"><cite>12.3, Torricelli’s theorem</cite></a>. Water leaves at √(2gh).</li>
+        <li>NIST, <a href="https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/walk-through-time-early-clocks"><cite>A Walk Through Time: Early Clocks</cite></a>. Water clocks and Su Song’s tower.</li>
+        <li>Vitruvius, tr. Joseph Gwilt, <a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/9*.html"><cite>De Architectura, Book IX</cite></a>. Ctesibius’ clock: the gem orifice, the float and the drums.</li>
+        <li>C. Mankoc et al., <i>Granular Matter</i> (2007), <a href="https://arxiv.org/pdf/0707.4550"><cite>The flow rate of granular materials through an orifice</cite></a>. Beverloo’s rule; flow independent of height; the Janssen effect.</li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Hourglass"><cite>Hourglass</cite></a>. Lorenzetti, 1338; La George, c. 1345; what the glasses were filled with.</li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Marine_sandglass"><cite>Marine sandglass</cite></a>. Glasses and watches at sea; the log line.</li>
+        <li>The Metropolitan Museum of Art, <a href="https://collectionapi.metmuseum.org/public/collection/v1/objects/191871"><cite>Half-hour sandglass, c. 1500–25</cite></a>. A surviving half-hour glass.</li>
+        <li>American School of Classical Studies (archived), <a href="http://web.archive.org/web/20221107191241/http://www.agathe.gr/democracy/the_speakers.html"><cite>Birth of Democracy: The Speakers</cite></a>. The Agora water clock: 2 choes, about 6 minutes.</li>
+        <li>Aristotle, tr. F. G. Kenyon, <a href="https://archive.org/download/theathenianconst26095gut/pg26095.txt"><cite>The Athenian Constitution, ch. 67</cite></a>. Water allowances and stopping the flow.</li>
+      </ol></div>
+  </section>
+</main>
+</body>
+</html>

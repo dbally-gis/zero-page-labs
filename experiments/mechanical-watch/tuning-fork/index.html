@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Anatomy of a Tuning-Fork Watch: the watch that hummed — Zero Page Labs</title>
+  <meta name="description" content="The 1960 Accutron: a tuning fork humming at 360 Hz turns the hands through a 300-tooth wheel. Slow it down, hear it, and see where it sits beside quartz.">
+  <link rel="canonical" href="https://zeropagelabs.com/experiments/mechanical-watch/tuning-fork/">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="../watch.css">
+  <link rel="stylesheet" href="fork.css">
+  <script type="module" src="fclock.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#f-controls">Skip to the controls</a>
+<header class="topbar">
+  <a href="/" class="brand"><span aria-hidden="true">ø</span> Zero Page Labs</a>
+  <a href="/experiments/">Experiments ↗</a>
+</header>
+
+<main class="watch fork">
+  <header class="title-row">
+    <div>
+      <p class="kicker">A fork, a transistor and a ratchet · <span class="series">companion to <a href="../">the mechanical watch</a>, <a href="../quartz/">quartz</a>, <a href="../grandfather-clock/">the grandfather clock</a>, <a href="../atomic-clock/">the atomic clock</a>, <a href="../sundial/">the sundial</a> and <a href="../water-clock/">water and sand</a></span></p>
+      <h1>Anatomy of a <em>Tuning-Fork Watch</em></h1>
+      <p class="lede">In 1960 Bulova put a tuning fork in a wristwatch. Max Hetzel’s Accutron kept a small steel fork humming 360 times a second with a transistor, and the fork pushed the hands round, a tooth at a time, through a wheel 2.4 mm across with 300 teeth. Bulova guaranteed it to within a minute a month.</p>
+    </div>
+    <div class="title-side">
+      <p class="status" id="f-status" role="status" aria-live="polite">HUMMING</p>
+      <button type="button" id="f-pause" class="round" aria-pressed="false">Pause</button>
+    </div>
+  </header>
+
+  <div class="bench f-bench">
+    <div>
+      <div class="f-figs">
+        <figure class="stage-wrap"><svg id="f-svg" class="f-svg" viewBox="-75 0 150 182" role="img" aria-label="The tuning fork with magnets on its tines between two coils, the cell and the transistor"></svg>
+          <figcaption>The fork and its drive, drawn not to scale.</figcaption></figure>
+        <figure class="stage-wrap"><svg id="f-wheel" class="f-wheel" viewBox="-115 -90 230 170" role="img" aria-label="The index wheel close up, with the index finger and the pawl"></svg>
+          <figcaption>The index wheel close up, drawn with 60 teeth so they can be seen.</figcaption></figure>
+      </div>
+    </div>
+    <div class="col" id="f-controls" tabindex="-1">
+      <section class="panel" aria-labelledby="sl-h">
+        <h2 id="sl-h">Slow it down</h2>
+        <label class="q-slider"><span>Speed</span><input type="range" id="f-slow" min="0" max="3" step="1" value="2" aria-describedby="f-slow-note"><output id="f-slow-out"></output></label>
+        <p class="note" id="f-slow-note"></p>
+        <p class="f-count" id="f-count"></p>
+      </section>
+      <section class="panel" aria-labelledby="pw-h">
+        <h2 id="pw-h">Power and hands</h2>
+        <div class="f-dialrow">
+          <svg id="f-dial" class="f-dial" viewBox="-50 -50 100 100" role="img" aria-label="The dial: the seconds hand sweeps"></svg>
+          <div>
+            <p class="note" id="f-status-note"></p>
+            <div class="g-buttons">
+              <button type="button" id="f-battery" class="ghost" aria-pressed="false">Take out the battery</button>
+              <button type="button" id="f-hum" class="ghost" aria-pressed="false">Hear the hum</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="ld-h">
+        <h2 id="ld-h">What each clock counts</h2>
+        <svg id="f-ladder" class="f-ladder" viewBox="0 0 320 100" role="img" aria-label="Frequencies of the pendulum, balance wheel, tuning fork, quartz crystal and caesium atom on one scale"></svg>
+        <p class="note">Each step up the ladder counts faster, so each error in a single swing matters less. The fork sat between the balance wheel and the quartz crystal for about a decade.</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="apart-grid q-explain" aria-label="More about the tuning-fork watch" id="f-explain">
+    <article><h3>Why a fork</h3><p>A mechanical watch’s balance swings 2.5 to 4 times a second. The Accutron’s fork vibrates 360 times a second. Bulova regulated the 214 to an average of 2 seconds a day and guaranteed it would not gain or lose more than a minute a month.</p></article>
+    <article><h3>Keeping it humming</h3><p>Permanent magnets on the tines move in and out of drive coils. Hetzel’s patent adds a separate sensing coil: as the tines swing, it feeds a transistor that switches a pulse into the drive coils at the right moment, so the fork keeps itself going at its own frequency. A small mercury cell of 1.3 volts powers it, and you hear the result as a faint hum.</p></article>
+    <article><h3>Teeth finer than a hair</h3><p>The fork drives the hands through an index wheel 2.40 mm across with 300 teeth, 0.02 mm apart. A jewelled finger on one tine pushes it one tooth per vibration, and a jewelled pawl stops it slipping back; each jewel is 0.18 mm square. At 360 teeth a second the wheel turns 1.2 times a second, and the train takes that down to one turn a minute for the seconds hand, which sweeps.</p></article>
+    <article><h3>Setting the rate</h3><p>Two serrated regulators on the fork’s magnet cups set the rate. Each has seven divisions worth 2 seconds a day, for 28 seconds a day of range. Bulova set the watches to lose 2 seconds a day lying dial up, and rated them for 20 °F to 120 °F.</p></article>
+    <article><h3>First of its kind, not the first electric</h3><p>Hetzel began work at Bulova’s plant in Bienne in 1950, and his patent application dates from 1953. The Accutron went on sale in the United States and Canada on 25 October 1960; the Seiko Museum calls it the world’s first tuning-fork watch. It was not the first electric watch: Hamilton’s went on sale on 3 January 1957, but kept time with a balance wheel.</p></article>
+    <article><h3>Into orbit, then overtaken</h3><p>Bulova claimed Accutron timers flew in Explorer XI, Telstar, Tiros, Syncom, Pegasus and Gemini V, and the National Air and Space Museum holds a Skylab timer with an Accutron movement. On 25 December 1969 Seiko’s Quartz Astron went on sale in Tokyo, counting a quartz crystal at 8,192 Hz to within five seconds a month. Bulova’s own Accuquartz kept the index wheel but let quartz set the time; the fork only turned the hands.</p></article>
+  </section>
+
+  <section class="about">
+    <div><h2>What this is</h2><p>A teaching model of the Accutron 214, not a working drawing. The fork vibrates at 360 Hz, the index wheel advances one of its 300 teeth per vibration, and the hands are driven from the wheel’s count. Compare <a href="../">the mechanical watch</a>, whose balance swings a few times a second, and <a href="../quartz/">the quartz watch</a>, which took the same idea of a fast, steady vibration much further.</p></div>
+    <div><h2>What’s simplified</h2><ul>
+        <li>The fork, coils and circuit are drawn to be read, not to scale or in the 214’s layout, and the separate sensing coil is left out of the drawing.</li>
+        <li>The close-up draws 60 teeth instead of 300, so each can be seen; the push and hold are shaped by eye.</li>
+        <li>The figures of 1.2 turns a second and 72 turns of the index wheel to one of the seconds hand are worked out from 360 vibrations and 300 teeth; the train’s tooth counts are not given here.</li>
+        <li>Without the battery the fork is shown ringing down over about a tenth of a second, set by eye.</li>
+        <li>The hum is a pure 360 Hz tone; the real watch’s sound has more to it.</li>
+        <li>The ladder’s quartz entry is today’s 32,768 Hz; the first Astron ran at 8,192 Hz.</li>
+      </ul></div>
+    <div class="sources"><h2>Sources</h2><ol id="f-sources">
+        <li>Max Hetzel, <a href="https://patents.google.com/patent/US2971323A/en"><cite>US Patent 2,971,323, Electronically-controlled timepiece</cite></a>. 1961. Priority 1953; magnets, drive and sensing coils, transistor; 1.3 volts; the index wheel.</li>
+        <li>Bulova Watch Company, <a href="https://archive.org/details/manualzilla-id-6029882"><cite>ACCUTRON Service Manual, Series 214</cite></a>. Index wheel 2.40 mm, 300 teeth 0.02 mm apart, jewels 0.18 mm square (page n3); regulators, 7 divisions of 2 s/day (n12, n29); set to lose two seconds a day dial up, and a minute a month (n29); the hands in synchronism (n30).</li>
+        <li>Bulova Watch Company, <a href="https://archive.org/details/manualzilla-id-6029882/page/n3/mode/1up"><cite>Service Manual, the index wheel</cite></a>.</li>
+        <li>Bulova Watch Company, <a href="https://archive.org/details/manualzilla-id-6029882/page/n12/mode/1up"><cite>Service Manual, regulation</cite></a>.</li>
+        <li>Bulova Watch Company, <a href="https://archive.org/details/manualzilla-id-6029882/page/n29/mode/1up"><cite>Service Manual, timing</cite></a>.</li>
+        <li>Bulova Watch Company, <a href="https://archive.org/details/manualzilla-id-6029882/page/n30/mode/1up"><cite>Service Manual, the hands</cite></a>.</li>
+        <li>Bulova Watch Company, <a href="https://archive.org/details/questions-most-frequently-asked-about-bulova-accutron-and-some-answers"><cite>Questions most frequently asked about Bulova Accutron</cite></a>. c. 1965. Work begun in Bienne in 1950; introduced 25 October 1960; regulated to an average of 2 seconds a day; the one-minute-a-month guarantee; Bulova’s list of satellites.</li>
+        <li>Science Museum Group, <a href="https://collection.sciencemuseumgroup.org.uk/objects/co865/bulova-accutron-electronic-wristwatch-c-1963"><cite>Bulova ‘Accutron’ electronic wristwatch, c. 1963</cite></a>. Hetzel and the Accutron.</li>
+        <li>Seiko Museum Ginza, <a href="https://museum.seiko.co.jp/en/collections/etc/collect021/"><cite>Bulova Accutron</cite></a>. The world’s first tuning-fork watch; 360 Hz; the hum.</li>
+        <li>National Air and Space Museum, <a href="https://airandspace.si.edu/collection-objects/timer-skylab/nasm_A19761052000"><cite>Timer, Skylab</cite></a>. An Accutron movement in a Skylab timer.</li>
+        <li>NASA, <a href="https://ntrs.nasa.gov/api/citations/19790014808/downloads/19790014808.pdf"><cite>ALSEP Termination Report</cite></a>. Bulova among the subcontractors.</li>
+        <li>IEEE / ETHW, <a href="https://ethw.org/Milestones:Electronic_Quartz_Wristwatch,_1969"><cite>Milestones: Electronic Quartz Wristwatch, 1969</cite></a>. The Quartz Astron, 25 December 1969.</li>
+        <li>Seiko, <a href="https://seikowatches.com/se-en/customerservice/knowledge/quartz-knowledge"><cite>Quartz knowledge</cite></a>. The Astron at 8,192 Hz and five seconds a month.</li>
+        <li>Electric Watches, <a href="https://electric-watches.co.uk/makers/accutron/accuquartz-224/"><cite>Accuquartz 224</cite></a>. A passive fork turning the hands through the index mechanism.</li>
+        <li>Time+Tide, <a href="https://timeandtidewatches.com/hi-beat-watches-guide-watch-education/"><cite>What’s the frequency?</cite></a>. Balance frequencies of 2.5 to 4 Hz.</li>
+        <li>Horopedia, <a href="https://horopedia.org/?p=69303"><cite>Frequency</cite></a>. Balance frequencies.</li>
+        <li>Grand Seiko, <a href="https://www.grand-seiko.com/in-en/collections/movement/mechanical/9S27"><cite>Caliber 9S27</cite></a>. A mechanical calibre’s beat.</li>
+        <li>Grand Seiko, <a href="https://www.grand-seiko.com/instructions/html/GS_9F_en/AGFISYaqidwlqp.html"><cite>Caliber 9F</cite></a>. Quartz at 32,768 Hz.</li>
+        <li>BIPM, <a href="https://www.bipm.org/en/si-base-units/second"><cite>SI base unit: second</cite></a>. Caesium at 9,192,631,770 Hz.</li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Seconds_pendulum"><cite>Seconds pendulum</cite></a>. Each swing a second, a whole cycle two: 0.5 Hz.</li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Pendulum_clock"><cite>Pendulum clock</cite></a>. A grandfather clock’s seconds pendulum.</li>
+        <li>Radio-Electronics (1958), via RF Cafe, <a href="https://www.rfcafe.com/references/radio-electronics/electric-wristwatch-february-1958-radio-electronics.htm"><cite>Electric Wristwatch</cite></a>. Hamilton’s electric watch, on sale 3 January 1957, with a balance wheel.</li>
+        <li>Science Museum Group, <a href="https://collection.sciencemuseumgroup.org.uk/objects/co829/hamilton-electric-wrist-watch-1957"><cite>Hamilton Electric Wrist-Watch, 1957</cite></a>. The Hamilton of 1957.</li>
+      </ol></div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,580 @@
+[
+  {
+    "id": 1,
+    "claim": "Sundials show local apparent (solar) time; clocks show mean time in a zone; the difference has three parts: equation of time, longitude from the zone meridian, and daylight saving.",
+    "verdict": "supported",
+    "correction": "Correct. USNO: apparent solar time is what a sundial reads; civil (zone) time approximates local mean solar time only on the zone's defining meridian and only when daylight (summer) time is not in effect; mean solar time differs from civil time by 4 min per degree from that meridian; apparent time additionally differs by the Equation of Time. (Strictly, civil time is UTC-based, within 0.9 s of mean solar time at Greenwich.)",
+    "sources": [
+      {
+        "title": "The Equation of Time",
+        "author": "U.S. Naval Observatory, Astronomical Applications Department",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://aa.usno.navy.mil/faq/eqtime",
+        "quote": "Apparent solar time is what a perfectly constructed and calibrated sundial would read at a given location; it is based on the actual position of the Sun in the sky."
+      },
+      {
+        "title": "The Equation of Time",
+        "author": "U.S. Naval Observatory, Astronomical Applications Department",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://aa.usno.navy.mil/faq/eqtime",
+        "quote": "Therefore, civil time can be considered a good approximation to local mean solar time only along the defining meridian of longitude in each time zone , and only when daylight time (summer time) is not in effect."
+      },
+      {
+        "title": "The Equation of Time",
+        "author": "U.S. Naval Observatory, Astronomical Applications Department",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://aa.usno.navy.mil/faq/eqtime",
+        "quote": "This constant offset, different for each location, actually applies to both kinds of solar time, although apparent solar time also is subject to the Equation of Time variations."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "claim": "The equation of time ranges between about -14 min (around 11-12 February) and +16 min (around 3 November), crossing zero four times a year (about 15 April, 13 June, 1 September, 25 December).",
+    "verdict": "supported",
+    "correction": "Correct (sign convention: EoT = apparent minus mean; sundial slow in Feb, fast in Nov). Running NOAA's Solar Calculator algorithm (main.js calcEquationOfTime, 12:00 UT) for 2026 gives: minimum -14.23 min (-14 m 14 s) on 11 Feb; maximum +16.49 min (+16 m 30 s) on 3 Nov; secondary extrema +3.64 min on 14 May and -6.56 min on 26 Jul; zero crossings between 15/16 Apr, on 13 Jun, between 1/2 Sep, and on 25 Dec. Authoritative text sources give rounded figures (14 min Feb / 16 min Nov) rather than exact dates; the dates are computed, not quoted.",
+    "sources": [
+      {
+        "title": "On ships, trains, and the equation of time",
+        "author": "Anna Sajina, Physics Today 61(11):76",
+        "year": "2008",
+        "url": "https://physicstoday.aip.org/quick-study/on-ships-trains-and-the-equation-of-time",
+        "quote": "The minimum and maximum values for the equation occur in February, when the sundial will lag a mean-time watch by 14 minutes, and in November, when the sundial will be ahead by 16 minutes."
+      },
+      {
+        "title": "The Equation of Time",
+        "author": "U.S. Naval Observatory, Astronomical Applications Department",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://aa.usno.navy.mil/faq/eqtime",
+        "quote": "Although the fractional change in the rate of the Sun's apparent daily motion is tiny (about 0.03%), the accumulated time difference can reach as much as 16 minutes."
+      },
+      {
+        "title": "The Equation of Time",
+        "author": "U.S. Naval Observatory, Astronomical Applications Department",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://aa.usno.navy.mil/faq/eqtime",
+        "quote": "Technically, the Equation of Time is the difference apparent solar time minus mean solar time"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "claim": "The equation of time has two causes: the eccentricity of Earth's orbit (Kepler's second law, faster near perihelion in early January) and the tilt (obliquity) of Earth's axis, ~23.44 degrees.",
+    "verdict": "supported",
+    "correction": "Correct. USNO names obliquity (23.4 deg) and eccentricity (0.0167), perihelion in early January, and the equal-areas law; note USNO's page mislabels equal areas as 'Kepler's third law' - it is Kepler's second law, as Physics Today's wording ('sweeping out an equal area in equal time') implies. USNO stresses the two effects have similar magnitudes (obliquity part up to about +/-10 min, eccentricity part about +/-7.5 min), so neither is 'the main cause'. NOAA's code gives mean obliquity 23 deg 26' 21.448\" = 23.439 deg at J2000 (about 23.436 deg in 2026).",
+    "sources": [
+      {
+        "title": "The Equation of Time",
+        "author": "U.S. Naval Observatory, Astronomical Applications Department",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://aa.usno.navy.mil/faq/eqtime",
+        "quote": "Seasonal variations due to the 23.4° tilt, or obliquity , of the Earth's axis."
+      },
+      {
+        "title": "The Equation of Time",
+        "author": "U.S. Naval Observatory, Astronomical Applications Department",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://aa.usno.navy.mil/faq/eqtime",
+        "quote": "The Earth is closest to the Sun, that is, at perihelion , in early January and is farthest from the Sun, at aphelion , in early July."
+      },
+      {
+        "title": "The Equation of Time",
+        "author": "U.S. Naval Observatory, Astronomical Applications Department",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://aa.usno.navy.mil/faq/eqtime",
+        "quote": "As can be seen from the graph, the two effects have similar magnitudes, so that it is not correct to say that either the obliquity effect or the eccentricity effect dominates or is the \"main cause\" of the Equation of Time."
+      },
+      {
+        "title": "On ships, trains, and the equation of time",
+        "author": "Anna Sajina, Physics Today 61(11):76",
+        "year": "2008",
+        "url": "https://physicstoday.aip.org/quick-study/on-ships-trains-and-the-equation-of-time",
+        "quote": "In the 17th century, astronomer Johannes Kepler discovered that each planet travels in an elliptical orbit around the Sun, sweeping out an equal area in equal time. As a consequence, Earth travels along its orbit fastest at the perihelion, when it is closest to the Sun."
+      },
+      {
+        "title": "NOAA Solar Calculator source code (main.js)",
+        "author": "NOAA Global Monitoring Laboratory",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://gml.noaa.gov/grad/solcalc/main.js",
+        "quote": "var seconds = 21.448 - t*(46.8150 + t*(0.00059 - t*(0.001813)));\n\tvar e0 = 23.0 + (26.0 + (seconds/60.0))/60.0;"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "claim": "NOAA approximation formulas: fractional year gamma; eqtime = 229.18*(0.000075+0.001868cos(g)-0.032077sin(g)-0.014615cos(2g)-0.040849sin(2g)) minutes; decl = 0.006918-0.399912cos(g)+0.070257sin(g)-0.006758cos(2g)+0.000907sin(2g)-0.002697cos(3g)+0.00148sin(3g) radians.",
+    "verdict": "supported",
+    "correction": "Exact match to the NOAA PDF. gamma = 2*pi/365*(day_of_year - 1 + (hour - 12)/24) radians (366 in leap years); eqtime in minutes; decl in radians. PDF text was extracted from the PDF's content streams (equation objects); spacing normalised, dashes are the PDF's en dashes. This simplified series is coarser than the calculator's Meeus algorithm (e.g. 3.93 vs 3.64 min on 14 May 2026).",
+    "sources": [
+      {
+        "title": "General Solar Position Calculations",
+        "author": "NOAA Global Monitoring Division",
+        "year": "2017",
+        "url": "https://gml.noaa.gov/grad/solcalc/solareqns.PDF",
+        "quote": "First, the fractional year (γ) is calculated, in radians."
+      },
+      {
+        "title": "General Solar Position Calculations",
+        "author": "NOAA Global Monitoring Division",
+        "year": "2017",
+        "url": "https://gml.noaa.gov/grad/solcalc/solareqns.PDF",
+        "quote": "eqtime = 229.18*(0.000075 + 0.001868cos(γ) – 0.032077sin(γ) – 0.014615cos(2γ) – 0.040849sin(2γ))"
+      },
+      {
+        "title": "General Solar Position Calculations",
+        "author": "NOAA Global Monitoring Division",
+        "year": "2017",
+        "url": "https://gml.noaa.gov/grad/solcalc/solareqns.PDF",
+        "quote": "decl = 0.006918 – 0.399912cos(γ) + 0.070257sin(γ) – 0.006758cos(2γ) + 0.000907sin(2γ) – 0.002697cos(3γ) + 0.00148sin(3γ)"
+      },
+      {
+        "title": "General Solar Position Calculations",
+        "author": "NOAA Global Monitoring Division",
+        "year": "2017",
+        "url": "https://gml.noaa.gov/grad/solcalc/solareqns.PDF",
+        "quote": "From γ, we can estimate the equation of time (in minutes) and the solar declination angle (in radians)."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "claim": "NOAA values for the equation of time on 11 Feb, 14 May, 26 Jul and 3 Nov 2026.",
+    "verdict": "partly",
+    "correction": "Computed, not quoted: live calculator output is JavaScript-rendered, so values were computed by re-implementing NOAA's published calcEquationOfTime (main.js, Meeus-based) at 12:00 UT: 11 Feb 2026 = -14.23 min (-14 m 14 s); 14 May 2026 = +3.64 min (+3 m 38 s); 26 Jul 2026 = -6.56 min (-6 m 34 s); 3 Nov 2026 = +16.49 min (+16 m 30 s). NOAA's simplified PDF series gives -14.20, +3.93, -6.57, +16.37 min. These four dates are the annual extrema in 2026. USNO's 'about -7 minutes' at end of July corroborates the July value. No verbatim table for 2026 was fetched.",
+    "sources": [
+      {
+        "title": "NOAA Solar Calculator source code (main.js)",
+        "author": "NOAA Global Monitoring Laboratory",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://gml.noaa.gov/grad/solcalc/main.js",
+        "quote": "var Etime = y * sin2l0 - 2.0 * e * sinm + 4.0 * e * y * sinm * cos2l0 - 0.5 * y * y * sin4l0 - 1.25 * e * e * sin2m;\n\treturn radToDeg(Etime)*4.0;\t// in minutes of time"
+      },
+      {
+        "title": "Solar Calculation Details",
+        "author": "NOAA Global Monitoring Laboratory",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://gml.noaa.gov/grad/solcalc/calcdetails.html",
+        "quote": "The calculations in the NOAA Sunrise/Sunset and Solar Position Calculators are based on equations from Astronomical Algorithms , by Jean Meeus."
+      },
+      {
+        "title": "The Equation of Time",
+        "author": "U.S. Naval Observatory, Astronomical Applications Department",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://aa.usno.navy.mil/faq/eqtime",
+        "quote": "For example, at the end of July, the Equation of Time value is about –7 minutes, so a sundial would show local apparent solar time that is about 7 minutes behind local mean solar time."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "claim": "Longitude correction: 4 minutes of time per degree of longitude (Earth turns 360 degrees in 24 h).",
+    "verdict": "supported",
+    "correction": "Correct: 1440 min / 360 deg = 4 min per degree; 15 deg per hour.",
+    "sources": [
+      {
+        "title": "The Equation of Time",
+        "author": "U.S. Naval Observatory, Astronomical Applications Department",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://aa.usno.navy.mil/faq/eqtime",
+        "quote": "For other places in the same time zone, mean solar time is 4 minutes earlier (later) than civil time for each degree of longitude east (west) of the defining meridian."
+      },
+      {
+        "title": "General Solar Position Calculations",
+        "author": "NOAA Global Monitoring Division",
+        "year": "2017",
+        "url": "https://gml.noaa.gov/grad/solcalc/solareqns.PDF",
+        "quote": "time_offset = eqtime + 4*longitude – 60*timezone"
+      },
+      {
+        "title": "A Walk Through Time - World Time Scales",
+        "author": "NIST Physical Measurement Laboratory",
+        "year": "2004 (archived page)",
+        "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/walk-through-time-world-time-scales",
+        "quote": "Given a 24 hour day and 360 degrees of longitude around the earth, it is obvious that the world's 24 time zones have to be 15 degrees wide, on average."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "claim": "A horizontal sundial's gnomon (style) must be parallel to Earth's axis, its angle to the horizontal equals the latitude, and the hour-line angle is tan(theta) = sin(phi) * tan(15 deg * h).",
+    "verdict": "partly",
+    "correction": "Correct physics, but the clean formula statement comes only from Wikipedia (last resort): tan(HH) = sin(L) tan(15 deg x t), HH measured from the noon line, t hours from apparent noon, valid for 6am-6pm (add 180 deg outside). The British Sundial Society paper supports the parallel-to-axis requirement; its horizontal-dial formula uses a midnight-based hour angle and did not extract cleanly. The NASS 'Calculating Dial Lines' page returned 404. Check: at latitude 51.5 deg the 3 pm line is atan(sin 51.5 deg) = 38.0 deg from noon.",
+    "sources": [
+      {
+        "title": "The Angles of the Time Lines on a Sundial",
+        "author": "Frank H. King, British Sundial Society",
+        "year": "1998",
+        "url": "https://sundialsoc.org.uk/documents/sph_triangles/TimeLines.pdf",
+        "quote": "It is essential for the gnomon to be parallel to the axis of the Earth because, given such an arrangement, the direction of the shadow of the gnomon at a given hour-angle of the sun is independent of the declination of the sun."
+      },
+      {
+        "title": "Sundial",
+        "author": "Wikipedia",
+        "year": "accessed 2026",
+        "url": "https://en.wikipedia.org/wiki/Sundial",
+        "quote": "The style must be parallel to the axis of the Earth's rotation for the sundial to be accurate throughout the year. The style's angle from horizontal is equal to the sundial's geographical latitude ."
+      },
+      {
+        "title": "Sundial",
+        "author": "Wikipedia",
+        "year": "accessed 2026",
+        "url": "https://en.wikipedia.org/wiki/Sundial",
+        "quote": "where L is the sundial's geographical latitude (and the angle the gnomon makes with the dial plate), H H is the angle between a given hour-line and the noon hour-line (which always points towards true north ) on the plane, and t is the number of hours before or after noon."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "claim": "Before standard time, towns kept local solar time; railways in Britain adopted London (Greenwich) time from the 1840s ('railway time'); US/Canada railroads adopted standard time zones on 18 November 1883; the International Meridian Conference of 1884 chose Greenwich.",
+    "verdict": "supported",
+    "correction": "Correct. Nuance: RMG says Britain's towns kept local time 'defined by the Sun' and, specifically, local mean times such as Bristol Mean Time (10 min behind GMT); the Railway Clearing House adopted GMT in December 1847; legal standard time in 1880. US railroads: 'Standard Railway Time System' on 18 Nov 1883 (NIST; Canada not covered by these sources). The 1884 Washington conference adopted the Greenwich meridian; US standard time became law only in March 1918.",
+    "sources": [
+      {
+        "title": "What is Greenwich Mean Time (GMT) - and why does it matter?",
+        "author": "Royal Museums Greenwich",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.rmg.co.uk/stories/topics/greenwich-mean-time-gmt",
+        "quote": "Until the mid-19th century, almost every town kept its own local time, defined by the Sun."
+      },
+      {
+        "title": "What is Greenwich Mean Time (GMT) - and why does it matter?",
+        "author": "Royal Museums Greenwich",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.rmg.co.uk/stories/topics/greenwich-mean-time-gmt",
+        "quote": "GMT was ultimately adopted across Great Britain by the Railway Clearing House in December 1847. It officially became 'Railway Time'."
+      },
+      {
+        "title": "A Walk Through Time - World Time Scales",
+        "author": "NIST Physical Measurement Laboratory",
+        "year": "2004 (archived page)",
+        "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/walk-through-time-world-time-scales",
+        "quote": "In the 1840s a railway standard time for all of England, Scotland, and Wales evolved, replacing several \"local time\" systems."
+      },
+      {
+        "title": "A Walk Through Time - World Time Scales",
+        "author": "NIST Physical Measurement Laboratory",
+        "year": "2004 (archived page)",
+        "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/walk-through-time-world-time-scales",
+        "quote": "the U.S. railroad industry anticipated the international accord when they implemented a \"Standard Railway Time System\" on November 18, 1883."
+      },
+      {
+        "title": "A Walk Through Time - World Time Scales",
+        "author": "NIST Physical Measurement Laboratory",
+        "year": "2004 (archived page)",
+        "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/walk-through-time-world-time-scales",
+        "quote": "the subject was finally resolved in 1884 at a conference held in Washington, where the meridian passing through Greenwich was adopted as the initial or prime meridian for longitude and timekeeping."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "claim": "Spain/most of France/Benelux use CET though west of 15 deg E (Madrid ~3.7 deg W, about 1 hour behind solar noon in winter); China uses one time zone (UTC+8) so in Kashgar (~76 deg E) solar noon is around 14:00 or later Beijing time.",
+    "verdict": "partly",
+    "correction": "Figures corrected. Madrid (40 deg 25' N, 3 deg 42' W) on CET (UTC+1, since 16/17 March 1940): solar noon falls about 12:58-13:29 in winter (13:05 on 7 Dec 2026 per timeanddate; mean offset 1 h 15 min) and about 14:15-14:21 under summer time (CEST). Kashgar (39 deg 28' N, 75 deg 59' E) on China Standard Time UTC+8: solar noon about 14:40-15:10 Beijing time (14:47 on 7 Dec 2026), i.e. nearly 3 h late, not '~14:00'. Computed with NOAA snoon formula: 720 - 4*longitude - eqtime (+ zone). Uyghur residents widely use unofficial Xinjiang Time (UTC+6). France/Benelux not separately sourced. timeanddate is a commercial source; values cross-checked with NOAA's formula.",
+    "sources": [
+      {
+        "title": "Time Change 1940 in Spain",
+        "author": "timeanddate.com (Time and Date AS)",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.timeanddate.com/time/change/spain?year=1940",
+        "quote": "Mar 16, 1940 - Time Zone Change (WET → CET)"
+      },
+      {
+        "title": "Time Change 1940 in Spain",
+        "author": "timeanddate.com (Time and Date AS)",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.timeanddate.com/time/change/spain?year=1940",
+        "quote": "In the country's main part, Central European Time (CET) is used as standard time , while Central European Summer Time (CEST) is observed when DST is in force."
+      },
+      {
+        "title": "Current Local Time in Madrid, Spain",
+        "author": "timeanddate.com (Time and Date AS)",
+        "year": "2026 (page viewed for 7 Dec 2026)",
+        "url": "https://www.timeanddate.com/worldclock/spain/madrid",
+        "quote": "Lat/Long: 40°25'N / 3°42'W"
+      },
+      {
+        "title": "Current Local Time in Madrid, Spain",
+        "author": "timeanddate.com (Time and Date AS)",
+        "year": "2026 (page viewed for 7 Dec 2026)",
+        "url": "https://www.timeanddate.com/worldclock/spain/madrid",
+        "quote": "Solar Noon Sun in South: 1:05 pm"
+      },
+      {
+        "title": "Current Local Time in Kashgar, Xinjiang, China (Kashi)",
+        "author": "timeanddate.com (Time and Date AS)",
+        "year": "2026 (page viewed for 7 Dec 2026)",
+        "url": "https://www.timeanddate.com/worldclock/china/kashgar",
+        "quote": "Lat/Long: 39°28'N / 75°59'E"
+      },
+      {
+        "title": "Current Local Time in Kashgar, Xinjiang, China (Kashi)",
+        "author": "timeanddate.com (Time and Date AS)",
+        "year": "2026 (page viewed for 7 Dec 2026)",
+        "url": "https://www.timeanddate.com/worldclock/china/kashgar",
+        "quote": "Time Zone CST (China Standard Time) UTC/GMT +8 hours"
+      },
+      {
+        "title": "Current Local Time in Kashgar, Xinjiang, China (Kashi)",
+        "author": "timeanddate.com (Time and Date AS)",
+        "year": "2026 (page viewed for 7 Dec 2026)",
+        "url": "https://www.timeanddate.com/worldclock/china/kashgar",
+        "quote": "Solar Noon Sun in South: 2:47 pm"
+      },
+      {
+        "title": "Great Leap Forward in time is hours too fast for China's Uighurs",
+        "author": "Clifford Coonan, The Irish Times",
+        "year": "2009",
+        "url": "https://www.irishtimes.com/news/great-leap-forward-in-time-is-hours-too-fast-for-china-s-uighurs-1.784427",
+        "quote": "In 1949 the communists seized power and Chairman Mao Zedong ordered that the entire country should follow a single time zone"
+      },
+      {
+        "title": "General Solar Position Calculations",
+        "author": "NOAA Global Monitoring Division",
+        "year": "2017",
+        "url": "https://gml.noaa.gov/grad/solcalc/solareqns.PDF",
+        "quote": "snoon = 720 – 4*longitude – eqtime"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "claim": "The oldest known sundials are Egyptian shadow clocks (c. 1500 BC); Greek/Roman sundials followed; Vitruvius lists sundial types.",
+    "verdict": "supported",
+    "correction": "Supported with nuance: NIST describes Egyptian obelisks as early as 3500 BCE acting as a kind of sundial, and a portable Egyptian shadow clock around 1500 BCE (possibly the first portable timepiece). The hemicycle is said to date to about 300 BCE; Vitruvius (c. 30 BCE) described 13 sundial styles in Greece, Asia Minor and Italy. NIST notes the page is accurate as of 2004.",
+    "sources": [
+      {
+        "title": "A Walk Through Time - Early Clocks",
+        "author": "NIST Physical Measurement Laboratory",
+        "year": "2004 (archived page)",
+        "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/walk-through-time-early-clocks",
+        "quote": "Another Egyptian shadow clock or sundial, possibly the first portable timepiece, came into use around 1500 BCE."
+      },
+      {
+        "title": "A Walk Through Time - Early Clocks",
+        "author": "NIST Physical Measurement Laboratory",
+        "year": "2004 (archived page)",
+        "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/walk-through-time-early-clocks",
+        "quote": "Obelisks (slender, tapering, four-sided monuments) were built as early as 3500 BCE. Their moving shadows formed a kind of sundial"
+      },
+      {
+        "title": "A Walk Through Time - Early Clocks",
+        "author": "NIST Physical Measurement Laboratory",
+        "year": "2004 (archived page)",
+        "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/walk-through-time-early-clocks",
+        "quote": "By 30 BCE, Vitruvius could describe 13 different sundial styles in use in Greece, Asia Minor, and Italy."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "claim": "The solar day varies in length through the year by up to about +/-30 s versus the mean 24 h (related to the equation of time).",
+    "verdict": "partly",
+    "correction": "Asymmetric, not +/-30 s: computed from NOAA's EoT algorithm for 2026, the longest apparent solar day is about +29.8 s (around 22 Dec) and the shortest about -21.4 s (around 16 Sep). USNO: late December each solar day is almost 0.5 min longer than 24 h; late March about 0.3 min shorter. Solar-day length = 24 h minus the daily change in EoT.",
+    "sources": [
+      {
+        "title": "The Equation of Time",
+        "author": "U.S. Naval Observatory, Astronomical Applications Department",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://aa.usno.navy.mil/faq/eqtime",
+        "quote": "In particular, the graph shows that the Sun reaches its slowest rate of motion across the sky in late December, with each solar day almost 0.5 minute longer than 24 hours."
+      },
+      {
+        "title": "The Equation of Time",
+        "author": "U.S. Naval Observatory, Astronomical Applications Department",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://aa.usno.navy.mil/faq/eqtime",
+        "quote": "For example, the graph shows that at the end of March, the Equation of Time values are changing by about +0.3 minutes/day, which means the Sun is moving slightly faster than average across the sky (by about 0.02%) and each solar day during this time is about 0.3 minutes shorter than 24 hours."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "claim": "The Earth's rotation is slightly irregular, so atomic time (UTC) needed leap seconds.",
+    "verdict": "supported",
+    "correction": "Correct. Leap seconds keep |UTC - UT1| < 0.9 s; introduced from 1972 (with an initial 10 s offset). Note: a second cause is that the SI second was calibrated against Ephemeris Time, i.e. the mean solar second of c. 1820 rather than today's.",
+    "sources": [
+      {
+        "title": "Leap Seconds FAQs",
+        "author": "NIST Time and Frequency Division",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.nist.gov/pml/time-and-frequency-division/leap-seconds-faqs",
+        "quote": "Astronomical time (UT1), or mean solar time, is based on the rotation of Earth, which is irregular."
+      },
+      {
+        "title": "Leap Seconds FAQs",
+        "author": "NIST Time and Frequency Division",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.nist.gov/pml/time-and-frequency-division/leap-seconds-faqs",
+        "quote": "The second reason for leap seconds is that the speed of the Earth's rotation is not constant. It sometimes speeds up, and sometimes slows down, but when averaged over long intervals the trend indicates that it is gradually slowing."
+      },
+      {
+        "title": "Leap Seconds FAQs",
+        "author": "NIST Time and Frequency Division",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.nist.gov/pml/time-and-frequency-division/leap-seconds-faqs",
+        "quote": "Leap seconds are added in order to keep the difference between UTC and astronomical time (UT1) to less than 0.9 seconds."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "claim": "US daylight saving time runs from 2 a.m. on the second Sunday of March to 2 a.m. on the first Sunday of November.",
+    "verdict": "supported",
+    "correction": "Correct. Set by 15 U.S.C. 260a(a) as amended by the Energy Policy Act of 2005 (effective 2007); before that it ran from the first Sunday of April to the last Sunday of October. Times are local (2 a.m. in each zone).",
+    "sources": [
+      {
+        "title": "15 U.S. Code § 260a - Advancement of time or changeover dates",
+        "author": "Legal Information Institute, Cornell Law School",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.law.cornell.edu/uscode/text/15/260a",
+        "quote": "During the period commencing at 2 o’clock antemeridian on the second Sunday of March of each year and ending at 2 o’clock antemeridian on the first Sunday of November of each year, the standard time of each zone established by sections 261 to 264 of this title, as modified by section 265 of this title , shall be advanced one hour"
+      },
+      {
+        "title": "15 U.S. Code § 260a - Advancement of time or changeover dates",
+        "author": "Legal Information Institute, Cornell Law School",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.law.cornell.edu/uscode/text/15/260a",
+        "quote": "Pub. L. 109–58 substituted “second Sunday of March” for “first Sunday of April” and “first Sunday of November” for “last Sunday of October”."
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "claim": "EU summer time runs from 01:00 UTC on the last Sunday of March to 01:00 UTC on the last Sunday of October (Directive 2000/84/EC).",
+    "verdict": "supported",
+    "correction": "Correct in substance. The Directive's text says 1.00 a.m. Greenwich Mean Time (equivalent to 01:00 UTC for this purpose); the switch is simultaneous across all EU time zones, applying from 2002 onwards.",
+    "sources": [
+      {
+        "title": "Directive 2000/84/EC of the European Parliament and of the Council of 19 January 2001 on summer-time arrangements",
+        "author": "European Parliament and Council of the European Union",
+        "year": "2001",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084",
+        "quote": "Article 2 From 2002 onwards, the summer-time period shall begin, in every Member State, at 1.00 a.m., Greenwich Mean Time, on the last Sunday in March."
+      },
+      {
+        "title": "Directive 2000/84/EC of the European Parliament and of the Council of 19 January 2001 on summer-time arrangements",
+        "author": "European Parliament and Council of the European Union",
+        "year": "2001",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084",
+        "quote": "Article 3 From 2002 onwards, the summer-time period shall end, in every Member State, at 1.00 a.m., Greenwich Mean Time, on the last Sunday in October."
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "claim": "UK clocks go forward on the last Sunday of March and back on the last Sunday of October; the UK is on GMT in winter.",
+    "verdict": "supported",
+    "correction": "Correct. Forward at 1am GMT (to BST) and back at 2am BST, i.e. the same instant as the EU change.",
+    "sources": [
+      {
+        "title": "When do the clocks change?",
+        "author": "GOV.UK",
+        "year": "2025 (last updated 24 November 2025)",
+        "url": "https://www.gov.uk/when-do-the-clocks-change",
+        "quote": "In the UK the clocks go forward 1 hour at 1am on the last Sunday in March, and back 1 hour at 2am on the last Sunday in October."
+      },
+      {
+        "title": "When do the clocks change?",
+        "author": "GOV.UK",
+        "year": "2025 (last updated 24 November 2025)",
+        "url": "https://www.gov.uk/when-do-the-clocks-change",
+        "quote": "When the clocks go back, the UK is on Greenwich Mean Time (GMT)."
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "claim": "New South Wales (Sydney) daylight saving runs from the first Sunday in October to the first Sunday in April; standard time is AEST, UTC+10.",
+    "verdict": "supported",
+    "correction": "Supported by the 2026-27 dates (Sun 4 Oct 2026, 2am AEST; Sun 4 Apr 2027, 3am AEDT), both first Sundays. The NSW page gives dates, not the general rule; the rule itself is in the Standard Time Act 1987 (NSW), whose site refused automated fetch and was not quoted. AEST = UTC+10 per timeanddate (secondary).",
+    "sources": [
+      {
+        "title": "Daylight saving",
+        "author": "NSW Government",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.nsw.gov.au/about-nsw/daylight-saving",
+        "quote": "Daylight saving 2026 start date: Date: Sunday 4 October 2026 Time: 2am Eastern Standard Time (AEST) What happens: Clocks are moved forward by 1 hour to 3am, giving you more daylight in the evening."
+      },
+      {
+        "title": "Daylight saving",
+        "author": "NSW Government",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.nsw.gov.au/about-nsw/daylight-saving",
+        "quote": "Daylight saving 2027 end date: Date: Sunday 4 April 2027 Time: 3am Eastern Daylight Time (AEDT) What happens: Clocks are moved back 1 hour to 2am, giving you more daylight in the morning."
+      },
+      {
+        "title": "AEST – Australian Eastern Standard Time",
+        "author": "timeanddate.com",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.timeanddate.com/time/zones/aest",
+        "quote": "Australian Eastern Standard Time (AEST) is 10 hours ahead of Coordinated Universal Time (UTC)."
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "claim": "New York is in the US Eastern time zone, UTC−5 in standard time.",
+    "verdict": "supported",
+    "correction": "Correct. Federal law defines the second (Eastern) zone as UTC minus 5 hours; New York observes EST in winter and EDT (UTC−4) in summer.",
+    "sources": [
+      {
+        "title": "15 U.S. Code § 261 - Zones for standard time; interstate or foreign commerce",
+        "author": "Legal Information Institute, Cornell Law School",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.law.cornell.edu/uscode/text/15/261",
+        "quote": "the standard time of the first zone shall be Coordinated Universal Time retarded by 4 hours; that of the second zone retarded by 5 hours"
+      },
+      {
+        "title": "EST – Eastern Standard Time",
+        "author": "timeanddate.com",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.timeanddate.com/time/zones/est",
+        "quote": "Eastern Standard Time (EST) is 5 hours behind Coordinated Universal Time (UTC)."
+      },
+      {
+        "title": "EST – Eastern Standard Time",
+        "author": "timeanddate.com",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.timeanddate.com/time/zones/est",
+        "quote": "Example Cities USA – New York (Winter)"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "claim": "Standard time zones are based on meridians at multiples of 15° (Eastern time's meridian is 75°W, Central European Time's is 15°E).",
+    "verdict": "partially supported",
+    "correction": "The 15°-per-hour rule and the 75°W Eastern meridian are sourced, but real zone borders rarely follow the 15° lines. Since 2007 US law defines zones as UTC offsets; the 75th-meridian wording is the pre-2007 text of 15 U.S.C. 261. CET = UTC+1 is sourced (implying the 15°E meridian), but no fetched source states '15°E' explicitly.",
+    "sources": [
+      {
+        "title": "Time Zones",
+        "author": "timeanddate.com",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.timeanddate.com/time/time-zones.html",
+        "quote": "UTC time changes 1 hour forward and backward corresponding to a 1-hour difference in mean solar time for every 15 degrees east or west of the prime meridian (0° longitude ) in Greenwich, London , United Kingdom."
+      },
+      {
+        "title": "Time Zones",
+        "author": "timeanddate.com",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.timeanddate.com/time/time-zones.html",
+        "quote": "the actual borders on the time zone map have been drawn to match up with both internal and international borders, and rarely match up exactly with the 15-degree longitudes."
+      },
+      {
+        "title": "15 U.S. Code § 261 - Zones for standard time; interstate or foreign commerce (Editorial Notes, 2007 amendment)",
+        "author": "Legal Information Institute, Cornell Law School",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.law.cornell.edu/uscode/text/15/261",
+        "quote": "the standard time of the first zone shall be based on the mean solar time of the sixtieth degree of longitude west from Greenwich; that of the second zone on the seventy-fifth degree;"
+      },
+      {
+        "title": "CET – Central European Time",
+        "author": "timeanddate.com",
+        "year": "n.d. (accessed 2026)",
+        "url": "https://www.timeanddate.com/time/zones/cet",
+        "quote": "Central European Time (CET) is 1 hour ahead of Coordinated"
+      }
+    ]
+  }
+]
