@@ -1,7 +1,10 @@
 {
   "first_number": 4,
   "companion_folders": [
-    "mechanical-watch"
+    "mechanical-watch",
+    "westminster-tilt",
+    "ring-run",
+    "quintain"
   ],
   "experiments": [
     {
@@ -363,93 +366,29 @@
       }
     },
     {
-      "slug": "westminster-tilt",
-      "title": "The Westminster Tilt, 1511",
+      "slug": "tournament",
+      "path": "/tournament/",
+      "numbers": 3,
+      "title": "The Tournament",
       "category": "GAMES · HISTORY",
       "added": "2026-11-28",
       "status": "live",
-      "summary": "Ride a painted joust against Henry VIII’s challengers. Steer your lance through the gallop and let the herald record the result.",
-      "tagline": "Three courses. One steady lance.",
-      "cta": "Enter the lists",
+      "summary": "Three painted tournament games with one simple lance: ride Henry VIII’s Westminster joust of 1511, thread the brass rings, and strike the quintain then duck its weight. Play the full tournament or any game on its own.",
+      "tagline": "One painted yard. Three tests of nerve.",
+      "cta": "Enter the tournament",
       "cover": {
-        "src": "/assets/experiment-westminster-tilt.jpg",
-        "alt": "Two armoured knights charge at each other across the tilt barrier below the queen’s pavilion, painted in the manner of the 1511 Westminster Tournament Roll",
+        "src": "/assets/experiment-tournament.jpg",
+        "alt": "Three painted scenes: a knight charging at the Westminster tilt, a royal pavilion over the ring-run field, and a knight ducking the quintain’s swinging weight",
         "width": 960,
         "height": 640,
-        "label": "Play Westminster Tilt"
+        "label": "Open The Tournament"
       },
-      "note": "PAINTED JOUST · SOURCES INCLUDED",
-      "links": [
-        {
-          "label": "The tournament trilogy ↗",
-          "href": "/tournament/"
-        }
-      ],
+      "note": "THREE GAMES · WESTMINSTER TILT, RING RUN, THE QUINTAIN",
+      "links": [],
       "schema": {
         "type": "VideoGame",
         "genre": [
           "Jousting",
-          "History"
-        ]
-      }
-    },
-    {
-      "slug": "ring-run",
-      "title": "Ring Run",
-      "category": "GAMES · TOURNAMENT",
-      "added": "2026-11-28",
-      "status": "prototype",
-      "summary": "Steer a galloping knight’s lance through hanging brass rings. Take the wide ring, brave the little one, and build a streak through five painted tournament courses.",
-      "tagline": "A little nerve. A steady hand.",
-      "cta": "Ride for the rings",
-      "cover": {
-        "src": "/assets/experiment-ring-run.jpg",
-        "alt": "A sunny illustrated tournament field with heraldic pennants, cheering spectators and a distant castle",
-        "width": 960,
-        "height": 640,
-        "label": "Play Ring Run"
-      },
-      "note": "FIVE COURSES · THIRTY CHOICES · ONE STEADY HAND",
-      "links": [
-        {
-          "label": "The tournament trilogy ↗",
-          "href": "/tournament/"
-        }
-      ],
-      "schema": {
-        "type": "VideoGame",
-        "genre": [
-          "Tournament",
-          "History"
-        ]
-      }
-    },
-    {
-      "slug": "quintain",
-      "title": "The Quintain",
-      "category": "GAMES · TOURNAMENT",
-      "added": "2026-11-28",
-      "status": "prototype",
-      "summary": "Strike a spinning shield, then duck the returning counterweight. Five painted training-yard passes with the same simple lance controls as Westminster Tilt and Ring Run.",
-      "tagline": "Strike the shield. Duck the weight. Ride on.",
-      "cta": "Enter the training yard",
-      "cover": {
-        "src": "/assets/experiment-quintain.jpg",
-        "alt": "An armoured knight ducks low over a heraldic horse as the painted training dummy swings its counterweight",
-        "width": 960,
-        "height": 640,
-        "label": "Play The Quintain"
-      },
-      "note": "FIVE PASSES · STRIKE THEN DUCK · THE TOURNAMENT TRILOGY",
-      "links": [
-        {
-          "label": "The tournament trilogy ↗",
-          "href": "/tournament/"
-        }
-      ],
-      "schema": {
-        "type": "VideoGame",
-        "genre": [
           "Tournament",
           "History"
         ]

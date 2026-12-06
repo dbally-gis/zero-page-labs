@@ -42,6 +42,7 @@ def load_experiments(root: Path) -> list[dict]:
         raise ContentError('data/experiments.json lists no experiments')
     seen: set[str] = set()
     previous = date.min
+    number = data['first_number']
     for offset, item in enumerate(experiments):
         missing = [key for key in REQUIRED if not item.get(key)]
         if missing:
@@ -56,15 +57,22 @@ def load_experiments(root: Path) -> list[dict]:
         if added < previous:
             raise ContentError(f'{slug}: experiments must be listed oldest first; numbers follow list order')
         previous = added
-        if not (root / 'experiments' / slug / 'index.html').is_file():
-            raise ContentError(f'{slug}: experiments/{slug}/index.html does not exist')
+        # A collection's entry may point at a page outside experiments/ (its "path") and keep the catalogue
+        # numbers of the pieces it gathers ("numbers"), so later experiments keep theirs.
+        path = item.get('path', f'/experiments/{slug}/')
+        if not (path.startswith('/') and path.endswith('/')) or not (root / path.strip('/') / 'index.html').is_file():
+            raise ContentError(f'{slug}: {path}index.html does not exist')
+        span = item.get('numbers', 1)
+        if not isinstance(span, int) or span < 1:
+            raise ContentError(f'{slug}: numbers must be a whole number of at least 1')
         schema = item.get('schema')
         if schema is not None and schema.get('type') not in SCHEMA_TYPES:
             raise ContentError(f"{slug}: schema.type must be one of {', '.join(sorted(SCHEMA_TYPES))}")
         if not (root / item['cover']['src'].lstrip('/')).is_file():
             raise ContentError(f"{slug}: cover {item['cover']['src']} does not exist")
-        item['number'] = data['first_number'] + offset
-        item['href'] = f'/experiments/{slug}/'
+        item['number'] = number
+        number += span
+        item['href'] = path
     # A companion folder belongs to a listed series (its pages link from the series' entry), so it has no card of its own.
     companions = set(data.get('companion_folders', []))
     for name in companions:

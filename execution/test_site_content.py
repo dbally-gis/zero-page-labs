@@ -178,7 +178,7 @@ class RealSiteTests(unittest.TestCase):
     def test_stale_share_card_is_reported(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)
-            for name in ('data', 'experiments', 'assets'):
+            for name in ('data', 'experiments', 'assets', 'tournament'):
                 shutil.copytree(REPO / name, root / name)
             data = json.loads((root / 'data/experiments.json').read_text())
             data['experiments'][0]['tagline'] = 'A different line.'
@@ -318,7 +318,7 @@ class RealSiteSearchTests(unittest.TestCase):
         import re
         items = json.loads((REPO / 'data/experiments.json').read_text())['experiments']
         for item in items:
-            page = (REPO / 'experiments' / item['slug'] / 'index.html').read_text()
+            page = (REPO / item.get('path', f"/experiments/{item['slug']}/").strip('/') / 'index.html').read_text()
             title = re.search(r'<title>(.*?)</title>', page, re.S).group(1)
             description = re.search(r'<meta name="description" content="(.*?)"', page).group(1)
             self.assertLessEqual(len(title), 80, item['slug'])
@@ -335,9 +335,10 @@ class CompanionPageTests(unittest.TestCase):
         experiments = site_content.load_experiments(REPO)
         companions = json.loads((REPO / "data/experiments.json").read_text()).get('companion_folders', [])
         self.assertIn('mechanical-watch', companions)
+        pages = {p['path']: p for p in site['pages']}
         for name in companions:
             tag = site_content.structured_data(f'/experiments/{name}/', 'D.', site['origin'], experiments + site_content.schema_pages(site))
-            self.assertIn('LearningResource', tag, name)
+            self.assertIn(f'"@type": "{pages[f"/experiments/{name}/"]["schema"]["type"]}"', tag, name)
             self.assertIn(f'{site["origin"]}/assets/share/{name}.png', tag)
 
     def test_companion_pages_stay_out_of_the_experiments_list(self):
@@ -348,3 +349,12 @@ class CompanionPageTests(unittest.TestCase):
             self.assertNotIn('/experiments/mechanical-watch/', [item['href'] for item in items], path)
         tag = site_content.structured_data('/experiments/', 'All.', site['origin'], site_content.structured_items('/experiments/', experiments, site))
         self.assertNotIn('/experiments/mechanical-watch/"', tag)
+
+    def test_a_collection_keeps_the_numbers_of_the_pieces_it_gathers(self):
+        experiments = {item['slug']: item for item in site_content.load_experiments(REPO)}
+        self.assertEqual(experiments['tournament']['href'], '/tournament/')
+        self.assertEqual(experiments['tournament']['number'], 18)
+        self.assertEqual(experiments['splat-yourself']['number'], 21, 'numbers after a collection do not move')
+        for slug in ('westminster-tilt', 'ring-run', 'quintain'):
+            self.assertNotIn(slug, experiments)
+

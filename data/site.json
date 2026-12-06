@@ -121,18 +121,6 @@
       "share": "home"
     },
     {
-      "path": "/tournament/",
-      "share": "tournament",
-      "eyebrow": "THE MEDIEVAL GAME TRILOGY",
-      "title": "The Tournament",
-      "deck": "One painted yard. Three tests of nerve.",
-      "alt": "The Tournament: Westminster Tilt, Ring Run and The Quintain",
-      "art": {
-        "kind": "cover",
-        "src": "/assets/experiment-quintain.jpg"
-      }
-    },
-    {
       "path": "/notes/",
       "share": "notes",
       "eyebrow": "NOTES",
@@ -173,6 +161,69 @@
         "type": "LearningResource",
         "learningResourceType": "Interactive simulation",
         "about": "Mechanical watch movements"
+      }
+    },
+    {
+      "path": "/experiments/westminster-tilt/",
+      "share": "westminster-tilt",
+      "eyebrow": "GAMES · HISTORY",
+      "title": "The Westminster Tilt, 1511",
+      "deck": "Three courses. One steady lance.",
+      "alt": "The Westminster Tilt, 1511: Two armoured knights charge at each other across the tilt barrier below the queen’s pavilion, painted in the manner of the 1511 Westminster Tournament Roll",
+      "art": {
+        "kind": "cover",
+        "src": "/assets/experiment-westminster-tilt.jpg",
+        "background": "#141714"
+      },
+      "added": "2026-11-28",
+      "schema": {
+        "type": "VideoGame",
+        "genre": [
+          "Jousting",
+          "History"
+        ]
+      }
+    },
+    {
+      "path": "/experiments/ring-run/",
+      "share": "ring-run",
+      "eyebrow": "GAMES · TOURNAMENT",
+      "title": "Ring Run",
+      "deck": "A little nerve. A steady hand.",
+      "alt": "Ring Run: A sunny illustrated tournament field with heraldic pennants, cheering spectators and a distant castle",
+      "art": {
+        "kind": "cover",
+        "src": "/assets/experiment-ring-run.jpg",
+        "background": "#141714"
+      },
+      "added": "2026-11-28",
+      "schema": {
+        "type": "VideoGame",
+        "genre": [
+          "Tournament",
+          "History"
+        ]
+      }
+    },
+    {
+      "path": "/experiments/quintain/",
+      "share": "quintain",
+      "eyebrow": "GAMES · TOURNAMENT",
+      "title": "The Quintain",
+      "deck": "Strike the shield. Duck the weight. Ride on.",
+      "alt": "The Quintain: An armoured knight ducks low over a heraldic horse as the painted training dummy swings its counterweight",
+      "art": {
+        "kind": "cover",
+        "src": "/assets/experiment-quintain.jpg",
+        "background": "#141714"
+      },
+      "added": "2026-11-28",
+      "schema": {
+        "type": "VideoGame",
+        "genre": [
+          "Tournament",
+          "History"
+        ]
       }
     }
   ]
