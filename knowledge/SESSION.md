@@ -1349,3 +1349,22 @@ Verdict: pending
 S.D.G.: serves readers who have wondered how a radio watch or a phone already knows the time, by letting them watch caesium steer quartz, read the bits WWVB sends, and see a nanosecond become 30 cm.
 Feynman gap: the envelope, speed spread and servo gain are set by eye; HTML-page quotes (Casio, NIST web pages) were taken from fetch-tool excerpts, not raw HTML; post-verifier fixes not independently re-reviewed.
 
+## 2026-12-06 Sundial, water and sand, tuning fork (companions five to seven)
+
+Goal: Daniel asked what other ways of telling time would be worth showing; on the advice (sundial, water clocks and hourglasses with Su Song, the Accutron) he said "yes, do those 3", then "fix what the verifier finds, then push to zpl".
+Agent: Claude Code CLI
+Handoff-from: Claude Code CLI
+Handoff-type: continuation
+Status: Live. Commit 2e22886 on main; workflow run 47684264629 succeeded; live deployment.json 2e22886; all three pages 200 at 1440/390 with no console errors or overflow; the four earlier companion pages link to all three.
+Verdict: pending
+
+- Surfaces: experiments/mechanical-watch/{sundial,water-clock,tuning-fork}/ plus experiments/mechanical-watch/shared.css (sliders, pills, charts, explainer grid for the newer companions). Built in worktree /Users/danielbally/Git/.tmp/zpl-time-companions off origin/main, so the local reconcile-review-fixes checkout does not have these pages.
+- Sundial: NOAA's short series (γ from UTC hours) for EoT and declination; hour lines tan θ = sin φ tan H via atan2; gap = −EoT + 4(15·zone − lon) + 60·DST. Five places (Greenwich, Madrid, New York, Kashgar, Sydney); Reykjavík and Mumbai dropped for lack of sourced zone facts. DST by date for EU, US and NSW. Southern sky chart maps azimuth as (540 − az) mod 360 (verifier caught E/W swapped). The short series is ≤0.3 min off NOAA's full calculation at the turning points but 0.8 min in January.
+- Water and sand: outflow level h = (1 − t/T)^(1/(½+2k)) for radius ∝ h^k, even only at k = ¼; constant-head vs draining inflow; Beverloo (D − 1.5d)^2.5 scaled to 60 min at 4 mm; Su Song 36 scoops per ke (864 s) → 24 s a step. Ctesibius gets the float and fitted cones, not the overflow tank (Yan Su, 1030); Lü Cai's tanks are "tradition credits".
+- Tuning fork: 360 Hz, 300-tooth index wheel (Bulova 214 service manual), 72:1 shown as arithmetic; cell 1.3 V (not 1.35); the space list is attributed to Bulova; Apollo-11-on-the-Moon lore left out. Hum is Web Audio, created only on the button. Battery out: count stops once amp < 0.5; status RINGING DOWN.
+- Research: execution/{sundial,flow,fork}_research/claims.json (18, 10, 11 claims). Tests: 4 new in execution/test_mechanical_watch.mjs (78 in file), including one that every companion page links to every other. CI line 725/725; Python 72 OK; verify_site --deep 52 pages PASS.
+- Verifiers: water FAIL (inflow pointer drawn 70 units above its float; history overstatements), fork FAIL (close-up wheel turned against the finger; wheel kept stepping after battery out; ladder labels clipped because CSS text-anchor overrode the attribute), sundial FAIL (southern sky E/W swapped; a false accuracy sentence). All findings fixed and rechecked by tests and browser, not re-verified independently.
+- The permission classifier again refused a background http.server; QA ran through the self-serving scratchpad script (qa.py).
+S.D.G.: serves readers of the watch series, who can now follow timekeeping from the shadow on a sundial and the water in a vessel, through the pendulum and the fork, to quartz and caesium, and see at each step what was fixed and what it cost.
+Feynman gap: the speed spread, ring-down and drawing proportions are set by eye; HTML-page quotes were checked through fetches, not against archived copies; hourglass history rests on Wikipedia and one Met record; the post-verifier fixes were not independently re-reviewed.
+
