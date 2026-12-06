@@ -7,9 +7,9 @@ timestamp: "2026-11-07T16:31:28.188948-06:00"
 | File | Type | Date | Summary |
 |---|---|---|---|
 | [context.md](context.md) | domain | 2026-11-16 | Brand, dual goal (Showcase/Credibility + Craft/Playground), and current surface |
-| [SESSION.md](SESSION.md) | log | 2026-11-29 | Challenge card publication, real PNG verification and mobile connectivity blocker |
-| [DECISIONS.md](DECISIONS.md) | decision | 2026-11-29 | Score-only invitations, results export, best and practical scoring |
-| [ERRORS.md](ERRORS.md) | errors | 2026-11-29 | Card numeral descenders, Quintain latency and scan indexing |
+| [SESSION.md](SESSION.md) | log | 2026-12-06 | Challenge card publication, real PNG verification and mobile connectivity blocker |
+| [DECISIONS.md](DECISIONS.md) | decision | 2026-12-06 | Static architecture, released content, full-book bounded views; series entry points and companion folders |
+| [ERRORS.md](ERRORS.md) | errors | 2026-12-06 | Card numeral descenders, Quintain latency and scan indexing; background http.server refused by the permission classifier |
 | [domain/content.md](domain/content.md) | domain | 2026-11-25 | Availability and asset provenance; generated Bellona cover |
 | [procedural/deploy_site.md](procedural/deploy_site.md) | procedural | 2026-11-29 | Build, deployment, analytics, best timing and PNG export verification |
 | [REFLECTIONS.jsonl](REFLECTIONS.jsonl) | reflection | 2026-11-07 | Launch lessons |
