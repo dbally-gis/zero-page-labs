@@ -1288,3 +1288,27 @@ Final status: Production8f2a4a3e18cb72b622cb9508049f24109d4b8540, workflow462961
 Mobile sharing: Unverified for updated card. Multiple Mirroring retries ended in connection interruptions/timeouts despite user lock; last explicit UI “Timed Out ... timed out connecting”. Stop retrying until external connectivity changes. Existing phone session has partial real challenge300run, Westminsterraw3=>50, at ContinueRingRun. Prior release's share-sheet check does not establish updated image verification.
 S.D.G.: Published result images now carry the accepted challenge and outcome accurately alongside real game totals and browser records.
 Feynman gap: Live previews and real downloaded corrected PNG verified; native mobile sharing remains blocked by Mirroring connectivity, with no recipient send attempted.
+
+### Atlas gesture production verification
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Status: Published e08f80d. GitHub Actions run 43302916828 completed successfully. The custom-domain fingerprint matched.
+- Live desktop Chrome verified zoomed flat-map panning, 3D drag rotation, and 3D Shift-drag panning. Mobile Chrome emulation verified marker-start pinch and two-finger panning in both views. The default Acts view opened flat at Samaria following Philip and gesture tests preserved the event.
+S.D.G.: Readers can move around zoomed maps with familiar controls while following their selected Acts event.
+Feynman gap: Multi-touch was verified through Chrome emulation. A physical phone was not tested.
+
+### 2026-11-28 — Activate G&A support contact (recovered notes)
+G&A activation verified: release bcdbe95f1c06da234ffd58c3b0ac9179bb5889a4; workflow 46162240165 succeeded. Public commit and content fingerprint match the checked build. Browser confirmed support@globeandatlas.com mailto links on six Orbits/Airwaves/Ham Radio support/privacy pages and the shared support index. Four contact tests and the 34-page deep verifier passed. Forwarding delivery was confirmed by Daniel before publication.
+
+### 2026-11-28 — App Store Connect URL migration
+User requested support/privacy URLs for five apps. Inspected actual App Store Connect state using a separate browser tab; another agent owned the existing Chroma Run listing tab. Chroma Run 1.0 Waiting for Review already had both correct Zero Page Labs URLs; no changes made to its submission.
+Apple locked Support URL and Privacy Policy URL on the four released versions; App Privacy explicitly required creating a new app version. Created patch drafts and saved support/privacy URLs: Orbits 1.5.4 (/orbits/), Airwaves 1.2.1 (/airwaves/), Ham Radio 1.0.1 (/ham-radio/), Thumbwords 1.0.9 (/thumbwords/). Four drafts remain Prepare for Submission. No build uploaded, review submission performed, or release triggered. App data collection answers were not changed.
+Verification: Reopened each of five apps, read the saved Support URL value, navigated to App Privacy and confirmed the matching new Privacy Policy URL. Ten values match https://zeropagelabs.com/{slug}/support/ and /privacy/, including Chroma Run. Four existing public versions still use their previously released URLs until a new release; old Substack pages remain usable via the moved-page notices.
+S.D.G.: Customers will reach the stable studio help and privacy pages from future App Store releases.
+Feynman gap: Four URL migrations are saved drafts, not publicly released metadata; each still needs a future app version submission and release.
+
+### 2026-11-28 — Link update app releases submitted
+Four rebuilds from exact released runtime source are now Waiting for Review: Orbits1.5.4, Airwaves1.2.1, HamRadio1.0.1, Thumbwords1.0.9, each build2026112801. Signed artifact checks and source comparisons passed independent review. Runtime resources unchanged; version/build identifiers only. Store support/privacy URLs are the Zero Page Labs pages. Source worktrees: .tmp/{orbits-links-154,airwaves-links-121,ham-radio-links-101,thumbwords-links-109}. Receipts: .tmp/app-links-release-20261128/submissions.json. Chroma Run review untouched.
+S.D.G.: Customers can reach maintained help/privacy pages from the forthcoming store updates.
+Feynman gap: Four updates are queued for Apple review; approval and public release remain unverified.

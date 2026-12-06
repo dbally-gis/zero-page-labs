@@ -33,3 +33,9 @@ Email activation: Namecheap free forwarding is receive-only. Set alias `support`
 Public migration verified for the ten listed routes. Substack regular posts use Continue → Update now with Send via email and the Substack app unchecked. Orbits custom pages use Update → Update now with no delivery option. Prepend the notice via the editor’s native text selection at the first paragraph; retain the existing body and verify the public link afterward.
 
 Daniel confirmed separate email identities: G&A apps (Orbits, Airwaves, Ham Radio) retain dbally@gmail.com; Thumbwords and Chroma Run will use support@zeropagelabs.com after forwarding delivery is tested. Do not do a site-wide email replacement.
+
+## Learnings — 2026-11-28 App Store Connect locks
+
+Observed Support URL disabled on released versions. App Privacy showed “To make changes to the privacy policy, create a new app version”; privacy editor said “Any changes will be released with your next app version.” Creating a Prepare for Submission version unlocked both fields. Saved Privacy Policy URLs are marked Edited until released. Do not report these as public listing changes. Chroma Run Waiting for Review already had correct URLs; preserve its review state.
+
+Staged versions: Orbits 1.5.4, Airwaves 1.2.1, Ham Radio 1.0.1, Thumbwords 1.0.9. No review submission or build upload was performed for this migration.
