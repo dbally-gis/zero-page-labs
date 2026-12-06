@@ -1,4 +1,4 @@
-import {advanceDriveThrough,createDriveThrough,driveThroughFeedback} from './drive-through.mjs';
+import {advanceDriveThrough,createDriveThrough,driveThroughFeedback} from './drive-through.mjs?v=pickup-exit-1';
 import {advanceParkingLotExit,createParkingLotExit,parkingLotExitFeedback} from './parking-lot-exit.mjs';
 import {createParallelParking,observeParking,parkingFeedback} from './parallel-parking.mjs?v=parallel-parking-20261205';
 import {createUnpredictableDriver,advanceUnpredictableDriver,sampleUnpredictableReplay} from './unpredictable-driver.mjs?v=unpredictable-driver-20261205';
@@ -90,6 +90,7 @@ function showDrivingEnding(title,detail,actions){
   drivingEnding.show(title,detail,[...actions,['Review final view',()=>drivingStage.focus({preventScroll:true})]]);
 }
 function reset(){
+  $('continue-lot-exit').hidden=true;
   stationaryGear=null;$('adult-shift-notice').textContent='';
   sounds.clearWildlife();
   drivingEnding.hide();
@@ -618,6 +619,7 @@ function tick(now){
           state.vx=0;state.vy=0;
           running=false;
           completed=true;
+          $('continue-lot-exit').hidden=!run.pickedUp;
           setPedal('throttle',0);
           showRunControls(true);
           updateHUD();
@@ -786,6 +788,9 @@ for(const [id,key] of [['night-rain','severeRain'],['night-beams','highBeams']])
  });
 }
 $('hazard-drive').addEventListener('click',()=>startHazardDrive());$('hazard-retry').addEventListener('click',()=>{if(drivingWorld)startEnvironment(drivingWorld.driveThrough?'drive-through':drivingWorld.lotExit?'lot-exit':drivingWorld.parking?'parking':drivingWorld.exercise?'unpredictable':drivingWorld.id);else if(hazardDrive)startHazardDrive(hazardDrive);});$('hazard-exit').addEventListener('click',reset);
+$('continue-lot-exit').addEventListener('click',()=>{
+ if(drivingWorld?.driveThrough?.pickedUp)startEnvironment('lot-exit');
+});
 $('driving-lights').addEventListener('change',e=>{if(hazardDrive){hazardDrive.lights=e.target.value;updateHUD();}});
 $('hazard-camera').addEventListener('click',()=>{const run=hazardDrive??drivingWorld;if(!run)return;run.camera=run.camera==='driver'?'outside':'driver';$('hazard-camera').textContent=run.camera==='driver'?'View: Driver’s seat':'View: Follow car';$('cockpit').hidden=run.camera!=='driver';});
 

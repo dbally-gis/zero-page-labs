@@ -14,6 +14,7 @@ test('the queue waits for a full stop and rejects contact',()=>{
  assert.equal(run.stage,'waiting');
  advanceDriveThrough(run,{...aligned,x:15},1/120);
  assert.match(run.result,/touched the car/);
+ assert.equal(run.pickedUp,false);
 });
 
 test('driving through the bend, stopping behind the queue, and stopping at pickup completes the lesson',()=>{
@@ -34,6 +35,7 @@ test('driving through the bend, stopping behind the queue, and stopping at picku
   advanceDriveThrough(run,state,dt);
  }
  assert.match(run.result,/^Order picked up/);
+ assert.equal(run.pickedUp,true);
  assert.equal(fresh().stage,'waiting');
 });
 

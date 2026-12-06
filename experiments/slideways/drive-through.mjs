@@ -7,7 +7,7 @@ const truck=CARS.pickup;
 export function createDriveThrough(traffic) {
  const car={id:'drive-through-queue',x:16.5,y:PICKUP.y,heading:0,length:4.4,width:1.85,seed:1,speed:0,braking:true,done:false};
  traffic.actors=[car];
- return {traffic,car,stage:'waiting',time:0,hold:0,result:null,
+ return {traffic,car,stage:'waiting',time:0,hold:0,pickedUp:false,result:null,
   start:()=>createState({x:1.55,y:108,heading:Math.PI/2})};
 }
 
@@ -44,7 +44,10 @@ export function advanceDriveThrough(run,state,dt) {
   run.result='You passed the pickup window without stopping. Retry and line up beside it.';
  }else if(run.stage==='departing'&&linedUp&&gap>=.8&&Math.abs(state.x-PICKUP.x)<1.55&&speed<.15){
   run.hold+=dt;
-  if(run.hold>=.65)run.result='Order picked up. You left room in the queue and stopped beside the window.';
+  if(run.hold>=.65){
+   run.pickedUp=true;
+   run.result='Order picked up. You left room in the queue and stopped beside the window.';
+  }
  }else{
   run.hold=0;
  }
