@@ -2,7 +2,8 @@ import {DUCK_LINE_OFFSETS} from './wildlife-plan.mjs?v=duck-line-20261205';
 import {createWalkingWildlife} from './wildlife-models.mjs?v=wildlife-walkers-20261205';
 import {practiceBiome,DEFAULT_BIOME} from './practice-biomes.mjs?v=biomes-20261130';
 import {subdivisionPose} from './subdivision-layout.mjs?v=technique-20261130';
-import {PICKUP} from './drive-through.mjs';
+import {DRIVE_THROUGH_EXIT,PICKUP,RESTAURANT,pickupDepartureLane} from './drive-through.mjs?v=continuous-exit-1';
+import {EXIT} from './parking-lot-exit.mjs?v=continuous-exit-1';
 import {createTrafficScene} from './traffic-scene.mjs?v=lot-exit-1';
 import {createResidentialGroup} from './neighborhood-models.mjs?v=technique-20261130';
 import {createRenderMaterials} from './render-materials.mjs?v=shared-art-20261205';
@@ -527,10 +528,10 @@ export function createScene(canvas,{comparison=false}={}) {
   const restaurantTrim=new T.MeshStandardMaterial({color:0x9f3424,roughness:.7});
   const windowGlass=new T.MeshStandardMaterial({color:0x28404a,roughness:.28});
   // Sample the lane in road coordinates so the paint, actors, and window agree.
-  for(let x=7;x<=36;x+=.5){
+  for(let x=7;x<=44;x+=.5){
     const pose=subdivisionPose(x,PICKUP.y,0);
     box(.57,.055,6.9,lotPaving,driveThroughSet,x,.14,-pose.y).rotation.y=pose.heading;
-    for(const side of [-1,1]){
+    for(const side of (x<DRIVE_THROUGH_EXIT.bendX?[-1,1]:[-1])){
       const edgePose=subdivisionPose(x,PICKUP.y+side*3,0);
       box(.56,.012,.11,exitPaint,driveThroughSet,x,.176,-edgePose.y).rotation.y=edgePose.heading;
     }
@@ -545,12 +546,28 @@ export function createScene(canvas,{comparison=false}={}) {
       box(.76,.012,.11,exitPaint,driveThroughSet,edge.x,.176,-edge.y).rotation.y=edge.heading;
     }
   }
-  const facade=subdivisionPose(PICKUP.x,128.7,0);
+  for(const point of pickupDepartureLane()){
+    const pose=subdivisionPose(point.x,point.y,point.heading);
+    box(.76,.054,6.9,lotPaving,driveThroughSet,pose.x,.142,-pose.y).rotation.y=pose.heading;
+    for(const side of [-1,1]){
+      const x=point.x-side*3*Math.sin(point.heading);
+      const y=point.y+side*3*Math.cos(point.heading);
+      const edgePose=subdivisionPose(x,y,point.heading);
+      box(.79,.012,.12,exitPaint,driveThroughSet,x,.181,-edgePose.y).rotation.y=edgePose.heading;
+    }
+  }
+  for(let dx=-3;dx<=3;dx+=.5){
+    for(const [y,width,depth] of [[EXIT.stop,.55,.18],[EXIT.crossing,.28,1.35]]){
+      const pose=subdivisionPose(DRIVE_THROUGH_EXIT.x+dx,y,0);
+      box(width,.014,depth,exitPaint,driveThroughSet,pose.x,.186,-pose.y).rotation.y=pose.heading;
+    }
+  }
+  const facade=subdivisionPose(RESTAURANT.x,RESTAURANT.y,RESTAURANT.heading);
   const restaurant=new T.Group();
   restaurant.position.set(facade.x,0,-facade.y);
   restaurant.rotation.y=facade.heading;
   driveThroughSet.add(restaurant);
-  box(14,4.2,7,restaurantWall,restaurant,0,2.1,0);
+  box(RESTAURANT.length,4.2,RESTAURANT.width,restaurantWall,restaurant,0,2.1,0);
   box(14.6,.38,7.6,restaurantTrim,restaurant,0,4.3,0);
   box(2.6,1.2,.08,windowGlass,restaurant,0,1.95,3.55);
   box(2.9,.12,.55,restaurantTrim,restaurant,0,1.3,3.75);

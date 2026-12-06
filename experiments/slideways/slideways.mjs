@@ -1,4 +1,4 @@
-import {advanceDriveThrough,createDriveThrough,driveThroughFeedback} from './drive-through.mjs?v=pickup-exit-1';
+import {advanceDriveThrough,createDriveThrough,driveThroughFeedback} from './drive-through.mjs?v=continuous-exit-1';
 import {advanceParkingLotExit,createParkingLotExit,parkingLotExitFeedback} from './parking-lot-exit.mjs';
 import {createParallelParking,observeParking,parkingFeedback} from './parallel-parking.mjs?v=parallel-parking-20261205';
 import {createUnpredictableDriver,advanceUnpredictableDriver,sampleUnpredictableReplay} from './unpredictable-driver.mjs?v=unpredictable-driver-20261205';
@@ -13,7 +13,7 @@ import {createTraffic,advanceTraffic,trafficContact} from './traffic.mjs?v=neigh
 import {drivingMetrics,visibilityLessons} from './driving-coach.mjs?v=night-driving-20261205';
 import {drawWeatherGlass} from './weather-view.mjs?v=optics-20261205';
 import {ENVIRONMENTS,createEnvironmentRun,environmentContact} from './environments.mjs?v=technique-20261130';
-import {renderEnvironmentMap,environmentDrivingNote} from './environment-view.mjs?v=drive-through-1';
+import {renderEnvironmentMap,environmentDrivingNote} from './environment-view.mjs?v=continuous-exit-1';
 import {LEARNING_TRUCK,driveModeName,driveModeHint} from './vehicle-profile.mjs?v=technique-20261130';
 import {renderFloodView} from './flood-view.mjs?v=technique-20261130';
 import {createDrivingAudio,hazardImpactSound} from './audio.mjs?v=wildlife-walkers-20261205';
@@ -26,7 +26,7 @@ import {unitSystem,speedValue,speedUnit,formatSpeed,formatDistance,formatBrakeEn
 import {createComparison, advanceComparison, comparisonFrame, comparisonCameraFrame, panelMetrics} from './comparison.mjs?v=technique-20261130';
 import { DEMOS, demoInput, TECHNIQUE_STEPS } from './demos.mjs?v=technique-20261130';
 import { CARS, ROUTE, createState, step, clamp, wrap, recoveryComplete, roadDistance, overviewFrame, pickupForRange, surfaceAt, OFFROAD, terrainAt, configuredVehicle } from './physics.mjs?v=adult-gear-20261205';
-import { createScene } from './scene.mjs?v=drive-through-1';
+import { createScene } from './scene.mjs?v=continuous-exit-1';
 const $=id=>document.getElementById(id);
 const sounds=createDrivingAudio($('sound-toggle'));
 let freeHazards=null,freeHazardNotice=null,windshieldSplats=null;
@@ -90,7 +90,6 @@ function showDrivingEnding(title,detail,actions){
   drivingEnding.show(title,detail,[...actions,['Review final view',()=>drivingStage.focus({preventScroll:true})]]);
 }
 function reset(){
-  $('continue-lot-exit').hidden=true;
   stationaryGear=null;$('adult-shift-notice').textContent='';
   sounds.clearWildlife();
   drivingEnding.hide();
@@ -619,7 +618,6 @@ function tick(now){
           state.vx=0;state.vy=0;
           running=false;
           completed=true;
-          $('continue-lot-exit').hidden=!run.pickedUp;
           setPedal('throttle',0);
           showRunControls(true);
           updateHUD();
@@ -788,9 +786,6 @@ for(const [id,key] of [['night-rain','severeRain'],['night-beams','highBeams']])
  });
 }
 $('hazard-drive').addEventListener('click',()=>startHazardDrive());$('hazard-retry').addEventListener('click',()=>{if(drivingWorld)startEnvironment(drivingWorld.driveThrough?'drive-through':drivingWorld.lotExit?'lot-exit':drivingWorld.parking?'parking':drivingWorld.exercise?'unpredictable':drivingWorld.id);else if(hazardDrive)startHazardDrive(hazardDrive);});$('hazard-exit').addEventListener('click',reset);
-$('continue-lot-exit').addEventListener('click',()=>{
- if(drivingWorld?.driveThrough?.pickedUp)startEnvironment('lot-exit');
-});
 $('driving-lights').addEventListener('change',e=>{if(hazardDrive){hazardDrive.lights=e.target.value;updateHUD();}});
 $('hazard-camera').addEventListener('click',()=>{const run=hazardDrive??drivingWorld;if(!run)return;run.camera=run.camera==='driver'?'outside':'driver';$('hazard-camera').textContent=run.camera==='driver'?'View: Driver’s seat':'View: Follow car';$('cockpit').hidden=run.camera!=='driver';});
 
@@ -817,7 +812,7 @@ function startEnvironment(id){
    drivingWorld.traffic.actors=[run.actor];
  }
  if(driveThrough){
-   drivingWorld.driveThrough=createDriveThrough(drivingWorld.traffic);
+   drivingWorld.driveThrough=createDriveThrough(drivingWorld.traffic,seed);
    drivingWorld.start=drivingWorld.driveThrough.start;
  }
  if(lotExit){
@@ -835,7 +830,7 @@ function startEnvironment(id){
  describeScenario();
  running=true;paused=false;document.body.classList.add('hazard-driving');$('cockpit').hidden=false;$('hazard-panel').hidden=true;$('hazard-driving-bar').hidden=false;
  $('hazard-camera').hidden=unpredictable;
- $('hazard-driving-title').textContent=driveThrough?'Drive-Through':lotExit?'Parking Lot Exit':parking?'Parallel Parking':unpredictable?'Unpredictable Driver':definition.name;$('hazard-model-note').textContent=driveThrough?'Use light throttle around the bend. Stop behind the queue, then at the pickup window.':lotExit?'Stop before the sidewalk, yield, then turn right when the near lane has room.':parking?'Practice at low speed. Use the windshield and backup camera to check clearance, then select Park for feedback.':unpredictable?'Use the windshield to spot the change. Review your timing and space after the encounter.':definition.note+(id==='suburb'?' Moving traffic, people crossing, riders, and balls rolling into the road. Scan sidewalks and driveways.':' Parked traffic only; moving traffic is not simulated.');
+ $('hazard-driving-title').textContent=driveThrough?'Drive-Through':lotExit?'Parking Lot Exit':parking?'Parallel Parking':unpredictable?'Unpredictable Driver':definition.name;$('hazard-model-note').textContent=driveThrough?'Use light throttle around the bend. Stop behind the queue, then at the pickup window. Then follow the lane to the street.':lotExit?'Stop before the sidewalk, yield, then turn right when the near lane has room.':parking?'Practice at low speed. Use the windshield and backup camera to check clearance, then select Park for feedback.':unpredictable?'Use the windshield to spot the change. Review your timing and space after the encounter.':definition.note+(id==='suburb'?' Moving traffic, people crossing, riders, and balls rolling into the road. Scan sidewalks and driveways.':' Parked traffic only; moving traffic is not simulated.');
  $('driving-lights').parentElement.hidden=true;$('hazard-camera').textContent='View: Driver’s seat';focusDriving();showRunControls(true);$('reset').querySelector('span').textContent='Return to start';updateHUD();
 }
 

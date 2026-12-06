@@ -349,11 +349,3 @@ body.library-open .driver-side{position:absolute;inset:0;z-index:40;width:auto;m
 #adult-gear button{min-height:34px;padding:2px 4px;background:#f8f7ee;border:1px solid #aaba9f;border-radius:4px;font-weight:700}
 #adult-gear button[aria-pressed=true]{background:var(--amber);border-color:#a16d0a}
 #adult-shift-notice:not(:empty){display:block;margin-top:3px;font-size:.72rem;font-weight:600}
-
-#hazard-driving-bar #continue-lot-exit {
-  width:100%;
-  margin:0 0 12px;
-  background:#edb733;
-  color:#20343a;
-  font-weight:700;
-}
