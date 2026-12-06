@@ -90,3 +90,7 @@ Challenge URLs carry a bounded combined target plus the practical-v1 rules ident
 
 ## 2026-11-29 — Challenge context inside result images
 Cards snapshot the accepted run target alongside combined score and independently saved personal best. A challenge-only panel states target, outcome and point difference. Compact score rows make room within the existing1200×1500 portrait; ordinary cards retain their previous geometry. The outgoing invitation continues to challenge the player's own combined score, rather than their prior opponent's target.
+
+
+## 2026-12-06 — Series entry points and companion folders
+A multi-page series gets one gallery entry, its index (Anatomy of Timekeeping, /experiments/timekeeping/). Its member pages stay where they are. Because site_content requires every experiments/*/index.html to be a listed experiment, data/experiments.json carries `companion_folders` (now ["mechanical-watch"]): folders that belong to a listed series and have no card or number of their own. A companion folder's page keeps its sitemap entry and share card through a data/site.json page entry, copied unchanged from its former experiment spec so the committed card stays current. Alternatives rejected: listing both the series and the mechanical watch (two cards for one series, not what Daniel asked); moving the mechanical watch into the series folder (breaks its live URL and every companion link); an href override on the experiment entry (share card, structured data and canonical URL would point at different pages).

@@ -1368,3 +1368,17 @@ Verdict: pending
 S.D.G.: serves readers of the watch series, who can now follow timekeeping from the shadow on a sundial and the water in a vessel, through the pendulum and the fork, to quartz and caesium, and see at each step what was fixed and what it cost.
 Feynman gap: the speed spread, ring-down and drawing proportions are set by eye; HTML-page quotes were checked through fetches, not against archived copies; hourglass history rests on Wikipedia and one Met record; the post-verifier fixes were not independently re-reviewed.
 
+## 2026-12-06 Anatomy of Timekeeping: series index and gallery entry
+
+Goal: "add a series index page linking all seven", then "push to zpl. Yeah let's do a series entry point instead of the mechanical entry, maybe from the Experiments page".
+Agent: Claude Code CLI
+Handoff-from: Claude Code CLI
+Handoff-type: continuation
+Status: Live. Commits 336f4ec (index) and 59148e2 (gallery entry) on main; workflow run 47689555255 succeeded; live deployment.json 59148e2; /experiments/timekeeping/, /experiments/, / and /experiments/mechanical-watch/ load at 1440/390 with no errors or overflow; the gallery and home page link to the series; sitemap lists both.
+Verdict: pending
+
+- /experiments/timekeeping/: a frequency ladder of the seven (numbers only on phones) and a card each (what keeps the beat, what counts it, when), figures taken from the linked pages; a test checks the dates against those pages and that every page links back. Cover assets/experiment-timekeeping.jpg drawn from the same data (scratchpad cover/make.mjs); share card built with build_share_cards.py.
+- The series took the mechanical watch's slot (number 23, added 2026-12-03). The mechanical folder is a companion folder (see DECISIONS 2026-12-06); its share card text still reads "23 / SCIENCE · MECHANISMS", now the series' number.
+- Checks: CI line 726/726; Python 72 OK; build_share_cards --check current; verify_site --deep 53 pages PASS. Locally, the Experiments page at 390 px hit ERR_CONNECTION_RESET from the QA server's small request queue (known, ERRORS.md 2026-12-04); the live page is clean.
+S.D.G.: serves visitors to the Experiments page, who now meet the whole seven-part series through one door instead of finding six pages only by the mechanical watch's header links.
+Feynman gap: no independent verifier ran on the index page or the gallery change; checked by tests, the deep site check and live browser loads.
