@@ -338,3 +338,6 @@ body.library-open .driver-side{position:absolute;inset:0;z-index:40;width:auto;m
 
 #scenario-keys{margin:0 0 7px;color:#405752;font-size:12px}
 .scenario-card:focus-visible{outline-offset:-3px}
+
+#night-conditions[hidden]{display:none!important}
+#night-conditions button[aria-pressed="true"]{background:var(--amber);border-color:#a16d0a;color:var(--ink)}

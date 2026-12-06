@@ -25,6 +25,17 @@ export function drawBrakingDriver(ctx,canvas,run){
   const sky=ctx.createLinearGradient(0,0,0,horizon);
   sky.addColorStop(0,wet?'#536877':'#7ba5bd');sky.addColorStop(1,wet?'#a9bac3':'#d7e2e5');
   ctx.fillStyle=sky;ctx.fillRect(0,0,w,horizon+1);
+  // Layer clouds against the horizon, keeping the next stopping cue clear.
+  for(let i=0;i<12;i++){
+    const x=((i*.173+Math.sin(i*7.2)*.17+1.3)%1)*w;
+    const y=(.10+(i%4)*.19)*horizon;
+    const r=w*(.065+(i%3)*.029);
+    const cloud=ctx.createRadialGradient(x,y,0,x,y,r);
+    cloud.addColorStop(0,wet?'rgba(188,203,210,.26)':'rgba(246,247,238,.47)');
+    cloud.addColorStop(1,'rgba(232,239,237,0)');
+    ctx.save();ctx.translate(x,y);ctx.scale(1,.34);ctx.translate(-x,-y);
+    ctx.fillStyle=cloud;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.restore();
+  }
   const field=ctx.createLinearGradient(0,horizon,0,h);
   field.addColorStop(0,snowy?'#cbd7dc':'#8d9a84');
   field.addColorStop(1,snowy?'#edf2f2':'#5b694b');
@@ -55,6 +66,19 @@ export function drawBrakingDriver(ctx,canvas,run){
     tracks.addColorStop(1,snowy?'rgba(28,48,55,.28)':'rgba(23,32,35,.26)');
     road(run.x-8,run.x+135,y-.22,y+.22,tracks);
   }
+  if(wet||icy){
+    const sheen=ctx.createLinearGradient(0,horizon,0,h);
+    sheen.addColorStop(0,icy?'rgba(237,249,255,.48)':'rgba(203,225,235,.38)');
+    sheen.addColorStop(1,'rgba(191,218,229,0)');
+    for(const y of [-1.4,-.3,.66,1.38])road(run.x-8,run.x+105,y-.18,y+.25,sheen);
+  }
+  if(snowy){
+    for(let x=Math.floor(run.x/3)*3;x<run.x+100;x+=3){
+      const width=.16+Math.abs(Math.sin(x*5.6))*.23;
+      road(x,x+2.75,left-.35,left+width,'#d8e1e4');
+      road(x,x+2.75,right-width,right+.35,'#d8e1e4');
+    }
+  }
   if(run.setup.escape)road(run.x-8,run.x+145,1.85,ESCAPE_EDGE,'#40675b');
   for(let x=Math.ceil((run.x-5)/8)*8;x<run.x+140;x+=8){
     road(x,x+3,1.75,1.89,'#e4e5cd');
@@ -81,6 +105,14 @@ export function drawBrakingDriver(ctx,canvas,run){
     const x=BARRIER;
     polygon([point(x,-1.55,0),point(x,BARRIER_LEFT,0),point(x,BARRIER_LEFT,1.05),point(x,-1.55,1.05)],'#eb7139');
     polygon([point(x,-1.49,.58),point(x,BARRIER_LEFT-.06,.58),point(x,BARRIER_LEFT-.06,.76),point(x,-1.49,.76)],'#fff1d7');
+  }
+  if(wet){
+    ctx.strokeStyle='rgba(222,238,245,.18)';ctx.lineWidth=1;
+    for(let i=0;i<85;i++){
+      const x=(.5+.5*Math.sin(i*117.5))*w;
+      const y=((.5+.5*Math.sin(i*71.6)+run.x*.015)%1+1)%1*h*.84;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-2,y+3+i%9);ctx.stroke();
+    }
   }
   const hood=ctx.createLinearGradient(0,h*.84,0,h);
   hood.addColorStop(0,'#41565a');

@@ -1,4 +1,4 @@
-import {rainGrip,drivingMetrics,controlFeedback} from './driving-coach.mjs?v=technique-20261130';
+import {rainGrip,drivingMetrics,controlFeedback,visibilityLessons,hasRain} from './driving-coach.mjs?v=night-driving-20261205';
 import {floodEffects} from './flood-effects.mjs?v=technique-20261130';
 import {wildlifePlan,wildlifeMotion,DUCK_LINE_OFFSETS} from './wildlife-plan.mjs?v=duck-line-20261205';
 import {createState,CARS} from './physics.mjs?v=technique-20261130';
@@ -39,20 +39,21 @@ export function advanceFreeHazards(run,state,car){
  object.touched=true;
  return object;
 }
-export function createHazardDrive({kind='fog',depth=6,current='still',lights='low',density='dense',vehicle='pickup',seed=1,weather='day',wipers='fast',visor=false}={}){
- if(!['rain','glare','fog','flood','tree','debris','wildlife','road','neighborhood'].includes(kind)||![1,6,12,36].includes(Number(depth)))throw new Error('Invalid hazard scenario');
+export function createHazardDrive({kind='fog',depth=6,current='still',lights='low',density='dense',vehicle='pickup',seed=1,weather='day',wipers='fast',visor=false,severeRain=false,highBeams=false}={}){
+ if(!['night','rain','glare','fog','flood','tree','debris','wildlife','road','neighborhood'].includes(kind)||![1,6,12,36].includes(Number(depth)))throw new Error('Invalid hazard scenario');
  const wildlife=wildlifePlan(seed);
- return {weather,wipers,visor,roughInputs:0,lastInput:null,minGap:Infinity,hydroTime:0,cutY:2.7,wildlife,wildlifeCount:0,wildlifeHit:false,duckHitMembers:[],duckWaited:false,duckLineClear:false,duckMovedEarly:false,wildlifeWarningUntil:0,wildlifeFeedback:null,outsideLane:false,road:kind==='road'?roadHazardPlan(seed):null,seed,kind,depth:Number(depth),current,lights,density,vehicle,maxSpeed:0,time:0,leadX:12,leadSpeed:3,entered:false,wetTime:0,brakeTime:0,stopped:0,result:null,revealed:false,revealTime:null,reaction:null,previousThrottle:0,previousBrake:0,anticipatory:false,animalY:wildlife.startY,animalBob:0,animalPhase:0,start:()=>createState({x:-45,y:kind==='neighborhood'?0:-2,vx:kind==='neighborhood'?2.5:['fog','rain','glare'].includes(kind)?7:6})};
+ return {weather:kind==='night'?'night':weather,wipers,visor,severeRain,highBeams,oncomingX:52,roughInputs:0,lastInput:null,minGap:Infinity,hydroTime:0,cutY:2.7,wildlife,wildlifeCount:0,wildlifeHit:false,duckHitMembers:[],duckWaited:false,duckLineClear:false,duckMovedEarly:false,wildlifeWarningUntil:0,wildlifeFeedback:null,outsideLane:false,road:kind==='road'?roadHazardPlan(seed):null,seed,kind,depth:Number(depth),current,lights,density,vehicle,maxSpeed:0,time:0,leadX:12,leadSpeed:3,entered:false,wetTime:0,brakeTime:0,stopped:0,result:null,revealed:false,revealTime:null,reaction:null,previousThrottle:0,previousBrake:0,anticipatory:false,animalY:wildlife.startY,animalBob:0,animalPhase:0,start:()=>createState({x:-45,y:kind==='neighborhood'?0:-2,vx:kind==='neighborhood'?2.5:visibilityLessons.includes(kind)?7:6})};
 }
 export function advanceHazardTraffic(run,dt){
  if(run.result)return;
  run.time+=dt;
+ if(run.kind==='night')run.oncomingX-=9*dt;
  if(run.kind==='wildlife'&&run.revealed){
   const pose=wildlifeMotion(run.wildlife,run.time-run.revealTime);
   run.animalY=pose.y;
   run.animalBob=pose.bob;run.animalPhase=pose.phase;
  }
- if(['fog','rain','glare'].includes(run.kind)){if(run.kind==='glare')run.cutY=2.7-4.7*Math.min(1,Math.max(0,(run.time-1)/3));run.leadSpeed=Math.max(0,3-run.time*.65);run.leadX+=run.leadSpeed*dt;}
+ if(visibilityLessons.includes(run.kind)){if(run.kind==='glare')run.cutY=2.7-4.7*Math.min(1,Math.max(0,(run.time-1)/3));run.leadSpeed=Math.max(0,3-run.time*.65);run.leadX+=run.leadSpeed*dt;}
 }
 export function footprint(run,s){const c=CARS[run.vehicle==='pickup'?'pickup':'compact'],co=Math.abs(Math.cos(s.heading)),si=Math.abs(Math.sin(s.heading));return {halfX:co*c.length/2+si*c.width/2,halfY:si*c.length/2+co*c.width/2};}
 export function waterContact(s,run={vehicle:'car'}){const f=footprint(run,s);return s.x+f.halfX>=WATER_START&&s.x-f.halfX<=WATER_END&&Math.abs(s.y)<9+f.halfY;}
@@ -79,11 +80,11 @@ export function observeHazardDrive(run,s,input,dt){
   if(run.time>85)return done(false,'Try the neighborhood again','Use gentle throttle and small steering corrections to reach the gold finish marker.');
   return null;
  }
- if(['fog','rain','glare'].includes(run.kind)){
+ if(visibilityLessons.includes(run.kind)){
   if(run.kind!=='fog'){
    const prev=run.lastInput;if(prev&&Math.abs(input.steer)>.2&&Math.abs(prev.steer)>.2&&Math.sign(input.steer)!==Math.sign(prev.steer))run.roughInputs++;run.lastInput={...input};const metrics=drivingMetrics(run,s);if(metrics.overdriving)run.overdrivingTime=(run.overdrivingTime??0)+dt;if(input.brake>.7&&metrics.gap/Math.max(.1,speed-run.leadSpeed)<3)run.emergencyBrake=true;
    const gap=run.leadX-2.2-front;run.minGap=Math.min(run.minGap,gap);
-   if(run.kind==='rain'&&hazardGripScale(run,s)<.5)run.hydroTime+=dt;
+   if(hasRain(run)&&hazardGripScale(run,s)<.5)run.hydroTime+=dt;
    const refuge=s.x-f.halfX>-31&&s.x+f.halfX<-7&&s.y-f.halfY>-10&&s.y+f.halfY<-6;
    if(refuge){run.stopped=speed<.15&&run.brakeTime>.1?run.stopped+dt:0;if(run.stopped>.6)return done(true,'Stopped in the refuge',`You slowed and stopped clear of the travel lane in the marked practice refuge. ${controlFeedback(run)} In real driving, choose a safe legal place away from moving traffic when you cannot see well enough.`);return null;}
   }
@@ -91,7 +92,7 @@ export function observeHazardDrive(run,s,input,dt){
   if(Math.abs(s.y-(run.kind==='glare'?run.cutY:-2))<f.halfY+.95&&front>=run.leadX-2.2&&s.x-f.halfX<=run.leadX+2.2)return done(false,'Too close to the car ahead','Your car reached the lead car. Leave more room and brake earlier when visibility is reduced.','impact');
   if(front>=STOP_LINE)return done(false,'Passed the red signal','You crossed the stop line while the signal was red. Reduce speed earlier and stop before the line.');
   run.stopped=speed<.15&&run.brakeTime>.1&&(run.kind==='fog'?s.x>-12:true)&&front<run.leadX-3&&Math.abs(s.y+2)<1?run.stopped+dt:0;
-  if(run.stopped>.6&&run.kind!=='fog')return done(run.lights==='low',run.lights==='low'?s.x<-12?'Controlled early stop':'Stopped with space':'Stopped — check your lights',`You stopped with room behind the car in this approach exercise. In live traffic, avoid an unnecessary stop in a travel lane; use a safe exit or refuge when visibility is inadequate. ${controlFeedback(run)} ${run.overdrivingTime>1?'Your estimated stopping distance exceeded the illustrative sight range earlier. Slow sooner.':'Your estimated stopping distance stayed within the illustrative sight range.'} ${run.kind==='rain'?run.wipers==='off'?'Switch the wipers on before moving again.':'Wipers improve the windshield view, but spray still hides traffic.':'The entering car was difficult to see against the low sun. A visor helps above its edge; it cannot remove every glare source.'} ${run.lights!=='low'?'Use low beams near other traffic.':''}`);
+  if(run.stopped>.6&&run.kind!=='fog')return done(run.lights==='low',run.lights==='low'?s.x<-12?'Controlled early stop':'Stopped with space':'Stopped — check your lights',`You stopped with room behind the car in this approach exercise. In live traffic, avoid an unnecessary stop in a travel lane; use a safe exit or refuge when visibility is inadequate. ${controlFeedback(run)} ${run.overdrivingTime>1?'Your estimated stopping distance exceeded the illustrative sight range earlier. Slow sooner.':'Your estimated stopping distance stayed within the illustrative sight range.'} ${run.kind==='night'?'Compare when you need to ease off with rain and oncoming high beams. Keep your eyes on the right edge of your lane through glare.':run.kind==='rain'?run.wipers==='off'?'Switch the wipers on before moving again.':'Wipers improve the windshield view, but spray still hides traffic.':'The entering car was difficult to see against the low sun. A visor helps above its edge; it cannot remove every glare source.'} ${run.lights!=='low'?'Use low beams near other traffic.':''}`);
   if(run.stopped>.6)return done(run.lights==='low',run.lights==='low'?'Stopped with room to spare':'Stopped — check your lights',run.lights==='low'?'You stopped behind the car ahead, before the red signal, with low beams on. Try again with different visibility and compare when you start braking.':'You stopped before the queue, but use low beams in fog. High beams add glare; lights off make your car harder for others to see.');
  }else if(run.kind==='flood'){
   if(waterContact(s,run)){if(!run.entered){run.entrySpeed=speed;run.entryY=s.y;}run.entered=true;run.wetTime+=dt;}
@@ -191,4 +192,4 @@ export function hazardCommand(run,input,s){
  return run.kind==='flood'&&waterContact(s,run)&&floodEffects(run.depth).powerLoss?{...input,throttle:0}:input;
 }
 
-export function hazardGripScale(run,s){if(run?.kind==='rain')return rainGrip(s);return run?.kind==='flood'&&waterContact(s,run)?floodEffects(run.depth).gripScale:1;}
+export function hazardGripScale(run,s){if(hasRain(run))return rainGrip(s);return run?.kind==='flood'&&waterContact(s,run)?floodEffects(run.depth).gripScale:1;}

@@ -8,6 +8,7 @@ const DESCRIPTIONS={
  'demo:recovery':['Skid recovery','See the correction, then unwind the steering wheel.'],
  'hazard:neighborhood':['Parked-car gaps','Drive slowly through gaps between parked cars on both sides of the street.'],
  'hazard:rain':['Heavy rain','Use wipers, manage spray and wet-road grip. Compare daylight and night.'],
+ 'hazard:night':['Night Driving','Compare a clear night, severe rain and oncoming high beams from the driver’s seat.'],
  'hazard:glare':['Sun glare','A low sun hides a car entering your lane. Leave room and brake early.'],
  'hazard:fog':['Fog','Find the car ahead and stop for the red signal.'],
  'hazard:flood':['Floodwater','Compare water depths, then stop before the flooded road.'],
@@ -21,10 +22,10 @@ const DESCRIPTIONS={
  'lesson:ice':['Braking on ice','Use the same starting speed with less tire grip.'],
  'lesson:recover':['Guided skid recovery','Try the correction yourself and review your feedback.'],
 };
-export const QUICK_START=['brake:lab','demo:donut','demo:drift','demo:recovery','hazard:rain','hazard:glare','hazard:fog','hazard:flood','hazard:wildlife','hazard:road','hazard:neighborhood','lesson:unpredictable','world:suburb','world:city'];
+export const QUICK_START=['brake:lab','demo:donut','demo:drift','demo:recovery','hazard:rain','hazard:glare','hazard:night','hazard:fog','hazard:flood','hazard:wildlife','hazard:road','hazard:neighborhood','lesson:unpredictable','world:suburb','world:city'];
 export function scenarioPresentation(value,fallback=''){
  const [kind,id]=value.split(':');const info=DESCRIPTIONS[value];
- return {title:info?.[0]||fallback.replace(' · Watch & try','')||id,type:id==='unpredictable'?'DRIVE LESSON':kind==='brake'?'INTERACTIVE LAB':kind==='demo'?'WATCH & TRY':kind==='hazard'?'DRIVE LESSON':kind==='lesson'?'GUIDED PRACTICE':kind==='compare'?'SIDE BY SIDE':'FREE DRIVING',action:kind==='brake'?'Open lab':kind==='demo'?'Watch demonstration':kind==='hazard'?'Set up lesson':kind==='lesson'?'Practice lesson':kind==='compare'?'Watch comparison':'Start driving',description:info?.[1]||(kind==='demo'?'Watch the live inputs, then take control.':kind==='lesson'?'Practice with a repeatable example and feedback.':kind==='compare'?'Compare exactly the same inputs with different settings.':'Explore with your own steering and pedal settings.')};
+ return {title:info?.[0]||fallback.replace(' · Watch & try','')||id,type:id==='unpredictable'?'DRIVE LESSON':kind==='brake'?'INTERACTIVE LAB':kind==='demo'?'WATCH & TRY':kind==='hazard'?'DRIVE LESSON':kind==='lesson'?'GUIDED PRACTICE':kind==='compare'?'SIDE BY SIDE':'FREE DRIVING',action:kind==='brake'?'Open lab':kind==='demo'?'Watch demonstration':kind==='hazard'?(id==='night'?'Drive lesson':'Set up lesson'):kind==='lesson'?'Practice lesson':kind==='compare'?'Watch comparison':'Start driving',description:info?.[1]||(kind==='demo'?'Watch the live inputs, then take control.':kind==='lesson'?'Practice with a repeatable example and feedback.':kind==='compare'?'Compare exactly the same inputs with different settings.':'Explore with your own steering and pedal settings.')};
 }
 export function filterScenarios(options,category,query){const q=query.trim().toLowerCase();return options.filter(o=>{const p=scenarioPresentation(o.value,o.text);return (q||category==='all'||category==='quick'&&QUICK_START.includes(o.value)||category==='area'&&['area','mode','world'].includes(o.value.split(':')[0])||o.value.startsWith(category+':'))&&(!q||`${p.title} ${p.description} ${o.text}`.toLowerCase().includes(q));}).sort((a,b)=>category==='quick'&&!q?QUICK_START.indexOf(a.value)-QUICK_START.indexOf(b.value):0);}
 const ICONS={
@@ -32,6 +33,7 @@ const ICONS={
  drift:'m5 10 9-5 4 2 3 5-11 6-5-2-2-4Zm2 6-3 3m8-1-3 3m9-14-8 5',
  recovery:'M3 17c5 0 4-10 8-10 3 0 2 8 5 8 2 0 3-4 5-8m-5 1 5-1 1 5',
  rain:'M5 13a3 3 0 0 1 0-6 5 5 0 0 1 9-2 4 4 0 1 1 4 8M7 16l-2 4m7-4-2 4m7-4-2 4',
+ night:'M20 15A8 8 0 0 1 9 4a8.5 8.5 0 1 0 11 11ZM19 3v6m-3-3h6',
  glare:'M12 5V2m0 20v-3M5 12H2m20 0h-3M7 7 4 4m16 16-3-3m0-10 3-3M4 20l3-3m10-5a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z',
  fog:'M4 10a3 3 0 0 1 2-5 5 5 0 0 1 9 0 4 4 0 0 1 5 5M3 13h18M6 17h14M3 21h12',
  flood:'M3 9c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 14c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 19c3 0 3-2 6-2s3 2 6 2 3-2 6-2',

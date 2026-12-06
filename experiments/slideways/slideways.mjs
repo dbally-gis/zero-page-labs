@@ -7,23 +7,23 @@ import {createRunEnding} from './run-ending.mjs?v=keyboard-20261204';
 import {mountBrakingLab} from './braking-lab.mjs?v=shared-art-20261205';
 import {stepSubdivision} from './subdivision-layout.mjs?v=technique-20261130';
 import {createTraffic,advanceTraffic,trafficContact} from './traffic.mjs?v=neighborhood-crossings-20261205';
-import {drivingMetrics} from './driving-coach.mjs?v=technique-20261130';
-import {drawWeatherGlass} from './weather-view.mjs?v=technique-20261130';
+import {drivingMetrics,visibilityLessons} from './driving-coach.mjs?v=night-driving-20261205';
+import {drawWeatherGlass} from './weather-view.mjs?v=optics-20261205';
 import {ENVIRONMENTS,createEnvironmentRun,environmentContact} from './environments.mjs?v=technique-20261130';
 import {renderEnvironmentMap,environmentDrivingNote} from './environment-view.mjs?v=neighborhood-crossings-20261205';
 import {LEARNING_TRUCK,driveModeName,driveModeHint} from './vehicle-profile.mjs?v=technique-20261130';
 import {renderFloodView} from './flood-view.mjs?v=technique-20261130';
 import {createDrivingAudio,hazardImpactSound} from './audio.mjs?v=wildlife-walkers-20261205';
 import {createPedalKeys} from './driving-keys.mjs?v=technique-20261130';
-import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=unpredictable-driver-20261205';
-import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=neighborhood-crossings-20261205';
-import {mountHazardLessons} from './hazards.mjs?v=wildlife-repeat-20261204';
+import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=night-driving-20261205';
+import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=night-driving-20261205';
+import {mountHazardLessons} from './hazards.mjs?v=night-driving-20261205';
 import {LESSONS,createLesson,observeLesson,lessonExampleInput} from './lessons.mjs?v=technique-20261130';
 import {unitSystem,speedValue,speedUnit,formatSpeed,formatDistance,formatBrakeEnergy} from './units.mjs?v=technique-20261130';
 import {createComparison, advanceComparison, comparisonFrame, comparisonCameraFrame, panelMetrics} from './comparison.mjs?v=technique-20261130';
 import { DEMOS, demoInput, TECHNIQUE_STEPS } from './demos.mjs?v=technique-20261130';
 import { CARS, ROUTE, createState, step, clamp, wrap, recoveryComplete, roadDistance, overviewFrame, pickupForRange, surfaceAt, OFFROAD, terrainAt, configuredVehicle } from './physics.mjs?v=foley-20261201';
-import { createScene } from './scene.mjs?v=neighborhood-crossings-20261205';
+import { createScene } from './scene.mjs?v=optics-20261205b';
 const $=id=>document.getElementById(id);
 const sounds=createDrivingAudio($('sound-toggle'));
 let freeHazards=null,freeHazardNotice=null,windshieldSplats=null;
@@ -107,7 +107,7 @@ function reset(){
   document.body.classList.remove('watching-demo');demo=null;$('demo-readout').hidden=true;$('technique-tutorial').hidden=true;$('take-control').hidden=true;$('watch-demo').textContent='▶ Watch run';
   $('surface').value=surface;
   $('range-control').hidden=car!=='pickup';$('lot-area').setAttribute('aria-pressed',String(area==='lot'));$('offroad-area').setAttribute('aria-pressed',String(area==='offroad'));$('mountain-area').setAttribute('aria-pressed',String(area==='mountain'));$('descent-area').setAttribute('aria-pressed',String(area==='descent'));
-  $('live-weather').hidden=true;running=false;paused=false;elapsed=0;gate=1;offRoad=0;settled=0;completed=false;setPedal('brake',0);setPedal('throttle',0);steering(0);keys.clear();
+  $('live-weather').hidden=true;$('night-conditions').hidden=true;running=false;paused=false;elapsed=0;gate=1;offRoad=0;settled=0;completed=false;setPedal('brake',0);setPedal('throttle',0);steering(0);keys.clear();
   state=mode==='home'?createState({x:ROUTE[0][0],y:ROUTE[0][1]}):mode==='catch'?createState({x:-18,y:-1.8,vx:8.5,vy:1.8,heading:-.22,yaw:-.19}):createState({x:-15,y:-15});
   if(area==='offroad'&&mode==='grip')state=createState({x:OFFROAD.x-40,y:-25});
   if(['mountain','descent'].includes(area)&&mode==='grip')state=createState({x:area==='mountain'?245:355,y:0});
@@ -453,8 +453,8 @@ function updateHUD(){
   const grade=100*(terrain.gx*Math.cos(state.heading)+terrain.gy*Math.sin(state.heading));$('grade-state').textContent=`Grade ${grade.toFixed(0)}% · Elevation ${formatDistance(terrain.height,displayUnits)} · Brake energy ${formatBrakeEnergy(state.brakeWork,displayUnits)}`;
   if(guided){const target=guided.run.definition.target,angle=wrap(Math.atan2(target.y-state.y,target.x-state.x)-state.heading)*180/Math.PI;const direction=Math.abs(angle)>120?'behind you':Math.abs(angle)<12?'ahead':angle>0?'to your left':'to your right';$('guided-distance').textContent=`${target.type==='bay'?'Stopping bay':target.type==='recovery'?'Lane center':'Gold gate'}: ${formatDistance(Math.hypot(target.x-state.x,target.y-state.y),displayUnits)} · ${direction}`;}
   if(guided)objective=guided.run.status==='running'?guided.run.definition.goal:(guided.kind==='example'?'Example shown. Start your own attempt.':'Review your feedback, then retry or continue.');
-  $('driving-coach').hidden=!hazardDrive||!['fog','rain','glare'].includes(hazardDrive.kind);if(hazardDrive&&['fog','rain','glare'].includes(hazardDrive.kind)){const m=drivingMetrics(hazardDrive,state,{tires,surface});$('coach-gap').textContent=m.timeGap===null?'At rest':m.timeGap.toFixed(1)+' s gap';$('coach-stop').textContent=formatDistance(m.stopping,displayUnits)+' to stop';$('coach-sight').textContent=formatDistance(m.sightRange,displayUnits)+' sight estimate';$('coach-note').textContent=m.overdriving?'Slow down · stopping estimate exceeds sight range':m.timeGap!==null&&m.timeGap<3?'Give the car ahead more room':'Keep space · scan ahead';$('driving-coach').dataset.warning=m.overdriving?'true':'false';}
-  if(hazardDrive){const h=hazardDrive;objective=h.result?h.result.title:['rain','glare'].includes(h.kind)?`${h.kind==='rain'?'RAIN · '+(hazardGripScale(h,state)<.5?'POOLED WATER · GRIP LOSS':'WET GRIP · SPRAY REDUCES VISIBILITY'):'LOW SUN · WATCH ENTERING TRAFFIC'} · Leave room; stop behind the queue or in the marked refuge.`:h.kind==='neighborhood'?`Neighborhood · Keep below ${formatSpeed(5,displayUnits)} · Clear the parked cars and reach the gold marker.`:h.kind==='road'?'Scan the road ahead. Slow early and stop with space.':h.kind==='wildlife'?(h.outsideLane?'Ease off and return to your lane.':h.wildlifeFeedback??'Watch the road. Crossings get closer together.'):['tree','debris'].includes(h.kind)?h.revealed?`${h.kind==='wildlife'?'WILDLIFE':h.kind==='tree'?'FALLING TREE':'DEBRIS'} AHEAD · Release throttle / brake · Hold your lane.`:'Look along the road. Be ready for a hazard.':h.kind==='fog'?`Red signal ahead · Car ahead ${formatDistance(Math.max(0,h.leadX-state.x-4),displayUnits)} · Use low beams and stop behind it.`:h.entered?'WATER CONTACT · Watch resistance, tire hold and sideways movement in the water panel.':`Floodwater ${formatDistance(Math.max(0,-state.x-2),displayUnits)} ahead · Stop on dry road.`;if(!h.result)$('hazard-driving-status').textContent=objective;$('cockpit-warning').textContent=h.kind==='rain'?`RAIN · WIPERS ${h.wipers.toUpperCase()}`:h.kind==='glare'?'LOW SUN · ENTERING CAR':h.kind==='fog'?h.lights==='high'?'HIGH BEAM · FOG GLARE':h.lights==='off'?'LIGHTS OFF':'LOW BEAM':h.kind==='flood'?h.entered?'WATER CONTACT · RESET':'FLOODED ROAD AHEAD':h.kind==='neighborhood'?'PARKED CARS · LEAVE CLEARANCE':h.kind==='wildlife'?(h.outsideLane?'RETURN TO YOUR LANE':h.revealed?'WILDLIFE AHEAD':`CROSSINGS · ${h.wildlifeCount}`):h.revealed?'HAZARD AHEAD':'SCAN THE ROAD';}
+  $('driving-coach').hidden=!hazardDrive||!visibilityLessons.includes(hazardDrive.kind);if(hazardDrive&&visibilityLessons.includes(hazardDrive.kind)){const m=drivingMetrics(hazardDrive,state,{tires,surface});$('coach-gap').textContent=m.timeGap===null?'At rest':m.timeGap.toFixed(1)+' s gap';$('coach-stop').textContent=formatDistance(m.stopping,displayUnits)+' to stop';$('coach-sight').textContent=formatDistance(m.sightRange,displayUnits)+' sight estimate';$('coach-note').textContent=m.overdriving?'Slow down · stopping estimate exceeds sight range':m.timeGap!==null&&m.timeGap<3?'Give the car ahead more room':'Keep space · scan ahead';$('driving-coach').dataset.warning=m.overdriving?'true':'false';}
+  if(hazardDrive){const h=hazardDrive;objective=h.result?h.result.title:h.kind==='night'?'Night Driving · Keep a steady lane and leave room to stop.':['rain','glare'].includes(h.kind)?`${h.kind==='rain'?'RAIN · '+(hazardGripScale(h,state)<.5?'POOLED WATER · GRIP LOSS':'WET GRIP · SPRAY REDUCES VISIBILITY'):'LOW SUN · WATCH ENTERING TRAFFIC'} · Leave room; stop behind the queue or in the marked refuge.`:h.kind==='neighborhood'?`Neighborhood · Keep below ${formatSpeed(5,displayUnits)} · Clear the parked cars and reach the gold marker.`:h.kind==='road'?'Scan the road ahead. Slow early and stop with space.':h.kind==='wildlife'?(h.outsideLane?'Ease off and return to your lane.':h.wildlifeFeedback??'Watch the road. Crossings get closer together.'):['tree','debris'].includes(h.kind)?h.revealed?`${h.kind==='wildlife'?'WILDLIFE':h.kind==='tree'?'FALLING TREE':'DEBRIS'} AHEAD · Release throttle / brake · Hold your lane.`:'Look along the road. Be ready for a hazard.':h.kind==='fog'?`Red signal ahead · Car ahead ${formatDistance(Math.max(0,h.leadX-state.x-4),displayUnits)} · Use low beams and stop behind it.`:h.entered?'WATER CONTACT · Watch resistance, tire hold and sideways movement in the water panel.':`Floodwater ${formatDistance(Math.max(0,-state.x-2),displayUnits)} ahead · Stop on dry road.`;if(!h.result)$('hazard-driving-status').textContent=objective;$('cockpit-warning').textContent=h.kind==='night'?'NIGHT · '+(h.severeRain?'SEVERE RAIN':'DRY ROAD'):h.kind==='rain'?`RAIN · WIPERS ${h.wipers.toUpperCase()}`:h.kind==='glare'?'LOW SUN · ENTERING CAR':h.kind==='fog'?h.lights==='high'?'HIGH BEAM · FOG GLARE':h.lights==='off'?'LIGHTS OFF':'LOW BEAM':h.kind==='flood'?h.entered?'WATER CONTACT · RESET':'FLOODED ROAD AHEAD':h.kind==='neighborhood'?'PARKED CARS · LEAVE CLEARANCE':h.kind==='wildlife'?(h.outsideLane?'RETURN TO YOUR LANE':h.revealed?'WILDLIFE AHEAD':`CROSSINGS · ${h.wildlifeCount}`):h.revealed?'HAZARD AHEAD':'SCAN THE ROAD';}
   if(hazardDrive?.kind==='wildlife'&&!hazardDrive.result){
     const crossings=$('hazard-driving-status');
     crossings.dataset.cleared=String(hazardDrive.wildlifeCount);
@@ -676,20 +676,32 @@ mountHazardLessons({onOpen:()=>{if(running&&!paused)togglePause();if(comparison&
 
 function startHazardDrive(options=null){
  const weatherOpts=options??{weather:$('weather-time').value,wipers:$('rain-wipers').value,visor:$('sun-visor').value==='on'};
- const opts=options?{kind:options.kind,depth:options.depth,current:options.current,lights:options.lights,density:options.density,vehicle:options.vehicle,seed:options.seed}:{kind:$('hazard-kind').value,depth:Number($('flood-depth').value),current:$('flood-current').value,lights:$('fog-lights').value,density:$('fog-density').value,vehicle:$('flood-vehicle').value};
- Object.assign(opts,{weather:weatherOpts.weather,wipers:weatherOpts.wipers,visor:weatherOpts.visor});
+ const opts=options?{kind:options.kind,depth:options.depth??6,current:options.current,lights:options.lights,density:options.density,vehicle:options.vehicle,seed:options.seed}:{kind:$('hazard-kind').value,depth:Number($('flood-depth').value),current:$('flood-current').value,lights:$('fog-lights').value,density:$('fog-density').value,vehicle:$('flood-vehicle').value};
+ Object.assign(opts,{weather:weatherOpts.weather,wipers:weatherOpts.wipers??'fast',visor:weatherOpts.visor,severeRain:weatherOpts.severeRain,highBeams:weatherOpts.highBeams});
  $('scenario-select').value=`hazard:${opts.kind}`;describeScenario();
  area='lot';mode='grip';surface='dry';car=opts.kind==='flood'&&opts.vehicle==='car'?'compact':LEARNING_TRUCK.car;tires=LEARNING_TRUCK.tires;gear='D';range='2H';tcEnabled=true;profileVisible=false;
  $('car').value=car;$('tires').value=tires;$('transmission').value=gear;$('drive-range').value=range;
  reset();if(opts.kind==='wildlife'||opts.kind==='road'&&opts.seed===undefined)opts.seed=crypto.getRandomValues(new Uint32Array(1))[0];opts.vehicle=car==='pickup'?'pickup':'car';hazardDrive=createHazardDrive(opts);hazardDrive.camera='driver';state=hazardDrive.start();scene?.setHazard(hazardDrive);running=true;paused=false;
  $('hazard-panel').hidden=true;$('hazard-driving-bar').hidden=false;document.body.classList.add('hazard-driving');$('cockpit').hidden=false;
- $('hazard-driving-title').textContent=opts.kind==='rain'?'Heavy rain · Wipers, spray and wet grip':opts.kind==='glare'?'Sun glare · Watch for entering traffic':opts.kind==='neighborhood'?'Neighborhood · Parked cars on both sides':opts.kind==='tree'?'Falling tree · Brake and keep control':opts.kind==='debris'?'Tree debris · Spot it and stop':opts.kind==='road'?'Road hazards · Slow down and keep space':opts.kind==='wildlife'?'Wildlife · Reflex challenge':opts.kind==='fog'?'Fog · See it early. Stop with room.':`Floodwater · ${opts.depth} in / ${(opts.depth*2.54).toFixed(1)} cm · Stop before it.`;
+ $('hazard-driving-title').textContent=opts.kind==='night'?'Night Driving':opts.kind==='rain'?'Heavy rain · Wipers, spray and wet grip':opts.kind==='glare'?'Sun glare · Watch for entering traffic':opts.kind==='neighborhood'?'Neighborhood · Parked cars on both sides':opts.kind==='tree'?'Falling tree · Brake and keep control':opts.kind==='debris'?'Tree debris · Spot it and stop':opts.kind==='road'?'Road hazards · Slow down and keep space':opts.kind==='wildlife'?'Wildlife · Reflex challenge':opts.kind==='fog'?'Fog · See it early. Stop with room.':`Floodwater · ${opts.depth} in / ${(opts.depth*2.54).toFixed(1)} cm · Stop before it.`;
  $('hazard-model-note').textContent=opts.kind==='neighborhood'?'Practice street · Keep clearance on both sides.':opts.kind==='flood'?'Teaching model · Water response is illustrative, not a safe crossing limit.':opts.kind==='wildlife'?'Crossings get closer together. Keep control of the car.':'Teaching model · Visibility and obstacle timing are simplified.';
- $('driving-lights').value=opts.lights;$('driving-lights').parentElement.hidden=!['fog','rain','glare'].includes(opts.kind);$('hazard-camera').textContent='View: Driver’s seat';
- $('live-weather').hidden=!['rain','glare'].includes(opts.kind);$('live-wipers').parentElement.hidden=opts.kind!=='rain';$('live-visor').parentElement.hidden=opts.kind!=='glare';$('live-wipers').value=opts.wipers??'fast';$('live-lights').value=opts.lights??'low';$('live-visor').value=opts.visor?'on':'off';
+ $('driving-lights').value=opts.lights;$('driving-lights').parentElement.hidden=!visibilityLessons.includes(opts.kind);$('hazard-camera').textContent='View: Driver’s seat';
+ $('night-conditions').hidden=opts.kind!=='night';
+ $('night-rain').setAttribute('aria-pressed',String(hazardDrive.severeRain));
+ $('night-beams').setAttribute('aria-pressed',String(hazardDrive.highBeams));
+ $('live-weather').hidden=!['rain','glare','night'].includes(opts.kind);$('live-wipers').parentElement.hidden=!['rain','night'].includes(opts.kind);$('live-lights').parentElement.hidden=opts.kind==='night';$('live-visor').parentElement.hidden=opts.kind!=='glare';$('live-wipers').value=opts.wipers??'fast';$('live-lights').value=opts.lights??'low';$('live-visor').value=opts.visor?'on':'off';
  focusDriving();showRunControls(true);updateHUD();
 }
 for(const [id,key] of [['live-wipers','wipers'],['live-lights','lights'],['live-visor','visor']])$(id).addEventListener('change',e=>{if(hazardDrive)hazardDrive[key]=key==='visor'?e.target.value==='on':e.target.value;});
+for(const [id,key] of [['night-rain','severeRain'],['night-beams','highBeams']]){
+ $(id).addEventListener('click',event=>{
+  if(hazardDrive?.kind!=='night')return;
+  hazardDrive[key]=!hazardDrive[key];
+  $(id).setAttribute('aria-pressed',String(hazardDrive[key]));
+  if(event.detail)focusDriving();
+  updateHUD();
+ });
+}
 $('hazard-drive').addEventListener('click',()=>startHazardDrive());$('hazard-retry').addEventListener('click',()=>{if(drivingWorld)startEnvironment(drivingWorld.exercise?'unpredictable':drivingWorld.id);else if(hazardDrive)startHazardDrive(hazardDrive);});$('hazard-exit').addEventListener('click',reset);
 $('driving-lights').addEventListener('change',e=>{if(hazardDrive){hazardDrive.lights=e.target.value;updateHUD();}});
 $('hazard-camera').addEventListener('click',()=>{const run=hazardDrive??drivingWorld;if(!run)return;run.camera=run.camera==='driver'?'outside':'driver';$('hazard-camera').textContent=run.camera==='driver'?'View: Driver’s seat':'View: Follow car';$('cockpit').hidden=run.camera!=='driver';});
@@ -733,6 +745,7 @@ function openScenario(){
  reset();$('hazard-panel').hidden=true;
  if(kind==='demo'){$('demo-select').value=id;startDemo();}
  else if(kind==='brake'){openBrakingLab();}
+ else if(kind==='hazard'&&id==='night'){startHazardDrive({kind:id,lights:'low'});}
  else if(kind==='hazard'){$('hazard-kind').value=id;$('hazard-kind').dispatchEvent(new Event('change'));$('hazard-open').click();}
  else if(kind==='world'){startEnvironment(id);}
  else if(kind==='lesson'&&id==='unpredictable'){startEnvironment(id);}
