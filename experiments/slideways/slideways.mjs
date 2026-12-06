@@ -1,3 +1,5 @@
+import {advanceDriveThrough,createDriveThrough,driveThroughFeedback} from './drive-through.mjs';
+import {advanceParkingLotExit,createParkingLotExit,parkingLotExitFeedback} from './parking-lot-exit.mjs';
 import {createParallelParking,observeParking,parkingFeedback} from './parallel-parking.mjs?v=parallel-parking-20261205';
 import {createUnpredictableDriver,advanceUnpredictableDriver,sampleUnpredictableReplay} from './unpredictable-driver.mjs?v=unpredictable-driver-20261205';
 import {continueStreetContact} from './street-contact.mjs?v=neighborhood-crossings-20261205';
@@ -11,12 +13,12 @@ import {createTraffic,advanceTraffic,trafficContact} from './traffic.mjs?v=neigh
 import {drivingMetrics,visibilityLessons} from './driving-coach.mjs?v=night-driving-20261205';
 import {drawWeatherGlass} from './weather-view.mjs?v=optics-20261205';
 import {ENVIRONMENTS,createEnvironmentRun,environmentContact} from './environments.mjs?v=technique-20261130';
-import {renderEnvironmentMap,environmentDrivingNote} from './environment-view.mjs?v=parallel-parking-20261205';
+import {renderEnvironmentMap,environmentDrivingNote} from './environment-view.mjs?v=drive-through-1';
 import {LEARNING_TRUCK,driveModeName,driveModeHint} from './vehicle-profile.mjs?v=technique-20261130';
 import {renderFloodView} from './flood-view.mjs?v=technique-20261130';
 import {createDrivingAudio,hazardImpactSound} from './audio.mjs?v=wildlife-walkers-20261205';
 import {createPedalKeys} from './driving-keys.mjs?v=technique-20261130';
-import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=parallel-parking-20261205';
+import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=drive-through-1';
 import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=night-driving-20261205';
 import {mountHazardLessons} from './hazards.mjs?v=night-driving-20261205';
 import {LESSONS,createLesson,observeLesson,lessonExampleInput} from './lessons.mjs?v=technique-20261130';
@@ -24,7 +26,7 @@ import {unitSystem,speedValue,speedUnit,formatSpeed,formatDistance,formatBrakeEn
 import {createComparison, advanceComparison, comparisonFrame, comparisonCameraFrame, panelMetrics} from './comparison.mjs?v=technique-20261130';
 import { DEMOS, demoInput, TECHNIQUE_STEPS } from './demos.mjs?v=technique-20261130';
 import { CARS, ROUTE, createState, step, clamp, wrap, recoveryComplete, roadDistance, overviewFrame, pickupForRange, surfaceAt, OFFROAD, terrainAt, configuredVehicle } from './physics.mjs?v=adult-gear-20261205';
-import { createScene } from './scene.mjs?v=optics-20261205b';
+import { createScene } from './scene.mjs?v=drive-through-1';
 const $=id=>document.getElementById(id);
 const sounds=createDrivingAudio($('sound-toggle'));
 let freeHazards=null,freeHazardNotice=null,windshieldSplats=null;
@@ -116,7 +118,7 @@ function reset(){
   if(['mountain','descent'].includes(area)&&mode==='grip')state=createState({x:area==='mountain'?245:355,y:0});
   scene?.setup(mode,surface,car,freeBiome);$('route-map').removeAttribute('hidden');$('map-route').style.display=mode==='home'?'':'none';$('map-lot').style.display=mode==='home'?'none':'';$('map-gates').style.display=mode==='home'?'':'none';$('map-start').setAttribute('cx',state.x);$('map-start').setAttribute('cy',-state.y);$('map-gates').innerHTML=ROUTE.slice(1).map(([x,y],i)=>`<circle cx="${x}" cy="${-y}" r="2" data-gate="${i+1}"/>`).join('');lesson();$('pause').textContent='Ⅱ Pause';$('pause').setAttribute('aria-pressed','false');updateHUD();
 }
-function restartDriving(){if(drivingWorld)startEnvironment(drivingWorld.parking?'parking':drivingWorld.exercise?'unpredictable':drivingWorld.id);else if(hazardDrive)startHazardDrive(hazardDrive);else if(guided)prepareGuided(guided.run.definition.id,'attempt',true);else if(demo)startDemo();else{reset();start();}}
+function restartDriving(){if(drivingWorld)startEnvironment(drivingWorld.driveThrough?'drive-through':drivingWorld.lotExit?'lot-exit':drivingWorld.parking?'parking':drivingWorld.exercise?'unpredictable':drivingWorld.id);else if(hazardDrive)startHazardDrive(hazardDrive);else if(guided)prepareGuided(guided.run.definition.id,'attempt',true);else if(demo)startDemo();else{reset();start();}}
 function focusDriving(){sounds.unlock();$('reset').querySelector('span').textContent='Restart run';document.body.classList.add('driving-session');setUtilityPane('options',false);document.querySelector('.playground').focus({preventScroll:true});}
 function start(){if(drivingWorld?.replay)return;if(guided){startGuidedRun();return;}if(completed){reset();}focusDriving();running=true;paused=false;document.querySelector('.lesson').classList.add('running');$('start').innerHTML='↻ Try again';$('lesson-title').textContent=mode==='grip'?'Follow your curiosity.':mode==='catch'?'Small inputs. Watch the response.':'Five gates. One calm arrival.';$('lesson-copy').textContent=mode==='grip'?'Pedals stay set while you steer. Try changing just one.':mode==='catch'?'Rear moving left? Gently steer left to catch the rear slide. Unwind as it straightens.':'Follow the golden gates in order. Ease off early for the final bay.';}
 function flashImpact(sound='impact'){impact={time:0,severity:Math.min(1,Math.hypot(state.vx,state.vy)/12)};sounds.play(sound);if(!reducedMotion){const p=document.querySelector('.playground');p.classList.remove('impact-pulse');void p.offsetWidth;p.classList.add('impact-pulse');}}
@@ -516,6 +518,13 @@ function updateHUD(){
       $('objective').textContent=$('hazard-driving-status').textContent;
       return;
     }
+    if(drivingWorld.lotExit||drivingWorld.driveThrough){
+      const note=drivingWorld.driveThrough?driveThroughFeedback(drivingWorld.driveThrough,state):parkingLotExitFeedback(drivingWorld.lotExit);
+      $('hazard-driving-status').textContent=note;
+      $('objective').textContent=note;
+      $('cockpit-warning').textContent=drivingWorld.driveThrough?'DRIVE-THROUGH':'PARKING LOT EXIT';
+      return;
+    }
     if(drivingWorld.parking){
       const note=drivingWorld.contactNotice?.until>drivingWorld.time&&stationaryGear!=='P'?drivingWorld.contactNotice.text:parkingFeedback(drivingWorld.parking,state,stationaryGear);
       $('hazard-driving-status').textContent=note;
@@ -599,6 +608,22 @@ function tick(now){
         }
         const fixed=environmentContact(drivingWorld.id,state,car);
         if(continueStreetContact(drivingWorld,state,streetPosition,fixed))flashImpact(fixed.kind==='building'?'impact':'car-hit');
+        continue;
+      }
+      if(drivingWorld.lotExit||drivingWorld.driveThrough){
+        const run=drivingWorld.driveThrough??drivingWorld.lotExit;
+        if(drivingWorld.driveThrough)advanceDriveThrough(run,state,1/120);
+        else advanceParkingLotExit(run,state,1/120);
+        if(run.result){
+          state.vx=0;state.vy=0;
+          running=false;
+          completed=true;
+          setPedal('throttle',0);
+          showRunControls(true);
+          updateHUD();
+          break;
+        }
+        if(continueStreetContact(drivingWorld,state,streetPosition,environmentContact(drivingWorld.id,state,car)))flashImpact('impact');
         continue;
       }
       if(drivingWorld.parking){
@@ -760,7 +785,7 @@ for(const [id,key] of [['night-rain','severeRain'],['night-beams','highBeams']])
   updateHUD();
  });
 }
-$('hazard-drive').addEventListener('click',()=>startHazardDrive());$('hazard-retry').addEventListener('click',()=>{if(drivingWorld)startEnvironment(drivingWorld.parking?'parking':drivingWorld.exercise?'unpredictable':drivingWorld.id);else if(hazardDrive)startHazardDrive(hazardDrive);});$('hazard-exit').addEventListener('click',reset);
+$('hazard-drive').addEventListener('click',()=>startHazardDrive());$('hazard-retry').addEventListener('click',()=>{if(drivingWorld)startEnvironment(drivingWorld.driveThrough?'drive-through':drivingWorld.lotExit?'lot-exit':drivingWorld.parking?'parking':drivingWorld.exercise?'unpredictable':drivingWorld.id);else if(hazardDrive)startHazardDrive(hazardDrive);});$('hazard-exit').addEventListener('click',reset);
 $('driving-lights').addEventListener('change',e=>{if(hazardDrive){hazardDrive.lights=e.target.value;updateHUD();}});
 $('hazard-camera').addEventListener('click',()=>{const run=hazardDrive??drivingWorld;if(!run)return;run.camera=run.camera==='driver'?'outside':'driver';$('hazard-camera').textContent=run.camera==='driver'?'View: Driver’s seat':'View: Follow car';$('cockpit').hidden=run.camera!=='driver';});
 
@@ -771,8 +796,8 @@ function describeScenario(){
 }
 
 function startEnvironment(id){
- const unpredictable=id==='unpredictable',parking=id==='parking';
- if(unpredictable||parking)id='suburb';
+ const unpredictable=id==='unpredictable',parking=id==='parking',lotExit=id==='lot-exit',driveThrough=id==='drive-through';
+ if(unpredictable||parking||lotExit||driveThrough)id='suburb';
  const definition=ENVIRONMENTS[id];if(!definition)throw new Error('Unknown environment');
  car=LEARNING_TRUCK.car;range=LEARNING_TRUCK.range;gear=LEARNING_TRUCK.gear;tires=LEARNING_TRUCK.tires;tcEnabled=true;surface='dry';area='lot';mode='grip';profileVisible=false;
  $('car').value=car;$('drive-range').value=range;$('transmission').value=gear;$('tires').value=tires;
@@ -786,6 +811,14 @@ function startEnvironment(id){
    drivingWorld.start=run.start;
    drivingWorld.traffic.actors=[run.actor];
  }
+ if(driveThrough){
+   drivingWorld.driveThrough=createDriveThrough(drivingWorld.traffic);
+   drivingWorld.start=drivingWorld.driveThrough.start;
+ }
+ if(lotExit){
+   drivingWorld.lotExit=createParkingLotExit(seed,drivingWorld.traffic);
+   drivingWorld.start=drivingWorld.lotExit.start;
+ }
  if(parking){
    const run=createParallelParking();
    drivingWorld.parking=run;
@@ -793,11 +826,11 @@ function startEnvironment(id){
    drivingWorld.traffic.actors=run.cars;
  }
  state=drivingWorld.start();
- $('scenario-select').value=parking?'lesson:parking':unpredictable?'lesson:unpredictable':`world:${id}`;
+ $('scenario-select').value=driveThrough?'lesson:drive-through':lotExit?'lesson:lot-exit':parking?'lesson:parking':unpredictable?'lesson:unpredictable':`world:${id}`;
  describeScenario();
  running=true;paused=false;document.body.classList.add('hazard-driving');$('cockpit').hidden=false;$('hazard-panel').hidden=true;$('hazard-driving-bar').hidden=false;
  $('hazard-camera').hidden=unpredictable;
- $('hazard-driving-title').textContent=parking?'Parallel Parking':unpredictable?'Unpredictable Driver':definition.name;$('hazard-model-note').textContent=parking?'Practice at low speed. Use the windshield and backup camera to check clearance, then select Park for feedback.':unpredictable?'Use the windshield to spot the change. Review your timing and space after the encounter.':definition.note+(id==='suburb'?' Moving traffic, people crossing, riders, and balls rolling into the road. Scan sidewalks and driveways.':' Parked traffic only; moving traffic is not simulated.');
+ $('hazard-driving-title').textContent=driveThrough?'Drive-Through':lotExit?'Parking Lot Exit':parking?'Parallel Parking':unpredictable?'Unpredictable Driver':definition.name;$('hazard-model-note').textContent=driveThrough?'Use light throttle around the bend. Stop behind the queue, then at the pickup window.':lotExit?'Stop before the sidewalk, yield, then turn right when the near lane has room.':parking?'Practice at low speed. Use the windshield and backup camera to check clearance, then select Park for feedback.':unpredictable?'Use the windshield to spot the change. Review your timing and space after the encounter.':definition.note+(id==='suburb'?' Moving traffic, people crossing, riders, and balls rolling into the road. Scan sidewalks and driveways.':' Parked traffic only; moving traffic is not simulated.');
  $('driving-lights').parentElement.hidden=true;$('hazard-camera').textContent='View: Driver’s seat';focusDriving();showRunControls(true);$('reset').querySelector('span').textContent='Return to start';updateHUD();
 }
 
@@ -812,7 +845,7 @@ function openScenario(){
  else if(kind==='hazard'&&id==='night'){startHazardDrive({kind:id,lights:'low'});}
  else if(kind==='hazard'){$('hazard-kind').value=id;$('hazard-kind').dispatchEvent(new Event('change'));$('hazard-open').click();}
  else if(kind==='world'){startEnvironment(id);}
- else if(kind==='lesson'&&['unpredictable','parking'].includes(id)){startEnvironment(id);}
+ else if(kind==='lesson'&&['unpredictable','parking','lot-exit','drive-through'].includes(id)){startEnvironment(id);}
  else if(kind==='lesson'){prepareGuided(id);document.querySelector('.driver-side').scrollTop=0;}
  else if(kind==='compare'){$('compare-kind').value=id;startComparison();}
  else if(kind==='area'){chooseArea(id);}

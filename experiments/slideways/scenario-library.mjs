@@ -1,5 +1,7 @@
 const DESCRIPTIONS={
  'brake:lab':['Braking Lab','Compare stopping distances on dry, wet, snow and ice with different tires and ABS settings.'],
+ 'lesson:drive-through':['Drive-Through','Follow a slow queue around a tight bend and stop beside the pickup window.'],
+ 'lesson:lot-exit':['Parking Lot Exit','Yield at the sidewalk, judge a gap in traffic, and turn right onto the street.'],
  'lesson:parking':['Parallel Parking','Shift into Reverse, use the backup camera, and park between two cars on a neighborhood street.'],
  'lesson:unpredictable':['Unpredictable Driver','Ease off early if another car drifts across the line or brakes hard. Review how much space you left.'],
  'world:suburb':['Neighborhood traffic · 77379','Drive with moving neighborhood traffic: driveway exits, junction approaches and cars passing parked vehicles.'],
@@ -23,10 +25,10 @@ const DESCRIPTIONS={
  'lesson:ice':['Braking on ice','Use the same starting speed with less tire grip.'],
  'lesson:recover':['Guided skid recovery','Try the correction yourself and review your feedback.'],
 };
-export const QUICK_START=['brake:lab','demo:donut','demo:drift','demo:recovery','hazard:rain','hazard:glare','hazard:night','hazard:fog','hazard:flood','hazard:wildlife','hazard:road','hazard:neighborhood','lesson:parking','lesson:unpredictable','world:suburb','world:city'];
+export const QUICK_START=['brake:lab','demo:donut','demo:drift','demo:recovery','hazard:rain','hazard:glare','hazard:night','hazard:fog','hazard:flood','hazard:wildlife','hazard:road','hazard:neighborhood','lesson:lot-exit','lesson:drive-through','lesson:parking','lesson:unpredictable','world:suburb','world:city'];
 export function scenarioPresentation(value,fallback=''){
  const [kind,id]=value.split(':');const info=DESCRIPTIONS[value];
- return {title:info?.[0]||fallback.replace(' · Watch & try','')||id,type:['unpredictable','parking'].includes(id)?'DRIVE LESSON':kind==='brake'?'INTERACTIVE LAB':kind==='demo'?'WATCH & TRY':kind==='hazard'?'DRIVE LESSON':kind==='lesson'?'GUIDED PRACTICE':kind==='compare'?'SIDE BY SIDE':'FREE DRIVING',action:kind==='brake'?'Open lab':kind==='demo'?'Watch demonstration':kind==='hazard'?(id==='night'?'Drive lesson':'Set up lesson'):kind==='lesson'?'Practice lesson':kind==='compare'?'Watch comparison':'Start driving',description:info?.[1]||(kind==='demo'?'Watch the live inputs, then take control.':kind==='lesson'?'Practice with a repeatable example and feedback.':kind==='compare'?'Compare exactly the same inputs with different settings.':'Explore with your own steering and pedal settings.')};
+ return {title:info?.[0]||fallback.replace(' · Watch & try','')||id,type:['unpredictable','parking','lot-exit','drive-through'].includes(id)?'DRIVE LESSON':kind==='brake'?'INTERACTIVE LAB':kind==='demo'?'WATCH & TRY':kind==='hazard'?'DRIVE LESSON':kind==='lesson'?'GUIDED PRACTICE':kind==='compare'?'SIDE BY SIDE':'FREE DRIVING',action:kind==='brake'?'Open lab':kind==='demo'?'Watch demonstration':kind==='hazard'?(id==='night'?'Drive lesson':'Set up lesson'):kind==='lesson'?'Practice lesson':kind==='compare'?'Watch comparison':'Start driving',description:info?.[1]||(kind==='demo'?'Watch the live inputs, then take control.':kind==='lesson'?'Practice with a repeatable example and feedback.':kind==='compare'?'Compare exactly the same inputs with different settings.':'Explore with your own steering and pedal settings.')};
 }
 export function filterScenarios(options,category,query){const q=query.trim().toLowerCase();return options.filter(o=>{const p=scenarioPresentation(o.value,o.text);return (q||category==='all'||category==='quick'&&QUICK_START.includes(o.value)||category==='area'&&['area','mode','world'].includes(o.value.split(':')[0])||o.value.startsWith(category+':'))&&(!q||`${p.title} ${p.description} ${o.text}`.toLowerCase().includes(q));}).sort((a,b)=>category==='quick'&&!q?QUICK_START.indexOf(a.value)-QUICK_START.indexOf(b.value):0);}
 const ICONS={
@@ -64,7 +66,7 @@ function scenarioThumbnail(value){
  thumbnail.className='scenario-thumbnail';
  thumbnail.setAttribute('aria-hidden','true');
  const image=document.createElement('img');
- image.src='art/scenarios/'+(value==='lesson:unpredictable'?'world-suburb':value==='lesson:parking'?'hazard-neighborhood':value.replace(':','-'))+'.webp';
+ image.src='art/scenarios/'+(['lesson:unpredictable','lesson:lot-exit','lesson:drive-through'].includes(value)?'world-suburb':value==='lesson:parking'?'hazard-neighborhood':value.replace(':','-'))+'.webp';
  image.alt='';
  image.width=480;
  image.height=270;

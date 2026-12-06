@@ -1,3 +1,4 @@
+import {PICKUP} from './drive-through.mjs';
 import {PARKING_BAY} from './parallel-parking.mjs?v=parallel-parking-20261205';
 import {trafficNote} from './traffic.mjs?v=neighborhood-crossings-20261205';
 import {environmentDefinition,environmentCells,environmentCell,roadPosition,signalPhase} from './environments.mjs?v=technique-20261130';
@@ -40,7 +41,7 @@ export function renderEnvironmentMap(run,state){
  const panel=document.getElementById('street-map');
  panel.hidden=!run;
  if(!run)return;
- const d=environmentDefinition(run.id),span=run.parking?42:d.spacing*1.55;
+ const d=environmentDefinition(run.id),span=run.parking||run.driveThrough?42:d.spacing*1.55;
  const svg=document.getElementById('street-map-svg');
  const pose=mapPose(run.id,state.x,state.y,state.heading);
  svg.setAttribute('viewBox',`${pose.x-span/2} ${-pose.y-span/2} ${span} ${span}`);
@@ -51,6 +52,15 @@ export function renderEnvironmentMap(run,state){
   mapKey=key;
  }
  let markers='';
+ if(run.driveThrough){
+  const lane=[[1.55,105],[1.55,117],...Array.from({length:13},(_,i)=>{
+   const a=i*Math.PI/24;
+   return [1.55+5.45*(1-Math.cos(a)),117+5*Math.sin(a)];
+  }),[36,PICKUP.y]];
+  const points=lane.map(([x,y])=>{const p=mapPose(run.id,x,y);return p.x+','+-p.y;}).join(' ');
+  const target=mapPose(run.id,PICKUP.x,PICKUP.y);
+  markers+=`<polyline points="${points}" fill="none" stroke="#d4caaa" stroke-width="6.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${target.x}" cy="${-target.y}" r="1.75" fill="none" stroke="#957024" stroke-width=".35"/>`;
+ }
  if(run.parking){
   const {left,right,curb,street}=PARKING_BAY;
   const corners=[[left,curb],[right,curb],[right,street],[left,street]].map(([x,y])=>mapPose(run.id,x,y));
@@ -66,7 +76,7 @@ export function renderEnvironmentMap(run,state){
  markers+=`<circle cx="${origin.x}" cy="${-origin.y}" r="4" fill="none" stroke="#9f741e" stroke-width="1.4"/><path d="M6 0L-4 -3.5L-2 0L-4 3.5Z" fill="#f9c844" stroke="#263f42" stroke-width="1" transform="translate(${pose.x} ${-pose.y}) rotate(${-pose.heading*180/Math.PI})"/>`;
  svg.lastElementChild.innerHTML=markers;
  document.getElementById('street-map-name').textContent=d.short;
- document.getElementById('street-map-status').textContent=run.parking?'Gold outline: parking gap':roadPosition(run.id,state).onRoad?'North ↑ · Gold: you · Ring: start':'Off street · Ease off and return to pavement';
+ document.getElementById('street-map-status').textContent=run.driveThrough?'Gold ring: pickup window':run.parking?'Gold outline: parking gap':roadPosition(run.id,state).onRoad?'North ↑ · Gold: you · Ring: start':'Off street · Ease off and return to pavement';
 }
 
 export function environmentDrivingNote(run,state){

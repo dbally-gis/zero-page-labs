@@ -76,7 +76,9 @@ export function createNeighborhoodRoadUser(T,kind){
   }
   return {group,update(actor){group.position.y+=actor.bounce;seams.rotation.z=-actor.roll;}};
  }
- if(kind==='child'){
+ if(kind==='pedestrian'){
+  human(0,0,1.72,0xe08c43,0x442d23,{walking:true});
+ }else if(kind==='child'){
   human(0,0,1.12,0xf4c542,0x442d23,{walking:true});
  }else if(kind==='older'){
   human(0,0,1.59,0xb55e3f,0xdcdcd3,{walking:true});

@@ -2,7 +2,8 @@ import {DUCK_LINE_OFFSETS} from './wildlife-plan.mjs?v=duck-line-20261205';
 import {createWalkingWildlife} from './wildlife-models.mjs?v=wildlife-walkers-20261205';
 import {practiceBiome,DEFAULT_BIOME} from './practice-biomes.mjs?v=biomes-20261130';
 import {subdivisionPose} from './subdivision-layout.mjs?v=technique-20261130';
-import {createTrafficScene} from './traffic-scene.mjs?v=neighborhood-crossings-20261205';
+import {PICKUP} from './drive-through.mjs';
+import {createTrafficScene} from './traffic-scene.mjs?v=lot-exit-1';
 import {createResidentialGroup} from './neighborhood-models.mjs?v=technique-20261130';
 import {createRenderMaterials} from './render-materials.mjs?v=shared-art-20261205';
 import {createCinematicRenderer} from './cinematic-renderer.mjs?v=optics-20261205';
@@ -505,6 +506,59 @@ export function createScene(canvas,{comparison=false}={}) {
   const trainingObjects=scene.children.filter(o=>!o.isLight&&![vehicle,ghost,headingArrow,travelArrow,tracks,impactBits].includes(o));
   const worldScenery=createEnvironmentScenery(T,scene);
   let mode='grip',surface='snow',carKey='compact',focus=new T.Vector3(),initial=true;
+  const exitMarkings=new T.Group();
+  scene.add(exitMarkings);
+  const exitPaint=new T.MeshBasicMaterial({color:0xfff1cf});
+  const lotPaving=new T.MeshStandardMaterial({color:0x555954,roughness:1});
+  box(23,.045,13,lotPaving,exitMarkings,-1,.135,-111);
+  for(const x of [-10,-7,-4,5,8])box(.1,.012,4,exitPaint,exitMarkings,x,.166,-109);
+  for(let x=-3.25;x<=3.25;x+=.5){
+    const pose=subdivisionPose(x,129.7,0);
+    box(.55,.014,.18,exitPaint,exitMarkings,x,.155,-pose.y).rotation.y=pose.heading;
+  }
+  for(let x=-3.25;x<=3.25;x+=.65){
+    const pose=subdivisionPose(x,131,0);
+    box(.3,.014,1.35,exitPaint,exitMarkings,x,.155,-pose.y).rotation.y=pose.heading;
+  }
+  exitMarkings.visible=false;
+  const driveThroughSet=new T.Group();
+  scene.add(driveThroughSet);
+  const restaurantWall=new T.MeshStandardMaterial({color:0xbfaa87,roughness:.85});
+  const restaurantTrim=new T.MeshStandardMaterial({color:0x9f3424,roughness:.7});
+  const windowGlass=new T.MeshStandardMaterial({color:0x28404a,roughness:.28});
+  // Sample the lane in road coordinates so the paint, actors, and window agree.
+  for(let x=7;x<=36;x+=.5){
+    const pose=subdivisionPose(x,PICKUP.y,0);
+    box(.57,.055,6.9,lotPaving,driveThroughSet,x,.14,-pose.y).rotation.y=pose.heading;
+    for(const side of [-1,1]){
+      const edgePose=subdivisionPose(x,PICKUP.y+side*3,0);
+      box(.56,.012,.11,exitPaint,driveThroughSet,x,.176,-edgePose.y).rotation.y=edgePose.heading;
+    }
+  }
+  for(const y of [108,112,116])box(8,.05,4.1,lotPaving,driveThroughSet,1.55,.14,-y);
+  for(let angle=0;angle<=Math.PI/2;angle+=.075){
+    const x=1.55+5.45*(1-Math.cos(angle)),y=117+5*Math.sin(angle);
+    const pose=subdivisionPose(x,y,Math.PI/2-angle);
+    box(.67,.055,6.9,lotPaving,driveThroughSet,x,.14,-pose.y).rotation.y=pose.heading;
+    for(const side of [-1,1]){
+      const edge=subdivisionPose(x+side*3*Math.cos(angle),y-side*3*Math.sin(angle),Math.PI/2-angle);
+      box(.76,.012,.11,exitPaint,driveThroughSet,edge.x,.176,-edge.y).rotation.y=edge.heading;
+    }
+  }
+  const facade=subdivisionPose(PICKUP.x,128.7,0);
+  const restaurant=new T.Group();
+  restaurant.position.set(facade.x,0,-facade.y);
+  restaurant.rotation.y=facade.heading;
+  driveThroughSet.add(restaurant);
+  box(14,4.2,7,restaurantWall,restaurant,0,2.1,0);
+  box(14.6,.38,7.6,restaurantTrim,restaurant,0,4.3,0);
+  box(2.6,1.2,.08,windowGlass,restaurant,0,1.95,3.55);
+  box(2.9,.12,.55,restaurantTrim,restaurant,0,1.3,3.75);
+  box(3.5,.2,1.2,restaurantTrim,restaurant,0,2.8,3.85);
+  const target=subdivisionPose(PICKUP.x,PICKUP.y,0);
+  box(.2,.014,4.8,exitPaint,driveThroughSet,target.x,.185,-target.y).rotation.y=target.heading;
+  driveThroughSet.visible=false;
+
   function setup(m,s,c,biomeId=DEFAULT_BIOME){worldScenery.clear();setHazard(null);setLesson();mode=m;surface=s;carKey=c;setBiome(biomeId);paint(m,s);setCourse(m);setCar(c);clearTracks();initial=true;ghost.visible=m==='catch';}
   function setSurface(next){
     if(next===surface)return;
@@ -521,6 +575,8 @@ export function createScene(canvas,{comparison=false}={}) {
     const flatRoad=!!environment||hazard?.kind==='wildlife';
     const terrain=flatRoad?{height:0,gx:0,gy:0}:terrainAt(state),alt=terrain.height;
     trainingObjects.forEach(o=>o.visible=!environment&&!o.userData.biomeHidden);if(hazard?.kind==='wildlife')for(const object of [pad,gravel,mountain,mountainLines,...trees,...banks])object.visible=false;
+    exitMarkings.visible=!!environment?.lotExit;
+    driveThroughSet.visible=!!environment?.driveThrough;
     worldScenery.update(environment?.id??null,state,environment?.time??0);movingTraffic.update(environment?.traffic??null);
     if(environment?.id==='suburb')state={...state,...subdivisionPose(state.x,state.y,state.heading)};
     vehicle.position.set(state.x,alt,-state.y);vehicle.rotation.y=state.heading;vehicle.rotation.z=Math.atan(terrain.gx*Math.cos(state.heading)+terrain.gy*Math.sin(state.heading));vehicle.rotation.x=Math.atan(-terrain.gx*Math.sin(state.heading)+terrain.gy*Math.cos(state.heading));frontWheels.forEach(w=>w.rotation.y=state.steer);
