@@ -22,7 +22,7 @@ import {LESSONS,createLesson,observeLesson,lessonExampleInput} from './lessons.m
 import {unitSystem,speedValue,speedUnit,formatSpeed,formatDistance,formatBrakeEnergy} from './units.mjs?v=technique-20261130';
 import {createComparison, advanceComparison, comparisonFrame, comparisonCameraFrame, panelMetrics} from './comparison.mjs?v=technique-20261130';
 import { DEMOS, demoInput, TECHNIQUE_STEPS } from './demos.mjs?v=technique-20261130';
-import { CARS, ROUTE, createState, step, clamp, wrap, recoveryComplete, roadDistance, overviewFrame, pickupForRange, surfaceAt, OFFROAD, terrainAt, configuredVehicle } from './physics.mjs?v=foley-20261201';
+import { CARS, ROUTE, createState, step, clamp, wrap, recoveryComplete, roadDistance, overviewFrame, pickupForRange, surfaceAt, OFFROAD, terrainAt, configuredVehicle } from './physics.mjs?v=adult-gear-20261205';
 import { createScene } from './scene.mjs?v=optics-20261205b';
 const $=id=>document.getElementById(id);
 const sounds=createDrivingAudio($('sound-toggle'));
@@ -42,6 +42,7 @@ const kidsRainGlass={kind:'rain',weather:'day',wipers:'fast',leadX:Infinity,time
 let freeBiome=DEFAULT_BIOME,freeSurface='dry';
 let state=createState({x:-15,y:-15}),mode='grip',car=LEARNING_TRUCK.car,surface='dry',tires=LEARNING_TRUCK.tires;
 let running=false,paused=false,slow=false,arrows=true,elapsed=0,gate=1,offRoad=0,settled=0,completed=false;
+let stationaryGear=null;
 let area='lot',range='2H',gear='D',tcEnabled=true;
 let guided=null,profileVisible=false,hazardDrive=null,drivingWorld=null,mapWhole=false,navTrail=[];
 let lessonProgress=new Set();try{const saved=JSON.parse(localStorage.getItem('slideways.lessons')||'[]');if(Array.isArray(saved))lessonProgress=new Set(saved.filter(id=>LESSONS.some(l=>l.id===id)));}catch{}
@@ -86,6 +87,7 @@ function showDrivingEnding(title,detail,actions){
   drivingEnding.show(title,detail,[...actions,['Review final view',()=>drivingStage.focus({preventScroll:true})]]);
 }
 function reset(){
+  stationaryGear=null;$('adult-shift-notice').textContent='';
   sounds.clearWildlife();
   drivingEnding.hide();
   closeUtilityPanes();showRunControls(false);
@@ -312,6 +314,33 @@ const keys=new Set();
 const adultReverseSources=new Set();
 const reverseAction=new Set(['reverse']);
 const adultBackupButton=$('adult-backup');
+const adultGearSelector=$('adult-gear');
+const adultGearButtons=[...adultGearSelector.querySelectorAll('button')];
+function canAdultShift(){
+  return canAdultReverse()&&!drivingWorld?.exercise;
+}
+adultGearSelector.addEventListener('click',event=>{
+  const choice=event.target.closest('button[data-gear]')?.dataset.gear;
+  if(!choice||!canAdultShift())return;
+  const previous=stationaryGear??gear;
+  if(choice!==previous&&[previous,choice].some(position=>position==='P'||position==='R')&&Math.hypot(state.vx,state.vy)>.25){
+    $('adult-shift-notice').textContent='Brake to a stop before shifting.';
+    focusDriving();
+    return;
+  }
+  $('adult-shift-notice').textContent='';
+  adultReverseSources.clear();
+  pedalKeys.clear();
+  setPedal('throttle',0);
+  if(choice==='D'||choice==='low'){
+    stationaryGear=null;
+    gear=choice;
+    $('transmission').value=gear;
+  }else{
+    stationaryGear=choice;
+  }
+  focusDriving();
+});
 function canAdultReverse(){
   return !kidsMode&&mode==='grip'&&!guided&&!demo&&!hazardDrive&&!comparison;
 }
@@ -319,7 +348,7 @@ function releaseAdultReverse(source){
   adultReverseSources.delete(source);
 }
 function holdAdultReverse(source){
-  if(!canAdultReverse()||drivingWorld?.replay)return;
+  if(!canAdultReverse()||drivingWorld?.replay||stationaryGear)return;
   if(!running)start();
   else if(paused)togglePause();
   adultReverseSources.add(source);
@@ -514,8 +543,16 @@ function tick(now){
   if(left||right){keyboardSteering=true;steering(input.steer+((left?1:0)-(right?1:0))*realDt*1.8);}
   else if(keyboardSteering){steering(input.steer*Math.exp(-realDt*5));if(Math.abs(input.steer)<.005){steering(0);keyboardSteering=false;}}
   const adultReverseAvailable=canAdultReverse();
-  const adultReverse=adultReverseAvailable&&!paused&&adultReverseSources.size>0;
-  if(adultBackupButton.hidden===adultReverseAvailable)adultBackupButton.hidden=!adultReverseAvailable;
+  const shiftAvailable=canAdultShift();
+  const selectedGear=shiftAvailable?(stationaryGear??gear):null;
+  if(adultGearSelector.hidden===shiftAvailable)adultGearSelector.hidden=!shiftAvailable;
+  for(const button of adultGearButtons){
+    const pressed=String(button.dataset.gear===selectedGear);
+    if(button.getAttribute('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);
+  }
+  const shortcutAvailable=adultReverseAvailable&&!stationaryGear;
+  const adultReverse=shortcutAvailable&&!paused&&adultReverseSources.size>0;
+  if(adultBackupButton.hidden===shortcutAvailable)adultBackupButton.hidden=!shortcutAvailable;
   adultBackupButton.toggleAttribute('data-held',adultReverse);
   if(running&&!paused){accumulator+=realDt*(slow?.3:1);while(accumulator>=1/120){
     const tireEffects=kidsMode?kidsTireEffects(kidsFlatTires,Math.hypot(state.vx,state.vy)):null;
@@ -530,10 +567,12 @@ function tick(now){
     const streetPosition=drivingWorld?{x:state.x,y:state.y,heading:state.heading}:null;
     const integrate=drivingWorld?.id==='suburb'?stepSubdivision.bind(null,step):step;
     const driveInput=adultReverse?(input.brake>0?{...input,throttle:0}:{...kidsInput(reverseAction,state),steer:input.steer}):
+      selectedGear==='R'?{...input,reverse:true,throttle:input.brake>0?0:input.throttle}:
+      selectedGear==='N'||selectedGear==='P'?{...input,throttle:0}:
       hazardDrive?hazardCommand(hazardDrive,input,state):input;
     const flatRoad=!!drivingWorld||hazardDrive?.kind==='wildlife';
-    integrate(state,driveInput,configuredVehicle(car,range,gear),flatRoad?'dry':surfaceAt(state,surface),tires,1/120,{tractionControl:tcEnabled,flatTerrain:flatRoad,gripScale:tireEffects?tireEffects.gripScale*(kidsWeatherIndex===1?.66:1):hazardGripScale(hazardDrive,state),rollingDrag:tireEffects?.rollingDrag});elapsed+=1/120;accumulator-=1/120;
-    if(adultReverse&&driveInput.reverse&&driveInput.throttle>0){
+    integrate(state,driveInput,configuredVehicle(car,range,gear),flatRoad?'dry':surfaceAt(state,surface),tires,1/120,{tractionControl:tcEnabled,flatTerrain:flatRoad,gripScale:tireEffects?tireEffects.gripScale*(kidsWeatherIndex===1?.66:1):hazardGripScale(hazardDrive,state),rollingDrag:tireEffects?.rollingDrag,neutral:selectedGear==='N',parked:selectedGear==='P'});elapsed+=1/120;accumulator-=1/120;
+    if((adultReverse||selectedGear==='R')&&driveInput.reverse&&driveInput.throttle>0&&state.vx*Math.cos(state.heading)+state.vy*Math.sin(state.heading)<0){
       const speed=Math.hypot(state.vx,state.vy);
       const reverseLimit=2; // m/s
       if(speed>reverseLimit){
@@ -648,7 +687,7 @@ function tick(now){
   if(keyHint.textContent!==displayHint)keyHint.textContent=displayHint;
   const driverView=driveContext?driveContext.camera!=='outside':mode==='grip'&&!guided&&!demo&&!kidsChase;
   $('cockpit').hidden=!driverView&&!kidsChase;
-  const showBackup=driverView&&(kidsMode?kidsActions.has('reverse'):adultReverse);
+  const showBackup=driverView&&(kidsMode?kidsActions.has('reverse'):adultReverse||selectedGear==='R');
   const backupPanel=$('kids-backup-camera');
   if(backupPanel.hidden===showBackup)backupPanel.hidden=!showBackup;
   const showSplatters=driverView&&!driveContext&&area==='lot';

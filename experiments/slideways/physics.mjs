@@ -11,6 +11,7 @@ export const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 export const grip = (surface, tires) => SURFACES[surface] * (tires === 'winter' ? (['dry','gravel'].includes(surface) ? 1 : 1.35) : 1);
 export function createState(overrides = {}) { return { x: 0, y: 0, vx: 0, vy: 0, heading: 0, yaw: 0, steer: 0, distance: 0, frontSlip: 0, rearSlip: 0, wheelspin:0, tcActive:0, autoFront:0, frontDrive:0, brakeWork:0, ...overrides }; }
 export function step(s, input, car, surface, tires, dt, options={}) {
+  if(options.parked){s.vx=0;s.vy=0;s.yaw=0;s.tcActive=0;s.wheelspin=0;return s;}
   const terrain=options.flatTerrain?{height:0,gx:0,gy:0}:terrainAt(s),slope2=terrain.gx**2+terrain.gy**2;
   const mu = grip(surface, tires)*clamp(options.gripScale??1,.01,1), g = 9.81/Math.sqrt(1+slope2), m = car.mass, L = car.wheelbase;
   const c = Math.cos(s.heading), n = Math.sin(s.heading);
@@ -37,7 +38,7 @@ export function step(s, input, car, surface, tires, dt, options={}) {
   s.wheelspin=drive>capacity?clamp(drive/capacity-1,0,5):0;s.tcActive=0;
   if(options.tractionControl&&drive>capacity*.9){drive=capacity*.9;s.tcActive=1;s.wheelspin=0;}
   const dir = u < 0 ? -1 : 1;
-  const engineRate=car.lowRange?(throttle===0?.45:.08):['2H','4A','4H'].includes(car.drive)&&throttle===0?.04:0;
+  const engineRate=options.neutral?0:car.lowRange?(throttle===0?.45:.08):['2H','4A','4H'].includes(car.drive)&&throttle===0?.04:0;
   const engineForce=Math.abs(u)*engineRate*m;
   let fxF = drive*driveDirection*frontShare-(stopping*.62+engineForce*frontShare)*dir;
   let fxR = drive*driveDirection*(1-frontShare)-(stopping*.38+engineForce*(1-frontShare))*dir;
