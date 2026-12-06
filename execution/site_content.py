@@ -26,7 +26,7 @@ SHARE_DIR = 'assets/share'
 REQUIRED = ('slug', 'title', 'category', 'added', 'status', 'summary', 'tagline', 'cta', 'cover')
 GOATCOUNTER_CODE = re.compile(r'[a-z0-9][a-z0-9-]{0,62}')
 # schema.org types an experiment may declare in its "schema" entry, for the page's structured data.
-SCHEMA_TYPES = {'VideoGame', 'Game', 'Quiz', 'LearningResource', 'WebApplication'}
+SCHEMA_TYPES = {'VideoGame', 'Game', 'Quiz', 'LearningResource', 'WebApplication', 'CollectionPage'}
 AUTHOR = {'@type': 'Person', 'name': 'Daniel Bally'}
 
 
@@ -60,10 +60,14 @@ def load_experiments(root: Path) -> list[dict]:
         # A collection's entry may point at a page outside experiments/ (its "path") and keep the catalogue
         # numbers of the pieces it gathers ("numbers"), so later experiments keep theirs.
         path = item.get('path', f'/experiments/{slug}/')
-        if not (path.startswith('/') and path.endswith('/')) or not (root / path.strip('/') / 'index.html').is_file():
+        if not (path.startswith('/') and path.endswith('/')) or '..' in path.split('/'):
+            raise ContentError(f'{slug}: path must be a site path like /name/')
+        if not (root / path.strip('/') / 'index.html').is_file():
             raise ContentError(f'{slug}: {path}index.html does not exist')
+        if 'path' in item and any(page['path'] == path for page in load_site(root)['pages']):
+            raise ContentError(f'{slug}: {path} is also a page in data/site.json; give it one entry, not two')
         span = item.get('numbers', 1)
-        if not isinstance(span, int) or span < 1:
+        if isinstance(span, bool) or not isinstance(span, int) or span < 1:
             raise ContentError(f'{slug}: numbers must be a whole number of at least 1')
         schema = item.get('schema')
         if schema is not None and schema.get('type') not in SCHEMA_TYPES:
@@ -71,6 +75,7 @@ def load_experiments(root: Path) -> list[dict]:
         if not (root / item['cover']['src'].lstrip('/')).is_file():
             raise ContentError(f"{slug}: cover {item['cover']['src']} does not exist")
         item['number'] = number
+        item['number_label'] = f'{number:02d}' if span == 1 else f'{number:02d}–{number + span - 1:02d}'
         number += span
         item['href'] = path
     # A companion folder belongs to a listed series (its pages link from the series' entry), so it has no card of its own.
@@ -102,7 +107,7 @@ def count_word(count: int) -> str:
 
 
 def eyebrow(item: dict) -> str:
-    return f"{item['number']:02d} / {item['category']}"
+    return f"{item['number_label']} / {item['category']}"
 
 
 def meta_html(item: dict) -> str:
@@ -145,7 +150,7 @@ def tile_html(item: dict) -> str:
         f'<span class="experiment-tile-cover"><img src="{escape(cover["src"], quote=True)}" alt="{escape(cover["alt"], quote=True)}"'
         f' width="{int(cover["width"])}" height="{int(cover["height"])}" loading="lazy"></span>'
         f'<span class="experiment-tile-copy"><span class="experiment-tile-meta experiment-meta-{item["status"]}">'
-        f'<span class="experiment-tile-number">{item["number"]:02d}</span>{escape(status)} · <time datetime="{item["added"]}">{display_date(item["added"])}</time></span>'
+        f'<span class="experiment-tile-number">{item["number_label"]}</span>{escape(status)} · <time datetime="{item["added"]}">{display_date(item["added"])}</time></span>'
         f'<span class="experiment-tile-title">{escape(item["title"])}</span>'
         f'<span class="experiment-tile-tagline">{escape(item["tagline"])}</span></span></a>',
     ]
@@ -170,7 +175,7 @@ def home_html(experiments: list[dict]) -> str:
     featured = [item for item in ordered if item.get('featured')]
     rest = [item for item in ordered if not item.get('featured')]
     rows = ''.join(
-        f'<li><a href="{escape(item["href"], quote=True)}"><span class="experiment-more-number">{item["number"]:02d}</span>'
+        f'<li><a href="{escape(item["href"], quote=True)}"><span class="experiment-more-number">{item["number_label"]}</span>'
         f'<span class="experiment-more-title">{escape(item["title"])}</span>'
         f'<span class="experiment-more-tagline">{escape(item["tagline"])}</span>'
         f'<span class="experiment-more-meta">{STATUSES[item["status"]]} · <time datetime="{item["added"]}">{display_date(item["added"])}</time></span>'
@@ -395,6 +400,9 @@ def structured_data(path: str, description: str, origin: str, experiments: list[
                             offers={'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'})
             if kind == 'VideoGame':
                 data['gamePlatform'] = 'Web browser'
+            if kind == 'CollectionPage':
+                data['hasPart'] = [{'@type': part.get('type', 'CreativeWork'), 'name': part['name'], 'url': origin + part['path']}
+                                   for part in schema.get('parts', [])]
             for key in ('genre', 'learningResourceType', 'about'):
                 if schema.get(key):
                     data[key] = schema[key]

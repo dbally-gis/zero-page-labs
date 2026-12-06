@@ -357,4 +357,22 @@ class CompanionPageTests(unittest.TestCase):
         self.assertEqual(experiments['splat-yourself']['number'], 21, 'numbers after a collection do not move')
         for slug in ('westminster-tilt', 'ring-run', 'quintain'):
             self.assertNotIn(slug, experiments)
+        self.assertEqual(experiments['tournament']['number_label'], '18–20')
+        self.assertEqual(experiments['splat-yourself']['number_label'], '21')
+
+    def test_collection_paths_are_checked(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            for name in ('data', 'experiments', 'assets', 'tournament', 'thumbwords'):
+                shutil.copytree(REPO / name, root / name)
+            data = json.loads((root / 'data/experiments.json').read_text())
+            entry = next(item for item in data['experiments'] if item['slug'] == 'tournament')
+            for bad in ({'numbers': True}, {'path': '/../tournament/'}, {'path': '/thumbwords/'}):
+                trial = json.loads(json.dumps(data))
+                next(item for item in trial['experiments'] if item['slug'] == 'tournament').update(bad)
+                (root / 'data/experiments.json').write_text(json.dumps(trial))
+                with self.assertRaises(site_content.ContentError, msg=str(bad)):
+                    site_content.load_experiments(root)
+            (root / 'data/experiments.json').write_text(json.dumps(data))
+            self.assertEqual(entry['path'], '/tournament/')
 

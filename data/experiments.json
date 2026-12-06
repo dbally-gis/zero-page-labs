@@ -373,7 +373,7 @@
       "category": "GAMES · HISTORY",
       "added": "2026-11-28",
       "status": "live",
-      "summary": "Three painted tournament games with one simple lance: ride Henry VIII’s Westminster joust of 1511, thread the brass rings, and strike the quintain then duck its weight. Play the full tournament or any game on its own.",
+      "summary": "Three painted tournament games with one simple lance: ride Henry VIII’s Westminster joust of 1511, thread the brass rings, and strike the quintain then duck its weight. Play the full tournament or any game on its own. Ring Run and The Quintain are still prototypes.",
       "tagline": "One painted yard. Three tests of nerve.",
       "cta": "Enter the tournament",
       "cover": {
@@ -386,11 +386,23 @@
       "note": "THREE GAMES · WESTMINSTER TILT, RING RUN, THE QUINTAIN",
       "links": [],
       "schema": {
-        "type": "VideoGame",
-        "genre": [
-          "Jousting",
-          "Tournament",
-          "History"
+        "type": "CollectionPage",
+        "parts": [
+          {
+            "type": "VideoGame",
+            "name": "The Westminster Tilt, 1511",
+            "path": "/experiments/westminster-tilt/"
+          },
+          {
+            "type": "VideoGame",
+            "name": "Ring Run",
+            "path": "/experiments/ring-run/"
+          },
+          {
+            "type": "VideoGame",
+            "name": "The Quintain",
+            "path": "/experiments/quintain/"
+          }
         ]
       }
     },
