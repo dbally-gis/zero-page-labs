@@ -74,3 +74,6 @@
 .feature-chroma .thumb-art{background:#efd9ab}
 .feature-chroma .orbit-ring,.feature-chroma .orbit-ring:after{border-color:#c49a4f}
 .feature-chroma .phone img{border:5px solid var(--ink);border-radius:24px;filter:drop-shadow(12px 18px 11px #5a3d1a40)}
+
+@media(max-width:374px){.site-header nav{flex-wrap:wrap;justify-content:flex-start;column-gap:14px;row-gap:6px}}
+@media(min-width:651px) and (max-width:860px){.site-header nav{gap:16px;font-size:12px}.site-header nav a:last-child{display:none}}
