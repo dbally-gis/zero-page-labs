@@ -1,12 +1,30 @@
 {
   "source": "https://apps.repebble.com/apps/dev/daniel-bally_e8468a0ff28edd5791d1bced",
-  "observedAt": "2026-12-04",
+  "observedAt": "2026-12-07",
   "pagination": {
     "loadedPages": 3,
-    "entries": 53,
+    "entries": 55,
     "reachedBottom": true
   },
   "entries": [
+    {
+      "name": "Mixtape",
+      "url": "https://apps.repebble.com/mixtape_7a4076a471ef4f708edfd58d",
+      "category": "Faces",
+      "description": "A mixtape that plays through your day.\n\nThe time is handwritten on the cassette label. Side A plays from midnight to noon and Side B from noon to midnight. Tape winds from one reel to the other as the hours pass, and the hubs turn a little each minute.\n\nChoose your setup\n\u2022 Four label styles: Classic, Chrome, Noir, and Seafoam\n\u2022 Watch-default, 12-hour, or 24-hour time\n\u2022 Date as SUN DEC 6, YYYY-MM-DD, MM/DD/YYYY, DD/MM/YYYY, or Off\n\u2022 Settings saved on the watch\n\nMade for Pebble Time 2, Pebble Round 2, Pebble Time Round, Pebble Time and Time Steel, Pebble 2, Pebble 2 Duo, and the original Pebble and Pebble Steel. Configure it in the Pebble app.\n\nOriginal cassette artwork. The preview GIF moves through the day faster than normal watch use.",
+      "thumbnail": "https://assets.repebble.com/screenshots/7a4076a471ef4f708edfd58d/basalt/c8704544-7df7-49d6-a634-d80695474366.gif",
+      "release_version": "0.1.3",
+      "time2_preview": "https://assets.repebble.com/screenshots/7a4076a471ef4f708edfd58d/emery/885fda68-a861-413f-874a-b812b2ad0b9e.gif"
+    },
+    {
+      "name": "Harbor Weather",
+      "url": "https://apps.repebble.com/harbor-weather_82e6f64c75684c43b08c479a",
+      "category": "Faces",
+      "description": "A fishing harbor that shows your weather, with a six-hour forecast below the clock.\n\nThe lighthouse, boats, and water follow your local time and current conditions, with clear, cloudy, fog, rain, snow, and storm scenes for day and night. Below the scene, a forecast row shows current conditions and the next five hours (the next four on Pebble Time Round), and a short line tells you when rain or snow starts or ends.\n\nChoose your setup\n\u2022 Fahrenheit or Celsius\n\u2022 12-hour or 24-hour time\n\u2022 Date Off, YYYY-MM-DD, MM/DD/YYYY, or DD/MM/YYYY\n\u2022 Step count on or off\n\u2022 Weather on or off\n\u2022 Settings saved on the watch\n\nWeather uses approximate phone location and Open-Meteo, refreshed about every 30 minutes. After 2 hours without a fresh reading, the forecast shows NO WEATHER and the scene follows time of day. Steps use Pebble Health where available; original Pebble and Pebble Steel show the forecast without steps.\n\nMade for Pebble Time 2, Pebble Round 2, Pebble Time Round, Pebble Time and Time Steel, Pebble 2, Pebble 2 Duo, and the original Pebble and Pebble Steel. Configure it in the Pebble app.\n\nOriginal scene artwork. The preview GIF cycles weather scenes faster than normal watch use.",
+      "thumbnail": "https://assets.repebble.com/screenshots/82e6f64c75684c43b08c479a/basalt/778ed5b6-cd5e-4312-bed9-7aa4159add64.gif",
+      "release_version": "0.1.3",
+      "time2_preview": "https://assets.repebble.com/screenshots/82e6f64c75684c43b08c479a/emery/5d131da4-5b05-4283-bf29-a74a4d9be705.gif"
+    },
     {
       "name": "Dayline: Linear Time",
       "url": "https://apps.repebble.com/dayline-linear-time_62b87f28d7f04aa48a1f7bef",

@@ -1,5 +1,23 @@
 [
   {
+    "name": "Mixtape",
+    "slug": "mixtape",
+    "url": "https://apps.repebble.com/mixtape_7a4076a471ef4f708edfd58d",
+    "image": "/assets/catalog-7a4076a471ef4f708edfd58d.gif",
+    "style": "Other",
+    "description": "A mixtape that plays through your day.",
+    "source_image": "https://assets.repebble.com/screenshots/7a4076a471ef4f708edfd58d/emery/885fda68-a861-413f-874a-b812b2ad0b9e.gif"
+  },
+  {
+    "name": "Harbor Weather",
+    "slug": "harbor-weather",
+    "url": "https://apps.repebble.com/harbor-weather_82e6f64c75684c43b08c479a",
+    "image": "/assets/catalog-82e6f64c75684c43b08c479a.png",
+    "style": "Other",
+    "description": "A fishing harbor that shows your weather, with a six-hour forecast below the clock.",
+    "source_image": "https://assets.repebble.com/screenshots/82e6f64c75684c43b08c479a/emery/f2f36719-07f8-4358-a8a5-9957e3fcbed3.png"
+  },
+  {
     "name": "Dayline: Linear Time",
     "slug": "dayline-linear-time",
     "url": "https://apps.repebble.com/dayline-linear-time_62b87f28d7f04aa48a1f7bef",
