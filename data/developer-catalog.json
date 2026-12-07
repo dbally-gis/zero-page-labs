@@ -21,9 +21,9 @@
       "url": "https://apps.repebble.com/harbor-weather_82e6f64c75684c43b08c479a",
       "category": "Faces",
       "description": "A fishing harbor that shows your weather, with a six-hour forecast below the clock.\n\nThe lighthouse, boats, and water follow your local time and current conditions, with clear, cloudy, fog, rain, snow, and storm scenes for day and night. Below the scene, a forecast row shows current conditions and the next five hours (the next four on Pebble Time Round), and a short line tells you when rain or snow starts or ends.\n\nChoose your setup\n\u2022 Fahrenheit or Celsius\n\u2022 12-hour or 24-hour time\n\u2022 Date Off, YYYY-MM-DD, MM/DD/YYYY, or DD/MM/YYYY\n\u2022 Step count on or off\n\u2022 Weather on or off\n\u2022 Settings saved on the watch\n\nWeather uses approximate phone location and Open-Meteo, refreshed about every 30 minutes. After 2 hours without a fresh reading, the forecast shows NO WEATHER and the scene follows time of day. Steps use Pebble Health where available; original Pebble and Pebble Steel show the forecast without steps.\n\nMade for Pebble Time 2, Pebble Round 2, Pebble Time Round, Pebble Time and Time Steel, Pebble 2, Pebble 2 Duo, and the original Pebble and Pebble Steel. Configure it in the Pebble app.\n\nOriginal scene artwork. The preview GIF cycles weather scenes faster than normal watch use.",
-      "thumbnail": "https://assets.repebble.com/screenshots/82e6f64c75684c43b08c479a/basalt/778ed5b6-cd5e-4312-bed9-7aa4159add64.gif",
+      "thumbnail": "https://assets.repebble.com/screenshots/82e6f64c75684c43b08c479a/basalt/73d1ddcf-4bdc-4dca-9d0b-26b4ea2e5168.gif",
       "release_version": "0.1.4",
-      "time2_preview": "https://assets.repebble.com/screenshots/82e6f64c75684c43b08c479a/emery/5d131da4-5b05-4283-bf29-a74a4d9be705.gif"
+      "time2_preview": "https://assets.repebble.com/screenshots/82e6f64c75684c43b08c479a/emery/5252f901-10a8-41f9-8e92-a17658c32891.gif"
     },
     {
       "name": "Dayline: Linear Time",
