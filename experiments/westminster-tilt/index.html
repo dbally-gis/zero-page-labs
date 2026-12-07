@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#efe7d4">
-  <title>The Westminster Tilt, 1511: a Tudor jousting game — Zero Page Labs</title>
+  <title>The Westminster Tilt, 1511: a Tudor joust — Zero Page Labs</title>
   <meta name="description" content="Ride against Henry VIII’s challengers at the Westminster Tournament of February 1511, scored under Tiptoft’s rules on a herald’s cheque.">
   <link rel="icon" href="/assets/favicon.svg">
   <link rel="stylesheet" href="tilt.css">
@@ -20,7 +20,7 @@
 <main class="tilt">
   <header class="title-row">
     <div>
-      <p class="kicker">The herald’s table / 08</p>
+      <p class="kicker">The Tournament · I</p>
       <h1>The Westminster Tilt, <em>1511</em></h1>
     </div>
     <p class="plate">WESTMINSTER · 12–13 FEB 1511<br>FOR THE BIRTH OF A PRINCE</p>
@@ -29,14 +29,14 @@
 
   <section class="stage-wrap" aria-label="Tiltyard">
     <div id="stage" class="stage" tabindex="-1">
-      <svg id="scene" role="img" aria-label="Two jousters charge at each other along the tilt barrier, watched from the queen’s pavilion"></svg>
+      <svg id="scene" role="img" aria-label="Two jousters charge at each other along the tilt barrier, watched from the queen’s pavilion hung with H and K for Henry and Katherine; John Blanke, a royal trumpeter, stands by the stands in a green turban"></svg>
 
       <div id="aim" class="aim" hidden>
         <div class="aim-label" id="aim-label">Steer the red ring onto his helm</div>
         <svg id="aim-view" role="img" aria-label="Your opponent charging at you, seen down your own lance, with the red ring at its tip"></svg>
         <div class="steer" id="steer">
-          <button type="button" id="steer-up" aria-label="Steer up">↑ Up</button>
-          <button type="button" id="steer-down" aria-label="Steer down">↓ Down</button>
+          <button type="button" id="steer-up" aria-label="Up: steer the lance up">↑ Up</button>
+          <button type="button" id="steer-down" aria-label="Down: steer the lance down">↓ Down</button>
         </div>
       </div>
 
@@ -53,14 +53,14 @@
         <h2>You steer the tip of your lance</h2>
         <ol class="steps">
           <li>Your horse charges by itself. Just before you meet, a close-up of your opponent opens with your lance tip on it as a <b class="ring">red ring</b>.</li>
-          <li><span class="ctl-keys"><b>Hold the ↑ and ↓ arrow keys</b>, or move the mouse up and down,</span><span class="ctl-touch"><b>Hold Steer up or Steer down</b>, or drag your finger up and down on the picture,</span> to steer the ring.</li>
+          <li><span class="ctl-keys"><b>Hold the ↑ and ↓ arrow keys</b>, or move the mouse up and down,</span><span class="ctl-touch"><b>Hold ↑ Up or ↓ Down</b>, or drag your finger up and down on the picture,</span> to steer the ring.</li>
           <li>The ring bobs with the gallop, so keep correcting. You strike wherever it is at the moment you meet.</li>
         </ol>
         <p class="mono">Helm +2 · Body +1 · Saddle −1 · Tilt −2</p>
         <button type="button" id="ready" class="primary">I’m ready</button>
       </div>
 
-      <div id="countdown" class="countdown" hidden aria-live="assertive"></div>
+      <div id="countdown" class="countdown" hidden aria-live="polite"></div>
 
       <div id="course-card" class="overlay small" hidden>
         <p class="eyebrow" id="course-title">Course 1</p>
@@ -80,7 +80,7 @@
         </div>
       </div>
     </div>
-    <p class="controls-hint"><b>Controls:</b> <span class="ctl-keys">hold ↑ / ↓ or move the mouse</span><span class="ctl-touch">hold Steer up / Steer down, or drag on the picture,</span> to steer your lance tip (the red ring) onto the helm. It bobs with the gallop, so keep correcting until you meet.</p>
+    <p class="controls-hint"><b>Controls:</b> <span class="ctl-keys">hold ↑ / ↓ or move the mouse</span><span class="ctl-touch">hold ↑ Up / ↓ Down, or drag on the picture,</span> to steer your lance tip (the red ring) onto the helm. It bobs with the gallop, so keep correcting until you meet.</p>
   </section>
 
   <div class="lower">
@@ -97,7 +97,7 @@
 
     <section class="history" aria-labelledby="history-h">
       <h2 id="history-h">What happened at Westminster</h2>
-      <p>On New Year’s Day 1511 Queen Katherine gave birth to a son, Henry, Duke of Cornwall. Henry VIII answered with the most lavish tournament of his reign, held at Westminster on 12 and 13 February. <a href="https://en.wikipedia.org/wiki/The_Westminster_Tournament_Challenge">[challenge]</a></p>
+      <p>On New Year’s Day 1511 Queen Katherine gave birth to a son, Henry, Duke of Cornwall. Henry VIII answered with a lavish two-day tournament, held at Westminster on 12 and 13 February. <a href="https://en.wikipedia.org/wiki/The_Westminster_Tournament_Challenge">[challenge]</a></p>
       <p>The challenge was framed as a fiction: four knights from the realm of <i>Cuere Noble</i> come “to accomplish certain feates of Armes” for the birth of a young prince. They were Sir William Courtenay as <i>Bon Vouloir</i>, Sir Edward Neville as <i>Joyeulx Penser</i>, Sir Thomas Knyvet as <i>Vaillant Desir</i>, and the king himself as <i>Cueur Loyal</i>. Fabrics carried the initials H and K. <a href="https://en.wikipedia.org/wiki/The_Westminster_Tournament_Challenge">[challenge]</a></p>
       <p>The day is painted on the Westminster Tournament Roll: 36 vellum membranes, almost 60 feet long, now at the College of Arms. In its joust scene the challengers stand at one end, the answerers at the other, and the queen watches from a pavilion. A royal trumpeter, John Blanke, appears twice, the earliest known portrait of a named Black person in Britain. <a href="https://en.wikipedia.org/wiki/1511_Westminster_Tournament_Roll">[roll]</a></p>
       <p><b>The Roll flatters the king.</b> It shows Henry shattering his lance on his opponent’s helm, the best possible stroke, but he never actually scored that hit. <a href="https://www.medievalists.net/2018/02/grand-gesture-henry-viii-westminster-tournament/">[medievalists]</a></p>
@@ -117,6 +117,7 @@
         <li>A bout here is three courses. Riders’ colours, devices and skill are invented for the game.</li>
         <li>Your aim only moves up and down, and the target zones are tidier than real armour.</li>
         <li>Meeting coronel to coronel is left out.</li>
+        <li>Any strike on the helm counts here toward “three strikes in the sight of the helm”; Tiptoft means a strike at the sight, the visor’s eye-slit itself.</li>
       </ul>
 
       <h3>Sources</h3>

@@ -70,7 +70,8 @@ h1 em { color: var(--red); }
   background: #f6efdc; border: 1px solid rgba(43,33,23,.4); border-radius: 6px; font-family: var(--serif); color: var(--ink);
   transition: transform .12s, box-shadow .12s;
 }
-.card:hover, .card:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(60,40,20,.2); outline: none; border-color: var(--ink); }
+.card:hover, .card:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(60,40,20,.2); border-color: var(--ink); }
+.card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 .portrait { width: 100%; max-width: 160px; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 30%; margin-bottom: 6px; border: 1px solid rgba(43,33,23,.5); border-radius: 3px; }
 .motto { font-size: 18px; font-weight: 700; font-style: italic; }
 .eng { font-size: 13px; color: var(--muted); }
@@ -150,9 +151,21 @@ button.primary { background: var(--red); color: #f6efdc; border-color: var(--red
 .steer button.held { background: #8c2f22; color: #f4ecd8; }
 @media (pointer: coarse) { .steer { display: grid; } }
 
-@media (prefers-reduced-motion: reduce) { .stroke { animation: none; stroke-dashoffset: 0; } .card { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .stroke { animation: none; stroke-dashoffset: 0; } .card { transition: none; } .countdown.pop { animation: none; } }
 
 .trilogy-links{padding:0 0 30px;font:12px/2 Georgia,serif;text-align:center;overflow-wrap:anywhere}.trilogy-links a{color:inherit;text-underline-offset:4px}
 
 .steer button{min-height:48px}
 @media(max-width:700px){.steer{display:grid}.ctl-keys{display:none}.ctl-touch{display:inline}.aim{width:min(100%,400px);transform:none!important;margin:6px auto;justify-self:center;grid-row:2}.stage #scene{grid-row:1}}
+
+/* Up to 1100 px wide the painted stage is too short (about 0.4 of the width) to hold the chooser,
+   the verdict or the aim close-up, so they sit below the scene instead of on top, as on a phone. */
+@media (max-width: 1100px) {
+  .stage { overflow: visible; overflow-x: clip; display: grid; grid-template-columns: minmax(0, 1fr); }
+  #scene { grid-row: 1; grid-column: 1; }
+  .banner { position: relative; left: auto; top: auto; transform: none; grid-row: 3; white-space: normal; margin: 8px auto 0; max-width: 100%; }
+  .overlay, .overlay.small { position: relative; inset: auto; left: auto; top: auto; transform: none; width: 100%; grid-row: 4; backdrop-filter: none; border-top: 1px solid rgba(43,33,23,.3); }
+  .countdown { position: static; grid-row: 1; grid-column: 1; }
+  .aim { position: relative; right: auto; top: auto; grid-row: 2; grid-column: 1; width: min(100%, 400px); transform: none !important; margin: 6px auto; justify-self: center; }
+}
+

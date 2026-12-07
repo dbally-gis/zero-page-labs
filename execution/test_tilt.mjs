@@ -151,3 +151,17 @@ test('on a phone the view rides with you: you from the trumpet, both riders at t
     assert.ok(shown(laneX(FAR, MEET), wf, MEET) >= 0.9, `${foe} in view at the meet`);
   }
 });
+
+test('page fixes from the 2026-12-06 review stay fixed', () => {
+  const dir = new URL('../experiments/westminster-tilt/', import.meta.url);
+  const html = readFileSync(new URL('index.html', dir), 'utf8'), js = readFileSync(new URL('tilt.mjs', dir), 'utf8'), css = readFileSync(new URL('tilt.css', dir), 'utf8');
+  assert.match(js, /if \(!riding && \$\('countdown'\)\.hidden\) return;/, 'the arrow keys only steer while riding');
+  assert.match(js, /addEventListener\('blur'/, 'a held key is released when the window loses focus');
+  assert.match(css, /@media \(max-width: 1100px\)[\s\S]*\.overlay, \.overlay\.small \{ position: relative;/, 'overlays move below a short stage');
+  assert.match(css, /\.card:focus-visible \{ outline: 3px solid var\(--red\)/);
+  assert.doesNotMatch(html, /most lavish|\/ 08/);
+  assert.match(html, /sight of the helm/);
+  assert.match(html, /aria-live="polite"/);
+  const title = html.match(/<title>(.*?)<\/title>/)[1];
+  assert.ok(title.length <= 60, `title ${title.length} characters`);
+});

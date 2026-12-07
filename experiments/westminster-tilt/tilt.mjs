@@ -11,6 +11,9 @@ const AIM_OPEN = MEET - 1.8; // the close view opens for the last stretch of the
 const END = MEET + 1.6;
 
 let foe, scene, aimView, you, them, course, t0, raf, phase, aimY = 140, keyDir = 0, bobPhase = 0, resolved, frozenTip;
+// the arrow keys steer only while a course is being ridden (or counted in); otherwise they scroll the page
+let riding = false;
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Opponent cards
 for (const c of challengers) {
@@ -50,7 +53,7 @@ function startCourse() {
   banner(`Course ${course} of ${COURSES}`);
   // On a phone the Ready/Next buttons sit below the scene; bring the scene back into view
   const top = stage.getBoundingClientRect().top;
-  if (top < 0 || top > innerHeight * 0.4) stage.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  if (top < 0 || top > innerHeight * 0.4) stage.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
   countdown(['3', '2', '1'], charge);
 }
 
@@ -60,16 +63,17 @@ function countdown(steps, done) {
   clearTimeout(countTimer);
   const show = (i) => {
     if (i === steps.length) { box.hidden = true; done(); return; }
-    box.innerHTML = `<div>${steps[i]}<small>${steerHint()} the red ring</small></div>`;
+    // the hint is read out once, with the first number; it stays on screen for the rest
+    box.innerHTML = `<div>${steps[i]}<small${i ? ' aria-hidden="true"' : ''}>${steerHint()} the red ring</small></div>`;
     box.hidden = false;
-    box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
+    box.classList.remove('pop'); if (!reduced()) { void box.offsetWidth; box.classList.add('pop'); }
     countTimer = setTimeout(() => show(i + 1), 700);
   };
   show(0);
 }
 
 function charge() {
-  phase = 'charge'; resolved = false; frozenTip = null;
+  phase = 'charge'; resolved = false; frozenTip = null; riding = true;
   bobPhase = Math.random() * Math.PI * 2;
   banner(`Course ${course} of ${COURSES} · Charge!`);
   t0 = performance.now();
@@ -126,7 +130,7 @@ function finishCourse() {
   $('course-them').innerHTML = `<b>${foe.motto}:</b> ${describe(theirs)} (${signed(theirs.points)})`;
   $('next').textContent = ended ? 'Hear the verdict' : 'Next course';
   $('next').onclick = ended ? showVerdict : startCourse;
-  $('course-card').hidden = false;
+  $('course-card').hidden = false; riding = false; keyDir = 0;
   $('next').focus();
   banner('');
 }
@@ -198,10 +202,12 @@ aimControl.addEventListener('pointerdown', (e) => {
 for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) aimControl.addEventListener(ev, () => { dragFrom = null; });
 aimControl.addEventListener('touchmove', (e) => { if (dragFrom) e.preventDefault(); }, { passive: false });
 addEventListener('keydown', (e) => {
+  if (!riding && $('countdown').hidden) return;
   if (e.key === 'ArrowUp') { keyDir = -1; e.preventDefault(); }
   if (e.key === 'ArrowDown') { keyDir = 1; e.preventDefault(); }
 });
 addEventListener('keyup', (e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') keyDir = 0; });
+addEventListener('blur', () => { keyDir = 0; });   // a key held while the window loses focus never sends keyup
 
 // Steer buttons (shown on touch screens): hold to move the ring, release to stop
 for (const [id, dir] of [['steer-up', -1], ['steer-down', 1]]) {
