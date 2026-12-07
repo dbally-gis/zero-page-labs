@@ -14,10 +14,12 @@ function paint(){
   const invite=node('section',null,'challenge-invitation');invite.setAttribute('aria-label','Tournament challenge');
   invite.append(node('p','A challenge from a friend','eyebrow'),node('h3',invitation===300?'Match a perfect 300 / 300':`Can you beat ${invitation} / 300?`),node('p','Ride Westminster Tilt, Ring Run and The Quintain. Your combined score decides it.'));
   const accept=node('button',run?'Start this challenge · replace current run':'Accept the challenge','play');accept.type='button';
-  accept.addEventListener('click',()=>begin(invitation));invite.append(accept);body.append(invite);
+  accept.addEventListener('click',()=>{if(keep())begin(invitation);});invite.append(accept);body.append(invite);
  }
- function begin(target){try{const fresh=write(sessionStorage,newTournament(crypto.randomUUID(),target));location.assign(eventURL(fresh));}catch{body.append(node('p','Could not save the new tournament. Allow browser storage and try again.'));}}
  const done=run?.scores.length===3;
+ // an unfinished run is lost when a new one starts, so ask first; a finished run's best is already saved
+ function keep(){return !run||done||confirm(`Abandon this tournament? ${run.scores.length} of 3 games ${run.scores.length===1?'is':'are'} banked, and starting again loses ${run.scores.length===1?'it':'them'}.`);}
+ function begin(target){try{const fresh=write(sessionStorage,newTournament(crypto.randomUUID(),target));location.assign(eventURL(fresh));}catch{body.append(node('p','Could not save the new tournament. Allow browser storage and try again.'));}}
  if(run?.challenge!==undefined){const challenge=node('p',done?`Challenge target: ${run.challenge} / 300 · ${challengeMessage(run.challenge,total(run))}`:`Challenge target: ${run.challenge} / 300${run.challenge===300?' · Match a perfect run.':` · Score ${run.challenge+1} to beat it.`}`,'challenge-progress');challenge.setAttribute('role','status');body.append(challenge);}
 
  let best=null,bestError=false;
@@ -37,8 +39,8 @@ function paint(){
   if(done)mountResultsCard(body,run,best);
   if(!done){const resume=node('a',`Continue to ${EVENTS[run.scores.length].name} →`,'play');resume.href=eventURL(run);body.append(resume);}
  }
- const start=node('button',run?'Start a new tournament':'Play the tournament','play');start.type='button';if(run)start.classList.add('secondary');
- start.addEventListener('click',()=>begin(run?.challenge));body.append(start);
+ const start=node('button',invitation!==null?'Play without the challenge':run?'Start a new tournament':'Play the tournament','play');start.type='button';if(run||invitation!==null)start.classList.add('secondary');
+ start.addEventListener('click',()=>{if(keep())begin(invitation!==null?undefined:run?.challenge);});body.append(start);
  const rules=node('details');rules.className='scoring-rules';rules.append(node('summary','How tournament points work'),node('p','Westminster Tilt: 6 spear points (three clean helm strikes), or an unhorsing, earns 100. Ring Run: 40 game points earns 20 tournament points, 100 earns 50, and 400 earns 100. The Quintain: 150 game points earns 100. Ring Run rewards early progress more generously, then climbs more gradually. Other games scale proportionally. Each game rounds to a whole point, from 0 to 100; penalties reduce your original score before conversion.'));body.append(rules);
  body.append(node('p','Each game contributes up to 100 tournament points, for 300 total. Your personal best is saved in this browser. Completed games stay saved in this tab; if you leave midway, restart the current game.','mode-note'));
 }

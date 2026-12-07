@@ -36,3 +36,22 @@ test('hundred-point targets are reachable through the native game models',async(
 test('Ring Run curve rewards observed modest runs and preserves strong-run headroom',()=>{for(const [score,expected]of [[0,0],[10,5],[40,20],[80,40],[100,50],[200,67],[300,83],[400,100],[2400,100]])assert.equal(contribution({id:'ring-run',score}),expected,`raw ${score}`);});
 test('Ring Run contribution is monotonic across its complete native range',()=>{let last=0;for(let score=0;score<=2400;score++){const next=contribution({id:'ring-run',score});assert.ok(next>=last);assert.ok(next<=100);last=next;}});
 test('saved native scores survive tuning and use the practical conversion',()=>{let run=newTournament(id);for(const [i,score]of [0,40,30].entries())run=record(run,id,EVENTS[i].id,score).run;const raw=JSON.stringify(run);const storage={getItem:()=>raw};const restored=read(storage);assert.deepEqual(restored.scores.map(e=>e.score),[0,40,30]);assert.deepEqual(restored.scores.map(contribution),[0,20,20]);assert.equal(total(restored),40);});
+
+// the hub's copy states each game's rules; these numbers must match the games themselves
+import {readFileSync} from 'node:fs';
+import {COURSES as TILT_COURSES} from '../experiments/westminster-tilt/rules.mjs';
+import {COURSES as RING_COURSES,GATES,courseGates} from '../experiments/ring-run/rules.mjs';
+import {PASSES} from '../experiments/quintain/rules.mjs';
+test('the hub states the games’ own courses and points',()=>{
+ const hub=readFileSync(new URL('../tournament/index.html',import.meta.url),'utf8').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+ const words=['zero','one','two','three','four','five','six'];
+ assert.match(hub,new RegExp(`The joust · ${words[TILT_COURSES][0].toUpperCase()+words[TILT_COURSES].slice(1)} courses`,'i'));
+ assert.match(hub,new RegExp(`The rings · ${words[RING_COURSES]} courses`,'i'));
+ assert.match(hub,new RegExp(`The quintain · ${words[PASSES]} passes`,'i'));
+ assert.equal(RING_COURSES*GATES,30);assert.match(hub,/Thirty pairs of rings/);
+ const gate=courseGates(0)[0];assert.match(hub,new RegExp(`for ${gate.safe.base} points, brave the little one for ${gate.risk.base}`));
+ // the quintain: 20 for a bullseye, then +10 for the duck or −10 if caught
+ assert.match(hub,/Aim for 20\. Duck for 10 more, or lose 10/);
+ const quintain=readFileSync(new URL('../experiments/quintain/rules.mjs',import.meta.url),'utf8');
+ assert.match(quintain,/kind:'bullseye',points:20/);assert.match(quintain,/points:duck\?10:-10/);
+});
