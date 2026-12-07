@@ -3,6 +3,14 @@ generated_by: "OpenAI Codex (exact model variant not exposed)"
 timestamp: "2026-11-07T17:04:06.403311-06:00"
 ---
 
+## 2026-12-06 Chroma Run landing page
+
+Goal: Daniel asked for a ZPL landing page for Chroma Run "like we have for thumbwords", then "do landing page on zpl".
+Agent: Claude Code CLI
+Status: Live. Commit 28dba4c on main (worktree /Users/danielbally/Git/.tmp/zpl-chroma-run, branch claude/chroma-run-landing); workflow run 47740407682 succeeded; live deployment.json source_commit 79ba985 (hourly watchface sync on top of 28dba4c). /chroma-run/ mirrors the Thumbwords page: hero with App Store button (id6838914071), three raw simulator screenshots (assets/chroma-run-*.jpg from chroma-run-ios .tmp/store), six feature cards, facts, Support/Privacy links, Smart App Banner meta. Registered in data/site.json (share card assets/share/chroma-run.png), sitemap and imagery-provenance. Home "Out of the lab" lists Chroma Run as 02 (Watchfaces 03, Gridcore 04) with .feature-chroma styles. Not added to the header nav (that would touch every page).
+Checks: verify_site --deep 54 pages PASS; 76 Python tests; node test_experiments 117 pass; local Chrome render at 1440 for the page and home; live 200 for /chroma-run/, /, screenshot and share card; live home shows the card.
+Feynman gap: phone-width rendering only checked by layout parity with Thumbwords (headless Chrome will not render at 390 here); not checked on a real iPhone.
+
 ## 2026-12-04 How High Does It Go? (model rocket altitude lab)
 
 Goal: Daniel asked whether Scout-style rocket simulators exist, then picked idea 1 ("render 1"): a kid-friendly page where you pick a kit + A/B/C engine and watch it climb against landmarks.
@@ -384,6 +392,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-12-03 22:29 — commit: Add Anatomy of a Mechanical Watch | .github/workflows/sync-pebble.yml,assets/experiment-mechanical-watch.jpg,assets/share/experiments.png,assets/share/mechanical-watch.png,data/experiments.json
 - 2026-12-05 11:22 — commit: Add How High Does It Go? model rocket altitude experiment | .github/workflows/sync-pebble.yml,assets/experiment-how-high.svg,assets/share/experiments.png,assets/share/how-high.png,data/experiments.json
 - 2026-12-06 06:24 — commit: Add Anatomy of a Grandfather Clock, a companion to the watch pages | execution/clock_research/claims.json,execution/test_mechanical_watch.mjs,experiments/mechanical-watch/grandfather-clock/clock.css,experiments/mechanical-watch/grandfather-clock/clock.mjs,experiments/mechanical-watch/grandfather-clock/gclock.mjs
+- 2026-12-06 21:09 — commit: Add the Chroma Run landing page and home card | assets/chroma-run-materials.jpg,assets/chroma-run-race.jpg,assets/chroma-run-result.jpg,assets/share/chroma-run.png,chroma-run/index.html
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 
