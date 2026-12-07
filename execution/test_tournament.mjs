@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {EVENTS,KEY,newTournament,validate,total,eventURL,record,read,write,contribution,rawLabel} from '../tournament/state.mjs';
 const id='test-run-1234';
 test('new tournament opens Westminster with unique run identity',()=>{const run=newTournament(id);assert.deepEqual(run.scores,[]);assert.equal(eventURL(run),`/experiments/westminster-tilt/?tournament=${id}`);});
-test('three real game results advance in order and add exactly',()=>{let run=newTournament(id);for(const [i,score]of [4,620,90].entries()){const r=record(run,id,EVENTS[i].id,score);assert.ok(r.accepted);run=r.run;}assert.equal(total(run),227);assert.equal(eventURL(run),'/tournament/#tournament-mode');assert.deepEqual(run.scores.map(e=>e.score),[4,620,90]);});
+test('three real game results advance in order and add exactly',()=>{let run=newTournament(id);for(const [i,score]of [4,620,90].entries()){const r=record(run,id,EVENTS[i].id,score);assert.ok(r.accepted);run=r.run;}assert.equal(total(run),201);assert.equal(eventURL(run),'/tournament/#tournament-mode');assert.deepEqual(run.scores.map(e=>e.score),[4,620,90]);});
 test('zero scores still count as completed games',()=>{let run=newTournament(id);for(const event of EVENTS)run=record(run,id,event.id,0).run;assert.equal(run.scores.length,3);assert.equal(total(run),0);});
 test('negative jousting penalties floor at zero before combining',()=>{let run=record(newTournament(id),id,EVENTS[0].id,-8).run;run=record(run,id,EVENTS[1].id,100).run;assert.equal(total(run),50);});
 test('out of order events cannot change ledger',()=>{const run=newTournament(id);assert.deepEqual(record(run,id,'quintain',150),{run,accepted:false});assert.equal(run.scores.length,0);});
@@ -33,7 +33,7 @@ test('hundred-point targets are reachable through the native game models',async(
  assert.deepEqual([rider.score,run.score,dummy.score].map((score,i)=>contribution({id:EVENTS[i].id,score})),[100,100,100]);
 });
 
-test('Ring Run curve rewards observed modest runs and preserves strong-run headroom',()=>{for(const [score,expected]of [[0,0],[10,5],[40,20],[80,40],[100,50],[200,67],[300,83],[400,100],[2400,100]])assert.equal(contribution({id:'ring-run',score}),expected,`raw ${score}`);});
+test('Ring Run curve rewards observed modest runs and preserves strong-run headroom',()=>{for(const [score,expected]of [[0,0],[10,5],[40,20],[80,40],[100,50],[200,55],[400,64],[800,82],[1200,100],[2400,100]])assert.equal(contribution({id:'ring-run',score}),expected,`raw ${score}`);});
 test('Ring Run contribution is monotonic across its complete native range',()=>{let last=0;for(let score=0;score<=2400;score++){const next=contribution({id:'ring-run',score});assert.ok(next>=last);assert.ok(next<=100);last=next;}});
 test('saved native scores survive tuning and use the practical conversion',()=>{let run=newTournament(id);for(const [i,score]of [0,40,30].entries())run=record(run,id,EVENTS[i].id,score).run;const raw=JSON.stringify(run);const storage={getItem:()=>raw};const restored=read(storage);assert.deepEqual(restored.scores.map(e=>e.score),[0,40,30]);assert.deepEqual(restored.scores.map(contribution),[0,20,20]);assert.equal(total(restored),40);});
 

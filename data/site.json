@@ -194,7 +194,11 @@
         "genre": [
           "Jousting",
           "History"
-        ]
+        ],
+        "isPartOf": {
+          "name": "The Tournament",
+          "path": "/tournament/"
+        }
       }
     },
     {
@@ -214,8 +218,12 @@
         "type": "VideoGame",
         "genre": [
           "Tournament",
-          "History"
-        ]
+          "Arcade"
+        ],
+        "isPartOf": {
+          "name": "The Tournament",
+          "path": "/tournament/"
+        }
       }
     },
     {
@@ -235,8 +243,12 @@
         "type": "VideoGame",
         "genre": [
           "Tournament",
-          "History"
-        ]
+          "Arcade"
+        ],
+        "isPartOf": {
+          "name": "The Tournament",
+          "path": "/tournament/"
+        }
       }
     }
   ]

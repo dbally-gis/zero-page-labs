@@ -269,6 +269,12 @@ class StructuredDataTests(unittest.TestCase):
         self.assertEqual(data['genre'], ['Archery'])
         self.assertEqual(data['image'], 'https://example.test/assets/share/game.png')
 
+    def test_a_game_can_name_the_collection_it_belongs_to(self):
+        items = [{**self.ITEMS[0], 'schema': {'type': 'VideoGame', 'isPartOf': {'name': 'The Set', 'path': '/set/'}}}]
+        data = ld(site_content.structured_data('/experiments/game/', 'Shoot.', self.ORIGIN, items))
+        self.assertEqual(data['isPartOf'], {'@type': 'CollectionPage', 'name': 'The Set', 'url': 'https://example.test/set/'})
+        self.assertNotIn('isPartOf', ld(site_content.structured_data('/experiments/game/', 'Shoot.', self.ORIGIN, self.ITEMS)))
+
     def test_a_learning_resource_is_not_offered_for_sale(self):
         data = ld(site_content.structured_data('/experiments/lesson/', 'Learn.', self.ORIGIN, self.ITEMS))
         self.assertEqual(data['@type'], 'LearningResource')

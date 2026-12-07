@@ -403,6 +403,9 @@ def structured_data(path: str, description: str, origin: str, experiments: list[
             if kind == 'CollectionPage':
                 data['hasPart'] = [{'@type': part.get('type', 'CreativeWork'), 'name': part['name'], 'url': origin + part['path']}
                                    for part in schema.get('parts', [])]
+            if schema.get('isPartOf'):
+                parent = schema['isPartOf']
+                data['isPartOf'] = {'@type': 'CollectionPage', 'name': parent['name'], 'url': origin + parent['path']}
             for key in ('genre', 'learningResourceType', 'about'):
                 if schema.get(key):
                     data[key] = schema[key]

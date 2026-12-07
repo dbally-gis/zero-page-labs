@@ -3,7 +3,7 @@ import {validTarget} from './challenge.mjs';
 export const KEY='zpl-tournament-v2';
 export const EVENTS=[
  {id:'westminster-tilt',name:'Westminster Tilt',min:-8,max:7,target:6},
- {id:'ring-run',name:'Ring Run',min:0,max:2400,target:400,knee:100},
+ {id:'ring-run',name:'Ring Run',min:0,max:2400,target:1200,knee:100},
  {id:'quintain',name:'The Quintain',min:0,max:150,target:150}
 ];
 export function newTournament(id,challenge){if(typeof id!=='string'||!/^[-a-zA-Z0-9]{8,80}$/.test(id))throw new Error('Invalid tournament id');if(challenge!==undefined&&!validTarget(challenge))throw new Error('Invalid challenge target');return {version:2,id,scores:[],...(challenge===undefined?{}:{challenge})};}
