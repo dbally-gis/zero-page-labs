@@ -14,5 +14,15 @@
     "hardware_frame": "https://apps.repebble.com/images/screenshot_slider_background_emery_v2.png",
     "hardware_frame_sha256": "ec5f810dda6cfa769df5421c3fcbebb5bd45a36839029a6c396ea4acc7609c54",
     "method": "Official appstore frame layered with the original 200x228 face screenshot; CSS preserves screenshot aspect ratio."
+  },
+  "chroma-run": {
+    "build": "1.0 (2026112534)",
+    "method": "Raw 1320x2868 iPhone 18 Pro Max simulator frames behind the 2026-11-27 App Store screenshot set (chroma-run-ios .tmp/store: fox/f_024, castle/f_021, castle/f_001), resized to 660x1434 JPEG.",
+    "availability": "Development build frames; page notes the App Store version may differ.",
+    "assets": {
+      "chroma-run-race.jpg": "0e62903a24b514eceb5ebd64519d1f8a59e21c184f4f349f90b36cec78938557",
+      "chroma-run-materials.jpg": "c93f9bc03af3451d06e051b9706594abfdfcd09925485f0c8669446fbd039df9",
+      "chroma-run-result.jpg": "bd3643933bd215eab793265739c6c40e3fdeb1691d58b7a141d8bf3407d1db7d"
+    }
   }
 }

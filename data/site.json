@@ -29,6 +29,19 @@
       }
     },
     {
+      "path": "/chroma-run/",
+      "share": "chroma-run",
+      "eyebrow": "COLORING GAME FOR IPHONE",
+      "title": "Chroma Run",
+      "deck": "Race the paint. Make the picture.",
+      "alt": "Chroma Run: a paint ball racing toward the finish line on an iPhone screen",
+      "art": {
+        "kind": "phone",
+        "src": "/assets/chroma-run-race.jpg",
+        "background": "#f3e3c3"
+      }
+    },
+    {
       "path": "/watchfaces/",
       "share": "watchfaces",
       "eyebrow": "WATCHFACES FOR PEBBLE",
