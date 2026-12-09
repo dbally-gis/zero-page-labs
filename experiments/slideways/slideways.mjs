@@ -8,6 +8,7 @@ import {DEFAULT_BIOME,PRACTICE_BIOMES} from './practice-biomes.mjs?v=biomes-2026
 import {createWindshieldSplats,addWindshieldSplat} from './windshield-splats.mjs?v=windshield-20261130';
 import {createRunEnding} from './run-ending.mjs?v=keyboard-20261204';
 import {mountBrakingLab} from './braking-lab.mjs?v=shared-art-20261205';
+import {mountNightHighway} from './night-highway-ui.mjs?v=vigil-20261209';
 import {stepSubdivision} from './subdivision-layout.mjs?v=technique-20261130';
 import {createTraffic,advanceTraffic,trafficContact} from './traffic.mjs?v=neighborhood-crossings-20261205';
 import {drivingMetrics,visibilityLessons} from './driving-coach.mjs?v=night-driving-20261205';
@@ -378,7 +379,7 @@ const pedalKeys=createPedalKeys(()=>({brake:input.brake,throttle:input.throttle}
 function releaseDrivingKeys(){adultReverseSources.clear();keys.clear();pedalKeys.clear();keyboardSteering=false;}
 $('scene').addEventListener('pointerdown',()=>document.querySelector('.playground').focus({preventScroll:true}));
 window.addEventListener('keydown',e=>{
-  if(kidsMode||e.target.closest?.('.driver-side')||drivingEnding.visible||$('brake-lab').open||$('guide').open||!$('scenario-library').hidden||e.metaKey||e.ctrlKey||e.altKey||((['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName))&&!(e.target.id==='steer'&&['ArrowUp','ArrowDown'].includes(e.key))))return;
+  if(kidsMode||e.target.closest?.('.driver-side')||drivingEnding.visible||$('brake-lab').open||$('night-highway').open||$('guide').open||!$('scenario-library').hidden||e.metaKey||e.ctrlKey||e.altKey||((['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName))&&!(e.target.id==='steer'&&['ArrowUp','ArrowDown'].includes(e.key))))return;
   if(['BUTTON','A','SUMMARY'].includes(e.target.tagName)&&[' ','enter'].includes(e.key.toLowerCase()))return;
   const key=e.key.toLowerCase();
   if(comparison){if(key===' '){e.preventDefault();if(!e.repeat)pauseComparison();}else if(key==='r'&&!e.repeat)replayComparison();return;}
@@ -835,6 +836,7 @@ function startEnvironment(id){
 }
 
 const openBrakingLab=mountBrakingLab({onFreeDrive:freeDrive});
+const openNightHighway=mountNightHighway({onFreeDrive:freeDrive});
 function openScenario(){
  learningPath=false;
  const [kind,id]=$('scenario-select').value.split(':');
@@ -842,6 +844,7 @@ function openScenario(){
  reset();$('hazard-panel').hidden=true;
  if(kind==='demo'){$('demo-select').value=id;startDemo();}
  else if(kind==='brake'){openBrakingLab();}
+ else if(kind==='hazard'&&id==='highway'){openNightHighway();}
  else if(kind==='hazard'&&id==='night'){startHazardDrive({kind:id,lights:'low'});}
  else if(kind==='hazard'){$('hazard-kind').value=id;$('hazard-kind').dispatchEvent(new Event('change'));$('hazard-open').click();}
  else if(kind==='world'){startEnvironment(id);}

@@ -349,3 +349,47 @@ body.library-open .driver-side{position:absolute;inset:0;z-index:40;width:auto;m
 #adult-gear button{min-height:34px;padding:2px 4px;background:#f8f7ee;border:1px solid #aaba9f;border-radius:4px;font-weight:700}
 #adult-gear button[aria-pressed=true]{background:var(--amber);border-color:#a16d0a}
 #adult-shift-notice:not(:empty){display:block;margin-top:3px;font-size:.72rem;font-weight:600}
+
+/* Night highway: a long vigilance drive in its own dialog */
+#night-highway{width:min(1180px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 20px);overflow:auto;padding:clamp(10px,2.4vw,22px);background:#0c1216;color:#d7e2e6;border:1px solid #26343b}
+#night-highway::backdrop{background:#04080bdd}
+#night-highway header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+#night-highway h2{margin:4px 0 0;color:#eef3f2}
+#night-highway .eyebrow{color:#7f98a3}
+#night-highway button{background:#1c2a31;color:#d7e2e6;border:1px solid #33464f;border-radius:6px;min-height:40px;padding:7px 13px;font-size:14px}
+#night-highway button:hover{background:#25363e}
+#nh-start,#nh-again{background:var(--amber)!important;color:var(--ink)!important;border-color:var(--amber)!important;font-weight:700}
+.nh-stage{position:relative;border-radius:8px;overflow:hidden;background:#020304}
+#nh-view{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 250px);touch-action:none;cursor:ew-resize}
+#nh-view:focus-visible{outline:3px solid #5aa8ff;outline-offset:-3px}
+.nh-intro{position:absolute;inset:auto 0 0 0;max-height:100%;overflow:auto;padding:clamp(14px,3vw,34px);background:linear-gradient(#0c121600,#0c1216f2 28%)}
+.nh-intro p{max-width:680px;font-size:14px;line-height:1.6;margin:0 0 10px;color:#c3d0d4}
+.nh-intro .nh-kicker{font:700 clamp(20px,2.6vw,28px)/1.15 'Barlow Condensed',sans-serif;color:#eef3f2}
+.nh-keys b{color:#eef3f2}
+.nh-go{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nh-go label{font-size:13px;display:flex;gap:8px;align-items:center}
+.nh-go select{background:#1c2a31;color:#d7e2e6;border:1px solid #33464f;border-radius:6px;min-height:40px;padding:6px 8px}
+.nh-intro[hidden],.nh-paused[hidden],.nh-controls[hidden],.nh-report[hidden]{display:none}
+.nh-paused{position:absolute;inset:0;display:grid;place-items:center;font:700 34px 'Barlow Condensed',sans-serif;letter-spacing:2px;background:#02030499;color:#eef3f2;pointer-events:none}
+.nh-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.nh-controls #nh-left,.nh-controls #nh-right,.nh-controls #nh-gas,.nh-controls #nh-brake{min-width:64px;touch-action:none;user-select:none;-webkit-user-select:none}
+.nh-controls button.held{background:#5aa8ff;color:#06121a}
+.nh-controls kbd{font:11px 'DM Mono',ui-monospace,monospace;opacity:.7}
+.nh-status{font-size:13px;color:#9fb3ba;margin:8px 0 0;min-height:1.4em}
+.nh-report{margin-top:10px;padding:16px 18px;background:#121c21;border:1px solid #26343b;border-radius:8px}
+.nh-report h3{margin:0 0 4px;color:#eef3f2;font-size:28px}
+.nh-report p,.nh-report li{font-size:14px;line-height:1.6;color:#c3d0d4}
+.nh-report ul{padding-left:18px}
+.nh-report figure{margin:12px 0}
+.nh-report svg{width:100%;max-width:560px;display:block}
+.nh-report svg rect{fill:#5aa8ff}.nh-report svg rect.nh-dep{fill:#f08a4b}.nh-report svg line{stroke:#33464f}
+.nh-report figcaption{font-size:12px;color:#8fa4ab}
+.nh-report table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+.nh-report th,.nh-report td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid #26343b}
+.nh-report th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#7f98a3}
+.nh-report .nh-hit{color:#f08a4b}.nh-report .nh-avoided{color:#8fdc9a}
+.nh-report .nh-note{font-size:12px;color:#8fa4ab}
+.nh-again{display:flex;gap:8px;flex-wrap:wrap}
+@media(pointer:fine){.nh-controls #nh-left,.nh-controls #nh-right,.nh-controls #nh-gas,.nh-controls #nh-brake{display:none}}
+@media(max-width:640px){.nh-intro{position:static;background:#0c1216}.nh-intro p{font-size:13px}#nh-view{max-height:none}}
+.nh-report h3:focus{outline:none}

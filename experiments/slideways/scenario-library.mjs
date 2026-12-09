@@ -12,6 +12,7 @@ const DESCRIPTIONS={
  'hazard:neighborhood':['Parked-car gaps','Drive slowly through gaps between parked cars on both sides of the street.'],
  'hazard:rain':['Heavy rain','Use wipers, manage spray and wet-road grip. Compare daylight and night.'],
  'hazard:night':['Night Driving','Compare a clear night, severe rain and oncoming high beams from the driver’s seat.'],
+ 'hazard:highway':['Night highway · Vigilance','A long, dark highway where almost nothing happens. Keep your lane, dip your beams and stay ready for debris.'],
  'hazard:glare':['Sun glare','A low sun hides a car entering your lane. Leave room and brake early.'],
  'hazard:fog':['Fog','Find the car ahead and stop for the red signal.'],
  'hazard:flood':['Floodwater','Compare water depths, then stop before the flooded road.'],
@@ -25,7 +26,7 @@ const DESCRIPTIONS={
  'lesson:ice':['Braking on ice','Use the same starting speed with less tire grip.'],
  'lesson:recover':['Guided skid recovery','Try the correction yourself and review your feedback.'],
 };
-export const QUICK_START=['brake:lab','demo:donut','demo:drift','demo:recovery','hazard:rain','hazard:glare','hazard:night','hazard:fog','hazard:flood','hazard:wildlife','hazard:road','hazard:neighborhood','lesson:lot-exit','lesson:drive-through','lesson:parking','lesson:unpredictable','world:suburb','world:city'];
+export const QUICK_START=['brake:lab','demo:donut','demo:drift','demo:recovery','hazard:rain','hazard:glare','hazard:night','hazard:highway','hazard:fog','hazard:flood','hazard:wildlife','hazard:road','hazard:neighborhood','lesson:lot-exit','lesson:drive-through','lesson:parking','lesson:unpredictable','world:suburb','world:city'];
 export function scenarioPresentation(value,fallback=''){
  const [kind,id]=value.split(':');const info=DESCRIPTIONS[value];
  return {title:info?.[0]||fallback.replace(' · Watch & try','')||id,type:['unpredictable','parking','lot-exit','drive-through'].includes(id)?'DRIVE LESSON':kind==='brake'?'INTERACTIVE LAB':kind==='demo'?'WATCH & TRY':kind==='hazard'?'DRIVE LESSON':kind==='lesson'?'GUIDED PRACTICE':kind==='compare'?'SIDE BY SIDE':'FREE DRIVING',action:kind==='brake'?'Open lab':kind==='demo'?'Watch demonstration':kind==='hazard'?(id==='night'?'Drive lesson':'Set up lesson'):kind==='lesson'?'Practice lesson':kind==='compare'?'Watch comparison':'Start driving',description:info?.[1]||(kind==='demo'?'Watch the live inputs, then take control.':kind==='lesson'?'Practice with a repeatable example and feedback.':kind==='compare'?'Compare exactly the same inputs with different settings.':'Explore with your own steering and pedal settings.')};
