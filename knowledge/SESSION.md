@@ -399,6 +399,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-12-10 22:25 — commit: Merge main (Night highway) into Slideways atmosphere work
 - 2026-12-11 07:44 — commit: Night highway: steering keys work wherever focus lands | execution/test_slideways_vigil.mjs,experiments/slideways/index.html,experiments/slideways/night-highway-ui.mjs,experiments/slideways/slideways.css,experiments/slideways/slideways.mjs
 - 2026-12-11 08:21 — commit: Slideways: scenarios open in their own near-full-screen window | execution/test_slideways_controls.mjs,experiments/slideways/index.html,experiments/slideways/slideways.css,experiments/slideways/slideways.mjs
+- 2026-12-11 08:48 — commit: Slideways: lesson settings on the road view, side panes as drawers | execution/test_slideways_controls.mjs,experiments/slideways/art/scenarios/hazard-highway.webp,experiments/slideways/hazards.mjs,experiments/slideways/index.html,experiments/slideways/slideways.css
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 
