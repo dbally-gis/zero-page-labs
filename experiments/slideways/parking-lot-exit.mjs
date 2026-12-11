@@ -1,5 +1,5 @@
 import {CARS,createState} from './physics.mjs?v=adult-gear-20261205';
-import {orientedContact} from './traffic.mjs?v=neighborhood-crossings-20261205';
+import {orientedContact} from './traffic.mjs?v=atmosphere-1';
 
 export const EXIT = {crossing:131, lane:135, stop:129.7};
 const wrapHeading = angle => Math.atan2(Math.sin(angle),Math.cos(angle));

@@ -78,6 +78,17 @@ export function createNeighborhoodRoadUser(T,kind){
  }
  if(kind==='pedestrian'){
   human(0,0,1.72,0xe08c43,0x442d23,{walking:true});
+ }else if(kind==='jogger'){
+  human(0,0,1.76,0x2f93c4,0x2b2420,{walking:true});
+  for(const limb of limbs)limb[2]*=1.7;
+ }else if(kind==='dogwalker'){
+  human(0,0,1.66,0x7a8f4f,0x5a4030,{walking:true});
+  // A medium dog trots ahead on a short leash.
+  const dog=new T.Group();dog.position.set(1.05,0,.32);group.add(dog);
+  oval(dog,0xa0703f,0,.42,0,.32,.13,.12);oval(dog,0xa0703f,.34,.55,0,.12,.10,.09);oval(dog,0x3b2a1e,.45,.52,0,.06,.045,.05);
+  rod(dog,0xa0703f,[-.3,.46,0],[-.45,.62,0],.025);
+  for(const x of [-.2,.2])for(const z of [-.07,.07]){const leg=new T.Group();leg.position.set(x,.38,z);dog.add(leg);rod(leg,0x8a5f35,[0,0,0],[0,-.36,0],.03);limbs.push([leg,x>0?1:-1,.5]);}
+  rod(group,0xc2402f,[.12,.92,.22],[1.3,.56,.32],.008);
  }else if(kind==='child'){
   human(0,0,1.12,0xf4c542,0x442d23,{walking:true});
  }else if(kind==='older'){

@@ -13,6 +13,8 @@ export function environmentCell(id,ix,iy){const d=environmentDefinition(id),x=ix
  }
  if(id==='suburb'&&horizontal<12&&vertical<12){buildings.length=0;for(const sy of [-1,1])for(const dx of [-53,-26,26,53]){const seed=hash(ix*31+dx,iy*17+sy);buildings.push({x:x+dx,y:y+sy*24,length:18,width:13,height:5.4+(seed%3)*.16,seed,type:'house'});}}
  if(horizontal<12||id==='city')for(const sy of [-1,1])for(const offset of id==='city'?[-.28,-.20,.20,.28]:[-.24,.24])cars.push({x:x+offset*d.spacing,y:y+sy*(horizontal/2-1.15),length:4.4,width:1.85,heading:sy>0?Math.PI:0,seed:hash(ix*9+n++,iy)});
+ // Some quiet streets have a garbage truck stopped at the curb with its hazards on.
+ if(id==='suburb'&&horizontal<12&&vertical<12&&hash(ix*13+7,iy*29+3)%4===0){const i=1+hash(ix,iy*7)%3,c=cars[i],side=Math.sign(c.y-y);cars[i]={...c,y:y+side*(horizontal/2-1.25),length:7.8,width:2.3,truck:true};}
  return {ix,iy,x,y,horizontal,vertical,buildings,cars,key:`${ix},${iy}`};
 }
 export function roadPosition(id,s){const d=environmentDefinition(id),ix=Math.round(s.x/d.spacing),iy=Math.round(s.y/d.spacing),dx=s.x-ix*d.spacing,dy=s.y-iy*d.spacing;return {ix,iy,dx,dy,onRoad:Math.abs(dx)<=roadWidth(id,ix)/2||Math.abs(dy)<=roadWidth(id,iy)/2};}

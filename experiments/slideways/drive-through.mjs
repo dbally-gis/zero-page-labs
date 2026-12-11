@@ -1,6 +1,6 @@
 import {CARS,createState} from './physics.mjs?v=adult-gear-20261205';
-import {createParkingLotExit,advanceParkingLotExit,parkingLotExitFeedback} from './parking-lot-exit.mjs?v=continuous-exit-1';
-import {orientedContact} from './traffic.mjs?v=neighborhood-crossings-20261205';
+import {createParkingLotExit,advanceParkingLotExit,parkingLotExitFeedback} from './parking-lot-exit.mjs?v=atmosphere-1';
+import {orientedContact} from './traffic.mjs?v=atmosphere-1';
 
 export const PICKUP = {x:22,y:122};
 export const DRIVE_THROUGH_EXIT={bendX:31,x:36,y:127};

@@ -1,3 +1,4 @@
+import {timeSky} from './time-of-day.mjs?v=atmosphere-1';
 const WEATHER_SKY={
  fog:{horizon:0xbec9c8,zenith:0x8d9ea5,cloud:.72,sun:0,exposure:.94,fill:.65,direct:.8},
  rain:{horizon:0x9aadb6,zenith:0x526976,cloud:.93,sun:.03,exposure:.95,fill:.66,direct:.85},
@@ -46,17 +47,18 @@ export function createAtmosphere(T,renderer,scene,{comparison=false}={}){
   return (wet?overcastTarget:environmentTarget).texture;
  }
  const fogs=Object.fromEntries(Object.entries(ATMOSPHERE).map(([key,p])=>[key,new T.FogExp2(p.horizon,p.density)]));
- function update(camera,{environment=null,hazard=null,practice=null,wet=false,night=false,sunDirection=null}={}){
+ function update(camera,{environment=null,hazard=null,practice=null,wet=false,night=false,sunDirection=null,timeOfDay='day'}={}){
   sky.position.copy(camera.position);
   sky.visible=true;
   const key=environment?.id??'practice',base=ATMOSPHERE[key]??ATMOSPHERE.practice;
-  const weather=night?(wet?WEATHER_SKY.stormNight:WEATHER_SKY.night):WEATHER_SKY[hazard?.kind];
+  const lowSun=!night&&[undefined,null,'rain'].includes(hazard?.kind)?timeSky(timeOfDay,hazard?.kind==='rain'):null;
+  const weather=night?(wet?WEATHER_SKY.stormNight:WEATHER_SKY.night):lowSun??WEATHER_SKY[hazard?.kind];
   const palette=!hazard&&!environment?practice:null;
   const horizon=weather?.horizon??palette?.horizon??base.horizon;
   uniforms.horizon.value.setHex(horizon);
   uniforms.zenith.value.setHex(weather?.zenith??palette?.sky??0x427fa6);
   uniforms.cloudCover.value=weather?.cloud??.67;
-  uniforms.cloudLight.value=night?.035:weather?.sun===0?.68:1;
+  uniforms.cloudLight.value=night?.035:timeOfDay==='dusk'?.55:weather?.sun===0?.68:1;
   uniforms.sunStrength.value=weather?.sun??1;
   if(sunDirection)uniforms.sunDirection.value.copy(sunDirection);
   if(!weather){

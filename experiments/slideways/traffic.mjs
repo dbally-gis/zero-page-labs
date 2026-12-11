@@ -1,5 +1,5 @@
-import {createNeighborhoodEncounters,advanceNeighborhoodEncounters,neighborhoodEncounterNote} from './neighborhood-encounters.mjs?v=neighborhood-crossings-20261205';
-import {environmentCells,environmentCell,environmentDefinition,signalPhase} from './environments.mjs?v=technique-20261130';
+import {createNeighborhoodEncounters,advanceNeighborhoodEncounters,neighborhoodEncounterNote} from './neighborhood-encounters.mjs?v=atmosphere-1';
+import {environmentCells,environmentCell,environmentDefinition,signalPhase} from './environments.mjs?v=atmosphere-1';
 import {CARS,clamp} from './physics.mjs?v=technique-20261130';
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const lane=x=>.78+.90*(1-Math.exp(-Math.pow((Math.abs(x)-34.56)/9,4)));

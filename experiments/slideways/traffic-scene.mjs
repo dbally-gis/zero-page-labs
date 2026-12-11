@@ -1,4 +1,4 @@
-import {createNeighborhoodRoadUser} from './neighborhood-road-user-models.mjs?v=lot-exit-1';
+import {createNeighborhoodRoadUser} from './neighborhood-road-user-models.mjs?v=atmosphere-1';
 import {subdivisionPose} from './subdivision-layout.mjs?v=technique-20261130';
 import {createTrafficCar} from './vehicle-models.mjs?v=technique-20261130';
 export function createTrafficScene(T,scene){const root=new T.Group();scene.add(root);const cars=new Map();let roadUser=null;

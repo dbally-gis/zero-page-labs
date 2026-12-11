@@ -1,5 +1,5 @@
 import {CARS,createState,clamp} from './physics.mjs?v=foley-20261201';
-import {orientedContact} from './traffic.mjs?v=neighborhood-crossings-20261205';
+import {orientedContact} from './traffic.mjs?v=atmosphere-1';
 
 const HZ=20;
 export function createUnpredictableDriver(seed){

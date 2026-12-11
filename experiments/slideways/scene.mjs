@@ -2,17 +2,19 @@ import {DUCK_LINE_OFFSETS} from './wildlife-plan.mjs?v=duck-line-20261205';
 import {createWalkingWildlife} from './wildlife-models.mjs?v=wildlife-walkers-20261205';
 import {practiceBiome,DEFAULT_BIOME} from './practice-biomes.mjs?v=biomes-20261130';
 import {subdivisionPose} from './subdivision-layout.mjs?v=technique-20261130';
-import {DRIVE_THROUGH_EXIT,PICKUP,RESTAURANT,pickupDepartureLane} from './drive-through.mjs?v=continuous-exit-1';
-import {EXIT} from './parking-lot-exit.mjs?v=continuous-exit-1';
-import {createTrafficScene} from './traffic-scene.mjs?v=lot-exit-1';
+import {DRIVE_THROUGH_EXIT,PICKUP,RESTAURANT,pickupDepartureLane} from './drive-through.mjs?v=atmosphere-1';
+import {EXIT} from './parking-lot-exit.mjs?v=atmosphere-1';
+import {createTrafficScene} from './traffic-scene.mjs?v=atmosphere-1';
 import {createResidentialGroup} from './neighborhood-models.mjs?v=technique-20261130';
 import {createRenderMaterials} from './render-materials.mjs?v=shared-art-20261205';
 import {createCinematicRenderer} from './cinematic-renderer.mjs?v=optics-20261205';
 import {hasRain,visibilityLessons} from './driving-coach.mjs?v=night-driving-20261205';
 import {createPickupModel,createTrafficCar} from './vehicle-models.mjs?v=technique-20261130';
-import {createAtmosphere} from './atmosphere.mjs?v=optics-20261205b';
-import {createEnvironmentScenery} from './environment-scene.mjs?v=shared-art-20261205';
-import {environmentDefinition} from './environments.mjs?v=technique-20261130';
+import {createAtmosphere} from './atmosphere.mjs?v=atmosphere-1';
+import {createEnvironmentScenery} from './environment-scene.mjs?v=atmosphere-1';
+import {environmentDefinition} from './environments.mjs?v=atmosphere-1';
+import {timeOfDayOf,sunElevation,sunColor,lampGlow} from './time-of-day.mjs?v=atmosphere-1';
+import {createStreetLifeScene} from './street-life-scene.mjs?v=atmosphere-1';
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js';
 import {STOP_LINE,OBSTACLE_X,PARKED_CARS} from './hazard-driving.mjs?v=technique-20261130';
 import { CARS, ROUTE, OFFROAD, heightAt, terrainAt } from './physics.mjs?v=technique-20261130';
@@ -505,7 +507,8 @@ export function createScene(canvas,{comparison=false}={}) {
   const tracks=new T.LineSegments(trackGeo,new T.LineBasicMaterial({color:0x4e737a,transparent:true,opacity:.38}));tracks.frustumCulled=false;scene.add(tracks);
   function clearTracks(){count=0;lastTrack=null;trackGeo.setDrawRange(0,0);}
   const trainingObjects=scene.children.filter(o=>!o.isLight&&![vehicle,ghost,headingArrow,travelArrow,tracks,impactBits].includes(o));
-  const worldScenery=createEnvironmentScenery(T,scene);
+  const worldScenery=createEnvironmentScenery(T,scene),streetLife=createStreetLifeScene(T,scene);
+  const calmMotion=matchMedia('(prefers-reduced-motion: reduce)');let speedFov=0;
   let mode='grip',surface='snow',carKey='compact',focus=new T.Vector3(),initial=true;
   const exitMarkings=new T.Group();
   scene.add(exitMarkings);
@@ -601,7 +604,7 @@ export function createScene(canvas,{comparison=false}={}) {
     if(initial){focus.copy(target);initial=false;}else focus.lerp(target,.12);
     camera.position.set(focus.x+(mobile?12:10.8),focus.y+(mobile?24:18.6),focus.z+(mobile?18:16.2));camera.lookAt(focus);
     if(comparisonView){const v=comparisonView;camera.position.set(v.x,v.altitude+v.span/(2*Math.tan(39*Math.PI/360))/Math.min(1,camera.aspect),-v.y+.01);camera.lookAt(v.x,v.altitude,-v.y);}
-    if(lampMaterials){lampMaterials.head.emissive.setHex(0xffedb6);lampMaterials.head.emissiveIntensity=hazard?(hazard.lights==='off'?0:hazard.lights==='high'?1.8:.8):.15;lampMaterials.tail.emissive.setHex(0xff1608);lampMaterials.tail.emissiveIntensity=braking?2:hazard?.lights==='off'?0:.55;}
+    if(lampMaterials){lampMaterials.head.emissive.setHex(0xffedb6);lampMaterials.head.emissiveIntensity=(hazard??environment?.conditions)?((hazard??environment.conditions).lights==='off'?0:(hazard??environment.conditions).lights==='high'?1.8:.8):.15;lampMaterials.tail.emissive.setHex(0xff1608);lampMaterials.tail.emissiveIntensity=braking?2:hazard?.lights==='off'?0:.55;}
     scene.children.forEach(o=>{if(o.userData.lotFixture)o.visible=!hazard&&!environment;});
     cones.visible=!hazard&&!environment;gates.visible=!hazard&&!environment;lessonMarkers.visible=!hazard&&!environment;
     const isDriver=hazard||environment?(hazard??environment).camera!=='outside':driverView&&!comparisonView;
@@ -658,9 +661,13 @@ export function createScene(canvas,{comparison=false}={}) {
     }else{vehicle.visible=!isDriver;scene.fog=new T.Fog(0xc6d5db,145,330);renderer.setClearColor(0xb9cbd1);if(!isDriver&&(camera.fov!==39||camera.near!==.5)){camera.fov=39;camera.near=.5;camera.updateProjectionMatrix();}}
     if(isDriver){
       const forwardX=Math.cos(state.heading),forwardZ=-Math.sin(state.heading);
-      const fov=2*Math.atan(Math.tan(70*Math.PI/360)/Math.max(1,camera.aspect))*180/Math.PI;
-      if(camera.fov!==fov||camera.near!==.12){camera.fov=fov;camera.near=.12;camera.updateProjectionMatrix();}
-      camera.position.set(state.x+.25*forwardX,alt+(carKey==='pickup'?1.8:1.35),-state.y+.25*forwardZ);
+      // Speed widens the view a little and the road surface hums through the seat.
+      const speedNow=Math.hypot(state.vx,state.vy),calm=calmMotion.matches;
+      speedFov+=((calm?0:Math.min(1,speedNow/31))-speedFov)*.06;
+      const fov=2*Math.atan(Math.tan((70+speedFov*9)*Math.PI/360)/Math.max(1,camera.aspect))*180/Math.PI;
+      if(Math.abs(camera.fov-fov)>.01||camera.near!==.12){camera.fov=fov;camera.near=.12;camera.updateProjectionMatrix();}
+      const clock=performance.now()/1000,rumble=calm?0:Math.min(1,speedNow/25)*(flatRoad?.008:.016);
+      camera.position.set(state.x+.25*forwardX,alt+(carKey==='pickup'?1.8:1.35)+(Math.sin(clock*37)+Math.sin(clock*23.3)*.6)*rumble,-state.y+.25*forwardZ);
       camera.lookAt(camera.position.x+28*forwardX,camera.position.y-2.4,camera.position.z+28*forwardZ);
     }
     if(chaseView){
@@ -668,32 +675,37 @@ export function createScene(canvas,{comparison=false}={}) {
       camera.position.set(state.x-9*c,alt+4.2,-state.y+9*s);
       camera.lookAt(state.x+4*c,alt+.9,-state.y-4*s);
     }
+    const cond=hazard??environment?.conditions??null;
     const practiceRain=!hazard&&!environment&&practiceWeather==='Rain';
-    const practiceSnow=!hazard&&!environment&&practiceWeather==='Snow';
+    const practiceSnow=(!hazard&&!environment&&practiceWeather==='Snow')||cond?.surface==='snow';
     const practiceFog=!hazard&&!environment&&practiceWeather==='Fog';
-    const skyWeather=practiceRain?{kind:'rain'}:practiceFog?{kind:'fog'}:hazard;
-    const wet=hasRain(hazard)||practiceRain;
-    const night=['rain','night'].includes(hazard?.kind)&&hazard.weather==='night';
-    const glare=hazard?.kind==='glare';
-    sunVector.set(glare?180:-40,glare?12:57,glare?0:30).normalize();
-    const weather=atmosphere.update(camera,{environment,hazard:skyWeather,practice:practiceBiome(biome,surface),wet,night,sunDirection:sunVector});
+    const skyWeather=practiceRain?{kind:'rain'}:practiceFog?{kind:'fog'}:cond?.surface?{kind:'rain'}:cond;
+    const wet=hasRain(cond)||practiceRain;
+    const night=['rain','night'].includes(cond?.kind)&&cond.weather==='night';
+    const glare=cond?.kind==='glare';
+    const timeOfDay=environment?timeOfDayOf(cond):night?'night':'day',lowSun=timeOfDay==='golden'||timeOfDay==='dusk';
+    if(lowSun){const e=sunElevation(timeOfDay)*Math.PI/180;sunVector.set(-.8*Math.cos(e),Math.sin(e),.6*Math.cos(e));}
+    else sunVector.set(glare?180:-40,glare?12:57,glare?0:30).normalize();
+    const weather=atmosphere.update(camera,{environment,hazard:skyWeather,practice:practiceBiome(biome,surface),wet,night,sunDirection:sunVector,timeOfDay});
+    worldScenery.setGlow(environment?lampGlow(timeOfDay):0);
+    streetLife.update(environment?.id==='suburb',state,environment?.time??0,{spray:!wet&&!practiceSnow&&cond?.surface!=='ice'&&!['dusk','night'].includes(timeOfDay)});
     if(weather){
       const fog=skyWeather.kind==='fog';
       const dense=!practiceFog&&skyWeather.density==='dense',high=skyWeather.lights==='high';
-      const near=fog?(high?1:dense?4:practiceFog?5:15):night?9:wet?13:26;
-      const far=fog?(high?(dense?24:55):dense?48:practiceFog?54:130):night?(wet?54:125):wet?78:155;
+      const near=fog?(high?1:dense?4:practiceFog?5:15):night?9:wet?13:timeOfDay==='golden'?45:26;
+      const far=fog?(high?(dense?24:55):dense?48:practiceFog?54:130):night?(wet?54:125):wet?78:timeOfDay==='golden'?250:timeOfDay==='dusk'?185:155;
       scene.fog=new T.Fog(weather.horizon,near,far);
       renderer.setClearColor(weather.horizon);
     }
     hemi.intensity=weather?.fill??.63;
-    hemi.color.setHex(night?0x90afc9:wet?0xcbdde7:0xdcebf4);
+    hemi.color.setHex(night?0x90afc9:timeOfDay==='dusk'?0xb3a9c6:timeOfDay==='golden'?0xe8dccb:wet?0xcbdde7:0xdcebf4);
     sun.intensity=weather?.direct??2.65;
     scene.environment=atmosphere.reflection(wet,night);
-    const lightingRun=hazard??environment,lampsOn=!!lightingRun&&lightingRun.lights!=='off',nightDriving=night;
-    headlights.forEach(({lamp,side})=>{const co=Math.cos(state.heading),si=Math.sin(state.heading),offset=side*.70;lamp.position.set(state.x+2.45*co-offset*si,alt+.82,-state.y-2.45*si-offset*co);const reach=lightingRun?.lights==='high'?70:38;lamp.target.position.set(state.x+reach*co,alt+(lightingRun?.lights==='high'?1.1:-.5),-state.y-reach*si);lamp.intensity=lampsOn?(nightDriving?850:15):0;lamp.angle=lightingRun?.lights==='high'?.22:.35;lamp.distance=lightingRun?.lights==='high'?100:65;});
+    const lightingRun=hazard??environment?.conditions??environment,lampsOn=!!lightingRun&&lightingRun.lights!=='off',nightDriving=night;
+    headlights.forEach(({lamp,side})=>{const co=Math.cos(state.heading),si=Math.sin(state.heading),offset=side*.70;lamp.position.set(state.x+2.45*co-offset*si,alt+.82,-state.y-2.45*si-offset*co);const reach=lightingRun?.lights==='high'?70:38;lamp.target.position.set(state.x+reach*co,alt+(lightingRun?.lights==='high'?1.1:-.5),-state.y-reach*si);lamp.intensity=lampsOn?(nightDriving?850:timeOfDay==='dusk'?380:15):0;lamp.angle=lightingRun?.lights==='high'?.22:.35;lamp.distance=lightingRun?.lights==='high'?100:65;});
     sun.target.position.set(state.x,alt,-state.y);
-    sun.position.copy(sun.target.position).addScaledVector(sunVector,glare?180:78);
-    sun.color.setHex(glare?0xffce94:wet?0xe1e9f0:0xffecd0);
+    sun.position.copy(sun.target.position).addScaledVector(sunVector,glare||lowSun?180:78);
+    sun.color.setHex(sunColor(timeOfDay)??(glare?0xffce94:wet?0xe1e9f0:0xffecd0));
     sun.target.updateMatrixWorld();
 
     headingArrow.position.set(state.x,alt+.25,-state.y);headingArrow.setDirection(new T.Vector3(Math.cos(state.heading),0,-Math.sin(state.heading)));headingArrow.visible=arrows;
@@ -705,9 +717,9 @@ export function createScene(canvas,{comparison=false}={}) {
     gateMeshes.forEach((mesh,i)=>{mesh.material.color.setHex(i<gate?0x62968d:i===gate?0xffcb4d:0xdce9e5);mesh.material.opacity=i<gate?.2:i===gate?.9:.4;});
     impactBits.visible=!!impact&&impact.time<1.3;
     if(impactBits.visible){const t=impact.time,e=Math.max(0,1-t/1.3);impactBits.position.set(state.x+Math.cos(state.heading)*1.8,alt+.2,-state.y-Math.sin(state.heading)*1.8);fragments.forEach((m,i)=>{const a=i*2.399;m.position.set(Math.cos(a)*(1+i%4*.3)*t,Math.max(.03,(1+i%3*.4)*t-2.7*t*t),Math.sin(a)*(1+i%4*.3)*t);m.material.opacity=e*(i>7?.35:1);m.rotation.set(t*3+i,t*2,i);if(i>7)m.scale.setScalar(1+t*2);});const shake=Math.sin(t*51)*e*.065;camera.position.y+=shake;camera.position.x+=shake*.6;vehicle.position.x+=Math.sin(t*27)*e*.06;}
-    exteriorRain.visible=hasRain(hazard)||practiceRain||practiceSnow;rainMaterial.uniforms.snow.value=practiceSnow?1:0;rainMaterial.uniforms.clock.value=hazard?.time??practiceTime%36;rainMaterial.uniforms.origin.value.set(state.x,alt,-state.y);rainMaterial.uniforms.night.value=nightDriving?1:0;roadLights.forEach((lamp,i)=>{lamp.intensity=nightDriving?150:0;lamp.position.set(Math.floor((state.x+55)/24)*24-55+i*24,6.6,-4.8);});
+    exteriorRain.visible=hasRain(cond)||practiceRain||practiceSnow;rainMaterial.uniforms.snow.value=practiceSnow?1:0;rainMaterial.uniforms.clock.value=cond?.time??practiceTime%36;rainMaterial.uniforms.origin.value.set(state.x,alt,-state.y);rainMaterial.uniforms.night.value=nightDriving?1:0;roadLights.forEach((lamp,i)=>{lamp.intensity=nightDriving&&hazard?150:0;lamp.position.set(Math.floor((state.x+55)/24)*24-55+i*24,6.6,-4.8);});
     if(cinematic){
-      const glass=isDriver&&wet?(hazard??{time:practiceTime,wipers:'fast'}):null;
+      const glass=isDriver&&wet?(cond??{time:practiceTime,wipers:'fast'}):null;
       cinematic.render(scene,camera,{rain:wet,glass,night});
     }else renderer.render(scene,camera);
     if(backupFrame&&isDriver){
@@ -728,6 +740,6 @@ export function createScene(canvas,{comparison=false}={}) {
     return {oncoming:oncomingCar?.visible?[-.606,.606].map(offset=>projected(new T.Vector3(oncomingCar.position.x-2.27,.73,-2+offset))):null,lead:leadCar?projected(new T.Vector3(leadCar.position.x,1.1,leadCar.position.z)):null,sun:projected(sunAim.copy(camera.position).addScaledVector(sunVector,350)),aspect:camera.aspect};
   }
   setup(mode,surface,carKey);
-  function dispose(){disposed=true;hazardPbr?.dispose();cinematic?.dispose();movingTraffic.dispose();atmosphere.dispose();worldScenery.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geometries.add(o.geometry);for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m){materials.add(m);for(const val of Object.values(m))if(val?.isTexture)textures.add(val);}});geometries.forEach(g=>g.dispose());[asphaltArt,gravelArt,foliageArt,...Object.values(wildlifeArt),...Object.values(mirroredWildlifeArt)].forEach(t=>textures.add(t));textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());renderer.dispose();}
+  function dispose(){disposed=true;hazardPbr?.dispose();cinematic?.dispose();movingTraffic.dispose();atmosphere.dispose();worldScenery.dispose();streetLife.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geometries.add(o.geometry);for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m){materials.add(m);for(const val of Object.values(m))if(val?.isTexture)textures.add(val);}});geometries.forEach(g=>g.dispose());[asphaltArt,gravelArt,foliageArt,...Object.values(wildlifeArt),...Object.values(mirroredWildlifeArt)].forEach(t=>textures.add(t));textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());renderer.dispose();}
   return {draw,setup,setSurface,setBiome,setLesson,setHazard,clearTracks,renderer,dispose};
 }

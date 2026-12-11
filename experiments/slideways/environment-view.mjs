@@ -1,7 +1,7 @@
-import {PICKUP,pickupDepartureLane} from './drive-through.mjs?v=continuous-exit-1';
+import {PICKUP,pickupDepartureLane} from './drive-through.mjs?v=atmosphere-1';
 import {PARKING_BAY} from './parallel-parking.mjs?v=parallel-parking-20261205';
-import {trafficNote} from './traffic.mjs?v=neighborhood-crossings-20261205';
-import {environmentDefinition,environmentCells,environmentCell,roadPosition,signalPhase} from './environments.mjs?v=technique-20261130';
+import {trafficNote} from './traffic.mjs?v=atmosphere-1';
+import {environmentDefinition,environmentCells,environmentCell,roadPosition,signalPhase} from './environments.mjs?v=atmosphere-1';
 import {subdivisionPose} from './subdivision-layout.mjs?v=technique-20261130';
 
 const point=(x,y)=>`${x.toFixed(2)},${(-y).toFixed(2)}`;
