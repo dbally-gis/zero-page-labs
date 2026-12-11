@@ -49,3 +49,13 @@ test('every scenario card has its picture',async()=>{
  const missing=values.filter(v=>!existsSync(new URL(`../experiments/slideways/art/scenarios/${art(v)}.webp`,import.meta.url)));
  assert.deepEqual(missing,[]);
 });
+
+test('scenario window lays out like a map: chips on top, instrument cluster on the dashboard',()=>{
+ const html=readFileSync(new URL('../experiments/slideways/index.html',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../experiments/slideways/slideways.css',import.meta.url),'utf8');
+ const top=html.slice(html.indexOf('<div class="scene-top">'),html.indexOf('<div class="view-tools">'));
+ assert.match(top,/<div id="live-weather" hidden>/);
+ assert.match(css,/body\.wide-view:not\(\.kids-mode\) \.app \.controls\{position:absolute;left:50%;bottom:12px/);
+ // Pedal levels are indicators driven by the arrow keys, not click targets.
+ assert.match(css,/\.controls \.segments button\{[^}]*pointer-events:none/);
+});
