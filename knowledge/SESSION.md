@@ -420,6 +420,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-12-11 09:52 — commit: Slideways: map-style scenario window | execution/test_slideways_controls.mjs,experiments/slideways/index.html,experiments/slideways/slideways.css
 - 2026-12-11 10:05 — commit: Slideways: start card previews the lesson road; one Lights control | execution/test_slideways_controls.mjs,experiments/slideways/index.html,experiments/slideways/slideways.css,experiments/slideways/slideways.mjs
 - 2026-12-11 12:07 — commit: Bird Race: honest bird flight speeds, raced over 100 m | .github/workflows/sync-pebble.yml,assets/experiment-bird-race.jpg,assets/share/bird-race.png,assets/share/experiments.png,data/experiments.json
+- 2026-12-11 12:08 — commit: Bird Race: meta description within 160 characters | experiments/bird-race/index.html
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 
