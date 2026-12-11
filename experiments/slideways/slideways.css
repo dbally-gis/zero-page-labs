@@ -411,6 +411,8 @@ body:not(.hazard-driving) .playground:has(#cockpit:not([hidden])) .scene-bottom{
 .nh-stage{position:relative;border-radius:8px;overflow:hidden;background:#020304}
 #nh-view{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 250px);touch-action:none;cursor:ew-resize}
 #nh-view:focus-visible{outline:3px solid #5aa8ff;outline-offset:-3px}
+#night-highway.nh-driving #nh-view:focus-visible{outline:none}
+#night-highway.nh-driving .nh-stage,#night-highway.nh-driving .nh-controls{user-select:none;-webkit-user-select:none}
 .nh-intro{position:absolute;inset:auto 0 0 0;max-height:100%;overflow:auto;padding:clamp(14px,3vw,34px);background:linear-gradient(#0c121600,#0c1216f2 28%)}
 .nh-intro p{max-width:680px;font-size:14px;line-height:1.6;margin:0 0 10px;color:#c3d0d4}
 .nh-intro .nh-kicker{font:700 clamp(20px,2.6vw,28px)/1.15 'Barlow Condensed',sans-serif;color:#eef3f2}

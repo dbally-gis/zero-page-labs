@@ -45,7 +45,7 @@ export function mountNightHighway({onFreeDrive}={}){
  function start(){
   const minutes=Number($('length').value);drive=createDrive({seed:(Math.random()*2**31)>>>0,minutes});
   $('intro').hidden=true;$('report').hidden=true;$('stage').hidden=false;$('controls').hidden=false;$('pause').textContent='Pause';
-  running=true;paused=false;held.clear();pointer=null;last=performance.now();acc=0;
+  running=true;paused=false;held.clear();pointer=null;last=performance.now();acc=0;dialog.classList.add('nh-driving');
   if(soundOn)sound.start();
   status(`${minutes}-minute drive. Cruise is set at 65 mph. Keep your lane and stay ready.`);
   canvas.focus({preventScroll:true});cancelAnimationFrame(frame);frame=requestAnimationFrame(tick);
@@ -64,7 +64,7 @@ export function mountNightHighway({onFreeDrive}={}){
   flash=Math.max(0,flash-dt*2);
   if(drive){sound.update(drive,running&&!paused&&soundOn);paint();}
  }
- function finish(){running=false;held.clear();sound.update(drive,false);$('controls').hidden=true;report(summary(drive));}
+ function finish(){running=false;dialog.classList.remove('nh-driving');held.clear();sound.update(drive,false);$('controls').hidden=true;report(summary(drive));}
  function report(r){
   const title=r.reason==='head-on'?'Head-on collision':r.reason==='off-road'?'You left the road':r.reason==='complete'?'Drive complete':'Drive stopped';
   const lead=r.reason==='head-on'?'You were across the centre line when a car came the other way.':r.reason==='off-road'?'The car ran off the pavement. On a long, empty road, a few seconds without small corrections is enough.':`${fmt(r.time)} of night highway, ${(r.distance/1609.34).toFixed(1)} miles.`;
@@ -87,16 +87,21 @@ export function mountNightHighway({onFreeDrive}={}){
   $('report').querySelector('h3').setAttribute('tabindex','-1');$('report').querySelector('h3').focus();
  }
  const KEYS={arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right'};
- dialog.addEventListener('keydown',e=>{
-  if(e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey)return;
+ // Listen on the document in the capture phase so the car steers wherever focus has
+ // wandered (backdrop, a button, the body after a click outside the canvas).
+ document.addEventListener('keydown',e=>{
+  if(!dialog.open||e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey)return;
   const k=e.key.toLowerCase();
   if(KEYS[k]&&running){e.preventDefault();e.stopPropagation();if(paused)pause(false);held.add(KEYS[k]);return;}
   if(!running||e.repeat)return;
   if(k==='h'){e.preventDefault();toggleBeams(drive);}
   else if(k==='c'){e.preventDefault();toggleCruise(drive);}
-  else if(k===' '&&e.target===canvas){e.preventDefault();pause();}
- });
- dialog.addEventListener('keyup',e=>{const k=KEYS[e.key.toLowerCase()];if(k){held.delete(k);e.stopPropagation();}});
+  else if(k===' '&&!['BUTTON','A'].includes(e.target.tagName)){e.preventDefault();pause();}
+ },true);
+ document.addEventListener('keyup',e=>{if(!dialog.open)return;const k=KEYS[e.key.toLowerCase()];if(k){held.delete(k);e.stopPropagation();}},true);
+ // While driving, nothing in the dialog is selectable and a stray click hands focus back to the road.
+ dialog.addEventListener('selectstart',e=>{if(running)e.preventDefault();});
+ dialog.addEventListener('pointerdown',e=>{if(running&&!e.target.closest('button,select'))canvas.focus({preventScroll:true});});
  for(const [id,key] of [['left','left'],['right','right'],['gas','up'],['brake','down']]){const b=$(id);
   b.addEventListener('pointerdown',e=>{if(!running)return;if(paused)pause(false);held.add(key);b.setPointerCapture(e.pointerId);b.classList.add('held');});
   for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>{held.delete(key);b.classList.remove('held');});
@@ -106,12 +111,12 @@ export function mountNightHighway({onFreeDrive}={}){
  $('pause').onclick=()=>pause();
  $('sound').onclick=()=>{soundOn=!soundOn;$('sound').setAttribute('aria-pressed',String(soundOn));$('sound').textContent=soundOn?'Sound on':'Sound off';if(soundOn&&running)sound.start();};
  // drag on the view to steer: distance from where you pressed sets the wheel
- canvas.addEventListener('pointerdown',e=>{if(!running)return;if(paused)pause(false);pointer={x:e.clientX,steer:0};canvas.setPointerCapture(e.pointerId);});
+ canvas.addEventListener('pointerdown',e=>{if(!running)return;e.preventDefault();canvas.focus({preventScroll:true});if(paused)pause(false);pointer={x:e.clientX,steer:0};canvas.setPointerCapture(e.pointerId);});
  canvas.addEventListener('pointermove',e=>{if(pointer)pointer.steer=Math.max(-1,Math.min(1,-(e.clientX-pointer.x)/(canvas.getBoundingClientRect().width*.22)));});
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,()=>{pointer=null;});
  $('start').onclick=start;
  $('close').onclick=()=>dialog.close();
- dialog.addEventListener('close',()=>{running=false;paused=false;held.clear();cancelAnimationFrame(frame);frame=0;sound.stop();});
+ dialog.addEventListener('close',()=>{running=false;dialog.classList.remove('nh-driving');paused=false;held.clear();cancelAnimationFrame(frame);frame=0;sound.stop();});
  const away=()=>{if(running&&!paused)pause(true);};
  window.addEventListener('blur',away);document.addEventListener('visibilitychange',()=>{if(document.hidden)away();});
  $('length').innerHTML=DURATIONS.map(m=>`<option value="${m}"${m===10?' selected':''}>${m} minutes</option>`).join('');

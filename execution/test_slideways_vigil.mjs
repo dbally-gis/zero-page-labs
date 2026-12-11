@@ -113,3 +113,12 @@ test('the mode is wired into Slideways',()=>{
  const ids=new Set([...ui.matchAll(/\$\('([a-z-]+)'\)/g)].map(m=>m[1]));
  for(const id of ids)if(!['again','free'].includes(id))assert.match(html,new RegExp(`id="nh-${id}"`),`nh-${id}`);
 });
+
+test('driving keys reach the car wherever focus is inside the page',()=>{
+ const ui=readFileSync(new URL('../experiments/slideways/night-highway-ui.mjs',import.meta.url),'utf8');
+ // A listener on the dialog misses keys once focus falls back to <body>; listen on the document.
+ assert.match(ui,/document\.addEventListener\('keydown',e=>\{\s*if\(!dialog\.open/);
+ assert.match(ui,/document\.addEventListener\('keyup',e=>\{if\(!dialog\.open\)/);
+ assert.doesNotMatch(ui,/dialog\.addEventListener\('key(down|up)'/);
+ assert.match(ui,/addEventListener\('selectstart',e=>\{if\(running\)e\.preventDefault\(\);\}\)/);
+});
