@@ -59,3 +59,18 @@ test('scenario window lays out like a map: chips on top, instrument cluster on t
  // Pedal levels are indicators driven by the arrow keys, not click targets.
  assert.match(css,/\.controls \.segments button\{[^}]*pointer-events:none/);
 });
+
+test('the start card previews the lesson road and drives on Enter',()=>{
+ const main=readFileSync(new URL('../experiments/slideways/slideways.mjs',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../experiments/slideways/slideways.css',import.meta.url),'utf8');
+ assert.match(main,/function previewHazard\(\)\{\s*if\(\$\('hazard-panel'\)\.hidden\)return;\s*startHazardDrive\(\);running=false;/);
+ assert.match(main,/\$\('hazard-open'\)\.addEventListener\('click',previewHazard\)/);
+ assert.match(main,/\$\('hazard-panel'\)\.addEventListener\('keydown',e=>\{if\(e\.key==='Enter'/);
+ // An arrow key under the card starts the lesson rather than a run hidden beneath it.
+ assert.match(main,/function start\(\)\{if\(drivingWorld\?\.replay\)return;if\(!\$\('hazard-panel'\)\.hidden\)\{startHazardDrive\(\);return;\}/);
+ assert.match(css,/\.playground:has\(#hazard-panel:not\(\[hidden\]\)\) #flood-live,/);
+});
+test('lights appear once: the chip replaces the Run controls copy',()=>{
+ const main=readFileSync(new URL('../experiments/slideways/slideways.mjs',import.meta.url),'utf8');
+ assert.match(main,/if\(!\$\('live-weather'\)\.hidden&&!\$\('live-lights'\)\.parentElement\.hidden\)\$\('driving-lights'\)\.parentElement\.hidden=true;/);
+});

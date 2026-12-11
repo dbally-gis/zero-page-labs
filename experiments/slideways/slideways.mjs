@@ -147,7 +147,7 @@ function reset(){
 }
 function restartDriving(){if(drivingWorld)startEnvironment(drivingWorld.driveThrough?'drive-through':drivingWorld.lotExit?'lot-exit':drivingWorld.parking?'parking':drivingWorld.exercise?'unpredictable':drivingWorld.id,{conditions:drivingWorld.conditions?{...drivingWorld.conditions}:null});else if(hazardDrive)startHazardDrive(hazardDrive);else if(guided)prepareGuided(guided.run.definition.id,'attempt',true);else if(demo)startDemo();else{reset();start();}}
 function focusDriving(){sounds.unlock();$('reset').querySelector('span').textContent='Restart run';document.body.classList.add('driving-session');setUtilityPane('options',false);document.querySelector('.playground').focus({preventScroll:true});}
-function start(){if(drivingWorld?.replay)return;if(closeLaunch())setWideView(true);if(guided){startGuidedRun();return;}if(completed){reset();}focusDriving();running=true;paused=false;document.querySelector('.lesson').classList.add('running');$('start').innerHTML='↻ Try again';$('lesson-title').textContent=mode==='grip'?'Follow your curiosity.':mode==='catch'?'Small inputs. Watch the response.':'Five gates. One calm arrival.';$('lesson-copy').textContent=mode==='grip'?'Hold ↑ for gas and ↓ to brake. Steer with ← →.':mode==='catch'?'Rear moving left? Gently steer left to catch the rear slide. Unwind as it straightens.':'Follow the golden gates in order. Ease off early for the final bay.';}
+function start(){if(drivingWorld?.replay)return;if(!$('hazard-panel').hidden){startHazardDrive();return;}if(closeLaunch())setWideView(true);if(guided){startGuidedRun();return;}if(completed){reset();}focusDriving();running=true;paused=false;document.querySelector('.lesson').classList.add('running');$('start').innerHTML='↻ Try again';$('lesson-title').textContent=mode==='grip'?'Follow your curiosity.':mode==='catch'?'Small inputs. Watch the response.':'Five gates. One calm arrival.';$('lesson-copy').textContent=mode==='grip'?'Hold ↑ for gas and ↓ to brake. Steer with ← →.':mode==='catch'?'Rear moving left? Gently steer left to catch the rear slide. Unwind as it straightens.':'Follow the golden gates in order. Ease off early for the final bay.';}
 function flashImpact(sound='impact'){impact={time:0,severity:Math.min(1,Math.hypot(state.vx,state.vy)/12)};sounds.play(sound);if(!reducedMotion){const p=document.querySelector('.playground');p.classList.remove('impact-pulse');void p.offsetWidth;p.classList.add('impact-pulse');}}
 function potholeFeedback(){
   flashImpact('pothole');
@@ -850,6 +850,7 @@ function startHazardDrive(options=null){
  $('night-rain').setAttribute('aria-pressed',String(hazardDrive.severeRain));
  $('night-beams').setAttribute('aria-pressed',String(hazardDrive.highBeams));
  $('live-weather').hidden=!['rain','glare','night'].includes(opts.kind);$('live-wipers').parentElement.hidden=!['rain','night'].includes(opts.kind);$('live-lights').parentElement.hidden=opts.kind==='night';$('live-visor').parentElement.hidden=opts.kind!=='glare';$('live-time').parentElement.hidden=true;$('live-wipers').value=opts.wipers??'fast';$('live-lights').value=opts.lights??'low';$('live-visor').value=opts.visor?'on':'off';
+ if(!$('live-weather').hidden&&!$('live-lights').parentElement.hidden)$('driving-lights').parentElement.hidden=true;
  focusDriving();showRunControls(true);updateHUD();
 }
 for(const [id,key] of [['live-wipers','wipers'],['live-lights','lights'],['live-visor','visor']])$(id).addEventListener('change',e=>{const run=hazardDrive??drivingWorld?.conditions;if(run)run[key]=key==='visor'?e.target.value==='on':e.target.value;});
@@ -862,6 +863,17 @@ for(const [id,key] of [['night-rain','severeRain'],['night-beams','highBeams']])
   updateHUD();
  });
 }
+// Behind the start card, show the lesson's own road (built and held still) instead of the empty lot.
+function previewHazard(){
+ if($('hazard-panel').hidden)return;
+ startHazardDrive();running=false;paused=false;
+ $('hazard-panel').hidden=false;$('hazard-driving-bar').hidden=true;$('open-run-pane').hidden=true;setUtilityPane('run',false);
+ $('hazard-drive').focus({preventScroll:true});updateHUD();
+}
+$('hazard-open').addEventListener('click',previewHazard);
+// Enter anywhere on the start card drives, even straight after changing a setting.
+$('hazard-panel').addEventListener('keydown',e=>{if(e.key==='Enter'&&!['BUTTON','SUMMARY','A'].includes(e.target.tagName)){e.preventDefault();e.stopPropagation();startHazardDrive();}});
+for(const id of ['hazard-kind','weather-time','rain-wipers','sun-visor','fog-density','fog-lights','flood-depth','flood-vehicle','flood-current'])$(id).addEventListener('change',()=>{if(!$('hazard-panel').hidden)previewHazard();$(id).focus({preventScroll:true});});
 $('hazard-drive').addEventListener('click',()=>startHazardDrive());$('hazard-retry').addEventListener('click',()=>{if(drivingWorld)startEnvironment(drivingWorld.driveThrough?'drive-through':drivingWorld.lotExit?'lot-exit':drivingWorld.parking?'parking':drivingWorld.exercise?'unpredictable':drivingWorld.id);else if(hazardDrive)startHazardDrive(hazardDrive);});$('hazard-exit').addEventListener('click',freeDrive);
 $('driving-lights').addEventListener('change',e=>{if(hazardDrive){hazardDrive.lights=e.target.value;updateHUD();}});
 $('hazard-camera').addEventListener('click',()=>{const run=hazardDrive??drivingWorld;if(!run)return;run.camera=run.camera==='driver'?'outside':'driver';$('hazard-camera').textContent=run.camera==='driver'?'View: Driver’s seat':'View: Follow car';$('cockpit').hidden=run.camera!=='driver';});

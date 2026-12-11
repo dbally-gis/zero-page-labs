@@ -512,3 +512,7 @@ body.wide-view:not(.kids-mode) .scene-top,body.wide-view:not(.kids-mode).hazard-
 body.wide-view:not(.kids-mode) .scene-top #live-weather{margin-right:auto}
 body.wide-view:not(.kids-mode) .playground:has(#live-weather:not([hidden])) #street-map{top:58px}
 body.wide-view:not(.kids-mode) .scene-top .view-tools{margin-left:auto}
+/* While the coach box is up it owns the top centre; the key list stays in Directions (H). */
+.playground:has(#driving-coach:not([hidden])):not(:has(#hazard-panel:not([hidden]))) #drive-key-hint{display:none}
+/* While the start card is up it is the only set of controls on the road view. */
+.playground:has(#hazard-panel:not([hidden])) #flood-live,.playground:has(#hazard-panel:not([hidden])) #driving-coach,.playground:has(#hazard-panel:not([hidden])) #live-weather{visibility:hidden}
