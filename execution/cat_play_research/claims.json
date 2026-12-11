@@ -171,7 +171,7 @@
     "id": "play-reduces-predation",
     "claim": "In a controlled field trial, 5-10 minutes of daily object play cut the number of prey cats brought home by 25%. High-meat food cut it by 36%.",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33577746%20AND%20SRC:MED&resultType=core&format=json",
-    "quote": "Households where a high meat protein, grain-free food was provided, and households where 5-10 min of daily object play was introduced, recorded decreases of 36% and 25%, respectively",
+    "quote": "Households where a high meat protein, grain-free food was provided, and households where 5-10 min of daily object play was introduced, recorded decreases of 36% and 25%, respectively, in numbers of animals captured and brought home by cats",
     "kind": "peer-reviewed",
     "note": "Cecchetti et al. 2021, Current Biology 31:1107-1111 (doi 10.1016/j.cub.2020.12.044). UK households with outdoor cats over 12 weeks; the measure is prey brought home, not total kills. Cell.com returns 403 to scripts, so the URL is the Europe PMC REST API returning the abstract as JSON. The same abstract reports puzzle feeders raised numbers by 33% and bells had no discernible effect."
   },

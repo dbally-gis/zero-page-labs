@@ -33,17 +33,21 @@ def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def cutout(image: Image.Image) -> Image.Image:
-    """Make the paper transparent: flood-fill paper-coloured pixels reachable from the border, so pale
-    subjects (a white swan) keep their colour, then crop to the subject plus a margin."""
-    rgb = image.convert('RGB')
+def paper_alpha(rgb: Image.Image) -> Image.Image:
+    """Alpha mask that is transparent where the paper shows: paper-coloured pixels reachable from the border,
+    by largest single-channel distance, so pale subjects (a white swan) keep their colour."""
     r, g, b = ImageChops.difference(rgb, Image.new('RGB', rgb.size, PAPER)).split()
-    # largest single-channel difference: white feathers differ from the paper mostly in blue
     near = ImageChops.lighter(ImageChops.lighter(r, g), b).point(lambda v: 0 if v <= THRESHOLD else 255)
     for x, y in ((0, 0), (rgb.width - 1, 0), (0, rgb.height - 1), (rgb.width - 1, rgb.height - 1)):
         if near.getpixel((x, y)) == 0:
             ImageDraw.floodfill(near, (x, y), 128)
-    alpha = near.point(lambda v: 0 if v == 128 else 255).filter(ImageFilter.GaussianBlur(1.2))
+    return near.point(lambda v: 0 if v == 128 else 255).filter(ImageFilter.GaussianBlur(1.2))
+
+
+def cutout(image: Image.Image) -> Image.Image:
+    """The image with its paper made transparent, cropped to the subject plus a margin."""
+    rgb = image.convert('RGB')
+    alpha = paper_alpha(rgb)
     out = rgb.convert('RGBA')
     out.putalpha(alpha)
     box = alpha.point(lambda v: 255 if v > 40 else 0).getbbox()

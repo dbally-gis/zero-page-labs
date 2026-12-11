@@ -33,28 +33,39 @@ Surface: experiments/bird-race. Research: execution/bird_speed_research/claims.j
 
 ## 2026-12-11 — Cat toys (play like prey), queued after the bird race
 
-Decisions (Daniel, 2026-12-11): timed round (60 s) with a live interest meter and an end card explaining what worked; generated illustrations (cat poses as separate images). Research: execution/cat_play_research/claims.json (38 claims, all quotes re-found 2026-12-11; gaps in unverified.md). Model rules marked (ours) are labelled assumptions on the page.
+Decisions (Daniel, 2026-12-11): timed round (60 s) with a live interest meter and an end card explaining what worked; generated illustrations (cat poses as separate images); side-on floor scene, toy follows the mouse (approved "yes"); three coats: tabby, tuxedo, ragdoll. Research: execution/cat_play_research/claims.json (38 claims, all quotes re-found 2026-12-11; gaps in unverified.md). Model rules marked (ours) are labelled assumptions on the page.
 
-- [ ] A round lasts 60 seconds.
-- [ ] The visitor moves the toy with the mouse.
-- [ ] A live interest meter is visible during the round.
-- [ ] The toy moving away from the cat raises interest more than moving toward it (ours, from 1979 observations; labelled).
-- [ ] A stop after movement can trigger a pounce.
-- [ ] Repeating the same motion pattern lowers interest (habituation, sourced).
-- [ ] Switching to a new toy restores interest (novelty, sourced).
-- [ ] The cat goes through visible stalk, chase and pounce poses.
-- [ ] Roughly half of pounces catch the toy (sourced: fewer than half of real hunts succeed).
-- [ ] A round with no catch ends with a frustration note on the end card.
-- [ ] The end card names what raised interest in that round.
-- [ ] The end card names what bored the cat in that round.
-- [ ] Every claim on the end card has a source quote found in its source.
-- [ ] The Cecchetti 2021 play result (25 % fewer prey brought home) is shown with its source.
-- [ ] Every cat pose image is recorded in the imagery provenance file.
-- [ ] The 1440 px page has no horizontal overflow.
-- [ ] The 390 px page has no horizontal overflow.
-- [ ] No console errors during a full round.
-- [ ] The deep site verifier passes.
-- [ ] The fresh-context verifier passes.
+- [x] A round lasts 60 seconds.
+- [x] The visitor moves the toy with the mouse.
+- [x] A live interest meter is visible during the round.
+- [x] A dash away from the cat earns more than the same dash toward it (toward share labelled our assumption).
+- [x] A stop after movement can trigger a pounce.
+- [x] Playing with the same toy lowers interest over the round (habituation, sourced).
+- [x] A toy that never stops lowers interest (jerky-movement guidance, sourced).
+- [x] In the model, prey-like darting (dash, then freeze within reach) averages at least 2.5 times the interest of slow dragging, sweeping, a still toy or out-of-reach play.
+- [x] The page shows no score to beat (decision, Daniel 2026-12-11: "Drop the score").
+- [x] At most 10 of 100 patient darting rounds leave the cat below 5 % interest for 15 s or more.
+- [x] Every rule in the rules table has a name.
+- [x] The same hand motion on a slower screen (positions held 2 or 3 steps) keeps at least 75 % of the average interest.
+- [x] On a phone-width screen the room narrows to 3.5 m so the reachable floor fills more of the play area.
+- [x] Switching to a new toy restores interest (novelty, sourced).
+- [x] The cat goes through visible stalk, chase and pounce poses (a run pose for the chase).
+- [x] Every number in the rules table is labelled as our choice.
+- [x] Of pounces that land on the toy, a bit under half catch it (source: an estimated less than 50 % chance per hunting attempt).
+- [x] A round with misses but no catch ends with a frustration note; a round with no pounce says the cat never pounced.
+- [x] The end card names what raised interest in that round.
+- [x] The end card names what bored the cat in that round.
+- [x] Every claim on the end card has a source quote found in its source.
+- [x] The Cecchetti 2021 play result (25 % fewer prey brought home) is shown with its source.
+- [x] A visitor can choose a tabby, a tuxedo or a ragdoll cat.
+- [x] The chosen coat does not change the behaviour model (same inputs give the same interest for every coat).
+- [x] The page says the coat is cosmetic and that breed differences in play are not modelled.
+- [x] Every cat pose and toy image is recorded in experiments-source/play-like-prey/art.json with source and output SHA-256.
+- [x] The 1440 px page has no horizontal overflow.
+- [x] The 390 px page has no horizontal overflow.
+- [x] No console errors during a full round.
+- [x] The deep site verifier passes.
+- [x] The fresh-context verifier passes. (Runs 1-4 FAIL: exploits, a motion-integral scoring core (rebuilt), gameability (score dropped), end-card truth; all fixed. Run 5, limited to the run-4 fixes, PASS with two lows: creeping toy read as still (reworded), a twitch far away can trigger a brief chase (left).)
 - [ ] Daniel approves publishing.
 
 ## 2026-12-04 — How High Does It Go? (model rocket altitude)

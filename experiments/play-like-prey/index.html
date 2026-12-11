@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4efe4">
+  <title>Play Like Prey: why cats love some toys — Zero Page Labs</title>
+  <meta name="description" content="Move a cat toy like prey for 60 seconds and watch the cat stalk, wiggle and pounce. A play model built from cat-behaviour research.">
+  <link rel="canonical" href="https://zeropagelabs.com/experiments/play-like-prey/">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="play-like-prey.css">
+  <script type="module" src="play-like-prey.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the play area</a>
+<header class="topbar">
+  <a href="/" class="brand"><span aria-hidden="true">ø</span> Zero Page Labs</a>
+  <a href="/experiments/">Experiments ↗</a>
+</header>
+
+<main class="pp">
+  <header class="title-row">
+    <div>
+      <p class="kicker">Cat toys · why they work</p>
+      <h1>Play Like <em>Prey</em></h1>
+    </div>
+    <p class="plate">60-SECOND ROUND · THREE CATS · THREE TOYS<br>A PLAY MODEL BUILT ON CAT-BEHAVIOUR RESEARCH</p>
+  </header>
+
+  <p class="lede">A cat plays the way it hunts: watch, stalk, wiggle, pounce, catch. Move the toy with your mouse or finger for a minute and watch how the cat responds. There is no score to beat; the meter shows how interested this cat is, and the end card explains why.</p>
+
+  <div class="setup">
+    <fieldset class="pick">
+      <legend>Cat</legend>
+      <div class="choices" id="coats"></div>
+    </fieldset>
+  </div>
+
+  <section class="stage-wrap" aria-labelledby="stage-title">
+    <h2 id="stage-title" class="sr-only">Play area</h2>
+    <div class="hud">
+      <button type="button" id="start" class="go"><span aria-hidden="true">▶</span> Start a round</button>
+      <div class="toybar" role="group" aria-label="Toy (switch any time)"><span class="toybar-label">Toy</span><div class="choices" id="toys"></div></div>
+      <div class="meter" role="meter" aria-label="Cat's interest" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter">
+        <span class="meter-label">Interest</span>
+        <span class="meter-bar"><span id="meter-fill"></span></span>
+        <span class="meter-num" id="meter-num">0</span>
+      </div>
+      <p class="clock"><span id="clock">60</span> s</p>
+    </div>
+    <div class="stage" id="stage" tabindex="0" aria-describedby="stage-help">
+      <div class="floor"></div>
+      <img class="cat" id="cat" alt="">
+      <svg class="string" id="string" aria-hidden="true"><line id="string-line"></line></svg>
+      <img class="toy" id="toy" alt="">
+      <p class="phase" id="phase" aria-hidden="true"></p>
+      <p class="sr-only" id="sr-status" role="status"></p>
+    </div>
+    <p class="help" id="stage-help">Move your mouse (or finger) over the room to move the toy. With the keyboard, focus the room and use the arrow keys; hold Shift to move faster. Numbers 1–3 switch toys.</p>
+  </section>
+
+  <section class="end" id="end" hidden aria-labelledby="end-title">
+    <h2 id="end-title" tabindex="-1">What happened</h2>
+    <dl class="stats">
+      <div><dt>Pounces</dt><dd id="e-pounces"></dd></div>
+      <div><dt>Catches</dt><dd id="e-catches"></dd></div>
+      <div><dt>Toys used</dt><dd id="e-toys"></dd></div>
+    </dl>
+    <div class="lists">
+      <div><h3>What helped</h3><ul id="e-raised"></ul></div>
+      <div><h3>What cooled it off</h3><ul id="e-bored"></ul></div>
+    </div>
+    <button type="button" id="again" class="go"><span aria-hidden="true">↻</span> Play again</button>
+  </section>
+
+  <section class="facts" aria-labelledby="facts-title">
+    <h2 id="facts-title">What the research says</h2>
+    <div class="fact-grid" id="facts"></div>
+  </section>
+
+  <section class="method">
+    <h2>How the cat thinks</h2>
+    <p>The cat runs through the stages of a hunt: it watches, stalks closer (slowly at first, faster as it closes in), chases if the toy runs away, crouches and wiggles, and pounces when the toy stops close by, or comes within half a metre. Its interest, from 0 to 100, goes up and down with how the toy moves. Where a rule is built on a research finding, the finding is quoted beside it; where it is not, it says <b>our assumption</b>. <b>Every number in the table is our own choice</b>, tuned so the effects show up within a minute; the research gives directions, not these numbers. Interest in the table runs from 0 to 1; the meter shows it as 0 to 100.</p>
+    <table class="rules" id="rules">
+      <thead><tr><th>Rule</th><th>Value</th><th>Based on</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <ul>
+      <li><b>The three cats</b> differ only in coat. Their behaviour is the same model: we did not research breed differences in play, so the model doesn't include any.</li>
+      <li><b>Real cats differ.</b> A real cat's mood, age and health change how it plays, and hunger makes play more intense. Treat this as a picture of the research, not a prediction for your cat.</li>
+      <li><b>Every finding</b> links to its source, with the exact sentence it comes from; before publishing we re-read every source to check the sentence is still there. Cat and toy illustrations are AI-generated for this page.</li>
+    </ul>
+  </section>
+
+  <section class="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources</h2>
+    <ol id="sources"></ol>
+  </section>
+</main>
+</body>
+</html>

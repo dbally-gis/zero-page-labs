@@ -1,0 +1,225 @@
+{
+  "generator": "OpenAI image generation via Codex (generate_image.py)",
+  "generated": "2026-12-11",
+  "style": "Naturalist gouache and fine ink on warm paper (#f4efe4); tabby poses generated from the Bird Race peregrine as style reference, tuxedo and ragdoll poses from the matching tabby pose plus that coat's idle image.",
+  "rejected": "First tabby \"bored\" (looked attentive) and \"frustrated\" (tail held high, which reads as a friendly greeting) were regenerated.",
+  "added": "run (chase) and catch-wand / catch-ribbon poses for each coat after review: each from that coat's idle and catch images plus the toy image.",
+  "inputs": [
+    {
+      "output": "art/tabby-idle.webp",
+      "output_sha256": "8adf43ff51d44b7b97725584a5e57faf5ee33ab5f22496f2e92142f1cf4c79b8",
+      "source": "idle.png",
+      "sha256": "b6c90d355bd80a1ea21e379d6066a1c05ff2245817ad28dcdd9c34d873b9dae7"
+    },
+    {
+      "output": "art/tabby-alert.webp",
+      "output_sha256": "238c8397c8ad31fc3146df1113a82876a03439daea8712725d0b86fb19bf66cd",
+      "source": "alert.png",
+      "sha256": "07bd6b891dbadfbb65d09f72db9dbf0d122752967e2889ed4a93517ddb5f2a8d"
+    },
+    {
+      "output": "art/tabby-stalk.webp",
+      "output_sha256": "70874a77352c993fa96090e15b460a6278b38ecb0d9dfcf11ef51f118809f653",
+      "source": "stalk.png",
+      "sha256": "eded65e7ea44290ff314b6bbc8313d073a70722aeedd2cef130f876000e28ff9"
+    },
+    {
+      "output": "art/tabby-run.webp",
+      "output_sha256": "e540f622c59689d9fdf00c699574363e11d1110699bea394a9472105508e5462",
+      "source": "run.png",
+      "sha256": "20020beda2cff5e065663da70ad8f94460f1b25bc8d4a07c6572bf9a220f4569"
+    },
+    {
+      "output": "art/tabby-wiggle.webp",
+      "output_sha256": "09c8988fd557b11b68f348dc823df8f2758bdbc6e07cdac6d46dfa8c5868f466",
+      "source": "wiggle.png",
+      "sha256": "5edb837969b371b6a8cbbd3dbc4a50f801e1a13d461e63488d98d840182e123c"
+    },
+    {
+      "output": "art/tabby-pounce.webp",
+      "output_sha256": "fae785dba45558e25acd12a6db77a54e11ff12475540eb9661204e91b0dc537e",
+      "source": "pounce.png",
+      "sha256": "afa8d889c539846472daf84f429d9b88026f14c30e904a1210473d8e8b2ceb6d"
+    },
+    {
+      "output": "art/tabby-catch.webp",
+      "output_sha256": "ea4233766118ee86fc6c2ee5425b91b65749b7bceec5c79cca8e7bf7a108277e",
+      "source": "catch.png",
+      "sha256": "c0786ef44cd50ce891bdd1e858eab6d7f2c540ba26197b027d17f5dfd0b9defe"
+    },
+    {
+      "output": "art/tabby-catch-wand.webp",
+      "output_sha256": "11be48f29a1509c78d7b3867cc70c7078c527b9b1882c8e82bfd5b991965f08f",
+      "source": "catch-wand.png",
+      "sha256": "c71ec53b21e314703b9937b4fcf352dab9fe5a821299fa427e32aefda27e319a"
+    },
+    {
+      "output": "art/tabby-catch-ribbon.webp",
+      "output_sha256": "5435262fab010872e80c5c3138146277923094fbb69790db930e0b387ede9044",
+      "source": "catch-ribbon.png",
+      "sha256": "dbf3ad5ad4c338d98d8e08e240136190db97ac2cd8e66312a35a225e5327d636"
+    },
+    {
+      "output": "art/tabby-bored.webp",
+      "output_sha256": "8f36672c5aa8294e1dd169146a223e874d88730f7d7e1992e7000094d8457f28",
+      "source": "bored.png",
+      "sha256": "3c235beb0e60fb35262f014d99660fac4fccb9d5c7622b6194be5b9599e02e1d"
+    },
+    {
+      "output": "art/tabby-frustrated.webp",
+      "output_sha256": "82042f4212c0df897b46af5c7ff1686ded27ad85bb05d9d6fda7de446e760674",
+      "source": "frustrated.png",
+      "sha256": "d6664a1c1a9ec59fa3b8321e583a180bbfb6258c6a0b91a562260e16a2a7c951"
+    },
+    {
+      "output": "art/tuxedo-idle.webp",
+      "output_sha256": "f40214ea99da1f739a9ee81ad7e23fa0bea4cf6ebb9214723d47470cf5ee2953",
+      "source": "tuxedo-idle.png",
+      "sha256": "f873084755d07de05c844707c2b120badc2dc6672738468caf48e54b4e7ddb8b"
+    },
+    {
+      "output": "art/tuxedo-alert.webp",
+      "output_sha256": "5675b60396feb0cd0640864846996841fc38890a53ed68be56a89c00eb08eb93",
+      "source": "tuxedo-alert.png",
+      "sha256": "67045242b5bc7913f377af918a8eabb0bcfd7414e45c1f4db778cbe4f94a1040"
+    },
+    {
+      "output": "art/tuxedo-stalk.webp",
+      "output_sha256": "2eab0a3fbab433ce9ae2c21dabfe01e60df959c4c038a9e9045c4fa14f712244",
+      "source": "tuxedo-stalk.png",
+      "sha256": "d1f01d85ad19cfd6f617f5498496ed49ae82da78ecce95880938c3417e3b7f7f"
+    },
+    {
+      "output": "art/tuxedo-run.webp",
+      "output_sha256": "bedbea8a7572d9d44ec3bced595ef09c3f007e71c63c0c68f249d06eb122d789",
+      "source": "tuxedo-run.png",
+      "sha256": "28715ee6ee3ef5d785ee9bfe6c86129dfd6c2520c23d2f9765989f7d429f02cf"
+    },
+    {
+      "output": "art/tuxedo-wiggle.webp",
+      "output_sha256": "eeead992042ca925e0ce127ad385352fb797dc8484baecdbfafd706f6522f1ee",
+      "source": "tuxedo-wiggle.png",
+      "sha256": "7a0d870266a2297f8e95a1fa51d8f0b95c399589e09e8d21d208cae488910040"
+    },
+    {
+      "output": "art/tuxedo-pounce.webp",
+      "output_sha256": "6f462e247c9bf0ac8620a3bb861eb08227f0d7f5bdddfc7a951cde42b282bdd2",
+      "source": "tuxedo-pounce.png",
+      "sha256": "b0eb78c97426b67eb63526c61baa5d8197beaf42432e0916ff1b61e47916826c"
+    },
+    {
+      "output": "art/tuxedo-catch.webp",
+      "output_sha256": "78ce1adb47cb2294aeb2f723cb862bb4efcb0f0ad6d38b2830cc1f0f7a3e07c0",
+      "source": "tuxedo-catch.png",
+      "sha256": "708313819f84c5e46532bfa7295a7aac131243070b71229539c840a2a1472ed4"
+    },
+    {
+      "output": "art/tuxedo-catch-wand.webp",
+      "output_sha256": "0aa5439b0fb4e0fd2ba59cd98a921bae89fe03b0d4a60c8bca89cc93194efe5c",
+      "source": "tuxedo-catch-wand.png",
+      "sha256": "5acb8d1cb481c757269c9998d431a05ceca6e3ffb7bb00b6d87b3e4184ed98a7"
+    },
+    {
+      "output": "art/tuxedo-catch-ribbon.webp",
+      "output_sha256": "a44f278906c48b7a936c2a7d0c4e51305b77221aa3a29c29a8df924ae4735c22",
+      "source": "tuxedo-catch-ribbon.png",
+      "sha256": "de2b2379ca5714ea745f907d7594b538d84adba5cdb000306c6cd66b1627a58b"
+    },
+    {
+      "output": "art/tuxedo-bored.webp",
+      "output_sha256": "2e95064fe4e6205f590059d64367dedc9ea2496483635209d9d79a98499d845e",
+      "source": "tuxedo-bored.png",
+      "sha256": "e2de11af5da785ecd3b22b6093a4fbc673b05d6b18f0a69f45e6a74073bcc474"
+    },
+    {
+      "output": "art/tuxedo-frustrated.webp",
+      "output_sha256": "4b4fe640e53a9e38a1369873785480bedeb7025c1ba10559b937d55353f03c25",
+      "source": "tuxedo-frustrated.png",
+      "sha256": "48e96eb6ebd6b46d57af103ee74bc5b9c8068bdf3dbe22c89af3e4c8541d08bb"
+    },
+    {
+      "output": "art/ragdoll-idle.webp",
+      "output_sha256": "958764caa4718398292484a2a6ba931b30285cf0cd9872d9da245089b25c9d2e",
+      "source": "ragdoll-idle.png",
+      "sha256": "7d2ea64b6991cafa5a3eef2cbee5f9819b842669bf90138763e6fbc971dc149f"
+    },
+    {
+      "output": "art/ragdoll-alert.webp",
+      "output_sha256": "197fc4e9852499ff0d7a21c774c2de94a9b6aa11f08cedb50a8ae2a18e4b2eda",
+      "source": "ragdoll-alert.png",
+      "sha256": "b139d4c6f59abc6f4091d650bdb5fd9c20f516d9fb815fe360d5c85fca8f6131"
+    },
+    {
+      "output": "art/ragdoll-stalk.webp",
+      "output_sha256": "1575acc28242eede659c591fc820be7f05c4adcaed2effb9a3f56bc0e8cd5287",
+      "source": "ragdoll-stalk.png",
+      "sha256": "b1387e543a9498637fbcc5fc65205e45b250055e6b90982ccd4934ec50d8f026"
+    },
+    {
+      "output": "art/ragdoll-run.webp",
+      "output_sha256": "350ee3edfe100942d23475384aabe44671f4ecc334ece04826656f02da494889",
+      "source": "ragdoll-run.png",
+      "sha256": "0412ab57b4742aed9a6fd0b5b09defd82a34451e8e161f0b8ab34bb613005888"
+    },
+    {
+      "output": "art/ragdoll-wiggle.webp",
+      "output_sha256": "6fa40101725617be9391883680d7fe2313018df7ba86fa95716d9e9d123cc558",
+      "source": "ragdoll-wiggle.png",
+      "sha256": "d1c19a70ab21f85e0ac1d7bd90eef2130accc3b91b03e06ebfda79fd32c706f0"
+    },
+    {
+      "output": "art/ragdoll-pounce.webp",
+      "output_sha256": "197a9f9dc7a133cf13173eefd8e0e4e2cbe29360d4c0594e796a2ecbfbde20bc",
+      "source": "ragdoll-pounce.png",
+      "sha256": "89fee3e40ea2800a3445976989ef5fce320a5bc7161511cbcf20284aa3897e61"
+    },
+    {
+      "output": "art/ragdoll-catch.webp",
+      "output_sha256": "c3fc3c2b7f1989c41efd5647f9102d470f346d028708249c802df5e0ce4310f7",
+      "source": "ragdoll-catch.png",
+      "sha256": "12bbc366e3e71dc443417eb9466e9c219e9537eb3bfb6e04e1b50bb77af127cf"
+    },
+    {
+      "output": "art/ragdoll-catch-wand.webp",
+      "output_sha256": "f449e3eac920b7794ddce7e55476311602616c827487fb0eebd83976bac00ef5",
+      "source": "ragdoll-catch-wand.png",
+      "sha256": "d32c5e459a00ebb186eb8558c3385e3fff80f3354ba355535ef0d488b674c426"
+    },
+    {
+      "output": "art/ragdoll-catch-ribbon.webp",
+      "output_sha256": "3598a5eb750df83a279c5fc30b89507c29518c98f647c615e1f7fb725f15a53b",
+      "source": "ragdoll-catch-ribbon.png",
+      "sha256": "b3be1e8b98a84e8c5096a5803e31890125177b4295fd8fbdf45805bccd82ca8b"
+    },
+    {
+      "output": "art/ragdoll-bored.webp",
+      "output_sha256": "8cff043ca26cbbe97a2d6207303d09796f6e0b44efa120b6befeb65ff0c8901f",
+      "source": "ragdoll-bored.png",
+      "sha256": "5833f56568ae2453fb82a1b7422a8d50c362f5452617c32c573d96ca18174639"
+    },
+    {
+      "output": "art/ragdoll-frustrated.webp",
+      "output_sha256": "bc63e6e34cf34a50b60871e55215bb8596025bb304afea7a35d290f53bd282e7",
+      "source": "ragdoll-frustrated.png",
+      "sha256": "47d4cc6ffc3fc59240e835e437fe73142bc8ee58de18b29e07d4ad301e2d04a7"
+    },
+    {
+      "output": "art/toy-wand.webp",
+      "output_sha256": "f742e43b24ff17c64a59399c082caee075830a298d9834bf781e20d65da1ce4a",
+      "source": "toy-wand.png",
+      "sha256": "c704ceedfc1ab9d60f6c45052c28076e12cc4c6467d57f5f7ec2708dc3995229"
+    },
+    {
+      "output": "art/toy-mouse.webp",
+      "output_sha256": "d3e726bef7590660de4680cdd7961ca95f7e24ef9ba665dafa7472c257f9eae7",
+      "source": "toy-mouse.png",
+      "sha256": "c41307303890c9448a63d8342d373eb19c8d2bc2313906d6f64b912f978e1d09"
+    },
+    {
+      "output": "art/toy-ribbon.webp",
+      "output_sha256": "8abda99b652eda590f9cf000f64a0f311a5a2a30f658cc1e1fec8e13e127f667",
+      "source": "toy-ribbon.png",
+      "sha256": "fa65f1c9974683da22be2782821860305a077a0e9371f9dce67ef2a7333da4f6"
+    }
+  ]
+}

@@ -3,6 +3,26 @@ generated_by: "OpenAI Codex (exact model variant not exposed)"
 timestamp: "2026-11-07T17:04:06.403311-06:00"
 ---
 
+## 2026-12-11 Play Like Prey (cat toys)
+
+Goal: Daniel approved the side-on room design ("yes") and asked for tuxedo and ragdoll cats as well as the tabby.
+Agent: Claude Code CLI
+Status: publishing (Daniel: "Quick check, then publish"; run-5 check PASS).
+- Model experiments/play-like-prey/cat.mjs: seeded, fixed 1/60 s step; hunting states watch/stalk/wiggle/pounce/catch/bored/frustrated; every rule names a claim or is flagged ours. Tuned (fade 0.1/s, habituation 30 s) so same-toy stop-start scores ~54, rotating toys ~92, steady sweep ~6, still toy ~1.
+- Art: 24 poses (3 coats x 8) + 3 toys; coats made from the matching tabby pose + the coat's idle image as references; full-canvas poses with measured bboxes (art/meta.json) so all poses share one scale. First tabby 'frustrated' had tail-up (a friendly signal) and 'bored' looked attentive: regenerated. Originals in .tmp/cat-toys-art (~40 MB).
+- Lessons repeated from Bird Race: show only verbatim quotes on the page, never the research agent's paraphrase (several paraphrases added details the quotes lack); every number in prose must trace to a cited quote (caught '1,591 owners').
+- zsh does not word-split unquoted variables: a `for x in $LIST` loop ran once with the whole string; run such loops under bash.
+- Unexplained: intermittent net::ERR_SOCKET_NOT_CONNECTED from the in-process QA server in 2 of 6 full runs; not reproduced after; hypothesis (src reassigned each frame) tested and refuted.
+- Verifier 1 FAIL: toy-flick and twitch exploits (89-97), labels presenting our numbers as research, no chase pose, phone toy switching. Patched; verifier 2 FAIL on the core: interest was paid per second of movement, so slow dragging (71-77) beat darting (7-16), out-of-reach play scored 43-91, and the score fell with frame rate (50/20/10 at 60/30/20 Hz).
+- Daniel chose "Rebuild the scoring" (2026-12-11). New model is event-based: a dash counts when it ends in a freeze within reach (full away, half toward, max one per second, jumps of >=1 m in <0.05 s ignored); pounce +0.05, catch +0.15; misses and out-of-reach play build frustration; a toy unmoved 3 s is no longer hunted; novelty boost = 0.4 x (fresher - current). Page interpolates the pointer across substeps; phone room 3.5 m. Model scores (10 seeds): darting 70-75, rotating 83-87, slow drag 7, sweep 2, still 1, out-of-reach 1-2, exploits 1-3, held 2/3 steps 62/59.
+- Lesson: a score built from integrals of motion invites the motion the page warns against; score the events the research describes instead. Patching exploits one at a time on a wrong core cost two review rounds.
+- Frame-rate claim verified in the model only (held positions); headless Chrome kept 60 fps under 6x CPU throttle, so the page's interpolation is unverified on a real slow device.
+- Verifier 3 FAIL (16 cm twitch beat darting; up to 42 % of patient rounds stranded at zero by never-fading frustration; 19 unnamed rules; false end-card lines). Daniel chose "Drop the score": no number, no best-play claim; end card = what happened. Frustration now fades; fade proportional to interest; sourced reflex boost when a still toy moves (vision-reflexive-chase).
+- Verifier 4 FAIL only on end-card truth (dash counts disagreed; steady/still were sums, not stretches; 36 % food quote not visible; stalking never slow). Fixed: reachDashes, longest stretches, full Cecchetti sentence, chase only a fleeing toy, wiggle checks boredom. Run 5 (narrow, 1,800 simulated rounds vs computed truth) PASS; lows: creeping toy read as still (reworded "sat still or barely moved"), a far-away twitch can trigger a 0.7 s chase (left as is).
+- Checks: model tests 60; mutation passes caught every code mutation except equivalents; QA full rounds 1440/390 OK (all poses, toys used 2, no score); site 56 pages PASS.
+- S.D.G.: serves cat owners and kids who want to know why some play works, by letting them see a cat react to their own hand and telling them, with sources, what the research says.
+- Feynman gap: every number in the model is our choice; no real cat validated it. Page interpolation untested on a genuinely slow device. A far-away twitch can set off a brief chase.
+
 ## 2026-12-11 Bird Race (honest flight speeds) + Cat toys queued
 
 Goal: Daniel brainstormed five ZPL ideas, asked "what of this is unique?", then picked cat toys and bird speeds; birds first (laned race, generated art), cat page queued (60 s timed round, generated poses).

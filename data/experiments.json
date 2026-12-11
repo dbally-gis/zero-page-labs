@@ -571,6 +571,30 @@
         "learningResourceType": "Interactive simulation",
         "about": "Bird flight speed"
       }
+    },
+    {
+      "slug": "play-like-prey",
+      "title": "Play Like Prey",
+      "category": "NATURE · CATS",
+      "added": "2026-12-11",
+      "status": "live",
+      "summary": "Move a cat toy for one minute and watch a tabby, tuxedo or ragdoll stalk, wiggle and pounce. The cat follows rules built on cat-behaviour research, with our own assumptions labelled, and the end card tells you what happened and why, with sources.",
+      "tagline": "Move the toy like prey. Watch the cat hunt.",
+      "cta": "Play a round",
+      "cover": {
+        "src": "/assets/experiment-play-like-prey.jpg",
+        "alt": "A painted tabby cat crouched to pounce at a toy mouse dangling on a string",
+        "width": 960,
+        "height": 640,
+        "label": "Open Play Like Prey"
+      },
+      "note": "60-SECOND ROUND · EVERY FINDING SOURCED",
+      "links": [],
+      "schema": {
+        "type": "LearningResource",
+        "learningResourceType": "Interactive simulation",
+        "about": "Cat play behaviour"
+      }
     }
   ]
 }
