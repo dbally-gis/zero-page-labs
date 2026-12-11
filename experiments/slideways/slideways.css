@@ -356,6 +356,15 @@ body.wide-view .app{max-width:none;padding:0 6px 6px}
 body.wide-view .app:has(.driver-workspace){grid-template-rows:auto minmax(0,1fr)}
 body.wide-view .masthead{display:none}
 body.wide-view .app .scenario-menu{margin:6px 0}
+/* Scenario window: like Night highway, the drive sits in its own near-full-screen card over a dark backdrop. */
+:root:has(body.wide-view:not(.kids-mode)){background:#081013}
+body.wide-view:not(.kids-mode){background:radial-gradient(ellipse at 50% 30%,#14232a 0%,#081013 70%)}
+body.wide-view:not(.kids-mode) .app,body.wide-view:not(.kids-mode) .app:has(.driver-workspace){width:calc(100% - 24px);height:calc(100dvh - 24px);margin:12px auto;padding:0 10px 10px;background:#eceee8;border:1px solid #2b3c41;border-radius:12px;box-shadow:0 30px 90px #000c,0 0 0 1px #ffffff0d;overflow:auto}
+body.wide-view:not(.kids-mode) .app .scenario-menu{position:static;margin:0 -10px 10px;padding:12px 18px;border:0;border-bottom:1px solid #c8d2c0;border-radius:12px 12px 0 0;background:#faf6e9}
+body.wide-view:not(.kids-mode) .current-scenario span{letter-spacing:2px}
+body.wide-view:not(.kids-mode) .current-scenario strong{font-size:24px}
+body.wide-view:not(.kids-mode) .primary-modes #open-free-drive,body.wide-view:not(.kids-mode) .primary-modes #start-learning,body.wide-view:not(.kids-mode) .primary-modes .kids-link{display:none}
+body.wide-view:not(.kids-mode) .primary-modes #wide-toggle{min-width:84px}
 /* Directions modal (H or ?). */
 #directions{max-width:600px;max-height:calc(100dvh - 40px);overflow:auto}
 #directions h2{margin:6px 0 4px}

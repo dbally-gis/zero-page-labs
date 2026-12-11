@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import {audioSlip} from '../experiments/slideways/audio.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';
 import {createPedalKeys} from '../experiments/slideways/driving-keys.mjs';
@@ -15,3 +16,13 @@ test('neighborhood overspeed does not award completion',()=>{const h=createHazar
 
 test('tire audio handles the heading wrap without a false skid',()=>{assert.ok(audioSlip({vx:-10,vy:-.01,heading:Math.PI-.001})<.01);});
 test('straight backward motion does not squeal as a lateral skid',()=>{assert.ok(audioSlip({vx:-5,vy:0,heading:0})<.001);});
+
+test('scenarios open in a closable near-full-screen window',()=>{
+ const main=readFileSync(new URL('../experiments/slideways/slideways.mjs',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../experiments/slideways/slideways.css',import.meta.url),'utf8');
+ assert.match(main,/textContent=on\?'Close':'Wide view'/);
+ // Closing pauses a live drive rather than leaving it running behind the page.
+ assert.match(main,/function closeScenarioWindow\(\)\{if\(running&&!paused[^}]*togglePause\(\);setWideView\(false\);\}/);
+ assert.match(main,/key==='escape'&&!e\.defaultPrevented&&document\.body\.classList\.contains\('wide-view'\)\)\{e\.preventDefault\(\);closeScenarioWindow\(\)/);
+ assert.match(css,/body\.wide-view:not\(\.kids-mode\) \.app,body\.wide-view:not\(\.kids-mode\) \.app:has\(\.driver-workspace\)\{[^}]*height:calc\(100dvh - 24px\)[^}]*border-radius:12px/);
+});

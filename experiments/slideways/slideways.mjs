@@ -232,9 +232,13 @@ let resumeAfterGuide=false,resumeComparisonAfterGuide=false;
 function showGuide(){resumeComparisonAfterGuide=!!comparison&&!comparisonPaused&&!comparison.done;if(resumeComparisonAfterGuide)pauseComparison();resumeAfterGuide=running&&!paused;if(resumeAfterGuide)togglePause();$('guide').showModal();}
 $('help').addEventListener('click',showGuide);$('limits').addEventListener('click',showGuide);$('close-guide').addEventListener('click',()=>$('guide').close());$('guide').addEventListener('close',()=>{if(resumeComparisonAfterGuide&&comparison&&comparisonPaused)pauseComparison();resumeComparisonAfterGuide=false;if(resumeAfterGuide&&running&&paused)togglePause();resumeAfterGuide=false;});
 // Wide view: scenarios open edge to edge; W toggles it, F asks the browser for full screen.
-function setWideView(on){document.body.classList.toggle('wide-view',on);if(on)setUtilityPane('run',false);$('wide-toggle').setAttribute('aria-pressed',String(on));$('wide-toggle').textContent=on?'Exit wide view':'Wide view';}
+// Wide view is the scenario window: the drive fills a near-full-screen card over a dark backdrop.
+function setWideView(on){document.body.classList.toggle('wide-view',on);if(on)setUtilityPane('run',false);$('wide-toggle').setAttribute('aria-pressed',String(on));$('wide-toggle').textContent=on?'Close':'Wide view';$('wide-toggle').setAttribute('aria-label',on?'Close the scenario window':'Open the scenario window');}
+// Closing the window pauses the drive and leaves it on the page, ready to resume.
+function closeScenarioWindow(){if(running&&!paused&&!drivingWorld?.replay&&!comparison)togglePause();setWideView(false);}
+function toggleScenarioWindow(){if(document.body.classList.contains('wide-view'))closeScenarioWindow();else setWideView(true);}
 function toggleFullscreen(){if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>{});}
-$('wide-toggle').addEventListener('click',()=>{setWideView(!document.body.classList.contains('wide-view'));drivingStage.focus({preventScroll:true});});
+$('wide-toggle').addEventListener('click',()=>{toggleScenarioWindow();drivingStage.focus({preventScroll:true});});
 // Directions: H or ? opens a summary of the current scenario and its keys.
 let resumeAfterDirections=false,resumeComparisonAfterDirections=false;
 function directionKeys(){
@@ -445,7 +449,8 @@ window.addEventListener('keydown',e=>{
   if(['BUTTON','A','SUMMARY'].includes(e.target.tagName)&&[' ','enter'].includes(e.key.toLowerCase()))return;
   const key=e.key.toLowerCase();
   if((key==='h'||key==='?')&&!e.repeat){e.preventDefault();openDirections();return;}
-  if(key==='w'&&!e.repeat){e.preventDefault();setWideView(!document.body.classList.contains('wide-view'));return;}
+  if(key==='w'&&!e.repeat){e.preventDefault();toggleScenarioWindow();return;}
+  if(key==='escape'&&!e.defaultPrevented&&document.body.classList.contains('wide-view')){e.preventDefault();closeScenarioWindow();return;}
   if(key==='f'&&!e.repeat){e.preventDefault();toggleFullscreen();return;}
   if(comparison){if(key===' '){e.preventDefault();if(!e.repeat)pauseComparison();}else if(key==='r'&&!e.repeat)replayComparison();return;}
   if(key==='enter'&&launchOpen&&!e.repeat){e.preventDefault();launchDrive();return;}
