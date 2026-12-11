@@ -26,3 +26,26 @@ test('scenarios open in a closable near-full-screen window',()=>{
  assert.match(main,/key==='escape'&&!e\.defaultPrevented&&document\.body\.classList\.contains\('wide-view'\)\)\{e\.preventDefault\(\);closeScenarioWindow\(\)/);
  assert.match(css,/body\.wide-view:not\(\.kids-mode\) \.app,body\.wide-view:not\(\.kids-mode\) \.app:has\(\.driver-workspace\)\{[^}]*height:calc\(100dvh - 24px\)[^}]*border-radius:12px/);
 });
+
+test('hazard lesson settings sit on the road view, so Drive does not resize it',()=>{
+ const html=readFileSync(new URL('../experiments/slideways/index.html',import.meta.url),'utf8');
+ const main=readFileSync(new URL('../experiments/slideways/slideways.mjs',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../experiments/slideways/slideways.css',import.meta.url),'utf8');
+ const playground=html.slice(html.indexOf('<section class="playground"'),html.indexOf('<section class="controls"'));
+ assert.match(playground,/<section id="hazard-panel"/);
+ assert.match(css,/\.playground #hazard-panel\{position:absolute/);
+ // Run controls wait for their button in the window instead of opening a squeezing column.
+ assert.match(main,/setUtilityPane\('run',visible&&!document\.body\.classList\.contains\('wide-view'\)\)/);
+ assert.match(css,/body\.wide-view:not\(\.kids-mode\):not\(\.library-open\) \.driver-side\{position:absolute/);
+});
+test('every scenario card has its picture',async()=>{
+ const {existsSync}=await import('node:fs');
+ const html=readFileSync(new URL('../experiments/slideways/index.html',import.meta.url),'utf8');
+ const select=html.slice(html.indexOf('<select id="scenario-select"'),html.indexOf('</select>',html.indexOf('<select id="scenario-select"')));
+ const values=[...select.matchAll(/<option value="([a-z]+:[a-z-]+)"/g)].map(m=>m[1]);
+ assert.ok(values.includes('hazard:highway'));
+ // Same mapping as scenario-library.mjs.
+ const art=v=>['lesson:unpredictable','lesson:lot-exit','lesson:drive-through'].includes(v)?'world-suburb':v==='lesson:parking'?'hazard-neighborhood':v.replace(':','-');
+ const missing=values.filter(v=>!existsSync(new URL(`../experiments/slideways/art/scenarios/${art(v)}.webp`,import.meta.url)));
+ assert.deepEqual(missing,[]);
+});

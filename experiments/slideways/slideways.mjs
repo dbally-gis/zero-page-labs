@@ -24,7 +24,7 @@ import {createDrivingAudio,hazardImpactSound} from './audio.mjs?v=atmosphere-1';
 import {createPedalKeys} from './driving-keys.mjs?v=technique-20261130';
 import {mountScenarioLibrary,scenarioPresentation} from './scenario-library.mjs?v=drive-through-1';
 import {createHazardDrive,advanceHazardTraffic,waterForces,observeHazardDrive,hazardCommand,hazardGripScale,createFreeHazards,advanceFreeHazards} from './hazard-driving.mjs?v=night-driving-20261205';
-import {mountHazardLessons} from './hazards.mjs?v=night-driving-20261205';
+import {mountHazardLessons} from './hazards.mjs?v=window-2';
 import {LESSONS,createLesson,observeLesson,lessonExampleInput} from './lessons.mjs?v=technique-20261130';
 import {unitSystem,speedValue,speedUnit,formatSpeed,formatDistance,formatBrakeEnergy} from './units.mjs?v=technique-20261130';
 import {createComparison, advanceComparison, comparisonFrame, comparisonCameraFrame, panelMetrics} from './comparison.mjs?v=technique-20261130';
@@ -74,9 +74,10 @@ function setUtilityPane(id,visible){
   $(trigger).setAttribute('aria-expanded',String(visible));
   if(visible)document.querySelector('.driver-side').scrollTop=0;
 }
+// In the scenario window the pane is a drawer over the road, so it waits for the Run controls button.
 function showRunControls(visible){
   $('open-run-pane').hidden=!visible;
-  setUtilityPane('run',visible);
+  setUtilityPane('run',visible&&!document.body.classList.contains('wide-view'));
 }
 function closeUtilityPanes(){
   setUtilityPane('options',false);

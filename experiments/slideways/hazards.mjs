@@ -40,7 +40,7 @@ export function mountHazardLessons({onOpen,getUnits}){
   $('flood-reading').textContent=`${pickup?'Pickup':'Passenger car'} · Water depth ${label}`;$('flood-impact').textContent=floodDescription(inches);
  }
  function resetFog(){slowed=false;finished=false;$('fog-feedback').textContent='Choose an action. These are decision exercises, not a measured night-vision simulation.';$('fog-feedback').removeAttribute('data-result');render();}
- $('hazard-open').addEventListener('click',()=>{onOpen();$('hazard-panel').hidden=false;render();$('hazard-panel').scrollIntoView({block:'start'});});
+ $('hazard-open').addEventListener('click',()=>{onOpen();$('hazard-panel').hidden=false;render();$('hazard-drive').focus({preventScroll:true});});
  $('hazard-close').addEventListener('click',()=>{$('hazard-panel').hidden=true;$('scenario-browse').focus({preventScroll:true});});
  $('hazard-kind').addEventListener('change',()=>{resetFog();$('flood-feedback').textContent='What would you do at this flooded road?';$('flood-feedback').removeAttribute('data-result');});
  $('fog-view').addEventListener('change',render);
