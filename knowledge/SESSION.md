@@ -7,7 +7,7 @@ timestamp: "2026-11-07T17:04:06.403311-06:00"
 
 Goal: Daniel brainstormed five ZPL ideas, asked "what of this is unique?", then picked cat toys and bird speeds; birds first (laned race, generated art), cat page queued (60 s timed round, generated poses).
 Agent: Claude Code CLI
-Status: built on branch dbally-gis/brainstorm, uncommitted; verifier PASS (run 4); awaiting Daniel's approval to commit/publish.
+Status: Bird Race live (commit e8a9028, deploy run 48844068881 success; live deployment.json source_commit e8a9028; live page raced both modes at 1440/390, no errors). Cat-toy art generating in .tmp/cat-toys-art.
 - Research: execution/bird_speed_research/claims.json (29 claims; 22 used, all re-found live by `build_bird_race.py --verify` with Git/.venv python for pypdf); execution/cat_play_research/claims.json (38 claims, all re-found by the research agent).
 - Page: experiments/bird-race (race.mjs model, bird-race.mjs UI, data/racers.json built by execution/build_bird_race.py). 100 m real time, flying start; level/dive modes; ghost lanes for myth/disputed chart numbers; car = Texas SH 130 85 mph tagged "limit".
 - Art: 16 Codex images, originals kept in .tmp/bird-race-art (~30 MB, source of the SHA-256s in experiments-source/bird-race/art.json); cut out by execution/prepare_bird_race_art.py (flood-fill from the border, max-channel distance 9, so the white swan keeps its feathers).

@@ -29,7 +29,7 @@ Surface: experiments/bird-race. Research: execution/bird_speed_research/claims.j
 - [x] No console errors during a race.
 - [x] The deep site verifier passes.
 - [x] The fresh-context verifier passes. (Run 1 FAIL, run 2 FAIL, run 3 FAIL on one medium sentence; all findings fixed; run 4 on the changed sentences PASS, its low findings fixed, 2026-12-11.)
-- [ ] Daniel approves publishing.
+- [x] Daniel approves publishing. ("yes", 2026-12-11; live at /experiments/bird-race/, commit e8a9028, deploy run 48844068881; live page raced in both modes at 1440 and 390 with no errors.)
 
 ## 2026-12-11 — Cat toys (play like prey), queued after the bird race
 
