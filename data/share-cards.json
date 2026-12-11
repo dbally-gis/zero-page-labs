@@ -19,6 +19,10 @@
     "image": "f32e7fc417b4ad264a25acacb9408725517fa4e450fdbbed95c38d823ab2329a",
     "inputs": "e9d8f4889de8e247f07a051dd39d19b04cd40a01bb00aef79f9e8c42712363dd"
   },
+  "bird-race": {
+    "image": "9621ec17331fee5ff39111554c9d80013bc9f59d0db76dd0ce759474b996ccab",
+    "inputs": "fb0a57dced125a9fffa1d8ae3036d9b550981347ccb97de8da00653f4c564f20"
+  },
   "cast-up-some-grass": {
     "image": "99bc5afa54aa569b49d568502e7478b5bad715c4b646f203826dfe4d33a4c3fc",
     "inputs": "ff2aa9bba2f734213e5b79d6e66858e7444249a9e4fb7711ff41502f0347ec29"
@@ -32,8 +36,8 @@
     "inputs": "4217bfe0c1f738b4bc62e646c3f266ad4043f502442ced687aa1e8c1239b1e6d"
   },
   "experiments": {
-    "image": "f008198c3c617d89d044f4a1949e42d5829fb1e13e97ba7245211677b768044c",
-    "inputs": "8cef60d990bd1e06655c7dafe0d671af5e7a08bb8492af261f56caf231967439"
+    "image": "30e9b23955f004820521e6fae58785aab9b12d38fd9e258c5a7923e2ac1747f7",
+    "inputs": "83404ee6e681837dff924add99257ec7e62567b45496af8180cb38173615acd1"
   },
   "gridcore": {
     "image": "33073d6599278e89b301aa8e64a9b4f40c1aeac0f1cd2dfa16a7f5cd836eba99",

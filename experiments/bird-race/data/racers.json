@@ -1,0 +1,850 @@
+{
+ "distanceM": 100,
+ "defaultPicks": {
+  "level": [
+   "peregrine",
+   "homing-pigeon",
+   "needletail",
+   "mallard",
+   "sprinter",
+   "car"
+  ],
+  "dive": [
+   "peregrine",
+   "peregrine-389",
+   "gyrfalcon",
+   "annas-hummingbird",
+   "golden-eagle",
+   "car"
+  ]
+ },
+ "racers": [
+  {
+   "id": "peregrine",
+   "name": "Peregrine falcon",
+   "latin": "Falco peregrinus",
+   "art": "art/peregrine.webp",
+   "kind": "bird",
+   "blurb": "Cruising, a peregrine is about as fast as Usain Bolt at full sprint. Its fame comes from the dive (switch to Dives).",
+   "blurbSources": [],
+   "none": {
+    "dive": {
+     "lane": "No top dive speed we could confirm",
+     "card": "Peregrine dives have been timed. The one we could read in full was a 60 m dive along a dam wall that peaked at 81 km/h, too short to reach top speed. Faster wild dives have been reported in studies we could not read in full, and a Stanford birding essay says 100 mph (161 km/h) \"may be nearer the norm\". With no top-speed figure we could confirm, this lane stays at the start. See the 389 lane and the card below.",
+     "sources": [
+      "peregrine-dive-ponitz-measured",
+      "peregrine-dive-stanford-essay-200mph"
+     ]
+    }
+   },
+   "speeds": {
+    "level": {
+     "kmh": 43.56,
+     "range": null,
+     "quoted": "12.1",
+     "unit": "m/s",
+     "kindText": null,
+     "label": "Cruising, tracked by radar",
+     "status": "measured",
+     "mode": "level-airspeed",
+     "method": "tracking radar (Bruderer & Boldt 2001 data, 13 tracks)",
+     "source": "peregrine-level-radar"
+    },
+    "dive": null
+   }
+  },
+  {
+   "id": "peregrine-389",
+   "name": "Peregrine falcon, the famous 389",
+   "latin": "Falco peregrinus",
+   "art": "art/peregrine-stoop.webp",
+   "kind": "ghost",
+   "blurb": "The 389 in Guinness World Records: one falconer's falcon diving after a lure, with skydivers falling alongside. Guinness says \"reportedly\".",
+   "blurbSources": [],
+   "none": {},
+   "speeds": {
+    "level": null,
+    "dive": {
+     "kmh": 389.46,
+     "range": null,
+     "quoted": "389.46 km/h",
+     "unit": "km/h",
+     "kindText": null,
+     "label": "One falcon, one altimeter chip, 1999",
+     "status": "disputed",
+     "mode": "dive",
+     "method": "onboard instrument skydiver (altimeter chip on falcon, falconer skydiving alongside)",
+     "source": "peregrine-dive-guinness-389"
+    }
+   },
+   "stamp": "disputed"
+  },
+  {
+   "id": "gyrfalcon",
+   "name": "Gyrfalcon",
+   "latin": "Falco rusticolus",
+   "art": "art/gyrfalcon.webp",
+   "kind": "bird",
+   "blurb": "The researchers call these the fastest speeds ever measured with known accuracy in animals. The falcon could have gone faster; it chose to brake.",
+   "blurbSources": [],
+   "none": {},
+   "speeds": {
+    "level": null,
+    "dive": {
+     "kmh": 208.8,
+     "range": [
+      187.2,
+      208.8
+     ],
+     "quoted": "52 and 58",
+     "unit": "m/s",
+     "kindText": null,
+     "label": "Dive, tracked optically",
+     "status": "measured",
+     "mode": "dive",
+     "method": "optical tracking device (3-D track of trained falcon)",
+     "source": "gyrfalcon-dive-optical-tracker"
+    }
+   }
+  },
+  {
+   "id": "annas-hummingbird",
+   "name": "Anna's hummingbird",
+   "latin": "Calypte anna",
+   "art": "art/annas-hummingbird.webp",
+   "kind": "bird",
+   "blurb": "Under 100 km/h, but that is 385 of its own body lengths a second, a record for any vertebrate.",
+   "blurbSources": [
+    "annas-hummingbird-body-lengths"
+   ],
+   "none": {},
+   "speeds": {
+    "level": {
+     "kmh": 54.0,
+     "range": null,
+     "quoted": "15 m s −1",
+     "unit": "m/s",
+     "kindText": null,
+     "label": "Top forward speed, wind tunnel",
+     "status": "measured",
+     "mode": "level-airspeed",
+     "method": "wind tunnel (Clark & Dudley 2009, cited by Clark 2009)",
+     "source": "annas-hummingbird-wind-tunnel"
+    },
+    "dive": {
+     "kmh": 98.28,
+     "range": null,
+     "quoted": "27.3",
+     "unit": "m/s",
+     "kindText": null,
+     "label": "Courtship dive, filmed",
+     "status": "measured",
+     "mode": "courtship-display",
+     "method": "high-speed and conventional video",
+     "source": "annas-hummingbird-courtship-dive"
+    }
+   }
+  },
+  {
+   "id": "golden-eagle",
+   "name": "Golden eagle, the zoo factsheet figure",
+   "latin": "Aquila chrysaetos",
+   "art": "art/golden-eagle.webp",
+   "kind": "ghost",
+   "blurb": "Popular lists repeat the dive figure, but we found no study that measured it.",
+   "blurbSources": [
+    "needletail-169-discover-wildlife"
+   ],
+   "none": {},
+   "speeds": {
+    "level": {
+     "kmh": 190.0,
+     "range": null,
+     "quoted": "190 km/hr",
+     "unit": "km/h",
+     "kindText": null,
+     "label": "Fast gliding, no method given",
+     "status": "myth",
+     "mode": "gliding",
+     "method": "compiled factsheet (no measurement cited)",
+     "source": "golden-eagle-glide-claim"
+    },
+    "dive": {
+     "kmh": 320.0,
+     "range": [
+      240.0,
+      320.0
+     ],
+     "quoted": "240-320 km/h",
+     "unit": "km/h",
+     "kindText": null,
+     "label": "Dive, no measurement found",
+     "status": "myth",
+     "mode": "dive",
+     "method": "compiled factsheet (no measurement cited)",
+     "source": "golden-eagle-dive-claim"
+    }
+   },
+   "stamp": "myth"
+  },
+  {
+   "id": "common-swift",
+   "name": "Common swift, cruising",
+   "latin": "Apus apus",
+   "art": "art/common-swift.webp",
+   "kind": "bird",
+   "blurb": "Radar's average for migrating swifts. A different kind of speed from the display-flight record below, but the gap is large.",
+   "blurbSources": [],
+   "none": {},
+   "speeds": {
+    "level": {
+     "kmh": 34.92,
+     "range": null,
+     "quoted": "9.7",
+     "unit": "m/s",
+     "kindText": null,
+     "label": "Cruising, tracked by radar",
+     "status": "measured",
+     "mode": "level-airspeed",
+     "method": "tracking radar (34 tracks)",
+     "source": "common-swift-cruise-radar"
+    },
+    "dive": null
+   }
+  },
+  {
+   "id": "common-swift-burst",
+   "name": "Common swift, display burst",
+   "latin": "Apus apus",
+   "art": "art/common-swift.webp",
+   "kind": "bird",
+   "blurb": "In 2010 the researchers called this the highest speed yet measured for a swift in self-powered flight, filmed during \"screaming parties\".",
+   "blurbSources": [],
+   "none": {},
+   "speeds": {
+    "level": {
+     "kmh": 111.96,
+     "range": null,
+     "quoted": "31.1",
+     "unit": "m/s",
+     "kindText": "Level flight · horizontal speed",
+     "label": "Screaming-party burst, filmed",
+     "status": "measured",
+     "mode": "level-groundspeed",
+     "method": "stereo high-speed camera",
+     "source": "common-swift-screaming-party-max"
+    },
+    "dive": null
+   }
+  },
+  {
+   "id": "needletail",
+   "name": "White-throated needletail, the claim",
+   "latin": "Hirundapus caudacutus",
+   "art": "art/needletail.webp",
+   "kind": "ghost",
+   "blurb": "Called the fastest flying bird, or one of the fastest level fliers. None of the sources we found says how 170 km/h was measured.",
+   "blurbSources": [
+    "needletail-169-discover-wildlife"
+   ],
+   "none": {},
+   "speeds": {
+    "level": {
+     "kmh": 170.0,
+     "range": null,
+     "quoted": "170 kph",
+     "unit": "km/h",
+     "kindText": null,
+     "label": "Popular claim, no method given",
+     "status": "myth",
+     "mode": "unknown",
+     "method": "none given in the sources we found",
+     "source": "needletail-170-claim"
+    },
+    "dive": null
+   },
+   "stamp": "myth"
+  },
+  {
+   "id": "homing-pigeon",
+   "name": "Homing pigeon",
+   "latin": "Columba livia",
+   "art": "art/homing-pigeon.webp",
+   "kind": "bird",
+   "blurb": "A racing pigeon cruises about as fast as the merganser, the fastest duck in this race.",
+   "blurbSources": [],
+   "none": {},
+   "speeds": {
+    "level": {
+     "kmh": 71.64,
+     "range": null,
+     "quoted": "19.9",
+     "unit": "m/s",
+     "kindText": null,
+     "label": "Airspeed, GPS with wind correction",
+     "status": "measured",
+     "mode": "level-airspeed",
+     "method": "GPS logger + anemometer wind correction",
+     "source": "homing-pigeon-gps-airspeed"
+    },
+    "dive": null
+   }
+  },
+  {
+   "id": "merganser",
+   "name": "Red-breasted merganser",
+   "latin": "Mergus serrator",
+   "art": "art/merganser.webp",
+   "kind": "bird",
+   "blurb": "The average of 33 radar tracks of migrating birds. A merganser in a hurry may fly faster; we found no measurement of how much.",
+   "blurbSources": [],
+   "none": {},
+   "speeds": {
+    "level": {
+     "kmh": 72.0,
+     "range": null,
+     "quoted": "20.0",
+     "unit": "m/s",
+     "kindText": null,
+     "label": "Cruising, tracked by radar",
+     "status": "measured",
+     "mode": "level-airspeed",
+     "method": "tracking radar (33 tracks)",
+     "source": "red-breasted-merganser-radar"
+    },
+    "dive": null
+   }
+  },
+  {
+   "id": "merganser-130",
+   "name": "Red-breasted merganser, the chart figure",
+   "latin": "Mergus serrator",
+   "art": "art/merganser.webp",
+   "kind": "ghost",
+   "blurb": "A popular list gives a \"maximum airspeed\" of 130 km/h with no source. The only measurement we found is an average cruise of 72 km/h.",
+   "blurbSources": [],
+   "none": {},
+   "speeds": {
+    "level": {
+     "kmh": 130.0,
+     "range": null,
+     "quoted": "130 km/h",
+     "unit": "km/h",
+     "kindText": null,
+     "label": "Popular list, no source given",
+     "status": "myth",
+     "mode": "listed-max-airspeed",
+     "method": "none stated (popular list)",
+     "source": "red-breasted-merganser-chart-130"
+    },
+    "dive": null
+   },
+   "stamp": "myth"
+  },
+  {
+   "id": "mallard",
+   "name": "Mallard",
+   "latin": "Anas platyrhynchos",
+   "art": "art/mallard.webp",
+   "kind": "bird",
+   "blurb": "The everyday park duck, timed on 22 radar tracks of migrating birds.",
+   "blurbSources": [],
+   "none": {},
+   "speeds": {
+    "level": {
+     "kmh": 66.6,
+     "range": null,
+     "quoted": "18.5",
+     "unit": "m/s",
+     "kindText": null,
+     "label": "Cruising, tracked by radar",
+     "status": "measured",
+     "mode": "level-airspeed",
+     "method": "tracking radar (22 tracks)",
+     "source": "mallard-radar"
+    },
+    "dive": null
+   }
+  },
+  {
+   "id": "common-eider",
+   "name": "Common eider",
+   "latin": "Somateria mollissima",
+   "art": "art/common-eider.webp",
+   "kind": "bird",
+   "blurb": "The biggest sample in the radar study: 240 tracks.",
+   "blurbSources": [],
+   "none": {},
+   "speeds": {
+    "level": {
+     "kmh": 64.44,
+     "range": null,
+     "quoted": "17.9",
+     "unit": "m/s",
+     "kindText": null,
+     "label": "Cruising, tracked by radar",
+     "status": "measured",
+     "mode": "level-airspeed",
+     "method": "tracking radar (240 tracks, the largest sample in the dataset)",
+     "source": "common-eider-radar"
+    },
+    "dive": null
+   }
+  },
+  {
+   "id": "mute-swan",
+   "name": "Mute swan",
+   "latin": "Cygnus olor",
+   "art": "art/mute-swan.webp",
+   "kind": "bird",
+   "blurb": "A swan cruising faster than Usain Bolt's top speed.",
+   "blurbSources": [],
+   "none": {},
+   "speeds": {
+    "level": {
+     "kmh": 58.32,
+     "range": null,
+     "quoted": "16.2",
+     "unit": "m/s",
+     "kindText": null,
+     "label": "Cruising, tracked by radar",
+     "status": "measured",
+     "mode": "level-airspeed",
+     "method": "tracking radar (24 tracks)",
+     "source": "mute-swan-radar"
+    },
+    "dive": null
+   }
+  },
+  {
+   "id": "chaffinch",
+   "name": "Chaffinch",
+   "latin": "Fringilla coelebs",
+   "art": "art/chaffinch.webp",
+   "kind": "bird",
+   "blurb": "A small songbird that migrates at about Usain Bolt's top speed.",
+   "blurbSources": [],
+   "none": {},
+   "speeds": {
+    "level": {
+     "kmh": 46.08,
+     "range": null,
+     "quoted": "12.8",
+     "unit": "m/s",
+     "kindText": null,
+     "label": "Cruising, tracked by radar",
+     "status": "measured",
+     "mode": "level-airspeed",
+     "method": "tracking radar (23 tracks)",
+     "source": "chaffinch-radar"
+    },
+    "dive": null
+   }
+  },
+  {
+   "id": "frigatebird",
+   "name": "Frigatebird, the chart figure",
+   "latin": "Fregata",
+   "art": "art/frigatebird.webp",
+   "kind": "ghost",
+   "blurb": "A popular list gives 153 km/h with no source, and we found no measurement behind it.",
+   "blurbSources": [],
+   "none": {},
+   "speeds": {
+    "level": {
+     "kmh": 153.0,
+     "range": null,
+     "quoted": "153 km/h",
+     "unit": "km/h",
+     "kindText": null,
+     "label": "Popular list, no source given",
+     "status": "myth",
+     "mode": "listed-max-airspeed",
+     "method": "none stated (popular list)",
+     "source": "frigatebird-153-claim"
+    },
+    "dive": null
+   },
+   "stamp": "myth"
+  },
+  {
+   "id": "sprinter",
+   "name": "Usain Bolt, top speed",
+   "latin": "Homo sapiens",
+   "art": "art/sprinter.webp",
+   "kind": "reference",
+   "blurb": "His peak, not his average: from the blocks he ran the 100 m in 9.58 s.",
+   "blurbSources": [
+    "usain-bolt-world-record-9-58"
+   ],
+   "none": {},
+   "speeds": {
+    "level": {
+     "kmh": 44.35,
+     "range": null,
+     "quoted": "12.32",
+     "unit": "m/s",
+     "kindText": "Running · ground speed",
+     "label": "Peak speed, laser-measured, Berlin 2009",
+     "status": "measured",
+     "mode": "level-groundspeed",
+     "method": "laser distance measurement (LAVEG)",
+     "source": "usain-bolt-100m-top-speed"
+    },
+    "dive": {
+     "kmh": 44.35,
+     "range": null,
+     "quoted": "12.32",
+     "unit": "m/s",
+     "kindText": "Running · ground speed",
+     "label": "Peak speed, laser-measured, Berlin 2009",
+     "status": "measured",
+     "mode": "level-groundspeed",
+     "method": "laser distance measurement (LAVEG)",
+     "source": "usain-bolt-100m-top-speed"
+    }
+   }
+  },
+  {
+   "id": "car",
+   "name": "Car at Texas's 85 mph limit",
+   "latin": "",
+   "art": "art/car.webp",
+   "kind": "reference",
+   "blurb": "State Highway 130 near Austin, the highest speed limit in the US when it opened in 2012.",
+   "blurbSources": [],
+   "none": {},
+   "speeds": {
+    "level": {
+     "kmh": 136.79,
+     "range": null,
+     "quoted": "85 mph",
+     "unit": "mph",
+     "kindText": "Driving · posted speed limit",
+     "label": "Posted limit, Texas SH 130",
+     "status": "limit",
+     "mode": "level-groundspeed",
+     "method": "posted legal limit",
+     "source": "texas-sh130-85mph"
+    },
+    "dive": {
+     "kmh": 136.79,
+     "range": null,
+     "quoted": "85 mph",
+     "unit": "mph",
+     "kindText": "Driving · posted speed limit",
+     "label": "Posted limit, Texas SH 130",
+     "status": "limit",
+     "mode": "level-groundspeed",
+     "method": "posted legal limit",
+     "source": "texas-sh130-85mph"
+    }
+   }
+  }
+ ],
+ "myths": [
+  {
+   "title": "The peregrine's 389 km/h",
+   "says": "Peregrines dive at 389 km/h (242 mph).",
+   "truth": "That is one falconer's falcon diving after a lure in 1999, with skydivers falling alongside, logged by an altimeter chip. We found no journal paper reporting it. Guinness says \"reportedly\". A 2014 paper repeats \"more than 320 km/h\", and one of the papers it cites for that is by a different Franklin, about seed-eating birds in Australian savannas. The fastest falcon dives measured with known accuracy are a gyrfalcon's 187–209 km/h. A physics model says an ideal falcon could reach 320–403 km/h (more if its body were more streamlined), so the big number is possible; what is missing is a measurement of it published with its accuracy.",
+   "sources": [
+    "peregrine-dive-guinness-389",
+    "peregrine-dive-ponitz-claim-320",
+    "gyrfalcon-dive-optical-tracker",
+    "peregrine-dive-tucker-ideal-model"
+   ]
+  },
+  {
+   "title": "The needletail's 170 km/h",
+   "says": "The white-throated needletail is the fastest flying bird, at 170 km/h.",
+   "truth": "None of the sources we found says how that was measured. The highest measured level speed for a swift that we found is 112 km/h, a common swift in a short display burst, and the same species cruises at 35 km/h.",
+   "sources": [
+    "needletail-170-claim",
+    "needletail-169-discover-wildlife",
+    "common-swift-screaming-party-max",
+    "common-swift-cruise-radar"
+   ]
+  },
+  {
+   "title": "The merganser's 130 km/h",
+   "says": "The red-breasted merganser has a maximum airspeed of 130 km/h.",
+   "truth": "The list gives no source, and we found no measurement anywhere near it. The only one we found is tracking radar on 33 migrating flights, which averaged 72 km/h. A merganser in a hurry may well fly faster than it cruises, but we found no measurement of 130. The same list ranks dives and level flight in one column.",
+   "sources": [
+    "red-breasted-merganser-chart-130",
+    "red-breasted-merganser-radar"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "peregrine-dive-guinness-389",
+   "bird": "Peregrine falcon",
+   "mode": "dive",
+   "method": "onboard instrument skydiver (altimeter chip on falcon, falconer skydiving alongside)",
+   "status": "disputed",
+   "url": "https://www.guinnessworldrecords.com/world-records/70929-fastest-bird-diving",
+   "quote": "was reportedly clocked at 242 mph (389.46 km/h)",
+   "note": "The famous chart number. Ken Franklin's falcon 'Frightful', released from a Cessna at 17,000 ft, chasing a skydiving falconer (1999; National Geographic TV). Guinness itself hedges ('reportedly', 'experimental dives'). Never published in a peer-reviewed journal; the same page gives ~320 km/h (200 mph) as the estimated terminal velocity in ideal conditions."
+  },
+  {
+   "id": "peregrine-dive-ponitz-claim-320",
+   "bird": "Peregrine falcon",
+   "mode": "dive",
+   "method": "literature citation (not measured in this study)",
+   "status": "disputed",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3914994/",
+   "quote": "During a dive peregrines can reach velocities of more than 320 km",
+   "note": "Ponitz et al. 2014 PLOS ONE abstract. The >320 km/h is cited to refs [3]-[10], not measured. Ref [10] in the reference list is 'Franklin DC (1999) Evidence of disarray amongst granivorous bird assemblages in the savannas of northern Australia' -- the wrong Franklin (a bird-ecology paper, not Ken Franklin's falcon dives). BioNumbers (bionumbers.hms.harvard.edu id 112867) repeats this >320 figure and adds '389 km/h according to Wiki link'."
+  },
+  {
+   "id": "peregrine-dive-ponitz-measured",
+   "bird": "Peregrine falcon",
+   "mode": "dive",
+   "method": "stereo high-speed cameras (trained falcon diving along a 60 m dam wall)",
+   "status": "measured",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3914994/",
+   "quote": "Maximum velocity during the dive was 22.5",
+   "note": "Same paper: the dive the authors actually measured peaked at 22.5 m/s (81 km/h) at a ~51 degree flight-path angle. A short 60 m dive cannot reach terminal speed, so this is a floor, not a typical hunting stoop -- but it is the only number in the paper that was measured."
+  },
+  {
+   "id": "peregrine-dive-tucker-ideal-model",
+   "bird": "Peregrine falcon (modelled 'ideal falcon')",
+   "mode": "dive",
+   "method": "mathematical model (aerodynamic theory)",
+   "status": "estimated",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:9427673%20AND%20SRC:MED&resultType=core&format=json",
+   "quote": "ideal falcons can reach top speeds of 89-112 m s-1 in a vertical dive",
+   "note": "Tucker 1998 J Exp Biol 201:403-414 abstract (served via Europe PMC REST API JSON). 89-112 m/s = 320-403 km/h for 0.5-2 kg falcons with parasite drag coefficient 0.18; 138-174 m/s if the coefficient drops to 0.07. The abstract also says published estimates 'range up to 157 m s-1, although speeds this high have never been accurately measured', and ends 'whether they achieve those speeds remains to be investigated'. Theory, not observation."
+  },
+  {
+   "id": "peregrine-dive-stanford-essay-200mph",
+   "bird": "Peregrine falcon",
+   "mode": "dive",
+   "method": "secondary summary (Ehrlich, Dobkin & Wheye 'Birder's Handbook' essays)",
+   "status": "disputed",
+   "url": "https://web.stanford.edu/group/stanfordbirds/text/essays/How_Fast.html",
+   "quote": "it has been reported that a Peregrine Falcon can stoop at speeds of 200 mph (100 mph may be nearer the norm)",
+   "note": "University-hosted essay hedges the 200 mph (322 km/h) claim and suggests ~100 mph (161 km/h) as typical. Alerstam 1987 (Ibis 129:267-273, tracking radar on wild stoops) is widely cited for maxima of roughly 31-39 m/s over 10 s intervals, but the paper itself could not be fetched (see unverified.md)."
+  },
+  {
+   "id": "peregrine-level-radar",
+   "bird": "Peregrine falcon",
+   "mode": "level-airspeed",
+   "method": "tracking radar (Bruderer & Boldt 2001 data, 13 tracks)",
+   "status": "measured",
+   "url": "https://journals.plos.org/plosbiology/article/file?type=supplementary&id=10.1371/journal.pbio.0050197.sd001",
+   "quote": "Falco peregrinus • 12.1",
+   "note": "Alerstam et al. 2007 PLoS Biology, Protocol S1 (PDF table). Value is mean equivalent airspeed Ue in m/s for continuous flapping flight tracked by radar (columns: Ue, sd, Uz, n tracks, track time s). km/h = m/s x 3.6. Cruising migration speed, not a maximum. 12.1 m/s = 43.6 km/h. Compare Ponitz et al. 2014's claim of 'up to 150 km h-1' in horizontal flight, cited only to a handbook and a popular book."
+  },
+  {
+   "id": "gyrfalcon-dive-optical-tracker",
+   "bird": "Gyrfalcon",
+   "mode": "dive",
+   "method": "optical tracking device (3-D track of trained falcon)",
+   "status": "measured",
+   "url": "https://scholars.duke.edu/publication/842267",
+   "quote": "the falcon accelerated to speed limits between 52 and 58 m s-1 in the seven fastest dives",
+   "note": "Tucker, Cade & Tucker 1998 J Exp Biol 201:2061. 52-58 m/s = 187-209 km/h; the authors call these 'the fastest ever measured with known accuracy in animals'. The falcon chose to brake; theory says >70 m/s (252 km/h) was possible. Popular charts quote 209 km/h for the gyrfalcon -- one of the few chart numbers that traces to a real measurement."
+  },
+  {
+   "id": "common-swift-screaming-party-max",
+   "bird": "Common swift",
+   "mode": "level-groundspeed",
+   "method": "stereo high-speed camera",
+   "status": "measured",
+   "url": "https://lup.lub.lu.se/search/publication/8b79bdb9-8fc7-4109-a422-fa617647a84c",
+   "quote": "The highest record was 31.1 ms-1 which is the highest measured yet for a swift in self powered flight.",
+   "note": "Henningsson, Johansson & Hedenström 2010 J Avian Biol 41:94-98. 31.1 m/s = 112 km/h peak horizontal speed during 'screaming party' display flights; mean 20.9 m/s (75 km/h). Camera-measured speed relative to the ground over short distances, not sustained airspeed. This is the record the needletail myth is usually compared with."
+  },
+  {
+   "id": "common-swift-cruise-radar",
+   "bird": "Common swift",
+   "mode": "level-airspeed",
+   "method": "tracking radar (34 tracks)",
+   "status": "measured",
+   "url": "https://journals.plos.org/plosbiology/article/file?type=supplementary&id=10.1371/journal.pbio.0050197.sd001",
+   "quote": "Apus apus 9.7 2.0 0.4 34 18570",
+   "note": "Alerstam et al. 2007 PLoS Biology, Protocol S1 (PDF table). Value is mean equivalent airspeed Ue in m/s for continuous flapping flight tracked by radar (columns: Ue, sd, Uz, n tracks, track time s). km/h = m/s x 3.6. Cruising migration speed, not a maximum. 9.7 m/s = 34.9 km/h. Same bird, one-third of its display-flight peak: a swift's 'speed' depends entirely on which flight you measure. Popular lists say swifts are 'regularly cruising around 110kph in level flight' (Discover Wildlife), mixing the display peak with cruising."
+  },
+  {
+   "id": "needletail-170-claim",
+   "bird": "White-throated needletail",
+   "mode": "unknown",
+   "method": "none given in the sources we found",
+   "status": "myth",
+   "url": "https://www.nzbirdsonline.org.nz/species/white-throated-needletail",
+   "quote": "They are reported to be the fastest flying bird, travelling at 170 kph",
+   "note": "The same sentence goes on to cite 'one source' for 349 kph in straight flight. No measurement method has ever been published for either. Henningsson et al. 2010 call 31.1 m/s (112 km/h, common swift) 'the highest measured yet for a swift in self powered flight' (see common-swift-screaming-party-max). Cornell's BirdNET species page shows the Wikipedia summary calling 170 km/h 'unverified because the methods used to measure its speed have not been published' and suggesting 75 km/h is more likely (Wikipedia text, pointer only)."
+  },
+  {
+   "id": "needletail-169-discover-wildlife",
+   "bird": "White-throated needletail",
+   "mode": "level-groundspeed",
+   "method": "none stated (popular list)",
+   "status": "myth",
+   "url": "https://www.discoverwildlife.com/animal-facts/birds/fastest-birds-world",
+   "quote": "one of the fastest level fliers at 169kph",
+   "note": "BBC Discover Wildlife 'fastest birds' list (Dec 2025). The headline calls it a bird 'that can cruise at 169kph for hours'. No source given. Same list mixes dive figures (peregrine 380kph, golden eagle 320kph) with level flight in one ranking."
+  },
+  {
+   "id": "annas-hummingbird-courtship-dive",
+   "bird": "Anna's hummingbird",
+   "mode": "courtship-display",
+   "method": "high-speed and conventional video",
+   "status": "measured",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2817121/",
+   "quote": "at which time it reached a maximum of 27.3",
+   "note": "Clark 2009 Proc R Soc B 276:3047. 27.3 +/- 3.2 m/s (paper gives 97 km/h; 27.3 x 3.6 = 98.3) = 385 body lengths per second, the highest known length-specific speed of any vertebrate. Gravity-assisted courtship dive, wings folded. In a wind tunnel the same males reach only ~15 m/s (215 body lengths/s) in forward flight. Clark notes peregrines reported at ~200 body lengths/s (70 m/s, citing Tucker et al. 1998)."
+  },
+  {
+   "id": "homing-pigeon-gps-airspeed",
+   "bird": "Rock dove (homing pigeon)",
+   "mode": "level-airspeed",
+   "method": "GPS logger + anemometer wind correction",
+   "status": "measured",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8131938/",
+   "quote": "Birds flew with a mean airspeed of 19.9",
+   "note": "'Fine-scale changes in speed and altitude suggest protean movements in homing pigeon flights' (PMC8131938). 19.9 m/s = 71.6 km/h mean airspeed; overall max 23.0 m/s (83 km/h). Only flights with average wind <2 m/s were kept, so airspeed and ground speed are close here."
+  },
+  {
+   "id": "mallard-radar",
+   "bird": "Mallard",
+   "mode": "level-airspeed",
+   "method": "tracking radar (22 tracks)",
+   "status": "measured",
+   "url": "https://journals.plos.org/plosbiology/article/file?type=supplementary&id=10.1371/journal.pbio.0050197.sd001",
+   "quote": "Anas platyrhynchos 18.5 2.3 0.3 22 7470",
+   "note": "Alerstam et al. 2007 PLoS Biology, Protocol S1 (PDF table). Value is mean equivalent airspeed Ue in m/s for continuous flapping flight tracked by radar (columns: Ue, sd, Uz, n tracks, track time s). km/h = m/s x 3.6. Cruising migration speed, not a maximum. 18.5 m/s = 66.6 km/h."
+  },
+  {
+   "id": "common-eider-radar",
+   "bird": "Common eider",
+   "mode": "level-airspeed",
+   "method": "tracking radar (240 tracks, the largest sample in the dataset)",
+   "status": "measured",
+   "url": "https://journals.plos.org/plosbiology/article/file?type=supplementary&id=10.1371/journal.pbio.0050197.sd001",
+   "quote": "Somateria mollissima 17.9 2.4 0.0 240 79218",
+   "note": "Alerstam et al. 2007 PLoS Biology, Protocol S1 (PDF table). Value is mean equivalent airspeed Ue in m/s for continuous flapping flight tracked by radar (columns: Ue, sd, Uz, n tracks, track time s). km/h = m/s x 3.6. Cruising migration speed, not a maximum. 17.9 m/s = 64.4 km/h. Compare the Stanford/Birder's Handbook essay: 'an eider duck having the fastest accurately clocked air speed of about 47 mph' (76 km/h) -- an older single-clocking figure versus a 240-track mean."
+  },
+  {
+   "id": "red-breasted-merganser-radar",
+   "bird": "Red-breasted merganser",
+   "mode": "level-airspeed",
+   "method": "tracking radar (33 tracks)",
+   "status": "measured",
+   "url": "https://journals.plos.org/plosbiology/article/file?type=supplementary&id=10.1371/journal.pbio.0050197.sd001",
+   "quote": "Mergus serrator 20.0 2.9 0.2 33 13430",
+   "note": "Alerstam et al. 2007 PLoS Biology, Protocol S1 (PDF table). Value is mean equivalent airspeed Ue in m/s for continuous flapping flight tracked by radar (columns: Ue, sd, Uz, n tracks, track time s). km/h = m/s x 3.6. Cruising migration speed, not a maximum. 20.0 m/s = 72 km/h."
+  },
+  {
+   "id": "red-breasted-merganser-chart-130",
+   "bird": "Red-breasted merganser",
+   "mode": "listed-max-airspeed",
+   "method": "none stated (popular list)",
+   "status": "myth",
+   "url": "https://www.worldatlas.com/articles/the-fastest-birds-in-the-world.html",
+   "quote": "9 Red-breasted merganser 130 km/h (81 mph)",
+   "note": "WorldAtlas ranks 'Fastest Birds In The World By Maximum Airspeed'. 130 km/h is 1.8x the 33-track radar mean of 72 km/h (red-breasted-merganser-radar); no source given. The same table puts dives (peregrine 389, golden eagle 322) and level flight (needletail 170) in one 'maximum airspeed' column and attributes the needletail figure to Guinness."
+  },
+  {
+   "id": "mute-swan-radar",
+   "bird": "Mute swan",
+   "mode": "level-airspeed",
+   "method": "tracking radar (24 tracks)",
+   "status": "measured",
+   "url": "https://journals.plos.org/plosbiology/article/file?type=supplementary&id=10.1371/journal.pbio.0050197.sd001",
+   "quote": "Cygnus olor 16.2 1.6 0.1 24 8540",
+   "note": "Alerstam et al. 2007 PLoS Biology, Protocol S1 (PDF table). Value is mean equivalent airspeed Ue in m/s for continuous flapping flight tracked by radar (columns: Ue, sd, Uz, n tracks, track time s). km/h = m/s x 3.6. Cruising migration speed, not a maximum. 16.2 m/s = 58.3 km/h. A 10.6 kg bird cruising faster than a peregrine's 43.6 km/h cruise."
+  },
+  {
+   "id": "chaffinch-radar",
+   "bird": "Common chaffinch",
+   "mode": "level-airspeed",
+   "method": "tracking radar (23 tracks)",
+   "status": "measured",
+   "url": "https://journals.plos.org/plosbiology/article/file?type=supplementary&id=10.1371/journal.pbio.0050197.sd001",
+   "quote": "Fringilla coelebs 12.8 1.9 0.2 23 8410",
+   "note": "Alerstam et al. 2007 PLoS Biology, Protocol S1 (PDF table). Value is mean equivalent airspeed Ue in m/s for continuous flapping flight tracked by radar (columns: Ue, sd, Uz, n tracks, track time s). km/h = m/s x 3.6. Cruising migration speed, not a maximum. 12.8 m/s = 46.1 km/h. A 22 g songbird migrating at about the same airspeed as a cruising peregrine (12.1 m/s). No comparable radar figure found for house sparrow (not a migrant in the dataset)."
+  },
+  {
+   "id": "golden-eagle-dive-claim",
+   "bird": "Golden eagle",
+   "mode": "dive",
+   "method": "compiled factsheet (no measurement cited)",
+   "status": "myth",
+   "url": "https://ielc.libguides.com/sdzg/factsheets/goldeneagle/behavior",
+   "quote": "Dives with wings tightly closed, legs up against tail - 240-320 km/h (149-199 mph)",
+   "note": "San Diego Zoo Wildlife Alliance factsheet, a compilation citing handbooks. No primary measurement of a golden eagle dive was found. WorldAtlas lists 322 km/h, Discover Wildlife 'as fast as 320kph'. Same factsheet gives fast gliding 'up to 190 km/hr'."
+  },
+  {
+   "id": "frigatebird-153-claim",
+   "bird": "Frigatebird",
+   "mode": "listed-max-airspeed",
+   "method": "none stated (popular list)",
+   "status": "myth",
+   "url": "https://www.worldatlas.com/articles/the-fastest-birds-in-the-world.html",
+   "quote": "7 Frigatebird 153 km/h (95 mph)",
+   "note": "No primary measurement found. Discover Wildlife says 'capable of cruising around 150kph'. No tracking study reporting a figure near this was found."
+  },
+  {
+   "id": "usain-bolt-100m-top-speed",
+   "bird": "Human (Usain Bolt, 100 m world record, Berlin 2009)",
+   "mode": "level-groundspeed",
+   "method": "laser distance measurement (LAVEG)",
+   "status": "measured",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10669785/",
+   "quote": "reached the highest velocity of 12.32 m/s on a 52 m run",
+   "note": "12.32 m/s = 44.4 km/h peak, held for 50-100 m. Other analyses of the same race are reported at up to 12.42 m/s (44.7 km/h; Graubner & Nixdorf 2011, seen only as a secondary citation), so method and averaging window matter."
+  },
+  {
+   "id": "texas-sh130-85mph",
+   "bird": "Car on Texas SH 130 (highest US speed limit)",
+   "mode": "level-groundspeed",
+   "method": "posted legal limit",
+   "status": "limit",
+   "url": "https://www.nhpr.org/npr-blogs/2012-09-07/texas-road-will-inaugurate-85-mph-speed-limit-nations-highest",
+   "quote": "The highest speed limit in America will be officially unveiled in November, when drivers on one portion of a Texas highway will be allowed to reach 85 mph",
+   "note": "NPR (Bill Chappell, 2012-09-07, syndicated on NHPR). 85 mph = 136.8 km/h. A posted legal limit, not a measurement, and 'highest' as of 2012."
+  },
+  {
+   "id": "annas-hummingbird-body-lengths",
+   "bird": "Anna's hummingbird",
+   "mode": "courtship-display",
+   "method": "high-speed and conventional video",
+   "status": "measured",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2817121/",
+   "quote": "The average maximum speed of 385 bl s −1 sets a new record for maximum length-specific speed attained by a vertebrate.",
+   "note": "Clark 2009. bl = body lengths."
+  },
+  {
+   "id": "usain-bolt-world-record-9-58",
+   "bird": "Human (Usain Bolt, 100 m world record, Berlin 2009)",
+   "mode": "level-groundspeed",
+   "method": "official race time",
+   "status": "measured",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10669785/",
+   "quote": "the men’s 100 m world record of 9.58 s, set by Usain Bolt in the 2009 Berlin World Championships in Athletics",
+   "note": "His average over 100 m from blocks; his peak (12.32 m/s) is what races here."
+  },
+  {
+   "id": "annas-hummingbird-wind-tunnel",
+   "bird": "Anna's hummingbird",
+   "mode": "level-airspeed",
+   "method": "wind tunnel (Clark & Dudley 2009, cited by Clark 2009)",
+   "status": "measured",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2817121/",
+   "quote": "Male Anna's hummingbirds reach an average maximum speed of 215 bl s −1 (15 m s −1 ) in forward flight in a wind tunnel",
+   "note": "Top forward-flight airspeed in a wind tunnel, 15 m/s = 54 km/h."
+  },
+  {
+   "id": "golden-eagle-glide-claim",
+   "bird": "Golden eagle",
+   "mode": "gliding",
+   "method": "compiled factsheet (no measurement cited)",
+   "status": "myth",
+   "url": "https://ielc.libguides.com/sdzg/factsheets/goldeneagle/behavior",
+   "quote": "Fast gliding - up to 190 km/hr (118 mph)",
+   "note": "Same San Diego Zoo factsheet as the dive figure; no method given."
+  }
+ ]
+}

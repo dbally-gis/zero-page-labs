@@ -1,0 +1,306 @@
+[
+  {
+    "id": "habituation-repeat-toy",
+    "claim": "Cats lose interest in a toy they have already played with: play intensity falls with each repeat exposure to the same toy.",
+    "url": "https://www.cambridge.org/core/journals/animal-welfare/article/cats-just-want-to-have-fun-associations-between-play-and-welfare-in-domestic-cats/03F9B841EFF468344BC1B0D01D37CBC6",
+    "quote": "Cats have previously been observed to become habituated to toys quickly",
+    "kind": "peer-reviewed",
+    "note": "Henning et al. 2023, Animal Welfare 32:e9, citing Hall, Bradshaw & Robinson 2002 (Applied Animal Behaviour Science 79:263-271). Secondary summary of the 2002 lab study."
+  },
+  {
+    "id": "habituation-three-sessions",
+    "claim": "In the original experiment, cats offered the same small fake-fur toy three times in a row played less intensely each time.",
+    "url": "https://gwern.net/doc/cat/psychology/2019-delgado.pdf",
+    "quote": "three times in succession—they began to show decreased play intensity",
+    "kind": "review",
+    "note": "Delgado & Hecht 2019, Applied Animal Behaviour Science 214:1-17 (doi 10.1016/j.applanim.2019.03.004), describing Hall et al. 2002. URL is a third-party mirror of the PDF; text extracts with pypdf but some passages lose spaces, so quotes were picked from cleanly spaced text. Hall 2002 used 13 group-housed neutered lab cats aged 5-8 (experiments 1-2), not home pets."
+  },
+  {
+    "id": "novel-toy-rebound",
+    "claim": "Swapping in a new toy brings play back, sometimes stronger than at the start (post-inhibitory rebound).",
+    "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/6266B8053099D0BB3F8D441F1ADF5CDA/S0962728600032401a.pdf/play-and-welfare-in-domestic-cats-current-knowledge-and-future-directions.pdf",
+    "quote": "rebounds when a novel toy is presented",
+    "kind": "review",
+    "note": "Henning, Fernandez, Nielsen & Hazel 2022, Animal Welfare 31:407-421, citing Hall et al. 2002. Publisher PDF with clean extractable text. The new toy in Hall 2002 differed in colour (and in one experiment odour)."
+  },
+  {
+    "id": "short-interval-more-intense",
+    "claim": "How long the break is between sessions matters: after short breaks, a new toy produced more intense play than after long breaks.",
+    "url": "https://www.catwatchnewsletter.com/?p=3505",
+    "quote": "cats play more intensively when short intervals exist between play sessions",
+    "kind": "other",
+    "note": "CatWatch (newsletter associated with Cornell Feline Health Center) paraphrasing Hall's interval experiment. The exact timings in Hall 2002 (5 min vs 25-45 min breaks) could not be quote-verified; see unverified.md. The rebound was measured when the toy was changed, so don't model it as 'same toy, short break = more play'."
+  },
+  {
+    "id": "toy-features-predict-play",
+    "claim": "Three toy features predict how much a cat will play with it: size, how prey-like it is, and novelty.",
+    "url": "https://gwern.net/doc/cat/psychology/2019-delgado.pdf",
+    "quote": "Toy size, similarity to prey, and novelty are all predictors of a cat’s play response to toys.",
+    "kind": "review",
+    "note": "Delgado & Hecht 2019 review. Note the curly apostrophe in cat’s."
+  },
+  {
+    "id": "mouse-sized-preferred",
+    "claim": "Cats preferred toys about the size of a mouse.",
+    "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/6266B8053099D0BB3F8D441F1ADF5CDA/S0962728600032401a.pdf/play-and-welfare-in-domestic-cats-current-knowledge-and-future-directions.pdf",
+    "quote": "cats preferred toys similar in size to a mouse",
+    "kind": "review",
+    "note": "Henning et al. 2022 review citing Hall et al. 2002. Small sample lab studies."
+  },
+  {
+    "id": "hunger-larger-toys",
+    "claim": "Hunger changes play: cats normally go for small mouse-like toys first, but hungry cats are more willing to tackle a larger, rat-sized toy.",
+    "url": "https://gwern.net/doc/cat/psychology/2019-delgado.pdf",
+    "quote": "when hungry, are more willing to interact with a larger, rat-like toy",
+    "kind": "review",
+    "note": "Delgado & Hecht 2019 summarising Hall 1998 and Hall & Bradshaw 1998 (Applied Animal Behaviour Science 58:143-150). The 1998 abstract itself was not reachable (ScienceDirect 403)."
+  },
+  {
+    "id": "hunger-more-intense-play",
+    "claim": "The hungrier a cat was, the more intense and longer its play with a toy.",
+    "url": "https://icatcare.org/articles/understanding-the-hunting-behaviour-of-cats",
+    "quote": "the hungrier the cat was at the time of object play, the more intense and prolonged the play sessions were.",
+    "kind": "welfare-org",
+    "note": "International Cat Care, summarising Hall & Bradshaw 1998 without citation."
+  },
+  {
+    "id": "prey-like-toys-longer-play",
+    "claim": "Adult cats play harder and longer with toys that resemble real prey.",
+    "url": "https://icatcare.org/articles/understanding-the-hunting-behaviour-of-cats",
+    "quote": "Studies have found that adult cats show more intense and prolonged play with toys that resemble actual prey items.",
+    "kind": "welfare-org",
+    "note": "International Cat Care. Hall et al. 2002 name the prey-like cues as texture and small size; Delgado & Hecht list fake fur, small size and movement."
+  },
+  {
+    "id": "moving-toys-preferred",
+    "claim": "In a preference test, cats chose toys that moved over toys that stayed still.",
+    "url": "https://gwern.net/doc/cat/psychology/2019-delgado.pdf",
+    "quote": "cats preferred toys that moved (feathers attached to a rod or wire) over inanimate toys",
+    "kind": "review",
+    "note": "Delgado & Hecht 2019 citing Vitale Shreve et al. 2017. In that study's overall ranking, toys came behind human interaction and food (see social-interaction-preferred)."
+  },
+  {
+    "id": "movement-away-triggers-chase",
+    "claim": "Movement away from the cat is a particularly strong trigger for chasing.",
+    "url": "https://gwern.net/doc/cat/psychology/2019-delgado.pdf",
+    "quote": "away from the cat appears to be a particularly strong elicitor of chasing behavior",
+    "kind": "review",
+    "note": "Delgado & Hecht 2019 citing Leyhausen 1979, an observational ethology classic, not a controlled test. No controlled study comparing toys moving toward versus away from the cat was found."
+  },
+  {
+    "id": "jerky-random-movement",
+    "claim": "Welfare guidance: move a wand toy in jerky, random movements.",
+    "url": "https://icatcare.org/articles/playing-with-your-cat",
+    "quote": "Move the toy in front of your cat in jerking random movements and watch them leap.",
+    "kind": "welfare-org",
+    "note": "International Cat Care. The same page lists 'random, quick, stop/start' movement among toy preferences."
+  },
+  {
+    "id": "pause-then-pounce",
+    "claim": "Cats stalk, wait for the movement to stop, then pounce, so a lure that pauses invites the pounce.",
+    "url": "https://www.catwatchnewsletter.com/?p=3505",
+    "quote": "It is natural for cats to stalk their prey, wait for a stop in movement and then pounce.",
+    "kind": "other",
+    "note": "Expert opinion (Johnson-Bennett) in CatWatch, not an experimental finding."
+  },
+  {
+    "id": "hunting-approach-speeds-up",
+    "claim": "A hunting cat approaches slowly, speeds up to a sprint as it closes in, then stops and tenses before the strike.",
+    "url": "https://icatcare.org/articles/understanding-the-hunting-behaviour-of-cats",
+    "quote": "Slow movements are used on the initial approach, which may speed up to a sprint the closer the cat gets to their prey.",
+    "kind": "welfare-org",
+    "note": "International Cat Care. The next sentence describes the stop and tense hold before springing. The listed sequence is: search, locate, approach, capture, kill, manipulate, consume."
+  },
+  {
+    "id": "play-mirrors-predatory-sequence",
+    "claim": "Play runs through the cat's predatory sequence: search, stalk, chase, pounce, catch and manipulate.",
+    "url": "https://icatcare.org/articles/playing-with-your-cat",
+    "quote": "Play explores all parts of a cat’s natural predatory sequence: search, stalk, chase, pounce, catch and manipulate.",
+    "kind": "welfare-org",
+    "note": "International Cat Care."
+  },
+  {
+    "id": "playful-mood-signals",
+    "claim": "Signs a cat is in a playful mood include a stalking posture: crouched legs with the head lowered.",
+    "url": "https://icatcare.org/articles/playing-with-your-cat",
+    "quote": "Stalking posture, crouched legs, head lowered",
+    "kind": "welfare-org",
+    "note": "International Cat Care list item. Other listed signs: eyes focused intently on an object, sudden erratic movements, increased energy."
+  },
+  {
+    "id": "hunt-success-under-half",
+    "claim": "Real hunts usually fail: fewer than half of hunting attempts succeed.",
+    "url": "https://icatcare.org/articles/understanding-the-hunting-behaviour-of-cats",
+    "quote": "it’s estimated that there’s a less than 50% chance of success at each hunting attempt",
+    "kind": "welfare-org",
+    "note": "International Cat Care, no primary citation given. Delgado & Hecht also cite 'approximately half' (Rochlitz 2005) and use it to question whether laser play is inherently frustrating."
+  },
+  {
+    "id": "let-cat-catch",
+    "claim": "Let the cat catch and 'kill' the toy every so often so it doesn't get frustrated.",
+    "url": "https://cats.org.uk/help-and-advice/cats-and-play",
+    "quote": "Allow them to catch and ‘kill’ the toy periodically to stop them getting frustrated.",
+    "kind": "welfare-org",
+    "note": "Cats Protection (UK). Uses curly single quotes around kill."
+  },
+  {
+    "id": "laser-no-catch-frustration",
+    "claim": "Games that leave out the pounce or catch can frustrate cats. A laser pointer allows a stalk and chase but no catch, so finish with a toy the cat can catch.",
+    "url": "https://icatcare.org/articles/playing-with-your-cat",
+    "quote": "Some games/toys can cause frustration if the pounce/catch parts of the sequence are missing.",
+    "kind": "welfare-org",
+    "note": "International Cat Care. The next sentence on the page recommends switching from a laser pointer to a wand toy to end the game."
+  },
+  {
+    "id": "laser-arb-association",
+    "claim": "In a survey, owners who used laser pointers more often reported more abnormal repetitive behaviours (such as chasing lights or shadows) in their cats.",
+    "url": "https://www.mdpi.com/2076-2615/11/8/2178",
+    "quote": "Overall, the more frequently LLP toys were used, the more likely guardians were to report ARBs in their cats.",
+    "kind": "peer-reviewed",
+    "note": "Kogan & Grigg 2021, Animals 11:2178. Online survey, n=618 responses, mostly US women. Correlational and owner-reported, so it does not show that lasers cause the behaviours. 45.5% of respondents used laser toys."
+  },
+  {
+    "id": "laser-arb-replication",
+    "claim": "A second survey recruited a different way found the same association between frequent laser-pointer use and repetitive behaviours.",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:35435787%20AND%20SRC:MED&resultType=core&format=json",
+    "quote": "guardians frequently using LLPs with their cats reported significantly more pARBs",
+    "kind": "peer-reviewed",
+    "note": "Grigg & Kogan 2024 (J Appl Anim Welf Sci). Amazon Mechanical Turk survey, n=468; still correlational. URL is the Europe PMC REST API (JSON abstract) because PubMed blocks scripted fetches."
+  },
+  {
+    "id": "play-reduces-predation",
+    "claim": "In a controlled field trial, 5-10 minutes of daily object play cut the number of prey cats brought home by 25%. High-meat food cut it by 36%.",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33577746%20AND%20SRC:MED&resultType=core&format=json",
+    "quote": "Households where a high meat protein, grain-free food was provided, and households where 5-10 min of daily object play was introduced, recorded decreases of 36% and 25%, respectively",
+    "kind": "peer-reviewed",
+    "note": "Cecchetti et al. 2021, Current Biology 31:1107-1111 (doi 10.1016/j.cub.2020.12.044). UK households with outdoor cats over 12 weeks; the measure is prey brought home, not total kills. Cell.com returns 403 to scripts, so the URL is the Europe PMC REST API returning the abstract as JSON. The same abstract reports puzzle feeders raised numbers by 33% and bells had no discernible effect."
+  },
+  {
+    "id": "predation-trial-play-protocol",
+    "claim": "The play in that trial copied a hunt: a feather on a wand to stalk, chase and pounce, then a toy mouse to 'kill' at the end.",
+    "url": "https://news-archive.exeter.ac.uk/2021/february/articles/playandmeatyfoodreducehun.html",
+    "quote": "Owners also gave cats a toy mouse to play with after each \"hunt\", mimicking a real kill.",
+    "kind": "other",
+    "note": "University of Exeter press release about Cecchetti et al. 2021. The page uses straight double quotes around hunt."
+  },
+  {
+    "id": "variety-of-games-qol",
+    "claim": "In a survey of 1,591 owners, cats who played a greater number of different games had higher quality-of-life scores. The amount of daily play time did not show this link.",
+    "url": "https://www.cambridge.org/core/journals/animal-welfare/article/cats-just-want-to-have-fun-associations-between-play-and-welfare-in-domestic-cats/03F9B841EFF468344BC1B0D01D37CBC6",
+    "quote": "daily play times were not significantly associated with cat QOL scores",
+    "kind": "peer-reviewed",
+    "note": "Henning et al. 2023, Animal Welfare 32:e9. Online survey of owners in 55 countries. The abstract says that more games was associated with higher QOL. Daily play time was associated with relationship quality, not QOL."
+  },
+  {
+    "id": "play-problem-behaviour-null",
+    "claim": "Caution: the same large survey found no significant link between play and problem behaviours.",
+    "url": "https://www.cambridge.org/core/journals/animal-welfare/article/cats-just-want-to-have-fun-associations-between-play-and-welfare-in-domestic-cats/03F9B841EFF468344BC1B0D01D37CBC6",
+    "quote": "No significant associations were found between play and problem behaviours.",
+    "kind": "peer-reviewed",
+    "note": "Henning et al. 2023. Owners did report distress-related changes in behaviour when play was absent. Use this to temper any 'play fixes bad behaviour' copy."
+  },
+  {
+    "id": "few-owners-rotate-toys",
+    "claim": "Few owners rotate toys: in one survey, only 22% did.",
+    "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/6266B8053099D0BB3F8D441F1ADF5CDA/S0962728600032401a.pdf/play-and-welfare-in-domestic-cats-current-knowledge-and-future-directions.pdf",
+    "quote": "only 22% of cat guardians reported that they rotate availability of their cat’s toys",
+    "kind": "review",
+    "note": "Henning et al. 2022 citing Strickler & Shull 2014 (J Vet Behav 9:207-214), an owner survey of indoor cats; the primary paper wasn't fetched."
+  },
+  {
+    "id": "short-frequent-sessions",
+    "claim": "Short, frequent play sessions match a cat's natural predatory pattern best.",
+    "url": "https://icatcare.org/articles/understanding-the-hunting-behaviour-of-cats",
+    "quote": "Short, frequent play sessions most closely resemble a cat’s natural predatory pattern.",
+    "kind": "welfare-org",
+    "note": "International Cat Care. The same article says unfed cats may make 10-20 kills a day, which is why many short bouts fit."
+  },
+  {
+    "id": "sprinters-one-minute",
+    "claim": "Cats are sprinters: one minute of frenzied play is a good result.",
+    "url": "https://icatcare.org/articles/playing-with-your-cat",
+    "quote": "cats are sprinters rather than marathon runners when it comes to playing, so one minute of frenzied activity is a good result",
+    "kind": "welfare-org",
+    "note": "International Cat Care. Compare AAHA's 2-3 sessions of 10-15 minutes per day and the 5-10 min daily used by Cecchetti et al.: guidance on session length varies."
+  },
+  {
+    "id": "session-length-aaha",
+    "claim": "A veterinary association suggests two or three 10-15 minute sessions a day, because cats lose interest if a session runs too long.",
+    "url": "https://www.aaha.org/resources/how-often-should-you-play-with-your-cat/",
+    "quote": "you should play with your cat for an average of two or three 10-15 minute play sessions per day",
+    "kind": "welfare-org",
+    "note": "American Animal Hospital Association owner resource, which itself says there is 'no clear-cut answer'. Not evidence-graded."
+  },
+  {
+    "id": "vision-reflexive-chase",
+    "claim": "Cats tend to ignore still objects at the edge of their vision but chase them on reflex once they move.",
+    "url": "https://vin.com/doc/?id=3844144",
+    "quote": "most dogs and cats ignore stationary objects in their peripheral visual field but reflexively chase them if they move.",
+    "kind": "other",
+    "note": "Paul E. Miller DVM, DACVO, Waltham/OSU Symposium 2001 proceedings (Veterinary Information Network, public page). Expert review, not a single experiment."
+  },
+  {
+    "id": "vision-motion-myth",
+    "claim": "Myth check: cats are not better than people at spotting motion in general. In bright light humans are far better; cats' advantage is in dim light and peripheral vision.",
+    "url": "https://vin.com/doc/?id=3844144",
+    "quote": "Although humans are 10-12 times better than cats at detecting motion in bright light",
+    "kind": "other",
+    "note": "Miller 2001 proceedings. The rest of the sentence says domestic mammals may detect motion better in dim light, in the periphery, or at speeds the retina is attuned to."
+  },
+  {
+    "id": "vision-acuity",
+    "claim": "Cats see fine detail poorly: estimated acuity is between 20/100 and 20/200.",
+    "url": "https://vin.com/doc/?id=3844144",
+    "quote": "the average cat is between 20/100 and 20/200",
+    "kind": "other",
+    "note": "Miller 2001. Newer behavioural estimates are reported to be sharper (closer to 20/30 per secondary sources), so treat 20/100-20/200 as the classic figure."
+  },
+  {
+    "id": "vision-poor-near-focus",
+    "claim": "Cats have little ability to refocus on near objects (3-4 dioptres versus about 15 for a human teenager), so close-up detail is blurry.",
+    "url": "https://vin.com/doc/?id=3866640",
+    "quote": "The accommodative power of a human teenager is around 15 diopters (D), compared to 3-4 D in the dog and cat.",
+    "kind": "other",
+    "note": "WSAVA 2008 congress proceedings on VIN (public page). No source found giving a specific near-point distance in cm for cats."
+  },
+  {
+    "id": "social-interaction-preferred",
+    "claim": "When given a choice, most cats preferred interacting with a person over food, toys or scents.",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:28343989%20AND%20SRC:MED&resultType=core&format=json",
+    "quote": "social interaction with humans was the most-preferred stimulus category for the majority of cats, followed by food",
+    "kind": "peer-reviewed",
+    "note": "Vitale Shreve, Mehrkam & Udell 2017, Behavioural Processes. Small sample (pet plus shelter cats) with clear individual variation. Europe PMC REST API URL used because PubMed blocks scripted fetches."
+  },
+  {
+    "id": "cats-control-play-bouts",
+    "claim": "Cats often decide when play starts and stops: in fetch games, cats began and ended the bouts more often than their owners did.",
+    "url": "https://www.nature.com/articles/s41598-023-47409-w",
+    "quote": "Cats initiated and terminated fetching bouts more often than did their owners.",
+    "kind": "peer-reviewed",
+    "note": "Forman et al. 2023, Scientific Reports. Owner survey of 924 owners reporting on 1154 fetching cats, so it covers only cats that fetch."
+  },
+  {
+    "id": "myth-toying-is-cruelty",
+    "claim": "Myth check: cats 'playing' with live prey isn't cruelty. It comes from the conflict between needing to kill the prey and fearing injury from it.",
+    "url": "https://icatcare.org/articles/understanding-the-hunting-behaviour-of-cats",
+    "quote": "‘Toying’ with their prey is brought about by the conflict of needing to kill their prey, and the fear of being injured by their prey as a result.",
+    "kind": "welfare-org",
+    "note": "International Cat Care. Battersea and PDSA say the same ('not doing this for entertainment'). Delgado & Hecht 2019 call 'cats play with prey' one of the most pervasive stereotypes and question whether toying is play at all."
+  },
+  {
+    "id": "myth-catnip-universal",
+    "claim": "Myth check: catnip doesn't work on every cat. About one in three cats don't respond, and many of those respond to silver vine instead.",
+    "url": "https://bmcvetres.biomedcentral.com/articles/10.1186/s12917-017-0987-6",
+    "quote": "one out of every three cats did not respond to catnip",
+    "kind": "peer-reviewed",
+    "note": "Bol et al. 2017, BMC Veterinary Research 13:70 (domestic cats n=100). Almost 75% of catnip non-responders responded to silver vine. VCA hospitals says approximately 50%; iCatCare says 'most (but not all)'."
+  },
+  {
+    "id": "hunting-not-hunger-driven",
+    "claim": "Cats hunt (and play-hunt) whether or not they're hungry. Hunger mainly affects whether they kill and eat what they catch.",
+    "url": "https://icatcare.org/articles/understanding-the-hunting-behaviour-of-cats",
+    "quote": "if the opportunity to hunt presents itself, they’ll do so regardless of whether they’re hungry or not at the time",
+    "kind": "welfare-org",
+    "note": "International Cat Care. The model can keep baseline interest independent of hunger and treat hunger as a boost to intensity and toy-size tolerance."
+  }
+]

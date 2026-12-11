@@ -547,6 +547,30 @@
         "learningResourceType": "Interactive simulation",
         "about": "Model rocket altitude"
       }
+    },
+    {
+      "slug": "bird-race",
+      "title": "Bird Race",
+      "category": "NATURE · SPEED",
+      "added": "2026-12-11",
+      "status": "live",
+      "summary": "Race a peregrine, a homing pigeon, a mallard, Usain Bolt and a car over 100 metres in real time. Every speed is tagged measured, estimated, disputed or myth, with the sentence it comes from, so you can watch the famous chart numbers race against what was actually measured.",
+      "tagline": "Which bird speeds were measured, and which were made up?",
+      "cta": "Start a race",
+      "cover": {
+        "src": "/assets/experiment-bird-race.jpg",
+        "alt": "Painted side views of a peregrine falcon, a homing pigeon and a mallard flying across a ruled racing lane",
+        "width": 960,
+        "height": 640,
+        "label": "Open Bird Race"
+      },
+      "note": "REAL TIME · EVERY SPEED TAGGED AND SOURCED",
+      "links": [],
+      "schema": {
+        "type": "LearningResource",
+        "learningResourceType": "Interactive simulation",
+        "about": "Bird flight speed"
+      }
     }
   ]
 }

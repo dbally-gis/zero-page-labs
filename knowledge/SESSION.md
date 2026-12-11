@@ -3,6 +3,23 @@ generated_by: "OpenAI Codex (exact model variant not exposed)"
 timestamp: "2026-11-07T17:04:06.403311-06:00"
 ---
 
+## 2026-12-11 Bird Race (honest flight speeds) + Cat toys queued
+
+Goal: Daniel brainstormed five ZPL ideas, asked "what of this is unique?", then picked cat toys and bird speeds; birds first (laned race, generated art), cat page queued (60 s timed round, generated poses).
+Agent: Claude Code CLI
+Status: built on branch dbally-gis/brainstorm, uncommitted; verifier PASS (run 4); awaiting Daniel's approval to commit/publish.
+- Research: execution/bird_speed_research/claims.json (29 claims; 22 used, all re-found live by `build_bird_race.py --verify` with Git/.venv python for pypdf); execution/cat_play_research/claims.json (38 claims, all re-found by the research agent).
+- Page: experiments/bird-race (race.mjs model, bird-race.mjs UI, data/racers.json built by execution/build_bird_race.py). 100 m real time, flying start; level/dive modes; ghost lanes for myth/disputed chart numbers; car = Texas SH 130 85 mph tagged "limit".
+- Art: 16 Codex images, originals kept in .tmp/bird-race-art (~30 MB, source of the SHA-256s in experiments-source/bird-race/art.json); cut out by execution/prepare_bird_race_art.py (flood-fill from the border, max-channel distance 9, so the white swan keeps its feathers).
+- Honesty call: the 2014 study's measured 81 km/h peregrine dive is a 60 m dam dive (a floor), so the page does not present it as "the truth"; best measured falcon dive shown is the gyrfalcon's 187–209 km/h. Alerstam 1987 (wild peregrine radar) is paywalled and unquoted.
+- Checks: node test_bird_race 17/17; test_experiments 117/117; python 77 OK; verify_site --deep PASS 55 pages; Playwright Chrome 1440/390 overflow 0, no console errors, both modes raced.
+- Bug caught by looking: 389.46 km/h displayed as 390 (double rounding); fixed and tested.
+- Verifier run 1 FAIL (2026-12-11): 'no measured peregrine dive' (false: Ponitz 81 km/h), snipe card contradicted its source (paper: not tailwind), merganser card set a chart maximum against a radar mean, every truth tagged MEASURED, wrong ghost stamps in dive mode, duplicate stored picks, keyboard focus. All fixed; snipe card dropped (3 cards remain).
+- Verifier run 2 FAIL: universal claims ('no one has published') where we only meant 'we found none'; 389 falcon chased a lure, not a skydiver (Guinness); unsourced asides (frigatebird weeks aloft, swan heaviest); research notes shown on the page. Fixed: 'we found/could confirm' wording, notes no longer rendered, golden eagle re-tagged myth, Anna's level speed added (wind tunnel 54 km/h), merganser/frigatebird kind 'listed as maximum airspeed'.
+- New guards: every number in blurbs/myth cards must appear in a cited quote/note or a raced speed; 'how' labels must match the method; km/h and mph tokens must quote their unit. Browser QA promoted to execution/qa_bird_race.py (checks lane tags vs data, ghost caption, peregrine none text, keyboard, storage, reduced motion). Tests 31; mutation survivors only equivalent ones.
+- Lesson: on an honesty page, write "we found no X" not "there is no X"; a reviewer fed only the code found what three self-checks missed.
+- Verifier run 3 FAIL on one medium sentence (389 card: 'no one has measured it', but Guinness says an altimeter chip measured it; fixed to 'no measurement published with its accuracy') plus 9 lows (fixed; golden eagle now races its factsheet glide figure 190 km/h as a myth lane). Run 4 (changed sentences only) PASS; its lows fixed. All task.md criteria met except Daniel's approval.
+
 ## 2026-12-06 Chroma Run landing page
 
 Goal: Daniel asked for a ZPL landing page for Chroma Run "like we have for thumbwords", then "do landing page on zpl".

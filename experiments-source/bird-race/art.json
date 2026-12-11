@@ -1,0 +1,183 @@
+{
+  "generator": "OpenAI image generation via Codex (generate_image.py)",
+  "generated": "2026-12-11",
+  "style": "Naturalist field-guide gouache and fine ink, strict side profile facing right, plain warm off-white paper background (#f4efe4), no text; generated with the peregrine image as the style reference.",
+  "inputs": [
+    {
+      "output": "art/peregrine.webp",
+      "output_sha256": "94b1603a6a455d8505247ceb76b598268fe73618e1c65df8903d92b823f984f8",
+      "source": "peregrine.png",
+      "sha256": "2ff6fe54bb075c8a3b6fcac4012440909f93fc655358fe8cd9cf6757c475c767",
+      "subject": "a peregrine falcon in level flapping flight (the style reference)",
+      "size": [
+        640,
+        396
+      ]
+    },
+    {
+      "output": "art/peregrine-stoop.webp",
+      "output_sha256": "f3b1b080373f63397c4dedfb69b2d3239ba50db0459588745118d5ff3a41285f",
+      "source": "peregrine-stoop.png",
+      "sha256": "324c8c92ce8c5933bbc71747396f4a224d77f8c6a32f3eaeb976b894ba9a1758",
+      "subject": "a peregrine falcon in a steep high-speed stoop, wings folded tight into a teardrop shape, body angled diving down to the right",
+      "size": [
+        632,
+        400
+      ]
+    },
+    {
+      "output": "art/gyrfalcon.webp",
+      "output_sha256": "97e0ef6bc51b6c911e4eaba2e92ccfb965385b7cdd78bbad6e38d8c9f6dd9692",
+      "source": "gyrfalcon.png",
+      "sha256": "8057b0ff26b07d3d81754e4acfa6a1aa6fc602a7fb11f89656ac1e93b949ab7d",
+      "subject": "a grey-morph gyrfalcon in a fast shallow dive, wings half folded",
+      "size": [
+        640,
+        372
+      ]
+    },
+    {
+      "output": "art/annas-hummingbird.webp",
+      "output_sha256": "6aff4765aff5e3b8cfe43b6d24bd8b06967d8bfcd52c0614cfa12a31683d03a7",
+      "source": "annas-hummingbird.png",
+      "sha256": "1e25b2dd261f960676426cd2cddd5341d0176a5610776a6d942101a654073ed4",
+      "subject": "a male Anna's hummingbird in a fast courtship dive, iridescent rose-pink gorget, body angled down to the right, wings swept back",
+      "size": [
+        632,
+        400
+      ]
+    },
+    {
+      "output": "art/golden-eagle.webp",
+      "output_sha256": "434d13bd58519bd3d0ac4763e3fb7995d88d5cd414a5db3ac8bb77de3157dd4f",
+      "source": "golden-eagle.png",
+      "sha256": "d577757bfc993f1e86492e14f3ff50dee7dc578eaaeb1e9ea3240064e130a38f",
+      "subject": "a golden eagle in a stoop, wings half folded, talons tucked",
+      "size": [
+        569,
+        400
+      ]
+    },
+    {
+      "output": "art/common-swift.webp",
+      "output_sha256": "408574b0fef24aae5142d5ec467fc40686a417c99762b1d3d1b50fea7e7fc39f",
+      "source": "common-swift.png",
+      "sha256": "35e40ccc709a4649074cf47996db02f7eb8813a1a87eaa29f944a23565298ab0",
+      "subject": "a common swift (Apus apus) in fast level flight, scythe-shaped wings swept back",
+      "size": [
+        482,
+        400
+      ]
+    },
+    {
+      "output": "art/needletail.webp",
+      "output_sha256": "af5334a53daf0f819606f075012676ea9239270450b4f6e1059df5d2108843a9",
+      "source": "needletail.png",
+      "sha256": "b32bfbc7b2ca97e3b410c73a8d84a6a642a619dd421a847109eed3a5f118dcd4",
+      "subject": "a white-throated needletail swift in level flight, long scythe wings, white throat and white undertail",
+      "size": [
+        453,
+        400
+      ]
+    },
+    {
+      "output": "art/homing-pigeon.webp",
+      "output_sha256": "21c5191bdd1bfed422165b3918e1f3636dff8876532547fd1674a2c59f0f7125",
+      "source": "homing-pigeon.png",
+      "sha256": "745b57db953473675b00e3a264c620bf208fa2af2406c6d6f32b6ee462876e15",
+      "subject": "a grey homing pigeon (racing pigeon, rock dove) in level flapping flight",
+      "size": [
+        628,
+        400
+      ]
+    },
+    {
+      "output": "art/merganser.webp",
+      "output_sha256": "808a14c8fa9c58490c0894ace415768b0eb00a37a350fd4f701571fa72a24477",
+      "source": "merganser.png",
+      "sha256": "d4a0781dba577bbabc3ac72d0f6c0fdf17f83114395c76546eea49ce6983313c",
+      "subject": "a male red-breasted merganser in fast level flight, neck outstretched",
+      "size": [
+        640,
+        386
+      ]
+    },
+    {
+      "output": "art/mallard.webp",
+      "output_sha256": "f793c7b03c814ec554c2a6c3dc689efcff99223e112395346b22fe5026e7318c",
+      "source": "mallard.png",
+      "sha256": "aa29dca42318aebecdefcfcae5860e8afca49e86566394c2c222979a98d07a2d",
+      "subject": "a male mallard in level flapping flight, neck outstretched",
+      "size": [
+        594,
+        400
+      ]
+    },
+    {
+      "output": "art/common-eider.webp",
+      "output_sha256": "ae25629363f44e7bacfb4f566dd77f33478e13d4f9993ee712141e9c3c7228c1",
+      "source": "common-eider.png",
+      "sha256": "d79ef26aead641d9aa6d92a07b86d3f220de3b484ff00bc68e3d50b41ce37449",
+      "subject": "a male common eider in low level flight",
+      "size": [
+        640,
+        383
+      ]
+    },
+    {
+      "output": "art/mute-swan.webp",
+      "output_sha256": "89afc7d7a2f95e55e2baa790984b47b7ef5f96e28dad679255c7a7be7b8db819",
+      "source": "mute-swan.png",
+      "sha256": "a718286b803653316f45a75e3cc6b7fcd02bfdaea0b9774f7333e35dabe879be",
+      "subject": "a mute swan in level flight, long neck outstretched, wings on downstroke",
+      "size": [
+        640,
+        347
+      ]
+    },
+    {
+      "output": "art/chaffinch.webp",
+      "output_sha256": "28a3655a9b0a3cda3d5337c7891f31355c598f4ac52ef1294420a28e425e06b4",
+      "source": "chaffinch.png",
+      "sha256": "908aee6436f5bb2ea55edcc91cf537f0737a85cc0865ec0e8e2598a9e0f96330",
+      "subject": "a male common chaffinch in flight, wings open",
+      "size": [
+        638,
+        400
+      ]
+    },
+    {
+      "output": "art/frigatebird.webp",
+      "output_sha256": "8dac04804f046953553dfb04ca75749f7ddf2086e030ab05e74e031800e0acc6",
+      "source": "frigatebird.png",
+      "sha256": "84f9a4a81860d411465b250dcc4f660fc4582e4d0decc007322033a37adc02c6",
+      "subject": "a magnificent frigatebird gliding, long angular wings and deeply forked tail",
+      "size": [
+        600,
+        400
+      ]
+    },
+    {
+      "output": "art/sprinter.webp",
+      "output_sha256": "c2b3b9f28b487cc840739816f12dda98169cc66a68fff85f9d240ae5543da88c",
+      "source": "sprinter.png",
+      "sha256": "40cd3bf67109f87d794e94abe770023a9b57ecda969b463b89f82d7e7bdf25b8",
+      "subject": "a generic male sprinter mid-stride in a plain vest, not a likeness of any real person",
+      "size": [
+        529,
+        400
+      ]
+    },
+    {
+      "output": "art/car.webp",
+      "output_sha256": "9d2d817fcb4169d521beb1ae6a11fad67cde5f7e5c17e8699775968f85c496e9",
+      "source": "car.png",
+      "sha256": "7fef1e9b85c95ed9679c4757ec841dcc11ecf86686895e91be00ba12c647f77c",
+      "subject": "a generic family sedan with no brand, badges or plate text",
+      "size": [
+        640,
+        331
+      ]
+    }
+  ]
+}

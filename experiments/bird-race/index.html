@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4efe4">
+  <title>Bird Race: how fast birds really fly — Zero Page Labs</title>
+  <meta name="description" content="Race a peregrine, a pigeon, a mallard, Usain Bolt and a car over 100 metres. Every speed is tagged measured, estimated, disputed, myth or limit, with its source.">
+  <link rel="canonical" href="https://zeropagelabs.com/experiments/bird-race/">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="bird-race.css">
+  <script type="module" src="bird-race.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#picker">Skip to the racers</a>
+<header class="topbar">
+  <a href="/" class="brand"><span aria-hidden="true">ø</span> Zero Page Labs</a>
+  <a href="/experiments/">Experiments ↗</a>
+</header>
+
+<main class="br">
+  <header class="title-row">
+    <div>
+      <p class="kicker">Flight speeds · measured or myth</p>
+      <h1>Bird <em>Race</em></h1>
+    </div>
+    <p class="plate">100 METRES · FLYING START · REAL TIME<br>EVERY SPEED TAGGED AND SOURCED</p>
+  </header>
+
+  <p class="lede">Bird-speed charts mix up dives with level flight, and for some of their numbers we could find no measurement at all. Pick up to six racers and send them down a 100-metre course. Each racer flies at a speed someone actually published, and you can see where that number came from; a racer with no published speed stays at the start.</p>
+
+  <div class="mode-row" role="radiogroup" aria-label="Which speeds to race">
+    <button type="button" role="radio" class="mode" data-mode="level" aria-checked="true">Level flight</button>
+    <button type="button" role="radio" class="mode" data-mode="dive" aria-checked="false">Dives</button>
+    <p class="mode-note" id="mode-note"></p>
+  </div>
+
+  <section class="track-wrap" aria-labelledby="track-title">
+    <h2 id="track-title" class="sr-only">The course</h2>
+    <div class="track" id="track"></div>
+    <div class="track-bar">
+      <button type="button" id="go" class="go"><span aria-hidden="true">▶</span> Race</button>
+      <label class="slow">Speed
+        <select id="slow">
+          <option value="1">Real time</option>
+          <option value="0.25">¼ speed</option>
+          <option value="0.1">1/10 speed</option>
+        </select>
+      </label>
+      <p class="clock" aria-live="off"><span id="clock">0.00</span> s</p>
+    </div>
+    <p class="caption" id="caption" aria-live="polite">Pick your racers, then press Race.</p>
+  </section>
+
+  <section class="picker" id="picker" aria-labelledby="picker-title">
+    <h2 id="picker-title">Racers <small id="pick-count"></small></h2>
+    <div class="chips" id="chips"></div>
+    <p class="legend">
+      <span class="tag measured">measured</span> someone timed it and published how
+      <span class="tag estimated">estimated</span> worked out, not timed
+      <span class="tag disputed">disputed</span> reported, but never properly checked
+      <span class="tag myth">myth</span> no source we found says how it was measured
+      <span class="tag limit">limit</span> a posted speed limit
+      <span class="tag record">on the record</span> what the sources we found actually show
+    </p>
+  </section>
+
+  <section class="results" aria-labelledby="results-title">
+    <h2 id="results-title">The result, and how we know</h2>
+    <ol class="cards" id="cards"></ol>
+  </section>
+
+  <section class="myths" aria-labelledby="myths-title">
+    <h2 id="myths-title">What the charts say, and what is on the record</h2>
+    <div class="myth-grid" id="myths"></div>
+  </section>
+
+  <section class="method">
+    <h2>How this works</h2>
+    <ul>
+      <li><b>The race</b> is 100 metres in real time. Everyone starts already at full speed (a flying start) and holds it to the line, so it is a race of top speeds, not of take-offs. A speed given as a range races at the top of the range.</li>
+      <li><b>Level flight or dive.</b> A falcon diving with gravity is doing something different from a duck flapping along, so the two are raced separately. A racer with no speed we could source sits at the start rather than getting a borrowed or made-up number. Usain Bolt and the car run in both, on the ground.</li>
+      <li><b>Airspeed and ground speed.</b> Radar studies give airspeed, how fast the bird moves through the air. Ground speed adds the wind, so a tailwind makes a bird look faster than it flies. Each card says which kind its number is when its source says.</li>
+      <li><b>Cruising is not flat out.</b> Most of the radar speeds are averages for migrating birds cruising for distance, not top speeds; a bird in a chase may fly faster. The swift is raced both ways to show the gap.</li>
+      <li><b>Ghost lanes</b> race the numbers popular lists print, so you can see how far ahead of the measured birds they would be. They are faded and tagged.</li>
+      <li><b>Every speed</b> links to its source, with the exact sentence it comes from. The page's build fails if a racer's speed is not the number in its quoted sentence, and before publishing we re-read every source to check the sentence is still there. Numbers in the descriptions were checked by hand. Bird illustrations are AI-generated for this page and are not field guide plates.</li>
+    </ul>
+  </section>
+
+  <section class="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources</h2>
+    <ol id="sources"></ol>
+  </section>
+</main>
+</body>
+</html>

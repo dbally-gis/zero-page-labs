@@ -5,6 +5,58 @@ timestamp: "2026-11-07T16:24:55.330339-06:00"
 
 # Zero Page Labs launch
 
+## 2026-12-11 — Bird race (honest flight speeds)
+
+Surface: experiments/bird-race. Research: execution/bird_speed_research/claims.json (claim, URL, verbatim quote, mode, method, status). Decisions (Daniel, 2026-12-11): built before the cat-toy page; laned race where the visitor picks the racers; generated illustrations.
+
+- [x] A visitor can pick at least 2 racers.
+- [x] A visitor cannot pick more than 6 racers.
+- [x] Usain Bolt is available as a racer.
+- [x] At least one vehicle is available as a racer.
+- [x] The race animates each racer at its sourced speed on one shared scale.
+- [x] A switch toggles between level-flight speeds and dive speeds.
+- [x] A bird with no sourced dive speed is shown as having none in dive mode, not given a made-up figure.
+- [x] Every bird speed shows a status tag: measured, estimated, disputed or myth.
+- [x] The car's speed is tagged as a posted limit, not a measurement.
+- [x] Every speed states its flight mode (level airspeed, ground speed, dive, display or migration average).
+- [x] Every speed links to its source.
+- [x] Every speed has a source quote found in its source.
+- [x] Every illustration is recorded in experiments-source/bird-race/art.json with source and output SHA-256.
+- [x] At least three "the chart says X, the truth is Y" cases are shown on the page.
+- [x] The finish order matches the sorted sourced speeds for every racer combination tested.
+- [x] The 1440 px page has no horizontal overflow.
+- [x] The 390 px page has no horizontal overflow.
+- [x] No console errors during a race.
+- [x] The deep site verifier passes.
+- [x] The fresh-context verifier passes. (Run 1 FAIL, run 2 FAIL, run 3 FAIL on one medium sentence; all findings fixed; run 4 on the changed sentences PASS, its low findings fixed, 2026-12-11.)
+- [ ] Daniel approves publishing.
+
+## 2026-12-11 — Cat toys (play like prey), queued after the bird race
+
+Decisions (Daniel, 2026-12-11): timed round (60 s) with a live interest meter and an end card explaining what worked; generated illustrations (cat poses as separate images). Research: execution/cat_play_research/claims.json (38 claims, all quotes re-found 2026-12-11; gaps in unverified.md). Model rules marked (ours) are labelled assumptions on the page.
+
+- [ ] A round lasts 60 seconds.
+- [ ] The visitor moves the toy with the mouse.
+- [ ] A live interest meter is visible during the round.
+- [ ] The toy moving away from the cat raises interest more than moving toward it (ours, from 1979 observations; labelled).
+- [ ] A stop after movement can trigger a pounce.
+- [ ] Repeating the same motion pattern lowers interest (habituation, sourced).
+- [ ] Switching to a new toy restores interest (novelty, sourced).
+- [ ] The cat goes through visible stalk, chase and pounce poses.
+- [ ] Roughly half of pounces catch the toy (sourced: fewer than half of real hunts succeed).
+- [ ] A round with no catch ends with a frustration note on the end card.
+- [ ] The end card names what raised interest in that round.
+- [ ] The end card names what bored the cat in that round.
+- [ ] Every claim on the end card has a source quote found in its source.
+- [ ] The Cecchetti 2021 play result (25 % fewer prey brought home) is shown with its source.
+- [ ] Every cat pose image is recorded in the imagery provenance file.
+- [ ] The 1440 px page has no horizontal overflow.
+- [ ] The 390 px page has no horizontal overflow.
+- [ ] No console errors during a full round.
+- [ ] The deep site verifier passes.
+- [ ] The fresh-context verifier passes.
+- [ ] Daniel approves publishing.
+
 ## 2026-12-04 — How High Does It Go? (model rocket altitude)
 
 Surface: experiments/how-high. Execution: `execution/build_how_high.py` (claims + ThrustCurve → data/flight.json), `node --test execution/test_how_high.mjs`, site build and deep verify.
