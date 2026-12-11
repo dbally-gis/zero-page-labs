@@ -396,6 +396,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-12-06 21:09 — commit: Add the Chroma Run landing page and home card | assets/chroma-run-materials.jpg,assets/chroma-run-race.jpg,assets/chroma-run-result.jpg,assets/share/chroma-run.png,chroma-run/index.html
 - 2026-12-06 21:22 — commit: Add Chroma Run to the site menu | airwaves/privacy/index.html,airwaves/support/index.html,chroma-run/index.html,chroma-run/privacy/index.html,chroma-run/support/index.html
 - 2026-12-10 22:23 — commit: Slideways: launch screen, open-world Free Drive, atmosphere and street life | execution/test_slideways_atmosphere.mjs,experiments/slideways/ambience.mjs,experiments/slideways/atmosphere.mjs,experiments/slideways/audio.mjs,experiments/slideways/drive-through.mjs
+- 2026-12-10 22:25 — commit: Merge main (Night highway) into Slideways atmosphere work
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 
