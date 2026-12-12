@@ -1,0 +1,180 @@
+import {crunch} from './impact.mjs'
+import {outing} from './outings.mjs'
+import {edition,neighbors,schedule} from './days.mjs'
+import {drills,setupPractice} from './living.mjs'
+import {create,put} from './town.mjs'
+import {offers,venues,nearbyVenue} from './visit.mjs'
+import {conditions} from './climate.mjs'
+import {places,dist} from './network.mjs'
+const $=id=>document.getElementById(id)
+export function practice(id,vehicle,assist){
+ const g=create('free')
+ setupPractice(g,id,put)
+ g.vehicle=vehicle
+ if(!['exit','parking'].includes(id))g.assist=assist
+ return g
+}
+export function day(g,weather){
+ if(g.life.days)return edition(g).slice(0,3)
+ const hour={Sunrise:6.38,Noon:12,Rain:15,Night:22,'Golden hour':17.4,Storm:16,'After rain':16,Fog:7}[conditions[weather]]
+ return ['Sat','Sun','Mon','Tue','Wed','Thu','Fri'][Math.floor((hour+g.elapsed/150)/24)%7]
+}
+export function shop(g,refresh){
+ $('shop').hidden=!g.inside
+ if(!g.inside)return
+ const l=g.life,[title,person,line]=venues[g.inside]
+ $('shopKicker').textContent=person.toUpperCase()
+ $('place').textContent=title
+ $('talk').textContent=(l.days?.finds.at(-1)?'Field notes · '+l.days.finds.at(-1)+'. ':'')+(l.visits[g.inside]>1?'Welcome back. ':'')+line+(g.job!=='free'?' Choose Free drive for local requests.':'')
+ $('balance').textContent='$'+l.cash+' · '+Math.round(l.fuel)+'% fuel · '+l.wear+'% wear'
+ $('offers').replaceChildren()
+ for(const a of offers(g)){
+  const b=document.createElement('button')
+  b.textContent=a.text;b.disabled=!a.enabled
+  b.onclick=()=>{
+   const done=()=>{refresh();shop(g,refresh)}
+   if(a.outing){outing(g,a.outing,done);return}
+   a.run();done()
+  }
+  $('offers').append(b)
+ }
+}
+export function specialHUD(g){
+ const l=g.life
+ if(!g.walk&&!l.practice)return false
+ const id=nearbyVenue(g)
+ $('keys').hidden=!!g.inside
+ $('mission').hidden=!!g.inside
+ $('destination').textContent=g.walk?(id?places[id].name:'On foot'):drills[l.practice][0]
+ $('cue').textContent=g.walk?(id?'E · Enter   /   F · Return to car':'Shift · Jog   /   E · Say hello   /   F · Return'):l.result||drills[l.practice][2]
+ if(g.walk&&l.days){
+  const local=neighbors.findIndex((_,i)=>{const a=schedule(g,i);return !a.away&&dist(g.walk,a.position)<4.5})
+  if(local!==-1&&(!id||dist(g.walk,places[id])>=8))$('cue').textContent='E · Say hello to '+neighbors[local][0]
+ }
+ $('keys').textContent=g.walk?'↑ ↓ Walk　 ← → Turn　 F Back to car':(l.result?'R Retry　 Space Menu':'↑ Gas　 ↓ Brake　 ← → Steer　 B Reverse　 R Retry　 Space Menu')
+ return true
+}
+export function roadSound(audio){
+ let last=-1,chirp=-1,owner,activeEffect=false
+ const bank=new Map()
+ function metal(fx){
+  const level=Math.ceil(fx.force*8)
+  if(!bank.has(level)){
+   const data=crunch(audio.sampleRate,level/8)
+   const clip=audio.createBuffer(1,data.length,audio.sampleRate)
+   clip.copyToChannel(data,0);bank.set(level,clip)
+  }
+  const source=audio.createBufferSource(),pan=audio.createStereoPanner()
+  source.buffer=bank.get(level);pan.pan.value=fx.side*.68
+  source.playbackRate.value=.93+.13*Math.abs(Math.sin(fx.at*16))
+  source.connect(pan).connect(audio.destination)
+  playing.add(source);source.onended=()=>playing.delete(source)
+  source.start()
+ }
+ // Match the original Slideways impact order. The portable build embeds the same files.
+ const clips={},playing=new Set()
+ for(const name of ['critter-yell-v2','armadillo-yell-v1','opossum-yell-v1','duck-yell-v1','raccoon-yell-v1','driver-gasp-v1','debris-hit-v1']){
+  const url=document.getElementById(name)?.src||'../slideways/audio/'+name+'.mp3'
+  fetch(url).then(r=>r.arrayBuffer()).then(b=>audio.decodeAudioData(b)).then(b=>clips[name]=b).catch(()=>{})
+ }
+ function play(name,offset=0,level=.42){
+  if(!clips[name])return 0
+  const node=audio.createBufferSource(),volume=audio.createGain()
+  node.buffer=clips[name];volume.gain.value=level
+  node.connect(volume).connect(audio.destination)
+  playing.add(node);node.onended=()=>playing.delete(node)
+  node.start(audio.currentTime+offset)
+  return node.buffer.duration
+ }
+ function note(hz,duration,amp,pan=0,type='sine',delay=0,end=hz){
+  const a=audio.createOscillator(),v=audio.createGain(),p=audio.createStereoPanner(),t=audio.currentTime+delay
+  p.pan.value=pan;a.type=type;a.frequency.setValueAtTime(hz,t);a.frequency.exponentialRampToValueAtTime(end,t+duration)
+  v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(amp,t+.015);v.gain.exponentialRampToValueAtTime(.0001,t+duration)
+  a.connect(v).connect(p).connect(audio.destination)
+  if(activeEffect){playing.add(a);a.onended=()=>playing.delete(a)}
+  a.start(t);a.stop(t+duration+.01)
+ }
+ return (g,active,outdoors=false)=>{
+  if((active||outdoors)&&!g.life.practice){
+   const t=Math.floor(g.elapsed*1.5),p=g.walk||g
+   if(t!==chirp){
+    chirp=t
+    const vol=outdoors?.048:g.life.window?.035:.009
+    if(dist(p,places.dock)<90&&t%4===0)note(169,.29,vol,.6,'triangle',0,88)
+    if(dist(p,places.station)<150&&t%42===0)for(const hz of [198,249,295])note(hz,2.2,vol,-.58,'sine')
+    if(!g.life.rain&&g.hour>5&&g.hour<19&&t%5===0){
+     const pan=Math.sin(t*1.3)
+     for(let i=0;i<3;i++)note(1610+i*183,.13,vol*.55,pan,'sine',i*.14,2400+Math.sin(t)*310)
+    }
+    if(g.hour>19&&t%2===0)note(3200,.14,vol*.24,-.62,'sine',0,3660)
+    if(t%19===0&&g.folks.some(a=>a.activity==='dogwalk'&&!a.away&&dist(p,a)<31))note(315,.24,vol,.3,'triangle',0,132)
+   }
+  }
+  if(owner!==g||!active){
+   for(const n of playing)n.stop()
+   playing.clear()
+   if(owner!==g){owner=g;last=g.elapsed-g.life.soundAt>.12?g.life.soundAt:-1}
+   if(!active){last=g.life.soundAt;return}
+  }
+  const l=g.life
+  if(l.soundAt!==undefined&&l.soundAt!==last){
+   last=l.soundAt
+   if(l.sound==='critical'){
+    activeEffect=true
+    const {side,force,species}=l.impact
+    note(132,.42,.22+.16*force,side,'sine',0,32)
+    note(185,.22,.13,side,'triangle',.074,45)
+    play('debris-hit-v1',0,.1+.14*force)
+    if(species==='dog'){
+     note(803,.31,.086,side,'triangle',.05,1320)
+     note(1250,.32,.072,side,'triangle',.21,472)
+    }
+    play('driver-gasp-v1',.24,.49)
+    note(2270,2.3,.024,0,'sine',.17,1960)
+    for(const beat of [.61,1.24,1.87,2.5,3.13,3.76]){
+     note(91,.23,.195,0,'sine',beat,37)
+     note(76,.18,.128,0,'sine',beat+.15,42)
+    }
+    activeEffect=false
+   }else if(l.sound==='horn'){note(390,.45,.13,0,'sawtooth');note(495,.48,.12)}
+   else if(l.sound==='duck'){
+    for(const offset of [0,.16,.53])note(570,.22,.06,l.pan,'sawtooth',offset,275)
+   }else if(l.sound==='dog'){
+    for(const offset of [0,.25])note(286,.21,.108,l.pan,'triangle',offset,103)
+   }else if(l.sound==='squirrel'||l.sound==='raccoon'||l.sound==='opossum'){
+    note(1620,.16,.032,l.pan,'sine',0,980)
+   }else if(l.sound==='deer'){
+    note(490,.39,.053,l.pan,'triangle',0,280)
+   }else{
+    if(l.sound==='animal'){
+     activeEffect=true
+     const side=l.impact?.side||0
+     note(155,.19,.14,side,'triangle',0,1020)
+     note(1020,.29,.065,side,'sine',.16,212)
+     note(384,.13,.064,side,'triangle',.58,813)
+     const duration=play(l.species+'-yell-v1')||play('critter-yell-v2')
+     if(!duration)note(730,.32,.11,.45,'triangle',0,180)
+     play('driver-gasp-v1',(duration||.32)+.06)
+     activeEffect=false
+    }else if(l.impact?.at===l.soundAt){
+     metal(l.impact)
+     play('debris-hit-v1',.026,.24*l.impact.force)
+    }else if(!play('debris-hit-v1'))note(95,.39,.29,0,'triangle',0,33)
+   }
+  }
+  if(g.actors?.some(a=>a.rescue)&&Math.floor(g.elapsed)!==l.rescueBeat){
+   l.rescueBeat=Math.floor(g.elapsed)
+   note(580,.76,.055,Math.sin(g.elapsed),'sine',0,1080)
+  }
+  if(g.community?.length&&g.elapsed>(l.nextChirp||0)){
+   l.nextChirp=g.elapsed+6+3*Math.sin(g.elapsed)
+   const side=Math.cos(g.elapsed)
+   note(1780,.09,.015,side,'sine',0,2480);note(1920,.12,.012,side,'sine',.16,1430)
+  }
+  if(l.crossing&&!l.bell){note(668,1.15,.19,-.62);note(668,1.1,.19,-.4,'sine',.52);note(210,2,.15,-.71,'sawtooth')}
+  l.bell=l.crossing
+  if((l.blink||l.hazards)&&l.click!==Math.floor(g.elapsed*2.5)){
+   l.click=Math.floor(g.elapsed*2.5);note(900,.045,.054,0,'triangle',0,320)
+  }
+ }
+}

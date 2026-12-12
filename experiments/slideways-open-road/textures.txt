@@ -1,0 +1,8 @@
+Source: WebP files embedded in the supplied Timberfall.html. Only the CC0 texture assets are reused.
+Textures
+
+Ground cover, road shoulders and bark use locally bundled WebP conversions of [CC0 scans by Poly Haven](https://polyhaven.com/license).
+
+- [Pine Bark](https://polyhaven.com/a/pine_bark) by Dimitrios Savva
+- [Forest Ground 04](https://polyhaven.com/a/forest_ground_04) by Rob Tuytel and Rico Cilliers
+- [Grass Ground](https://polyhaven.com/a/grass_ground) by Charlotte Baglioni
