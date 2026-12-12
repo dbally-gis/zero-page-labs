@@ -7,7 +7,7 @@ timestamp: "2026-11-07T17:04:06.403311-06:00"
 
 Goal: Daniel approved the side-on room design ("yes") and asked for tuxedo and ragdoll cats as well as the tabby.
 Agent: Claude Code CLI
-Status: publishing (Daniel: "Quick check, then publish"; run-5 check PASS).
+Status: live. Commit 9c35a59 (deploy run 48929015556 success), then 66263a0: the cat now chases a toy that ran off in the last half second (live QA had shown no chase in either width; ~40 % of QA-style rounds had none after the run-4 change). Live full rounds at 1440/390 pass, all poses.
 - Model experiments/play-like-prey/cat.mjs: seeded, fixed 1/60 s step; hunting states watch/stalk/wiggle/pounce/catch/bored/frustrated; every rule names a claim or is flagged ours. Tuned (fade 0.1/s, habituation 30 s) so same-toy stop-start scores ~54, rotating toys ~92, steady sweep ~6, still toy ~1.
 - Art: 24 poses (3 coats x 8) + 3 toys; coats made from the matching tabby pose + the coat's idle image as references; full-canvas poses with measured bboxes (art/meta.json) so all poses share one scale. First tabby 'frustrated' had tail-up (a friendly signal) and 'bored' looked attentive: regenerated. Originals in .tmp/cat-toys-art (~40 MB).
 - Lessons repeated from Bird Race: show only verbatim quotes on the page, never the research agent's paraphrase (several paraphrases added details the quotes lack); every number in prose must trace to a cited quote (caught '1,591 owners').

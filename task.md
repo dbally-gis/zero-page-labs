@@ -66,7 +66,7 @@ Decisions (Daniel, 2026-12-11): timed round (60 s) with a live interest meter an
 - [x] No console errors during a full round.
 - [x] The deep site verifier passes.
 - [x] The fresh-context verifier passes. (Runs 1-4 FAIL: exploits, a motion-integral scoring core (rebuilt), gameability (score dropped), end-card truth; all fixed. Run 5, limited to the run-4 fixes, PASS with two lows: creeping toy read as still (reworded), a twitch far away can trigger a brief chase (left).)
-- [ ] Daniel approves publishing.
+- [x] Daniel approves publishing. ("Quick check, then publish", 2026-12-11; check PASS; live at /experiments/play-like-prey/, commit 9c35a59 (run 48929015556), chase fix 66263a0 (run 48929748680); live full rounds at 1440 and 390 OK.)
 
 ## 2026-12-04 — How High Does It Go? (model rocket altitude)
 
