@@ -595,6 +595,28 @@
         "learningResourceType": "Interactive simulation",
         "about": "Cat play behaviour"
       }
+    },
+    {
+      "slug": "slideways-open-road",
+      "title": "Slideways Open Road",
+      "category": "GAMES · DRIVING",
+      "added": "2026-12-12",
+      "status": "live",
+      "summary": "Drive through Cedar County, spot developing hazards and replay a close call with a different approach speed. Explore freely or try 50 driving lessons.",
+      "tagline": "What did you see before you hit the brakes?",
+      "cta": "Explore Open Road",
+      "cover": {
+        "src": "/assets/experiment-slideways-open-road.jpg",
+        "alt": "A driver’s view of Spring Hollow Drive, with a dog walker, ducks and approaching traffic",
+        "width": 960,
+        "height": 640,
+        "label": "Explore Slideways Open Road"
+      },
+      "note": "FREE · DESKTOP KEYBOARD · WEBGL",
+      "schema": {
+        "type": "VideoGame",
+        "genre": "Driving"
+      }
     }
   ]
 }
