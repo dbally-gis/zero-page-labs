@@ -46,6 +46,9 @@ export function streets({box,prop,pole,sign,tree,house,begin,finish,setOrigin,ro
   }
   if(id==='fuel'){
    box(9,4.5,0,9,.55,22,0xd55334)
+   box(7,1,0,1.1,2,2.6,0x19534c)
+   for(const z of [-.81,0,.81])for(const y of [.48,1.18])box(6.42,y,z,.1,.61,.73,0x8caf98)
+   sign(6.38,1.79,0,2.5,.43,'RX LOCKER','#145747',-Math.PI/2)
    for(const z of [-8,-4,4,8]){
     pole(10,4.5,z);box(9.5,1,z,1.2,2,1.5,0xeec974);box(8.84,1.42,z,.14,.5,1.24,0x162735)
    }
@@ -162,15 +165,18 @@ export function residents(scene,block,extras=false){
   const prop=extras?block(a,.25,1.25,-.38,.15,.25,.05,0x15283c):null
   const phones=extras?[-1,1].map(s=>block(a,s*.183,1.59,0,.062,.194,.15,0x1d2d38)):[]
   const bag=extras?block(a,-.31,.59,-.16,.35,.44,.32,0xc49a5e):null
-  scene.add(a);return {a,legs,arms,pet,head,prop,bag,phones}
+  const band=extras?block(a,0,1.11,0,.46,.095,.29,0xffef81,true):null
+  if(band)band.visible=false
+  scene.add(a);return {a,legs,arms,pet,head,prop,bag,phones,band}
  })
  return g=>{
   for(const model of people)model.a.visible=false
   g.folks.forEach((f,i)=>{
-  const {a,legs,arms,pet,head,prop,bag,phones}=people[f.model??(g.life?.practice==='crosswalk'?1:i)],bike=f.activity==='bike'
+  const {a,legs,arms,pet,head,prop,bag,phones,band}=people[f.model??(g.life?.practice==='crosswalk'?1:i)],bike=f.activity==='bike'
   a.visible=!f.away&&dist(g.walk||g,f)<(pet?85:185)
   if(!a.visible)return
   for(const m of phones)m.visible=!!f.jog
+  if(band)band.visible=!!f.reflective
   if(prop){prop.visible=!!f.phone;bag.visible=!!f.bag}
   head.rotation.y=f.glance?-f.glance*1.18:f.activity==='bike'?.85*Math.max(0,Math.sin(g.elapsed*.82)-.25):0
   head.position.z=f.phone?-.16:bike?-.1:0

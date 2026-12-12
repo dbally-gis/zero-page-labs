@@ -1,5 +1,5 @@
 import {scan} from './academy.mjs'
-import {situations,perception,junctions,launch} from './situations.mjs'
+import {situations,clues,perception,junctions,launch} from './situations.mjs'
 import {prepare,inspect,capture} from './perception.mjs'
 import {impact} from './impact.mjs'
 import {clamp} from './drive.mjs'
@@ -61,7 +61,7 @@ function begin(g){
  const delay=(s.exam?5:2.6)+r*1.3
  s.event={id,start:s.time,delay,r,trip:g.trip,u:g.u,edge:g.edge,v:Math.max(g.v,11),gap:Infinity,headway:Infinity,contacts:0,assisted:false,auto:false,
   response:null,action:'',cue:null,brake:null,departure:false,peak:0,entry:0,stopped:false,edgeStop:false,near:false}
- s.event.quiet=perception.includes(id)&&r>.78
+ s.event.quiet=clues.includes(id)?r>.64:perception.includes(id)&&r>.78
  g.cars=traffic(s.event,0)
  if(situations[id])prepare(g,s.event,0)
 }
@@ -123,10 +123,13 @@ export function clearance(a,b){
 export const stopping=(speed,grip)=>speed*speed/(2*Math.max(1,grip))
 function observe(g,e,input){
  const l=g.life
+ if(e.id==='zipper'&&!e.merged&&g.d>4.15){
+  e.merged=true;e.checkedBefore=!!e.right;e.signaledBefore=l.blink===1
+ }
  if(input.turn||input.gas||input.brake)e.engaged=true
  if(g.assist&&Math.abs(l.guide||0)>.0001)e.assisted=true
  if(l.autoBrake)e.auto=true
- if(!(junctions.includes(e.id)&&g.u>edges[e.edge].len-14||junctions.includes(e.id)&&g.edge!==e.edge)&&(g.d<.96||g.d>(['rescue','engine','tire'].includes(e.id)?4.85:3.43)))e.departure=true
+ if(!(junctions.includes(e.id)&&g.u>edges[e.edge].len-14||junctions.includes(e.id)&&g.edge!==e.edge)&&(g.d<.96||g.d>(e.id==='zipper'?7.38:['rescue','engine','tire'].includes(e.id)?4.85:3.43)))e.departure=true
  if(e.cue!==null){
  if(e.response===null&&g.school.time>e.cue){
   const action=input.brake&&!e.priorBrake?'Brake':input.turn&&!e.priorTurn?'Steering':!input.gas&&e.priorGas?'Lifted off':''
@@ -173,6 +176,10 @@ function finish(g,why=''){
  }
  const stopNeeded=['engine','tire','rescue'].includes(e.id)
  if(!e.hit&&!e.reason&&junctions.includes(e.id)&&g.edge===e.edge)e.reason='Junction unfinished'
+ if(e.id==='zipper'&&e.merged){
+  if(!e.checkedBefore)e.violation='No right shoulder input before entering the other lane.'
+  if(!e.signaledBefore)e.violation='No right signal at the lane change.'
+ }
  if(e.id==='shoulder'&&!e.right)e.violation='No right shoulder view recorded.'
  const review=e.violation||e.reason||e.hit||e.near||e.departure||stopNeeded&&!e.stopped||['rescue','engine'].includes(e.id)&&!e.edgeStop||e.id==='tail'&&e.peak>5||e.shortGap
  e.damage=g.life.damage||0

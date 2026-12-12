@@ -39,9 +39,18 @@ export function windshield(c){
    c.globalAlpha=sky.sun*clamp((.55-sky.elevation)*2.6,0,1)
    c.fillStyle=glow;c.fillRect(0,0,w,edge);c.globalAlpha=1
    c.fillStyle='#fff7d138'
-   for(const [u,v,r] of dust)c.fillRect(u*w,v*edge,r,r)
+   for(let i=0;i<Math.min(dust.length,g.life.dirt||0);i++){
+    const [u,v,r]=dust[i]
+    c.beginPath();c.arc(u*w,v*edge,1+4*r,0,tau);c.fill()
+   }
   }
-  if(sky.rain||t-g.life.washed<2.4){
+  if(g.life.spray>0){
+   const veil=c.createLinearGradient(0,0,0,edge)
+   veil.addColorStop(0,'#cbddeb00');veil.addColorStop(.62,'#ced9e8ef');veil.addColorStop(1,'#c0d4e477')
+   c.globalAlpha=g.life.spray;c.fillStyle=veil;c.fillRect(0,0,w,edge);c.globalAlpha=1
+   for(let i=0;i<Math.floor(dt*850*g.life.spray)&&drops.length<1450;i++)drops.push(bead(w,edge))
+  }
+  if(sky.rain||g.life.spray||t-g.life.washed<2.4){
    const cells=new Map()
    for(let i=0;i<Math.round(dt*(sky.storm?540:255))&&drops.length<1450;i++)drops.push(bead(w,edge))
    drops=drops.filter(d=>{

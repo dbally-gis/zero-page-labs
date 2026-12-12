@@ -16,14 +16,15 @@ export function recognize(g){
  }else s.falseAlarms=(s.falseAlarms||0)+1
 }
 export function prepare(g,e,t){
+ if(e.id==='zipper'&&g.life.blink===1)e.signalAt??=t
  if(e.id==='shoulder'&&t<e.delay+1)e.riderU=g.u
  g.actors=stage(e,t)
  const a=t-e.delay
  const water=g.actors.find(b=>b.wet)
  g.life.split=water&&Math.abs(water.u-g.u)<10&&Math.abs(g.d-2.1)<1.85?.74:0
  if(e.id==='sirens'){g.controlEdge=e.edge;g.controlLight=a<1.8?'red':'green'}
- if(e.id==='arrow'||e.id==='stop'){
-  g.controlEdge=e.edge;g.controlLight=e.id==='stop'?'open':a>=4?'green':'red'
+ if(e.id==='arrow'||e.id==='stop'||e.id==='peek'){
+  g.controlEdge=e.edge;g.controlLight=e.id!=='arrow'?'open':a>=4?'green':'red'
  }
 }
 export function inspect(g,e,t){
@@ -33,6 +34,11 @@ export function inspect(g,e,t){
  const line=edges[e.edge].len-g.u
  if(g.edge===e.edge&&line<17&&line>=9&&g.v<.35)e.lineStop=true
  if(id==='sirens'&&line<10&&a<1.8)e.violation='Entered before the light changed.'
+ if(id==='peek'&&g.edge===e.edge){
+  if(line<9&&!e.lineStop)e.violation='Crossed the stop line without stopping.'
+  if(line<9&&line>5&&g.v>0&&g.v<2.5)e.crept=true
+  if(line<5&&!e.crept)e.violation??='Entered the blind corner without a slow approach.'
+ }
  if(id==='stop'&&line<9&&g.edge===e.edge&&!e.lineStop)e.violation='Rolled through the stop line.'
  if(id==='arrow'&&g.edge===e.edge&&line<10&&a<4)e.violation='Entered before the protected arrow.'
  if(id==='arrow'&&g.edge!==e.edge&&g.edge!=='MS')e.violation='The route called for a left turn.'
@@ -53,7 +59,7 @@ export function inspect(g,e,t){
    e.headway=Math.min(e.headway,(r.ahead-4.4)/g.v)
    if(e.headway<1)e.shortGap=true
   }
-  const kind=({child:'child',guard:'pedestrian',worker:'pedestrian',person:'pedestrian',dog:'dog',motorcycle:'cyclist',squirrel:'squirrel',bike:'cyclist',deer:'deer'})[b.type]||''
+  const kind=({child:'child',guard:'pedestrian',worker:'pedestrian',person:'pedestrian',dog:'dog',motorcycle:'cyclist',duck:'duck',squirrel:'squirrel',bike:'cyclist',deer:'deer'})[b.type]||''
   if(d>0||kind&&g.v<.35)continue
   e.hit=true;e.hitAt=g.elapsed;e.contacts++;g.bumps++
   e.impact=Math.hypot(g.v-(b.v||0)*Math.cos(b.h-g.h),(b.v||0)*Math.sin(b.h-g.h))

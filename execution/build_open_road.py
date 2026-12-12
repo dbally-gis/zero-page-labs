@@ -25,6 +25,9 @@ def build(esbuild: str, revision: str | None) -> str:
         esbuild, str(ROAD / "main.mjs"), "--bundle", "--minify", "--legal-comments=inline",
     ], text=True)
     markup = (ROAD / "drive.html").read_text()
+    # A relative directory link would expose a local folder in a standalone copy.
+    markup = markup.replace('<a href="./" style="color:inherit;text-decoration:none" aria-label="Back to Open Road">',
+                            '<a href="https://zeropagelabs.com/experiments/slideways-open-road/" style="color:inherit;text-decoration:none" aria-label="Open the ZPL landing page">')
     css = (ROAD / "road.css").read_text()
     media = []
     for path in sorted(ROAD.glob("*.webp")):

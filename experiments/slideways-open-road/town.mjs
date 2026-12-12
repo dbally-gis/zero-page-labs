@@ -3,7 +3,7 @@ import {traction} from './dynamics.mjs'
 import {neighbors,schedule} from './days.mjs'
 import {advance,roadUsers} from './living.mjs'
 import {at,angle,clamp,message,start} from './drive.mjs'
-import {shift,edges,choices,center,course,dist,relative,point,project,plan,places,strip,bend,signalAhead,destination,jobs} from './network.mjs'
+import {worksDay,blocked,shift,edges,choices,center,course,dist,relative,point,project,plan,places,strip,bend,signalAhead,destination,jobs} from './network.mjs'
 
 export const fleet={
  suv:{name:'Family SUV',wheelbase:3.03,drive:4.07,grip:7.3,drag:.0053,gears:[1,1.56,2.4,3.4,4.27],pitch:.91},
@@ -133,14 +133,17 @@ export function populate(g){
 const circuits={bus:['MS','SF','FL','LM'],delivery:['LF','FS','SM','ML']}
 function advanceTraffic(g,dt){
  populate(g)
+ const closed=worksDay(g)===2
  const live=g.life?.days
  if(live)g.community=neighborhood(g)
  const obstacles=g.life?roadUsers(g):[]
  for(const a of g.cars){
   const e=edges[a.edge],gap=e.len-a.u,light=live?countyLight(e,g.elapsed):signalAhead({...a,elapsed:g.elapsed}).color
-  const options=choices(e).filter(n=>!!n.road.zone===!!e.road.zone)
+  const options=choices(e).filter(n=>(!closed||!blocked(n.id))&&!!n.road.zone===!!e.road.zone)
   if(!options.length)options.push(edges[e.to+e.from])
-  const route=circuits[a.service]
+  const circuit=circuits[a.service]
+  const route=circuit&&!closed&&circuit.includes(a.edge)?circuit:null
+  if(route&&route[a.round%route.length]!==a.edge)a.round+=((circuit.indexOf(a.edge)-a.round)%route.length+route.length)%route.length
   const next=route?edges[route[(a.round+1)%route.length]]:options[(a.round+a.serial)%options.length]
   let speed=Math.abs(bend(e,next))>.7&&gap<26?5:a.limit
   if(e.road.zone){
@@ -368,6 +371,11 @@ export function simulate(g,input,dt){
   return
  }
  if(g.life)g.life.pedal=!!input.brake
+ if(g.life?.days&&!g.school){
+  const d=g.life.days
+  if(!blocked(g.edge))delete d.enteredStage
+  else d.enteredStage??=worksDay(g)
+ }
  const nav=plan(g),signal=signalAhead(g)
  if(g.life?.days)signal.color=countyLight(nav.e,g.elapsed)
  if(g.life)g.life.weekend=!!input.weekend
@@ -388,6 +396,10 @@ export function simulate(g,input,dt){
  }
  if(seriousStop(g)){recordFrame(g);return}
  motor(g,input,dt,nav)
+ if(blocked(g.edge)&&worksDay(g)===2&&g.u<100){
+  g.life.turnBack=g.u>15
+  if(g.u>57.3){put(g,nav.e,57.3);g.life.turnBack=true}
+ }
  transition(g,nav.e,nav.next)
  if(g.life?.days)roadRules(g,nav.e,nav.junction)
  if(!g.controlLight&&signal.color==='red'&&signal.gap>0&&signalAhead(g).gap<=0){g.reds++;message(g,'Red light crossed')}

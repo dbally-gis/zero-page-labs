@@ -166,3 +166,32 @@ nav{z-index:5}
 #mission{max-width:42vw}
 #strip{width:min(795px,95vw)}
 @media(max-height:760px){#courses button{padding:8px}#academy h2{margin:5px 0}.lab{padding:16px}#sandbox #planView{max-height:31vh;object-fit:contain}}
+
+.practicePlan,#journey{background:#0a1c20;border:1px solid #38615d;padding:14px;border-radius:10px;margin:12px 0}
+.practicePlan strong,#journey strong,#journey summary{color:#ffc348}
+#journey svg{display:block;width:100%;background:#10282b;margin:10px 0;border-radius:7px}
+#journey g,#journey summary{cursor:pointer}
+#journey g:hover circle,#journey g:focus circle{stroke:white;stroke-width:3}
+#journey details{font-size:12px;color:#bfd9d6}
+.tripScores{display:grid;grid-template-columns:1fr 1fr;gap:6px 17px;margin:14px 0;font-size:13px}
+.tripScores b{float:right;color:#70dcc7}
+#sandbox #holdSpeed[aria-pressed=true]{background:var(--gold);color:#132226}
+#sandbox button:disabled{opacity:.55;cursor:default}
+
+#yardRow[hidden],#pressureRow[hidden],#wheelRow[hidden]{display:none}
+#menu #wheel{width:auto}
+#menu #wheelRow{font-size:12px;letter-spacing:0}
+
+#turnRow[hidden],#lengthRow[hidden],#report [hidden]{display:none}
+#reviewList{flex-wrap:wrap}
+#findings button{display:block;text-align:left;margin:5px 0;width:100%;white-space:normal}
+#report #nextTask,#report #targetPractice{background:#72e0c4;color:#102b2c;margin:8px 0;font-weight:800}
+#report #nextTask{width:100%;font-size:16px}
+@media print{
+ body{height:auto;overflow:visible;background:white}
+ body>*:not(#report),#report .buttons,#report .reportHead button,#printDrive,#nextTask,#reviewList{display:none!important}
+ #report{position:static;transform:none;width:100%;max-height:none;overflow:visible;border:none;box-shadow:none}
+ #report,#report *{background:white!important;color:black!important;text-shadow:none}
+ #report button{border:0;padding:0}
+ #report:before{content:"Slideways Open Road   /   Cedar County   /   Practice report";display:block;margin-bottom:16px}
+}

@@ -21,7 +21,7 @@ export function climate(mode,t,l){
  const front=live?clamp(Math.min((q-135)/50,(325-q)/40),0,1):0
  const snow=l?.season===3
  const [start,top,bottom,light,power,fill,fog]=presets[mode]
- const hour=(start+t/150+(l?.days?.offset||0))%24,solar=(hour-6)*Math.PI/13
+ const hour=(start+t/(l?.days?.morning?300:150)+(l?.days?.offset||0))%24,solar=(hour-6)*Math.PI/13
  const elevation=Math.sin(solar),day=clamp((elevation+.09)*5,0,1)
  const storm=!snow&&(mode==='Storm'||live&&q>=250&&q<295),rain=!snow&&(storm||mode==='Rain'||front>.6),wet=rain||mode==='After rain'||(l?.days?.puddles||0)>.28
  const flash=storm?Math.pow(Math.max(0,1-Math.abs((t%24)-10)*2),3):0

@@ -1,3 +1,9 @@
+import {roadReport,practiceRows} from './road-report.mjs'
+import {pathChart} from './maneuvers.mjs'
+import {fleet} from './town.mjs'
+import {comparison} from './pressure.mjs'
+import {journey} from './journey.mjs'
+import {readiness} from './anticipation.mjs'
 import {lessons} from './instructor.mjs'
 import {reconstruction} from './reconstruct.mjs'
 import {readProfile,recommendation} from './coach.mjs'
@@ -40,13 +46,13 @@ export function describe(e){
  return lines.join(' ')
 }
 export function debrief(){
- let s,index=0,camera=2,at=0,playing=false
+ let s,focusTime,index=0,camera=2,at=0,playing=false
  function select(i){
-  index=i
+  index=i;focusTime=null
   const e=s.results[i],exam=s.exam
-  $('summary').textContent=e.manual?'Your observation':catalog[e.id][0]
+  $('summary').textContent=e.manual?'Your observation':e.subject||catalog[e.id]?.[0]||s.assignment
   const passed=s.results.filter(a=>a.result==='Clear').length
-  $('verdict').textContent=s.county?(s.final?'INDEPENDENT DRIVE  /  ':'COUNTY EXAM  /  ')+(s.complete?'COMPLETE':'INCOMPLETE'):exam?'ASSESSMENT  /  '+passed+' OF '+s.ids.length+' CLEAR'+(s.results.length<s.ids.length?' · ENDED EARLY':''):s.mode.toUpperCase()+'  /  '+e.result.toUpperCase()
+  $('verdict').textContent=s.county?(s.mode==='saturday'?'SATURDAY  /  ':s.focus?'MY PRACTICE  /  ':s.final?'INDEPENDENT DRIVE  /  ':'COUNTY EXAM  /  ')+(s.complete?'COMPLETE':'INCOMPLETE'):exam?'ASSESSMENT  /  '+passed+' OF '+s.ids.length+' CLEAR'+(s.results.length<s.ids.length?' · ENDED EARLY':''):s.mode.toUpperCase()+'  /  '+e.result.toUpperCase()
   const list=$('reviewList')
   list.hidden=!exam;list.replaceChildren()
   s.results.forEach((item,j)=>{
@@ -54,23 +60,52 @@ export function debrief(){
    b.textContent=(j+1)+' · '+item.result;b.setAttribute('aria-pressed',String(i===j))
    b.onclick=()=>select(j);list.append(b)
   })
+  if(!s.book&&!s.road)journey($('journey'),s,i,select)
   const panel=$('findings');panel.replaceChildren()
   function line(title,body){
    const p=document.createElement('p'),b=document.createElement('strong')
    b.textContent=title+'  ';p.append(b,body);panel.append(p)
   }
+  $('nextTask').hidden=$('printDrive').hidden=$('targetPractice').hidden=true
+  $('compare').hidden=!!s.yard
+  if(s.book||s.road){
+   roadReport(s,line,(part,clip,time)=>{
+    s=part;index=clip;focusTime=time;$('watch').click()
+   })
+   return
+  }
+  if(!s.yard)practiceRows(s,line)
+  if(s.yard){
+   pathChart($('journey'),s,fleet[s.frames[0].vehicle].wheelbase)
+   line(e.reason,seconds(e.end)+' · '+s.changes+' direction changes')
+   line('Closest margin',Math.max(0,Math.round(e.gap*100))+' cm estimated')
+   if(e.id==='hill')line('Rollback',Math.round(s.rollback*100)+' cm')
+   line('View inputs',(s.left||0)+' left · '+(s.right||0)+' right · '+(s.mirrors||0)+' mirror selections')
+   $('watch').disabled=false
+   $('retryLesson').textContent='Retry maneuver'
+   $('varyLesson').textContent='New run'
+   return
+  }
+  if(s.pressure){
+   $('verdict').textContent=(s.baseline?'UNDER PRESSURE':'RELAXED DRIVE')+' / '+(s.complete?'COMPLETE':'INCOMPLETE')
+   comparison(s,line)
+  }
+  if(e.id==='zipper')line('Right signal',e.signalAt==null?'No signal recorded':e.r<.5?'The other driver opened the gap.':'The other driver sped up.')
   if(s.county){
-   line((s.seconds/60)+' minutes', (s.distance/1609).toFixed(1)+' mi · '+s.impacts+' contacts · '+s.badLights+' red lights · '+s.results.length+' clips')
+   if(s.focus)line('Practice focus',s.focus.skill)
+   line(Math.round(s.seconds/60)+' minutes', (s.distance/1609).toFixed(1)+' mi · '+s.impacts+' contacts · '+s.badLights+' red lights · '+s.results.length+' clips')
    line('Time recorded',Math.round(s.speeding)+' s over target · '+Math.round(s.outside)+' s outside lane · '+Math.round(s.short)+' s close following')
-   if(s.final)line('Errands',s.visits+' of 3 stops completed')
+   if(s.final)line('Errands',s.visits+' of '+s.route.length+' stops completed')
    line('Judgment',s.stops+' stop or yield errors · '+s.impacts+' contacts')
    const timed=s.results.filter(a=>a.cue!=null),marked=timed.filter(a=>a.mark!=null)
-   line('Anticipation',marked.length+' of '+timed.length+' scripted cues marked · '+timed.filter(a=>a.held).length+' already braking')
+   if(timed.length)line('Anticipation',marked.length+' of '+timed.length+' scripted cues marked · '+timed.filter(a=>a.held).length+' already braking')
    line('Control',Math.round(s.moving/60)+' min moving · '+Math.round(s.wet/60)+' min on wet pavement')
    line('Consistency','Incidents in each third · '+s.thirds.join(' / '))
-   if(!s.complete)line('Incomplete','Drive one mile, move for '+s.seconds/120+' minutes and encounter traffic.'+(s.final?' Complete three stops.':''))
+   if(!s.pressure&&!s.complete)line('Incomplete',s.mode==='saturday'?'Complete the four stops before noon.':s.focus?'Cover 500 m, drive for 2½ minutes and encounter traffic.':'Drive one mile, move for '+s.seconds/120+' minutes and encounter traffic.'+(s.final?' Complete three stops.':''))
   }
   if(e.id!=='incident')line(e.cue===null?'Expected cue':'Watch for',catalog[e.id][2])
+  if(readiness(e))line('Timing',readiness(e))
+  if(e.id==='peek')line('Corner approach',e.crept?'Slow approach recorded. Check the first clear frame in What if.':'No slow approach recorded beyond the stop line.')
   if(e.quiet)line('Variation','The initial cue did not develop into a conflict.')
   const scans=s.county?s:e
   line('View inputs',(scans.left||0)+' left · '+(scans.right||0)+' right · '+(scans.mirrors||0)+' mirror selections')
@@ -78,6 +113,7 @@ export function debrief(){
   if(e.secondGap!=null)line('Second hazard',e.secondHit?'Contact':feet(e.secondGap)+' closest gap')
   line('Recognition', (e.manual?'Self-marked clip':e.mark!=null?seconds(e.mark)+' after cue':e.cue==null?'No timed cue':'Unmarked')+' · '+(s.county?(s.freeMarks||0)+' untimed marks, ungraded':(s.falseAlarms||0)+' unmatched marks this session'))
   if(e.id!=='incident')line('Brake input',e.held?'Already braking':e.brake!=null?seconds(e.brake-e.cue)+' after cue':'No brake recorded')
+  if(e.sampleTime!=null)line('Clip time',seconds(e.sampleTime-e.start)+' from the beginning of this recording.')
   const dl=document.createElement('dl')
   for(const [name,value] of metrics(e)){
    const cell=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd')
@@ -93,7 +129,7 @@ export function debrief(){
    track.append(fill,title+' · '+feet(value));panel.append(track)
   }
   line('Observed',describe(e))
-  line('Next time',catalog[e.id][3])
+  line('Next time',e.closing?'Review the lead vehicle in What if. The two-second projection is an illustrative comparison assuming unchanged speeds.':catalog[e.id][3])
   const history=readProfile()
   const attempts=history.flatMap(h=>h.attempts||[]).filter(a=>a.id===e.id)
   const late=attempts.filter(a=>a.late).length
@@ -104,7 +140,7 @@ export function debrief(){
   $('compare').disabled=!s.frames.some(f=>f.time>=(e.cue??e.start)&&f.time<=e.end)
   $('compare').onclick=()=>reconstruction(s,e)
   $('retryLesson').textContent=exam?'Retry drive':'Retry'
-  $('varyLesson').textContent=exam?'New drive':'New variation'
+  $('varyLesson').textContent=s.pressure?(s.complete&&!s.baseline?'Repeat under pressure':'New relaxed drive'):exam?'New drive':'New variation'
   $('watch').disabled=!s.frames.some(f=>f.time>=e.start&&f.time<=e.end)
  }
  function seek(t){
@@ -112,7 +148,7 @@ export function debrief(){
   at=Math.max(e.start,Math.min(e.end,t));playing=false
  }
  $('seek').oninput=()=>seek(Number($('seek').value))
- $('cueFrame').onclick=()=>seek(s.results[index].markTime??s.results[index].cue??s.results[index].start)
+ $('cueFrame').onclick=()=>seek(s.results[index].closest??s.results[index].markTime??s.results[index].cue??s.results[index].start)
  $('reactionFrame').onclick=()=>{const e=s.results[index];seek(e.cue+e.response)}
  $('angle').onclick=()=>camera=({0:2,2:3,3:4,4:0})[camera]
  function jog(dir){
@@ -129,16 +165,16 @@ export function debrief(){
  return {
   show(school,reset){
    s=school
-   select(reset?0:index)
+   select(reset||s.book?0:index)
    $('report').scrollTop=0
   },
   start(){
    const e=s.results[index]
    $('seek').min=e.start;$('seek').max=e.end
-   $('cueFrame').textContent=e.manual?'Your mark':'First cue'
-   $('cueFrame').disabled=e.cue===null&&!e.manual
+   $('cueFrame').textContent=s.road?'Closest gap':e.manual?'Your mark':'First cue'
+   $('cueFrame').disabled=!s.road&&e.cue===null&&!e.manual
    $('reactionFrame').disabled=e.response===null
-   seek((e.markTime??e.cue??e.start)-1.3);playing=true
+   seek((focusTime??e.markTime??e.cue??e.start)-1.8);playing=true
   },
   frame(dt){
    const e=s.results[index]
@@ -151,9 +187,9 @@ export function debrief(){
    $('seek').value=at
    $('playClip').textContent=playing?'Pause':'Play'
    $('angle').textContent=['Driver','','Chase','Witness','Other vehicle'][camera]+' · K'
-   $('moment').textContent=(e.manual?'Your mark · '+(at-e.markTime).toFixed(2)+' s':e.cue===null?'Approach':Math.abs(t)<.08?'FIRST CUE':(t<0?'Before cue · ':'After cue · ')+seconds(Math.abs(t)))
-   $('controls').textContent=[mph(f.v)+' mph',f.brake?'Brake':f.gas?'Gas':'Coast',f.turn?'Steer':'',f.life.autoBrake?'Auto brake':'',Math.abs(f.life.guide)>.0001?'Auto steer':'',f.life.abs?'ABS':''].filter(Boolean).join(' · ')
-   return {...f,life:{...f.life,camera}}
+   $('moment').textContent=(e.manual?'Your mark · '+(at-e.markTime).toFixed(2)+' s':s.yard||s.road?seconds(at):e.cue===null?'Approach':Math.abs(t)<.08?'FIRST CUE':(t<0?'Before cue · ':'After cue · ')+seconds(Math.abs(t)))
+   $('controls').textContent=[mph(Math.abs(f.v))+' mph',f.brake?'Brake':f.reverse?'Reverse':f.gas?'Gas':'Coast',f.turn?'Steer':'',f.life.autoBrake?'Auto brake':'',Math.abs(f.life.guide)>.0001?'Auto steer':'',f.life.abs?'ABS':''].filter(Boolean).join(' · ')
+   return {...f,clipWeather:s.weather,life:{...f.life,camera}}
   }
  }
 }

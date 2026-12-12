@@ -1,8 +1,9 @@
+import {X,spur,towns} from './roadcraft.mjs'
 import {windscreenImpact} from './impact.mjs'
 import {windshield,sweep} from './windshield.mjs'
 import {climate} from './climate.mjs'
 import {mph,clamp} from './drive.mjs'
-import {roads,edges,point,plan,trace} from './network.mjs'
+import {worksDay,roads,edges,point,plan,trace} from './network.mjs'
 const tau=Math.PI*2
 export function cockpit(canvas){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -54,6 +55,51 @@ export function cockpit(canvas){
  function gps(g){
   box(-132,-84,264,188,19,'#0e1214');box(-126,-78,252,176,15,'#516060')
   box(-123,-75,246,170,13,'#132c2c')
+  if(g.road){
+   const r=g.road,x=g.x-X
+   if(r.high){
+    const u=-g.z,exit=g.connector||r.exit
+    for(const d of [-2,2,6,10,14])path([[-64+d*5,-39],[-64+d*5,57]],dim,d===-2||d===14?2:1)
+    for(let j=-60;j<60;j+=4){
+     const ramp=spur(u-j)
+     if(ramp!=null)box(-70+5*ramp,j,13,5,1,'#55757a')
+    }
+    text(towns[r.exit-1],63,-12,15,ivory)
+    text('EXIT '+exit,63,12,14,amber)
+    text(Math.max(0,Math.round(exit*800-u))+' m',63,35,13,dim)
+    circle(-64+x*5,0,5,'#7ff6db')
+    text('I-17  /  NORTH',0,-57,12,ivory)
+   }else{
+    box(-25,-64,50,125,0,'#48585d');box(-111,-25,222,50,0,'#48585d')
+    const goal=r.back?[-18,54]:r.right?[88,18]:[-88,-6]
+    if(!r.back)path([[r.lane*3,53],[r.lane*3,goal[1]],[goal[0],goal[1]]],amber,3)
+    if(r.back)path([[18,54],[18,-6],[-18,-6],goal],amber,3)
+    circle(...goal,6,amber);circle(x*3,clamp(g.z*3,-62,58),6,'#82f5df')
+   }
+   text(r.high?'FREEWAY':r.back?'U-TURN':r.right?'RIGHT  →':'←  LEFT',0,78,14,ivory)
+   return
+  }
+  if(g.yard){
+   const {boxes,goal}=g.yard
+   const x=(g.x+goal.x)/2,z=(g.z+goal.z)/2
+   const scale=Math.min(9,195/(10+Math.abs(g.x-goal.x)),105/(8+Math.abs(g.z-goal.z)))
+   function shape(b,color,outline=false){
+    c.save();c.translate((b.x-x)*scale,(b.z-z)*scale);c.rotate(b.h)
+    c.strokeStyle=c.fillStyle=color;c.lineWidth=2
+    c[outline?'strokeRect':'fillRect'](-b.w*scale/2,-b.l*scale/2,b.w*scale,b.l*scale)
+    c.restore()
+   }
+   c.save();c.beginPath();c.rect(-118,-70,236,135);c.clip()
+   shape(goal,amber,true)
+   for(const b of boxes)shape(b,'#87a4aa')
+   for(const b of g.actors)shape(b,'#b0c3c6')
+   shape({x:g.x,z:g.z,h:g.h,w:1.92,l:g.bodyLength},'#42dcb8')
+   c.translate((g.x-x)*scale,(g.z-z)*scale);c.rotate(g.h)
+   path([[-4,0],[0,-7],[4,0]],'#122c31',2)
+   c.restore()
+   text(g.margin<2?Math.max(0,Math.round(g.margin*100))+' CM CLEAR':'PARKING VIEW',0,78,15,g.margin<.35?'#ff8262':amber)
+   return
+  }
   const pos=a=>[(a.x-550)*.056,(a.z+540)*.05-9]
   const pin=g.school?.route?.[g.school.visits]
   const gps=pin&&g.school.final?{edge:g.edge,u:g.u,x:g.x,z:g.z,pin}:g
@@ -62,7 +108,7 @@ export function cockpit(canvas){
    const e=edges[r.a+r.b],track=[]
    for(let u=0;u<r.len;u+=20)track.push(pos(point(e,u)))
    track.push(pos(point(e,r.len)))
-   path(track,r.dirt?'#a68755':'#58736e',3)
+   path(track,e.id==='ML'&&worksDay(g)===2?'#fa6c44':r.dirt?'#a68755':'#58736e',3)
   }
   if(dest){
    path(trace(gps).map(pos),amber,3)
@@ -73,7 +119,7 @@ export function cockpit(canvas){
   path([[0,-9],[6,7],[0,4],[-6,7]],'#f3fffa');c.restore()
   text('CEDAR COUNTY',0,-38,9,dim)
   box(-117,48,234,41,9,'#233f3f')
-  text(g.school?.final&&dest?dest.label:g.sessionLabel|| (g.life?.practice?'PRACTICE':dest?.label||'FREE DRIVE'),-103,69,13,ivory,'left')
+  text(g.school?.final&&dest?(g.school.mode==='saturday'&&pin==='fuel'?'RX LOCKER':dest.label):g.sessionLabel|| (g.life?.practice?'PRACTICE':dest?.label||'FREE DRIVE'),-103,69,13,ivory,'left')
   if(!dest){text(g.sessionLabel?'':g.life?.practice?'R  RETRY':'J  MAP',103,69,14,amber,'right');return}
   text(dist< -8?'REVERSE':Math.abs(dist)<8?'STOP':dist>161? (dist/1609).toFixed(1)+' mi':Math.round(dist*3.281)+' ft',103,69,17,amber,'right')
  }
@@ -111,8 +157,8 @@ export function cockpit(canvas){
   c.restore()
   c=instruments;c.setTransform(1.5,0,0,1.5,1005,330);c.clearRect(-670,-220,1340,220)
   dial(-117,-101,Math.min(.98,g.rpm/8000),'RPM × 1K',1)
-  dial(117,-101,mph(g.v)/80,'MPH',10)
-  text(String(mph(g.v)),0,-122,50);text((g.v<-.05?'R':'D'+g.gear)+'   MPH',0,-87,14,amber)
+  dial(117,-101,mph(Math.abs(g.v))/80,'MPH',10)
+  text(String(mph(Math.abs(g.v))),0,-122,50);text((g.v<-.05?'R':'D'+g.gear)+'   MPH',0,-87,14,amber)
   text(g.cruise?'CRUISE '+mph(g.cruise):['MANUAL','LIGHT','GUIDED'][assist],0,-161,10,'#74dcc2')
   for(const x of [-313,303]){
    box(x-44,-143,88,94,13,'#737f7c');box(x-41,-140,82,88,12,'#080e11')

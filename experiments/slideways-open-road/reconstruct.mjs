@@ -1,4 +1,4 @@
-import {lineOfSight} from './academy.mjs'
+import {sight as estimate} from './sight.mjs'
 import {simulate} from './town.mjs'
 import {relative,edges,point} from './network.mjs'
 import {actorGap} from './situations.mjs'
@@ -19,7 +19,7 @@ function bodies(f){
  return list
 }
 // Hold recorded traffic fixed in time. Only the player's car is simulated again.
-export function compare(frames,speed,delay){
+export function compare(frames,speed,delay,hold=false){
  const f=frames[0]
  const g={...structuredClone(f),school:{exam:true},assist:0,cruise:0,v:speed/2.237,history:[],log:[]}
  g.life.practice='school';g.life.encounters=[]
@@ -31,7 +31,9 @@ export function compare(frames,speed,delay){
    const dt=Math.min(1/90,frame.time-time)
    g.cars=frame.cars;g.life.split=frame.life.split||0
    const bumps=g.bumps
-   simulate(g,{brake:time-f.time>=delay,turn:frame.turn,wet:frame.surface==='wet'},dt)
+   if(hold)g.v=speed/2.237
+   simulate(g,{brake:!hold&&time-f.time>=delay,turn:frame.turn,wet:frame.surface==='wet'},dt)
+   if(hold&&g.bumps===bumps)g.v=speed/2.237
    time+=dt
    offRoad=g.bumps>bumps||g.notice>0&&g.note?.startsWith('Recentered')&&g.notice>f.notice
    const contact=obstacles.find(b=>actorGap(g,b)<=0)
@@ -49,7 +51,12 @@ export function compare(frames,speed,delay){
 }
 const $=id=>document.getElementById(id)
 export function reconstruction(s,e){
- const start=e.cue??e.start
+ // If the driver was already braking, rewind to the onset of that input.
+ let start=e.cue??e.start
+ if(e.held&&e.cue!=null){
+  const before=s.frames.filter(f=>f.time>=e.start&&f.time<e.cue)
+  start=before.findLast(f=>!f.brake)?.time??before[0]?.time??start
+ }
  const frames=s.frames.filter(f=>f.time>=start-1e-6&&f.time<=e.end)
  if(!frames.length)return
  const origin=frames[0],canvas=$('planView'),c=canvas.getContext('2d')
@@ -57,7 +64,12 @@ export function reconstruction(s,e){
  speed.value=mph(origin.v);delay.value=e.brake!=null?Math.max(0,e.brake-start):1.2
  seek.max=frames.length-1
  let comparison,index=0,running=false,raf,split=true,rate=.5
- const clear=frames.find(f=>{const a=lineOfSight(f);return a?.front&&!a.blocker})
+ const views=frames.map(f=>estimate(f,e.serial))
+ const first=views.findIndex(v=>v?.visible)
+ let hold=false
+ const holdBtn=$('holdSpeed')
+ $('firstVisible').disabled=first<0
+ $('firstVisible').onclick=()=>{stop();index=first;draw()}
  $('splitView').setAttribute('aria-pressed','true')
  $('rate').textContent='½ speed'
  const road=edges[origin.edge]
@@ -66,8 +78,8 @@ export function reconstruction(s,e){
   const span=Math.max(60,frames.at(-1).trip-origin.trip+25,comparison.distance+25)
   const scale=Math.min(split?8:14,820/span)
   c.fillStyle='#173937';c.fillRect(0,0,900,340)
-  const sight=lineOfSight(f)
-  $('visibility').textContent=sight?'Target · '+sight.target.type+'   /   '+(sight.blocker?'Blocked by vehicle':sight.front?'Forward line clear':'Outside forward view')+'   /   '+(clear?'First clear sample '+(clear.time-start).toFixed(2)+' s':'No clear forward sample')+' · Plan view estimate':'Traffic follows the recording. A red marker is another road user.'
+  const sight=views[index]
+  $('visibility').textContent=sight?(sight.target.type||'vehicle')+' · '+(sight.reason||'In view')+' · '+sight.height.toFixed(2)+' m eye height · '+(first>=0?'First visible estimate +'+(frames[first].time-start).toFixed(2)+' s · '+Math.round(views[first].distance*3.281)+' ft':'No clear sample')+' · Visibility does not establish attention.':'Traffic follows the recording. A red marker is another road user.'
   for(const panel of split?[1,2]:[0]){
   c.save()
   const top=panel===2?171:0,height=split?168:340
@@ -91,14 +103,14 @@ export function reconstruction(s,e){
   }
   for(const b of bodies(f))mark(b,'#ff867b',2*b.width,2*b.length)
   if(sight&&panel!==2){
-   c.setLineDash([6,4]);line([f,sight.target],2,sight.blocker?'#ff9980':'#d0fbde');c.setLineDash([])
+   c.setLineDash([6,4]);line([f,sight.target],2,!sight.visible?'#ff9980':'#d0fbde');c.setLineDash([])
    if(sight.blocker)mark(sight.blocker,'#ff4545')
   }
   if(panel!==2)mark(f,'#ffc652')
   if(panel!==1)mark(alt,'#47dfcd')
   if(panel){
    c.fillStyle=panel===1?'#ffc652':'#47dfcd';c.font='bold 17px system-ui'
-   c.fillText(panel===1?'RECORDED':'TRIAL',16,top+23)
+   c.fillText(panel===1?'RECORDED':hold?'HELD SPEED':'TRIAL',16,top+23)
   }
   c.restore()
   }
@@ -121,11 +133,23 @@ export function reconstruction(s,e){
  }
  function update(){
   stop()
-  comparison=compare(frames,+speed.value,+delay.value)
-  $('speedValue').textContent=speed.value+' mph';$('delayValue').textContent=delay.value+' s'
+  holdBtn.setAttribute('aria-pressed',String(hold))
+  holdBtn.textContent=hold?'Adjust braking':'Hold approach speed'
+  speed.disabled=delay.disabled=hold
+  const approach=origin.v*2.237
+  comparison=compare(frames,hold?approach:+speed.value,+delay.value,hold)
+  $('assumptions').textContent=(hold?'Trial holds '+mph(origin.v)+' mph without braking until contact or the road edge.':'Trial coasts from the comparison start, then brakes fully.')+' Both use recorded steering and traffic. Other drivers cannot react to the trial. Estimates cover this clip only.'
+
+  $('speedValue').textContent=(hold?mph(origin.v):speed.value)+' mph';$('delayValue').textContent=hold?'No brake':delay.value+' s'
   $('trialResult').textContent=(comparison.offRoad?'Trial reached road edge':comparison.hit?(comparison.secondary?'Secondary contact':'Contact')+' · own speed '+comparison.speed+' mph':comparison.stopped?'Stopped without contact':'Still moving at clip end')+' · '+Math.round(comparison.distance*3.28084)+' ft traveled'
+  if(hold){
+   const actual=e.hit?'Recorded contact':Number.isFinite(e.gap)?'Recorded gap '+(e.gap*3.281).toFixed(1)+' ft':'No recorded contact'
+   $('trialResult').textContent=actual+'  /  '+(comparison.hit?'Simulated contact':comparison.offRoad?'Road edge':'No contact in clip')
+  }
   index=frames.length-1;draw()
  }
+ holdBtn.disabled=origin.v<.5
+ holdBtn.onclick=()=>{hold=!hold;update();run()}
  speed.oninput=delay.oninput=update
  seek.oninput=()=>{stop();index=+seek.value;draw()}
  $('splitView').onclick=()=>{split=!split;$('splitView').setAttribute('aria-pressed',String(split));draw()}

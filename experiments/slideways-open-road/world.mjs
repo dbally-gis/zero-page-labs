@@ -1,3 +1,6 @@
+import {roadView} from './roadcraft-view.mjs'
+import {yardView} from './yard-view.mjs'
+import {eyeHeight,verticalFov} from './sight.mjs'
 import {trainingView} from './training-view.mjs'
 import {district} from './district.mjs'
 import {playerCar,atmosphere} from './exterior.mjs'
@@ -371,6 +374,8 @@ export function world(canvas,display){
  special.forEach(a=>a.visible=false)
  const cars=Array.from(services,car),updatePeople=residents(scene,block)
  cars.forEach(a=>a.visible=false)
+ const drawRoad=roadView(scene)
+ const drawYard=yardView(scene,block)
  const drawTraining=trainingView(scene,block,car,residents)
  const locals=district(scene,block,car)
  const wild=wildlife(scene),rural=countryside(scene)
@@ -443,13 +448,12 @@ export function world(canvas,display){
   beam.target.position.set(focus.x,elevation(focus.x,focus.z)+(g.life.high?.43:-.45),focus.z)
   const {roll,pitch,bump}=motion(g)
   const p=g.walk||g,h=p.h
-  cam.position.set(p.x,elevation(p.x,p.z)+(g.walk?1.67:['truck','suv','van'].includes(g.vehicle)?1.93:g.vehicle==='coupe'?1.23:1.53)+bump,p.z)
+  cam.position.set(p.x,elevation(p.x,p.z)+(g.walk?1.67:eyeHeight(g))+bump,p.z)
   if(!g.walk&&!g.life.camera){
-   cam.position.y+=g.life.seat??g.life.days?.seat??0
    const lean=g.life.lean||0
    cam.position.x+=Math.cos(h)*lean;cam.position.z+=Math.sin(h)*lean
   }
-  const fov=clamp(72*1.58/cam.aspect,56,77)+(g.life.days?.zoom||0)
+  const fov=verticalFov(cam.aspect,g.life.days?.zoom)
   if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix()}
   cam.rotation.set(g.walk?-.07:-.048+pitch+grade(g),-h-look,g.walk?0:roll,'YXZ')
   const view=g.walk?0:g.life.camera||0
@@ -460,7 +464,8 @@ export function world(canvas,display){
    cam.position.set(a.x,elevation(a.x,a.z)+1.14+bump,a.z)
   }
   if(view>=2){
-   if(!roadside||dist(roadside,p)>41||roadside.edge!==g.edge)roadside={...point(edges[g.edge],g.u+32,6.3),edge:g.edge}
+   if(g.yard||g.road)roadside={...shift(g,5,6),edge:null}
+   else if(!roadside||dist(roadside,p)>41||roadside.edge!==g.edge)roadside={...point(edges[g.edge],g.u+32,6.3),edge:g.edge}
    const a=view===2?shift(g,look*5,-8):roadside
    cam.position.set(a.x,elevation(a.x,a.z)+(view===2?3.65:1.48),a.z)
    const aim=shift(g,0,view===2?6:0)
@@ -508,7 +513,7 @@ export function world(canvas,display){
    l.visible=night&&!e.road.dirt&&s>0&&s<e.len;l.position.set(a.x,6+elevation(a.x,a.z),a.z)
   })
   signals.forEach(([m,e,j])=>m.material.color.set((g.controlLight&&g.controlEdge===e.id?g.controlLight:g.life.days?countyLight(e,g.elapsed):lightAt(e,g.elapsed))===['red','amber','green'][j]?[0xff3015,0xffb51a,0x24ff91][j]:0x161919))
-  updatePeople(g);drawTraining(g)
+  updatePeople(g);drawYard(g.yard);drawRoad(g);drawTraining(g)
   for(const m of cars)m.visible=false
   for(const m of special)m.visible=false
   g.cars.forEach((c,i)=>{
@@ -543,8 +548,12 @@ export function world(canvas,display){
    }
   }
   if(g.walk||view)return subject
+  const backing=g.yard&&g.reverse
   if(Math.abs(g.elapsed-mirrorTime)>.09||mirrorTime<0){
-   rear.position.copy(cam.position);rear.rotation.set(-.052-grade(g),Math.PI-h,0,'YXZ')
+   rear.fov=backing?68:22;rear.aspect=backing?2:4;rear.updateProjectionMatrix()
+   rear.position.copy(cam.position)
+   if(backing){const tail=shift(g,0,-2.1);rear.position.set(tail.x,elevation(tail.x,tail.z)+1.04,tail.z)}
+   rear.rotation.set((backing?-.36:-.052)-grade(g),Math.PI-h,0,'YXZ')
    renderer.shadowMap.autoUpdate=false
    renderer.setRenderTarget(glass);renderer.render(scene,rear);renderer.setRenderTarget(null)
    for(const view of flanks){
@@ -558,9 +567,9 @@ export function world(canvas,display){
   }
   windshield.needsUpdate=true
   renderer.autoClear=false;renderer.render(front,flat)
-  const mw=g.life.check?Math.min(544,innerWidth*.42):Math.min(256,innerWidth*.195),mh=mw/4
+  const mw=backing?Math.min(420,innerWidth*.31):g.life.check?Math.min(544,innerWidth*.42):Math.min(256,innerWidth*.195),mh=mw/(backing?2:4)
   renderer.setViewport((innerWidth-mw)/2,innerHeight-20-mh,mw,mh)
-  const mask=g.vehicle+'-'+rain
+  const mask=g.vehicle+'-'+rain+!!backing
   if(mask!==previousMask){
    previousMask=mask
    ink.clearRect(0,0,512,128)
@@ -570,7 +579,7 @@ export function world(canvas,display){
      ink.fillStyle='#d9f2ff75';ink.beginPath();ink.ellipse((i*77)%512,(i*57)%128,1,2+i%3,0,0,6.29);ink.fill()
     }
    }
-   if(g.vehicle==='van'){
+   if(!backing&&g.vehicle==='van'){
     for(let i=0;i<4;i++){
      const h=[62,41,57,76][i]
      ink.fillStyle=i%2?'#5e432e':'#886747';ink.fillRect(i*128,128-h,126,h)

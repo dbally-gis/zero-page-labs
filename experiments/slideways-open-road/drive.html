@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Slideways Open Road — Drive</title>
+<title>Slideways Open Road — Roadcraft</title>
 <link rel="stylesheet" href="road.css">
 </head>
 <body>
@@ -25,9 +25,14 @@
 <h1 id="title">Open Road</h1>
 <div id="tabs"><button id="schoolTab">Driver School</button><button id="practiceTab">Other drills</button><button id="townTab">Free drive</button></div>
 <div id="schoolOptions">
-<label>Session<select id="session"><option value="instruction">Instruction · live coaching</option><option value="practice">Practice · feedback afterward</option><option value="county">County exam · 20 minutes</option><option value="final">Independent drive · 30 minutes</option><option value="assessment">Assessment · unannounced hazards</option></select></label>
+<label>Session<select id="session"><option value="instruction">Instruction · live coaching</option><option value="practice">Practice · feedback afterward</option><optgroup label="Roadcraft"><option value="turns">Turning · choose a gap</option><option value="freeway">I-17 · freeway journey</option><option value="mock">Mock driving exam</option></optgroup><option value="yard">Vehicle mastery · low speed</option><option value="pressure">Under pressure · two drives</option><option value="focus">My practice · 5 minutes</option><option value="saturday">Saturday morning · 4 stops</option><option value="county">County exam · 20 minutes</option><option value="final">Independent drive · 30 minutes</option><option value="assessment">Assessment · unannounced hazards</option></select></label>
+<label id="turnRow" hidden>Intersection<select id="turnCase"></select></label>
+<label id="lengthRow" hidden>Exam length<select id="examMinutes"><option value="10">10 minutes · town</option><option value="20">20 minutes · town + freeway</option><option value="30">30 minutes · full circuit</option></select></label>
+<label id="yardRow" hidden>Maneuver<select id="maneuver"></select></label>
+<label id="pressureRow" hidden>Second drive<select id="challenge"></select></label>
 <label id="lessonRow">Encounter<select id="lesson"></select></label>
 <div class="schoolPair"><label>Vehicle<select id="trainingCar"></select></label><label>Assistance<select id="support"><option value="0">Manual</option><option value="1">Steering</option><option value="2">Steer + brake</option></select></label></div>
+<label id="wheelRow" hidden><input type="checkbox" id="wheel"> Wheel axes 0 / 1 / 2 · steer / gas / brake (+1 released)</label>
 <div class="schoolPair"><label>Tires<select id="tires"></select></label><label>Instructor<select id="voice"><option value="off">Text only</option><option value="on">Voice + text</option></select></label></div>
 </div>
 <label id="scenarioRow" hidden>Encounter<select id="scenario"></select></label>
@@ -40,13 +45,15 @@
 </section>
 <section id="report" hidden aria-label="Driving report">
 <div class="reportHead"><b id="verdict"></b><button id="closeReport">Menu</button></div>
+<button id="nextTask" hidden></button>
 <h2 id="summary"></h2><div id="reviewList"></div>
-<div id="findings"></div>
+<section id="journey" hidden></section><div id="findings"></div>
+<button id="targetPractice" hidden></button><button id="printDrive" hidden>Print report</button>
 <div class="buttons"><button id="watch">Replay</button><button id="compare">What if?</button><button id="retryLesson">Retry</button><button id="varyLesson">New variation</button></div>
 <small>Simulation estimates. Cue time marks a scripted change. Input timing cannot measure attention or fitness to drive.</small>
 </section>
 <dialog class="lab" id="academy">
-<div class="reportHead"><b>CEDAR COUNTY / AWARENESS</b><button onclick="this.closest('dialog').close()">Close</button></div>
+<div class="reportHead"><b>CEDAR COUNTY / ROADCRAFT</b><button onclick="this.closest('dialog').close()">Close</button></div>
 <h2>Defensive driving academy</h2><p>Choose a course to load its next exercise. Manual drives count toward progress.</p>
 <div id="courses"></div><small>Retry missed encounters or pick a specific one from Driver School. Course 10 requires three stops during one continuous drive.</small>
 </dialog>
@@ -59,12 +66,14 @@
 <dialog id="profile" class="lab">
 <div class="reportHead"><b>DRIVER SCHOOL / LOCAL RECORD</b><button onclick="this.closest('dialog').close()">Close</button></div>
 <h2>Learning record</h2><p id="recordSummary"></p><div id="skillList"></div>
+<section class="practicePlan"><strong id="focusTitle"></strong><p id="focusReason"></p><button id="practiceNow">Set up 5 minutes ↗</button></section>
 <p id="recommendation"></p><button id="nextLesson">Practice next</button> <button id="erase">Reset record</button>
 <small>Manual observations from up to 60 recent sessions in this browser. Mark cues with F to track recognition. Practice estimates only.</small>
 </dialog>
 <dialog id="sandbox" class="lab">
 <div class="reportHead"><b>RECONSTRUCTION / OVERHEAD</b><button onclick="this.closest('dialog').close()">Back to report</button></div>
-<h2>What if you braked earlier?</h2>
+<h2>What if?</h2>
+<div class="reportHead"><button id="holdSpeed">Hold approach speed</button><button id="firstVisible">First visible frame</button></div>
 <div class="reportHead"><button id="splitView" aria-pressed="true">Split view</button><button id="prevFrame">‹ Frame</button><button id="nextFrame">Frame ›</button><button id="rate">½ speed</button></div>
 <div class="legend"><b>Recorded</b><b>Trial</b><b>Traffic</b><span id="testTime"></span></div>
 <canvas id="planView" width="900" height="340" aria-label="Overhead paths of recorded and trial vehicles"></canvas>
@@ -72,7 +81,7 @@
 <div class="schoolPair"><label>Approach speed · <output id="speedValue"></output><input id="testSpeed" type="range" min="1" max="75"></label>
 <label>Brake delay · <output id="delayValue"></output><input id="testDelay" type="range" min="0" max="4" step=".05"></label></div>
 <div class="reportHead"><button id="runTest">Play comparison</button><b id="trialResult"></b></div>
-<small>Trial coasts from the cue or clip start, then brakes fully with recorded steering. Traffic follows recorded positions. Road drawing extends the starting road. Results cover only this clip.</small>
+<small id="assumptions"></small>
 </dialog>
 <div id="strip" hidden>
 <div class="reportHead"><strong id="moment"></strong><span id="controls"></span></div>

@@ -1,5 +1,5 @@
 import {clamp,message} from './drive.mjs'
-import {edges,point,places,dist,shift,relative} from './network.mjs'
+import {worksDay,edges,point,places,dist,shift,relative} from './network.mjs'
 
 export const seasons=['Summer','Autumn','First frost','Winter']
 export function initialize(g){
@@ -28,6 +28,13 @@ export function headlines(g){
  return [
   ['Saturday','Sunday'].includes(on)?['Market morning','Growers set up at Market Square from 8 to 14. Look for the striped stalls.']:['School day','Watch for the yellow bus around Pine Elementary before 9 and after 14.'],
   h<10?['Breakfast at Orchard','Jo opens the café on Foundry Street early. Bring your camera for the squirrels.']:h<18?['A walk to the falls','From the park gate follow the gravel path past the visitor center. Look for a trail marker.']:['Clear skies wanted','Beacon Observatory welcomes visitors after sunset. Listen for the night birds.'],
+  ...(worksDay(g)>=0?[['Main Street · East block',[
+   'Survey crews out today. Lane work starts tomorrow.',
+   'Shoulder closed today. The full block closes tomorrow.',
+   'Closed for resurfacing. GPS routes around the barricades.',
+   'Reopened with fresh pavement. Crews are painting the edges.',
+   'Work complete. Both directions open.'
+  ][worksDay(g)]]]:[]),
   ['County line','The freight gate is just beyond Cedar Junction. Slow down for the flaggers on the summit road.']
  ]
 }

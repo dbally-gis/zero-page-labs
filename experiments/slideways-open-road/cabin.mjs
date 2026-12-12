@@ -91,13 +91,14 @@ export function cabin(renderer,display){
   leather.color.set(({truck:0x493526,coupe:0x221b24,wagon:0x2e3934})[g.vehicle]||0x202426)
   trim.color.set(({truck:0xb99d77,coupe:0xe14927,wagon:0xba9157})[g.vehicle]||0x989994)
   for(const {hand,side} of hands){
-   const theta=.285+Math.max(0,side*g.steer)*.66
+   const grip=Math.max(0,side*g.steer)
+   const theta=.285+grip*.66+(g.road?.high?.012*Math.sin(g.trip*.63):0)
    hand.position.set(side*277*Math.cos(theta),277*Math.sin(theta),0)
    hand.rotation.z=-side*theta
   }
   lever.rotation.z=g.v<0?.29:g.v===0?0:-.12-g.gear*.047
   wheel.scale.setScalar(g.vehicle==='coupe'?.91:g.vehicle==='truck'?1.045:1)
-  wheel.rotation.z=clamp(-g.steer*5.2,-.95,.95)
+  wheel.rotation.z=g.road?-1.19*Math.tanh(g.steer*4.8):clamp(-g.steer*5.2,-.95,.95)
   key.position.set(Math.cos(weather.solar)*3,1.5,2)
   key.intensity=weather.night?.34:weather.rain?.84:2.25
   ambient.intensity=weather.night?.67:1.72

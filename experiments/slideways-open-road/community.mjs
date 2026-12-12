@@ -1,4 +1,4 @@
-import {edges,point,dist,relative,bend,lightAt} from './network.mjs'
+import {worksDay,edges,point,dist,relative,bend,lightAt} from './network.mjs'
 import {clamp} from './drive.mjs'
 
 // One stable temperament per driver. Episode timing depends on the drive seed.
@@ -9,9 +9,19 @@ export function behavior(g,a,speed,gap,next,dt){
  const pulse=gap>40&&a.u>25&&phase<6?Math.sin(phase*Math.PI/6)**2:0
  a.follow=1.25;a.bias=0;a.flash=false
  if(g.life.impact&&g.elapsed-g.life.impact.at<5&&gap>18&&dist(a,g)<33)speed*=.46
+ const r=relative(g,a)
+ const merging=g.edge===a.edge&&g.life.blink*r.side>1.9&&Math.abs(r.side)<5.7&&r.ahead<1&&r.ahead>-33
+ if(merging&&type!=='distracted'&&!a.service){
+  a.response=type==='aggressive'||type==='commuter'?'close':'yield'
+  a.respondUntil=g.elapsed+1.35
+ }
+ if(a.respondUntil>g.elapsed&&a.edge===g.edge&&r.ahead<1){
+  speed=a.response==='yield'?Math.min(speed,Math.max(2,g.v-3)):speed*1.15
+ }
+ if(type==='timid'&&a.edge===g.edge&&r.ahead>5&&r.ahead<16&&Math.abs(r.side)<1.9&&g.v>a.v)speed*=.81
  if(type==='distracted'){a.follow=.74;speed*=1-.52*pulse;a.bias=-1.56*pulse}
  if(type==='aggressive'){
-  a.follow=.52;speed*=1.17
+  a.follow=a.impatient?.32:.52;speed*=a.impatient?1.28:1.17
   const r=relative(a,g)
   a.flash=r.ahead>0&&r.ahead<18&&Math.abs(r.side)<2&&Math.sin(g.elapsed*9)>0
  }
@@ -63,7 +73,7 @@ export function junctionSpace(g,a,e,gap,dt){
  }
  if(gap<13&&a.v<.65)a.arrival??=g.elapsed
  const first=g.arrival!=null&&g.arrival<a.arrival&&edges[g.edge].to===e.to
- return a.arrival==null||g.elapsed-a.arrival<1||first&&g.elapsed-a.arrival<4||waiting(g,a,e)?gap-11:Infinity
+ return a.arrival==null||g.elapsed-a.arrival<(a.style==='novice'?2.7:1)||first&&g.elapsed-a.arrival<4||waiting(g,a,e)?gap-11:Infinity
 }
 export function roadRules(g,e,previous){
  if(e.id!==g.edge){g.arrival=null;return}
@@ -91,6 +101,18 @@ const blocks=[['WA',159],['WA',460],['WP',113],['PM',172],['ML',200],['MS',94],[
 export function neighborhood(g){
  const items=[],t=g.elapsed
  for(const b of signs)if(dist(g.walk||g,b)<165)items.push(b.type==='arrow'?{...b,green:countyLight(edges.LM,t)==='green'}:b)
+ const day=worksDay(g)
+ if(day>=0&&day<=3&&dist(g,point(edges.ML,205))<400){
+  const add=(type,u,d,data={})=>items.push({...point(edges.ML,u,d),type,...data})
+  if(day===2){
+   for(const u of [60,350])for(const d of [-3,-1,1,3])add('barrier',u,d,{width:1,length:.33})
+  }
+  if(day>=2)add('patch',205,0)
+  for(let j=0;j<9;j++)add('cone',125+j*20,day===1?3.69:4.7,{width:.28,length:.28})
+  if(g.hour>=7&&g.hour<18)add('worker',151+Math.sin(t*.45)*4,5.3,{phase:t*6})
+ }
+ for(const a of g.cars||[])if(a.service==='refuse'&&a.pause&&dist(a,g)<100)
+  items.push({...point(edges[a.edge],a.u-3,5.2),type:'worker',phase:t*6})
  if(g.hour>21||g.hour<5.5)return items
  for(const [i,[id,u]] of blocks.entries()){
   const e=edges[id],p=point(e,u,6.5)
@@ -104,6 +126,7 @@ export function neighborhood(g){
   const side=i%2?-1:1
   add('yard',0,side*9.1,{variant:i%3,night:g.hour>17.6||g.hour<7})
   if(i%3===0){
+   add('ball',6*Math.sin(t*.83+i)+.53,side*(7.6+Math.sin(2*(t*.83+i))*.82+alarm),{lift:.19+.95*Math.abs(Math.sin(t*4))})
    add('person',1,side*6.8,{bag:true})
    for(let j=0;j<2;j++){
     const f=t*.83+i-j*.46
@@ -115,9 +138,12 @@ export function neighborhood(g){
    if(door>0)add('panel',0,4.76-.58*door,{width:.58*door,length:.4})
    add('cat',-2.4-alarm,side*(5.62+2.7*alarm),{turn:side*1.57})
   }else if(i%3===1){
+   add('bike',Math.sin(t*.21)*18,-side*5.63,{turn:Math.cos(t*.21)>0?0:Math.PI})
+   if(g.hour<12)add('person',12+wave*2,side*7,{bag:true})
    add('person',wave*6,side*6.3,{phone:true,turn:Math.cos(t*.61+i)>0?0:Math.PI})
    add('person',-10+wave*4,-side*6.4,{jog:true,phase:t*12,turn:Math.cos(t*.61+i)>0?0:Math.PI})
   }else{
+   add('person',1.45,7.2,{turn:Math.PI,wave:true})
    add('person',0,6.9,{wave:alarm>.2})
    add('dog',1,5.47+alarm,{turn:-1.57,leash:1.43-alarm})
   }

@@ -3,6 +3,8 @@ import {edges,point,places,relative,dist,shift,strip} from './network.mjs'
 
 // Rural grade is shared by the terrain mesh, suspension, mirrors and drivetrain.
 export function elevation(x,z){
+ if(x< -4000)return 0
+ if(Math.abs(x+2400)<60&&Math.abs(z-200)<65)return 5+(200-z)*.10
  const n=clamp((-z-330)/245,0,1)
  const south=clamp((z-570)/200,0,1)
  const high=clamp((-z-1170)/540,0,1)

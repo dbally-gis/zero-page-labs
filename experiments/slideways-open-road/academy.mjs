@@ -1,13 +1,15 @@
+import {sight} from './sight.mjs'
+import {stopName} from './anticipation.mjs'
 import {relative,plan,places} from './network.mjs'
 
 export const courses=[
  ['Foundations','wheels','tail','wet'],
  ['Observation','shoulder','blind','merge'],
- ['Neighborhoods','ball','loading','leash','escape','returner','fawn'],
- ['Intersections','stop','circle','arrow','courtesy','train'],
+ ['Neighborhoods','ball','loading','leash','escape','returner','fawn','trailing','undercar','delivery'],
+ ['Intersections','peek','stop','circle','arrow','courtesy','train'],
  ['Highway','ripple','freight','gps','passing'],
- ['Other drivers','text','weave','fatigue','rage','passenger'],
- ['Bad conditions','spray','descent','mist','snow','dusk'],
+ ['Other drivers','text','weave','fatigue','rage','passenger','glance','zipper','invitation'],
+ ['Bad conditions','crest','spray','descent','mist','snow','dusk'],
  ['Emergencies','tire','engine','rescue','sirens'],
  ['Advanced defense','missing','tailstop','double','door'],
  ['Independent driving','final']
@@ -84,39 +86,25 @@ export function quizCheck(s){
  const q=question(frame,e.id)
  if(q)return {...q,frame}
 }
-export function lineOfSight(frame){
- const actors=frame.actors||[]
- const target=actors.find(a=>a.secondary)||actors.find(a=>a.observe)||actors.find(a=>['child','person','bike','dog','deer'].includes(a.type))
- if(!target)return
- const r=relative(frame,target),distance=Math.hypot(r.ahead,r.side)
- if(distance<.01)return
- let blocker
- for(const a of [...actors,...frame.cars]){
-  if(a===target||a.type&&a.type!=='car')continue
-  const b=relative(frame,a),along=(b.ahead*r.ahead+b.side*r.side)/distance
-  if(along<=0||along>=distance)continue
-  const across=Math.abs(b.side*r.ahead-b.ahead*r.side)/distance
-  const angle=a.h-frame.h-Math.atan2(r.side,r.ahead)
-  if(across<Math.abs(Math.cos(angle))*.96+Math.abs(Math.sin(angle))*2.2){blocker=a;break}
- }
- return {target,blocker,front:r.ahead>0&&Math.abs(Math.atan2(r.side,r.ahead))<.83}
-}
+export const lineOfSight=frame=>sight(frame)
 export function routeStep(g,dt){
  const s=g.school,place=places[s.route[s.visits]]
  if(!place){s.direction='Continue on a route of your choice';return}
+ const label=stopName(s,s.visits)
  const here=g.edge===place.road&&Math.abs(g.u-place.s)<13
  s.wait=here&&Math.abs(g.v)<.45?(s.wait||0)+dt:0
  if(s.wait>=1.15){
-  s.visits++;s.wait=0;s.direction='Stop complete · '+place.name;s.spokenRoute=''
+  s.visits++;s.wait=0;s.direction='Stop complete · '+label;s.spokenRoute=''
   return
  }
  if(s.time<(s.routeUpdate||0))return
  s.routeUpdate=s.time+.25
  const nav=plan({edge:g.edge,u:g.u,pin:place.id})
+ s.expected=nav.next.id
  const nearby=nav.junction<115
- s.direction=here?'Stop briefly at '+place.name:!nav.path.length?'Stop at '+place.name+' · '+Math.max(0,Math.round(nav.distance*3.281))+' ft':
-  nearby?nav.turn+' onto '+nav.next.road.name:'Continue on '+nav.e.road.name+' toward '+place.name
- const phrase=here||!nav.path.length?'Stop at '+place.name:s.direction
+ s.direction=here?'Stop briefly at '+label:!nav.path.length?'Stop at '+label+' · '+Math.max(0,Math.round(nav.distance*3.281))+' ft':
+  nearby?nav.turn+' onto '+nav.next.road.name:'Continue on '+nav.e.road.name+' toward '+label
+ const phrase=here||!nav.path.length?'Stop at '+label:s.direction
  if(s.spokenRoute!==phrase){
   s.spokenRoute=phrase;s.announcement=phrase
  }
