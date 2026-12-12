@@ -36,8 +36,8 @@
     "inputs": "4217bfe0c1f738b4bc62e646c3f266ad4043f502442ced687aa1e8c1239b1e6d"
   },
   "experiments": {
-    "image": "d44fe527203c4b9d8116ed977dd421a1521e7eb98dc712dd87cab97e5c1b0643",
-    "inputs": "d4d543d1158fa728da2d85005911abbfd0c327f6ee46ec08a4084fd2363e386a"
+    "image": "9be3e43a84ee7bb09837c1371f255e796554cb22982d2bc6f9c9333d5a7915cb",
+    "inputs": "2519d8568a2269b7a0209dc50bf0cc012c42b827f7e8ea98a683564ae92977c6"
   },
   "gridcore": {
     "image": "33073d6599278e89b301aa8e64a9b4f40c1aeac0f1cd2dfa16a7f5cd836eba99",
@@ -110,6 +110,10 @@
   "slideways": {
     "image": "c9bf5d96bceeca13f653cfeffd0f4427b8f80bd740ec35f909b8c43a955d17db",
     "inputs": "9ecb95c21ba592d3f3ffad2293a0a9cdec438c376561d8ca30fddaf8648b848e"
+  },
+  "slideways-open-road": {
+    "image": "1440ca7a56fe5389daa9a7352bff4cd2de3ae1d3400e8e1e1057cf3fb89a8bb3",
+    "inputs": "c1bb0157a249700f42118cc36a1c530af025dc81ee4c347536137b3f1930538f"
   },
   "splat-yourself": {
     "image": "5a8bc773431c2910e089ad885f8eeba4649f7b6c28c5d6e3eac44030a3515915",
