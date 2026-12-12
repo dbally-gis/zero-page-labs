@@ -195,3 +195,22 @@ nav{z-index:5}
  #report button{border:0;padding:0}
  #report:before{content:"Slideways Open Road   /   Cedar County   /   Practice report";display:block;margin-bottom:16px}
 }
+
+#driveHome[hidden],#roamPanel[hidden],#tabs[hidden],#menu.simple>.buttons,#menu.simple>#stats,#menu.simple>#resumeNote{display:none}
+#menu.simple{width:min(465px,46vw);padding:clamp(17px,2.4vh,26px)}
+#roll,#backWheel{background:var(--gold);color:#122526}
+#roll{display:flex;justify-content:space-between;width:100%;padding:15px 19px;font-size:21px;margin:19px 0 10px}
+#roamPanel select{padding:9px;margin:5px 0}
+#roamPanel .buttons{display:flex;gap:6px;align-items:center}
+#roamPanel button,#driveHome .buttons button{flex:1;font-size:13px;padding:10px 7px}
+#roamPanel button:disabled{opacity:.56}
+#roamPanel #swapCar{min-width:0;width:52%;font-size:13px}
+#runStats{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:12px 0 8px}
+#runStats span{padding:8px;background:#0c2023;border-radius:6px;font:12px system-ui;color:#becdc7}
+#runStats b{display:block;font:700 20px system-ui;color:#f8f4ea}
+#moments div{font:13px/1.6 system-ui;color:#cfddd8}
+#menu.simple #help{font-size:12px;line-height:1.5}
+@media(max-height:780px){#menu.simple .buttons{margin:6px 0}#menu.simple #title{font-size:31px}#menu.simple #moments div:nth-child(n+3){display:none}}
+
+#impactSamples summary{cursor:pointer;color:#d2dedb;font:600 13px system-ui;padding:7px 0}
+#impactSamples .buttons{margin:0 0 6px}

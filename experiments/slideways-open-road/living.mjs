@@ -160,6 +160,7 @@ export function roadUsers(g){
 function result(g,o,success,why){
  if(o.reported)return
  o.reported=true
+ if(g.roam)return
  const line=(success?'Clear · ':'Review · ')+why
  message(g,line)
  if(g.life.practice)g.life.result=line
@@ -180,7 +181,7 @@ export function advance(g,input,dt,contact){
  l.shock=Math.max(0,(l.shock||0)-dt*3)
  l.horn=Math.max(0,(l.horn||0)-dt)
  for(const o of l.encounters){
-  if(!l.practice&&o.t<0){
+  if(!l.practice&&!o.generated&&o.t<0){
    if(o.edge==='FE')o.kind=input.storm?'flood':input.wet?'water':'pot'
    if(o.edge==='ML')o.kind=input.night?'beam':'glare'
    if(o.edge==='WE'&&o.u>2600)o.kind=input.fog?'fog':input.night?'beam':'brake'
@@ -295,7 +296,8 @@ export function advance(g,input,dt,contact){
      const m=o.members[p.index]
      m.bounce={start:o.t,from:m.off,along:m.along,to:m.off>=2.15?10:-10}
     }
-    contact(g,animals[k]?'Wildlife contact':'Obstacle contact',r.side,animals[k]?k:'')
+    const vehicle=['reverse','queue','brake','glare','fog','parked','parking'].includes(k)
+    contact(g,animals[k]?'Wildlife contact':vehicle?'Vehicle contact':'Obstacle contact',r.side,animals[k]?k:'')
     if(k==='dog'){o.reported=true;continue}
     result(g,o,false,animals[k]?'Give the crossing more time':'Leave more stopping distance')
     if(!animals[k]&&k!=='rail')o.clear=true

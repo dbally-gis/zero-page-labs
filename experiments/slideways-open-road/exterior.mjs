@@ -1,5 +1,6 @@
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {RoundedBoxGeometry} from './trim.mjs'
+import {crushShape} from './impact.mjs'
 import {clamp} from './drive.mjs'
 import {elevation,grade} from './living.mjs'
 import {shift} from './network.mjs'
@@ -14,8 +15,8 @@ export function playerCar(scene){
   const a=new T.Mesh(geometry,m);parent.add(a);a.position.set(x,y,z);a.castShadow=true;return a
  }
  const panel=(x,y,z,w,h,d,m,r=.02)=>add(car,RoundedBoxGeometry(w,h,d,r),m,x,y,z)
- panel(0,.39,0,1.84,.25,4.47,rubber,.11)
- panel(0,.694,0,1.93,.67,4.54,paint,.183)
+ const bumper=panel(0,.39,0,1.84,.25,4.47,rubber,.11)
+ const body=panel(0,.694,0,1.93,.67,4.54,paint,.183)
  const hood=panel(0,.947,-1.55,1.79,.18,1.25,paint,.084)
  const cabin=panel(0,1.26,.08,1.74,.63,2.18,glass,.14)
  const roof=panel(0,1.578,.12,1.64,.109,1.93,paint,.052)
@@ -25,7 +26,8 @@ export function playerCar(scene){
  for(let i=-2;i<=2;i++)panel(i*.082,.626,2.287,.043,.071,.019,rubber,.008)
  panel(0,.398,2.226,1.69,.053,.072,chrome)
  panel(0,.81,2.267,.16,.043,.039,chrome)
- panel(0,.645,-2.268,1.02,.29,.046,rubber)
+ const grille=panel(0,.645,-2.268,1.02,.29,.046,rubber)
+ const lamps=[]
  const cargo=panel(0,1.57,.81,1.96,1.76,2.79,chrome,.12)
  const bed=panel(0,1.066,1.315,1.66,.087,1.63,rubber)
  for(const s of [-1,1]){
@@ -35,7 +37,7 @@ export function playerCar(scene){
   panel(s*.996,1.14,-.674,.22,.099,.021,chrome,.009)
   panel(s*.712,.812,2.242,.428,.164,.067,brake,.03)
   panel(s*.716,.755,2.277,.387,.023,.018,chrome,.008)
-  panel(s*.691,.79,-2.222,.437,.157,.087,head,.04)
+  lamps.push({s,lens:panel(s*.691,.79,-2.222,.437,.157,.087,head,.04)})
   const bulb=panel(s*.866,.818,2.275,.096,.078,.028,new T.MeshBasicMaterial({color:0xff9914}),.013)
   indicators.push({bulb,s})
   for(const z of [-1.434,1.417]){
@@ -50,16 +52,48 @@ export function playerCar(scene){
    wheels.push({hub,z})
   }
  }
+ // Always deform from factory coordinates, including when replay runs backwards.
+ const panels=[body,bumper,hood,grille].map(mesh=>({mesh,base:mesh.geometry.attributes.position.array.slice()}))
+ let previous=0
+ function deform(fold){
+  const amount=fold?fold.depth*fold.side:0
+  if(previous===amount)return
+  previous=amount
+  const depth=Math.abs(amount),side=Math.sign(amount)
+  for(const {mesh,base} of panels){
+   const p=mesh.geometry.attributes.position
+   for(let i=0;i<p.count;i++){
+    const x=base[i*3],y=base[i*3+1],z=base[i*3+2]
+    const front=clamp((-z-mesh.position.z-1.04)/1.23,0,1)
+    const d=depth*(.63+.35*side*x)*front
+    const ridge=Math.max(0,1-Math.abs(z+.16+side*x*.19)*3.5)
+    const lift=mesh===hood?.19+ridge*.83:mesh===bumper?-.14:-.055
+    p.setXYZ(i,x-side*d*.105,y+d*lift,z+d*(.61+.08*Math.cos(x*13)))
+   }
+   p.needsUpdate=true
+   mesh.geometry.computeVertexNormals()
+   mesh.geometry.computeBoundingSphere()
+  }
+  for(const {lens,s} of lamps){
+   const d=depth*(.63+.24*side*s)
+   lens.position.set(s*.691-side*d*.105,.79-d*.055,-2.222+d*.55)
+   lens.rotation.z=-s*d*.46
+   lens.material=d>.38?rubber:head
+  }
+ }
  return (g,visible,roll,lights)=>{
   car.visible=visible
   if(!visible)return
   car.position.set(g.x,elevation(g.x,g.z)+.026,g.z);car.rotation.set(grade(g),-g.h,roll,'YXZ')
   const truck=g.vehicle==='truck',wagon=['wagon','suv'].includes(g.vehicle),damage=g.life.damage||0
   cargo.visible=g.vehicle==='van'
-  hood.rotation.x=-.047-damage*.51;hood.rotation.z=damage*.14;hood.position.y=.947+damage*.23;hood.scale.z=1-damage*.33
+  const fold=crushShape(g)
+  deform(fold)
+  const dent=fold?0:damage
+  hood.rotation.x=-.047-dent*.51;hood.rotation.z=dent*.14;hood.position.y=.947+dent*.23;hood.scale.z=1-dent*.33
   car.scale.set(1,truck||g.vehicle==='suv'?1.2:g.vehicle==='coupe'?.87:1,truck||cargo.visible?1.16:1)
   paint.color.set([0x316f75,0xb84224,0xe2b94b,0x273745][g.life.paint])
-  brake.color.set(g.acceleration< -1?0xff3218:0x8d1c18);head.color.set(damage>.42?0x252321:lights?0xffffcd:0xa1aca9)
+  brake.color.set(g.acceleration< -1?0xff3218:0x8d1c18);head.color.set(!fold&&damage>.42?0x252321:lights?0xffffcd:0xa1aca9)
   for(const {bulb,s} of indicators)bulb.visible=(g.life.hazards||g.life.blink===s)&&Math.sin(g.elapsed*8)>0
   bed.visible=truck
   roof.scale.z=cabin.scale.z=truck?.66:wagon?1.39:1
@@ -77,7 +111,7 @@ export function atmosphere(scene){
  const motes=new T.Points(geo,mat);motes.frustumCulled=false;scene.add(motes)
  return (g,night,rain)=>{
   const t=g.elapsed,p=g.walk||g
-  const snow=g.life.season===3
+  const snow=g.life.season===3&&(g.life.days?.weatherSeed==null||g.life.flurries)
   motes.visible=snow||night||rain||g.life.season===1
   if(!motes.visible)return
   const count=rain||snow?320:night?86:68

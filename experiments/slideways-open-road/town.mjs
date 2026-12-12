@@ -47,11 +47,11 @@ export function navigate(g,pin){
  takeJob(g,'free');g.pin=pin
 }
 import {impact} from './impact.mjs'
-function collision(g,text,side=0,species='',speed=Math.abs(g.v)){
+export function collision(g,text,side=0,species='',speed=Math.abs(g.v)){
  const serious=['dog','pedestrian','child','cyclist'].includes(species)
  if(g.cooldown>0&&(!serious||g.life?.impact?.serious))return
- if(text!=='Floodwater')impact(g,speed,side,species)
- if(g.school?.county&&['Vehicle contact','Road edge'].includes(text)){
+ if(text!=='Floodwater')impact(g,speed,side,species,text==='Vehicle contact')
+ if((g.school?.county||g.roam)&&['Vehicle contact','Road edge','Obstacle contact'].includes(text)){
   g.life.damage=Math.min(.85,(g.life.damage||0)+.022*speed)
  }
  if(g.life)g.life.wear=Math.min(100,g.life.wear+Math.round(2+Math.abs(g.v)))
@@ -267,15 +267,20 @@ function motor(g,input,dt,nav){
  g.steer+=(clamp(target+(g.life?.pull||0),-.62,.62)-g.steer)*(1-Math.exp(-dt*10))
  const dirt=e.road.dirt||Math.abs(g.d)>(e.road.zone==='express'?12.44:4.76)&&Math.abs(g.d-strip(e,g.u))>2.4
  g.surface=dirt?'gravel':input.wet?'wet':'asphalt'
- const l=g.life,patch=l?.patch
+ const l=g.life
+ // Match the deck rendered on the Hill Country road in both directions.
+ const frozenDeck=g.roam&&e.road.zone==='hills'&&Math.abs((e.rev?e.len-g.u:g.u)-560)<55&&l.season>=2&&(input.wet||l.days.depth>.1)
+ const patch=frozenDeck?'ice':l?.patch
+ if(frozenDeck)g.surface='ice'
  const snow=l?.days?.depth||l?.pack||0
  let grip=car.grip*(1-(l?.damage||0)*.36)*(1-snow*.48)*(patch==='ice'?.17:patch==='water'&&abs>9?.24:dirt?.54:input.wet?.62:1)*(1-(l?.wear||0)*.0015)
  const request=v*v*Math.tan(g.steer)/car.wheelbase
  let lat=clamp(request,-grip,grip),yaw=0
  const gas=Number(input.gas||0),brake=Number(input.brake||l?.autoBrake||0)
- if(g.school){
+ if(g.school||g.roam){
   const result=traction(g,input,dt,grip,request,brake*(input.gentle?.38:1))
   lat=result.lat;grip=result.grip;yaw=result.yaw
+  if(g.roam)yaw+=(input.gust||0)*Math.sin(g.elapsed*.7)*Math.min(abs/20,1)*.012
   l.condensation=clamp((l.condensation||0)+dt*(l.defrost?-.27:input.wet?.032:-.04),0,.58)
  }
  if(brake||input.reverse||gas)g.cruise=0
@@ -311,7 +316,7 @@ function motor(g,input,dt,nav){
  }
  g.load=Math.max(0,thrust/power)
  if(l){
-  if(g.school){
+  if(g.school||g.roam){
    l.abs=!!(brake&&!input.gentle&&abs>3&&grip<6)
    if(l.abs)decel*=.95+.05*Math.sin(g.elapsed*72)
    // Engine damage limits available torque. Do not also penalize tire-limited launches.
@@ -416,7 +421,7 @@ export function simulate(g,input,dt){
     const dog=relative(g,shift(a,.61,.82))
     if(Math.abs(dog.side)<1.21&&Math.abs(dog.ahead)<2.58)collision(g,'Dog contact',dog.side,'dog')
    }
-  }else if(Math.abs(side)<(a.motorcycle?1.32:1.85)&&Math.abs(ahead)<4.1)collision(g,'Vehicle contact',side,'',Math.hypot(g.v-a.v*Math.cos(g.h-a.h),a.v*Math.sin(g.h-a.h)))
+  }else if(Math.abs(side)<(a.motorcycle?1.32:1.85)&&Math.abs(ahead)<4.1)collision(g,'Vehicle contact',side,a.motorcycle?'cyclist':'',Math.hypot(g.v-a.v*Math.cos(g.h-a.h),a.v*Math.sin(g.h-a.h)))
  }
  if(g.community)for(const a of g.community){
   if(Math.abs(a.x-g.x)>5||Math.abs(a.z-g.z)>5)continue
@@ -447,11 +452,11 @@ export function simulate(g,input,dt){
  }else g.hold=0
  recordFrame(g)
 }
-function recordFrame(g){
+export function recordFrame(g){
  if(g.school)return
  if(!g.history.length||g.elapsed-g.history.at(-1).elapsed>=.098||g.life?.impact?.at===g.elapsed){
-  const {history,log,best,...frame}=g
-  history.push({...frame,life:g.life&&{...g.life,springs:[...g.life.springs],encounters:g.life.encounters.map(o=>({...o,members:o.members.map(m=>({...m}))}))},cars:g.cars.map(a=>({...a})),events:g.events.map(a=>({...a}))})
+  const {history,log,best,roam,...frame}=g
+  history.push({...frame,life:g.life&&{...g.life,springs:[...g.life.springs],days:g.life.days&&{...g.life.days},encounters:g.life.encounters.map(o=>({...o,members:o.members.map(m=>({...m}))}))},cars:g.cars.map(a=>({...a})),events:g.events.map(a=>({...a}))})
   if(history.length>100)history.shift()
  }
 }

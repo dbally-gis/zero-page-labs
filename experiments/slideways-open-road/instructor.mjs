@@ -154,7 +154,7 @@ function observe(g,e,input){
    e.hit=true;e.contacts++;g.bumps++
    const speed=Math.hypot(g.v-b.v*Math.cos(g.h-b.h),b.v*Math.sin(g.h-b.h))
    e.impact=speed;l.damage=clamp((l.damage||0)+speed*.022,.05,.85)
-   impact(g,speed,r.side);e.hitAt=g.elapsed
+   impact(g,speed,r.side,'',true);e.hitAt=g.elapsed
    g.v=clamp((g.v+b.v*Math.cos(g.h-b.h))*.44,0,25)
    l.pull=(r.side>0?-1:1)*l.damage*.013
   }

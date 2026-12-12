@@ -1,3 +1,4 @@
+import {restoreBody,changeBody} from './impact.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {message} from './drive.mjs'
 import {dist,relative,places,shift} from './network.mjs'
@@ -101,7 +102,7 @@ export function offers(g){
  }
  if(id==='home'||id==='fuel'||id==='plaza'){
   if(l.fuel<99)offer('Fill tank',Math.ceil((100-l.fuel)*.23),()=>l.fuel=100)
-  if(l.wear>0)offer('Repair',Math.ceil(l.wear*.2),()=>l.wear=0)
+  if(l.wear>0)offer('Repair',Math.ceil(l.wear*.2),()=>restoreBody(l))
   if(id==='home'){
    offer('Change paint',6,()=>l.paint=(l.paint+1)%4)
    if(!l.owned.includes('wagon'))offer('Buy station wagon',65,()=>l.owned.push('wagon'))
@@ -111,7 +112,7 @@ export function offers(g){
  if(l.days){
   const d=l.days
   if(['home','camp','park'].includes(id))offer(id==='home'?'Sleep until dawn':'Camp overnight',0,()=>sleep(g))
-  if(id==='home')for(const v of l.owned)if(v!==g.vehicle)offer('Drive '+v,0,()=>{g.vehicle=v;g.gear=1;g.rpm=850})
+  if(id==='home')for(const v of l.owned)if(v!==g.vehicle)offer('Drive '+v,0,()=>{changeBody(g,v);g.gear=1;g.rpm=850})
   if(['farm','range'].includes(id)&&!d.fed)offer('Feed the cattle',0,()=>{d.fed=true;remember(g,'Fed the herd')})
   if(['lake','dock'].includes(id)&&!d.fished)actions.push({text:'Cast a line',enabled:true,outing:'fish'})
   if(id==='stars')actions.push({text:g.hour>19||g.hour<6?'Look through telescope':'Practice with a star chart',enabled:true,outing:'sky'})

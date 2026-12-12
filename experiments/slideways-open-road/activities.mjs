@@ -59,13 +59,14 @@ export function roadSound(audio){
  const bank=new Map()
  function metal(fx){
   const level=Math.ceil(fx.force*8)
-  if(!bank.has(level)){
-   const data=crunch(audio.sampleRate,level/8)
+  const key=fx.serious?-level:level
+  if(!bank.has(key)){
+   const data=crunch(audio.sampleRate,level/8,fx.serious)
    const clip=audio.createBuffer(1,data.length,audio.sampleRate)
-   clip.copyToChannel(data,0);bank.set(level,clip)
+   clip.copyToChannel(data,0);bank.set(key,clip)
   }
   const source=audio.createBufferSource(),pan=audio.createStereoPanner()
-  source.buffer=bank.get(level);pan.pan.value=fx.side*.68
+  source.buffer=bank.get(key);pan.pan.value=fx.side*.68
   source.playbackRate.value=.93+.13*Math.abs(Math.sin(fx.at*16))
   source.connect(pan).connect(audio.destination)
   playing.add(source);source.onended=()=>playing.delete(source)
@@ -94,8 +95,9 @@ export function roadSound(audio){
   if(activeEffect){playing.add(a);a.onended=()=>playing.delete(a)}
   a.start(t);a.stop(t+duration+.01)
  }
- return (g,active,outdoors=false)=>{
-  if((active||outdoors)&&!g.life.practice){
+ return (g,active,outdoors=false,replay=null)=>{
+  const source=replay||g
+  if(!replay&&(active||outdoors)&&!g.life.practice){
    const t=Math.floor(g.elapsed*1.5),p=g.walk||g
    if(t!==chirp){
     chirp=t
@@ -110,19 +112,23 @@ export function roadSound(audio){
     if(t%19===0&&g.folks.some(a=>a.activity==='dogwalk'&&!a.away&&dist(p,a)<31))note(315,.24,vol,.3,'triangle',0,132)
    }
   }
-  if(owner!==g||!active){
+  if(owner!==source||!active){
    for(const n of playing)n.stop()
    playing.clear()
-   if(owner!==g){owner=g;last=g.elapsed-g.life.soundAt>.12?g.life.soundAt:-1}
+   if(owner!==source){
+    const returning=Array.isArray(owner)&&!replay
+    owner=source;last=returning||g.elapsed-g.life.soundAt>.12?g.life.soundAt:-1
+   }
    if(!active){last=g.life.soundAt;return}
   }
   const l=g.life
-  if(l.soundAt!==undefined&&l.soundAt!==last){
+  if(l.soundAt!==undefined&&l.soundAt!==last&&(!replay||l.impact?.at===l.soundAt)){
    last=l.soundAt
    if(l.sound==='critical'){
     activeEffect=true
     const {side,force,species}=l.impact
-    note(132,.42,.22+.16*force,side,'sine',0,32)
+    if(force>.43)metal(l.impact)
+    note(132,.42,.17+.11*force,side,'sine',0,32)
     note(185,.22,.13,side,'triangle',.074,45)
     play('debris-hit-v1',0,.1+.14*force)
     if(species==='dog'){
@@ -162,6 +168,7 @@ export function roadSound(audio){
     }else if(!play('debris-hit-v1'))note(95,.39,.29,0,'triangle',0,33)
    }
   }
+  if(replay)return
   if(g.actors?.some(a=>a.rescue)&&Math.floor(g.elapsed)!==l.rescueBeat){
    l.rescueBeat=Math.floor(g.elapsed)
    note(580,.76,.055,Math.sin(g.elapsed),'sine',0,1080)

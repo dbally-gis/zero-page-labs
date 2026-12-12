@@ -1,5 +1,6 @@
 import {angle,clamp} from './drive.mjs'
 import {shift,relative} from './network.mjs'
+import {impact,contactKind,closingSpeed} from './impact.mjs'
 import {fleet} from './town.mjs'
 import {lesson} from './instructor.mjs'
 import {separation} from './maneuvers.mjs'
@@ -141,6 +142,15 @@ function inspectFreeway(g,dt){
 export function courseStep(g,i,dt){
  const s=g.school,e=s.event,{high}=g.road
  if(s.done)return
+ if(e.hit){
+  // Preserve the contact pose while the impact plays before grading.
+  s.time+=dt;g.elapsed+=dt
+  s.done=g.elapsed>=s.reportAt
+  if(s.done||s.time>=s.sample){
+   s.frames.push(capture(g,{},s.time));s.sample=s.time+.05
+  }
+  return
+ }
  s.time+=dt;g.elapsed+=dt;scan(g,i)
  if(s.looking===1)s.rightAt=s.time
  if(s.looking===-1)s.leftAt=s.time
@@ -166,7 +176,14 @@ export function courseStep(g,i,dt){
  for(const b of g.actors){
   const gap=separation(body,b)
   if(gap<e.gap){e.gap=gap;e.closest=s.time;e.other=b.type}
-  if(gap<=0){e.hit=true;fault(s,'Critical','Contact with '+b.type+'.');break}
+  if(gap<=0){
+   const kind=contactKind(b.type)
+   e.hit=true;e.hitAt=g.elapsed;e.impact=kind?g.v:closingSpeed(g,b)
+   impact(g,e.impact,relative(g,b).side,kind,b.type==='car')
+   s.reportAt=g.elapsed+(g.life.impact.serious?4.2:1.2)
+   g.bumps++;g.v=0;g.load=0
+   fault(s,'Critical','Contact with '+b.type+'.');break
+  }
   const rel=relative(g,b)
   if(high&&rel.ahead>0&&Math.abs(rel.side)<1.9&&g.v>3)headway=Math.min(headway,gap/g.v)
  }
@@ -178,10 +195,10 @@ export function courseStep(g,i,dt){
  if(e.hit||s.abort||s.time>=s.seconds||s.arrived||s.notes.some(n=>n.text==='Left the requested route.')){
   if(!e.hit&&!s.arrived)fault(s,'Serious','Route incomplete.')
   if(!e.hit&&e.gap<.7)fault(s,'Serious','Very little separation at closest approach.')
-  s.done=true;s.complete=!!s.arrived&&!e.hit;e.end=s.time
+  s.done=!e.hit;s.complete=!!s.arrived&&!e.hit;e.end=s.time
   e.result=s.notes.length?'Review':'Clear';s.results=[e]
  }
- if(s.done||s.time>=(s.sample||0)){
+ if(e.hit||s.done||s.time>=(s.sample||0)){
   s.frames.push(capture(g,i,s.time));s.sample=s.time+(high?.12:.075)
  }
 }

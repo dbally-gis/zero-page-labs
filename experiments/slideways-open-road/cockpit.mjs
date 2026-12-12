@@ -1,5 +1,6 @@
 import {X,spur,towns} from './roadcraft.mjs'
-import {windscreenImpact} from './impact.mjs'
+import {windscreenImpact,crushShape} from './impact.mjs'
+import {glassStains} from './consequence.mjs'
 import {windshield,sweep} from './windshield.mjs'
 import {climate} from './climate.mjs'
 import {mph,clamp} from './drive.mjs'
@@ -123,7 +124,7 @@ export function cockpit(canvas){
   if(!dest){text(g.sessionLabel?'':g.life?.practice?'R  RETRY':'J  MAP',103,69,14,amber,'right');return}
   text(dist< -8?'REVERSE':Math.abs(dist)<8?'STOP':dist>161? (dist/1609).toFixed(1)+' mi':Math.round(dist*3.281)+' ft',103,69,17,amber,'right')
  }
- function draw(g,mode,look,wipers,assist){
+ function draw(g,mode,look,wipers,assist,graphic){
   c=glass;c.clearRect(0,0,w,h)
   const sky=climate(mode,g.elapsed,g.life),night=sky.night
   rainOnGlass(g,sky,w,h,k,look,wipers)
@@ -138,10 +139,23 @@ export function cockpit(canvas){
    flare.addColorStop(0,'#ffffff');flare.addColorStop(.12,'#e2f4ffb0');flare.addColorStop(1,'#c6deff00')
    c.save();c.globalAlpha=g.life.glare;c.fillStyle=flare;c.fillRect(0,0,w,h);c.restore()
   }
-  windscreenImpact(c,g,w,h,reduced.matches)
   c.save();c.translate(-look*w*.61,0)
   const edge=h-k*184
   path([[-w,edge-7*k],[w*.18,edge-22*k],[w*.83,edge-22*k],[2*w,edge-7*k],[2*w,edge+50*k],[-w,edge+50*k]],gradient(edge-26*k,edge+12*k,night?'#101820':'#779599','#1a343d','#101c21'))
+  const fold=crushShape(g)
+  if(fold){
+   // Bent bonnet on the side that took the impact, behind the broken glass.
+   const {side,depth,age}=fold
+   c.save();c.translate(w*.5,edge-18*k);c.scale(side*k,k*depth)
+   const peak=-116-(reduced.matches?0:15*Math.exp(-3*age)*Math.sin(33*age))
+   path([[-200,15],[75,-24],[218,-39],[318,peak],[370,peak+33],[460,-39],[620,-24],[620,30],[-200,30]],gradient(0,peak,night?'#080e14':'#19212c',night?'#455365':'#96aaba'))
+   path([[75,-24],[318,peak],[239,-16]],night?'#162432':'#3a495d')
+   path([[318,peak],[371,peak+33],[460,-39],[350,-44]],night?'#0b121a':'#202c38')
+   path([[110,-29],[318,peak],[370,peak+33]],'#d2dae6',1.7)
+   c.restore()
+  }
+  windscreenImpact(c,g,w,h,reduced.matches)
+  glassStains(c,g,w,h,reduced.matches,graphic)
   for(const i of [0,1]){
    c.save();c.translate(w*(.42+i*.4),edge-8*k)
    c.rotate(wipers?sweep(g.elapsed):.02)

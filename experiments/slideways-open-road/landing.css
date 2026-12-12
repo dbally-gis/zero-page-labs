@@ -20,3 +20,6 @@
 .road-foot{justify-content:space-between;margin-bottom:32px}.road-foot p{max-width:76ch}.road-foot a{text-decoration:underline}
 @media(max-width:1050px){.launch a{gap:10px;padding:11px 14px}.road-hero img{aspect-ratio:1.34}}
 @media(max-width:860px){.road-hero,.trip{grid-template-columns:1fr;gap:32px}.road-hero p{max-width:55ch}.road-hero img{aspect-ratio:auto}.road-hero h1{font-size:clamp(54px,12vw,84px)}.road-hero figcaption{padding:12px;font-size:11px}}
+
+.launch a:first-child{flex-basis:100%;justify-content:space-between;font-size:1.2rem;padding:16px 24px}
+.launch a+a{font-size:.9rem;gap:8px;padding:11px 14px}

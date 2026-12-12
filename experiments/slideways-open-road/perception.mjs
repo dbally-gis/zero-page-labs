@@ -1,5 +1,5 @@
 import {relative,edges} from './network.mjs'
-import {impact} from './impact.mjs'
+import {impact,contactKind,closingSpeed} from './impact.mjs'
 import {stage,actorGap} from './situations.mjs'
 import {mph} from './drive.mjs'
 
@@ -59,11 +59,11 @@ export function inspect(g,e,t){
    e.headway=Math.min(e.headway,(r.ahead-4.4)/g.v)
    if(e.headway<1)e.shortGap=true
   }
-  const kind=({child:'child',guard:'pedestrian',worker:'pedestrian',person:'pedestrian',dog:'dog',motorcycle:'cyclist',duck:'duck',squirrel:'squirrel',bike:'cyclist',deer:'deer'})[b.type]||''
+  const kind=contactKind(b.type)
   if(d>0||kind&&g.v<.35)continue
   e.hit=true;e.hitAt=g.elapsed;e.contacts++;g.bumps++
-  e.impact=Math.hypot(g.v-(b.v||0)*Math.cos(b.h-g.h),(b.v||0)*Math.sin(b.h-g.h))
-  impact(g,kind?g.v:e.impact,r.side,kind)
+  e.impact=closingSpeed(g,b)
+  impact(g,kind?g.v:e.impact,r.side,kind,['car','tractor','panel'].includes(b.type))
   if(!kind)g.life.damage=Math.min(.85,(g.life.damage||0)+.025*e.impact)
   g.v=0;g.cruise=0
   return

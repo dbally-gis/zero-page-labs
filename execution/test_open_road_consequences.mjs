@@ -61,7 +61,7 @@ test('Pedestrians have finite contact speeds even without vehicle velocity data'
  assert.equal(fx.species,'pedestrian')
 })
 
-import {consequence} from '../experiments/slideways-open-road/consequence.mjs'
+import {consequence,glassStains} from '../experiments/slideways-open-road/consequence.mjs'
 test('The blood toggle leaves the stop message intact and the overlay expires',()=>{
  const context={createRadialGradient:()=>({addColorStop(){}})}
  let marks=0
@@ -72,14 +72,14 @@ test('The blood toggle leaves the stop message intact and the overlay expires',(
  const render=consequence(canvas,caption,{innerWidth:1366,innerHeight:768,matchMedia:()=>({matches:false})})
  const g=encounter('cross',.2,1)
  g.elapsed+=1
- render(g,false)
+ render(g);glassStains(c,g,1366,768,false,false)
  assert.equal(marks,0)
  assert.equal(caption.hidden,false)
  assert.equal(labels.strong.textContent,'Pedestrian struck')
- render(g,true)
+ render(g);glassStains(c,g,1366,768,false,true)
  assert.ok(marks>0)
  assert.match(labels.b.textContent,/Brake applied/)
  g.elapsed+=4
- render(g,true)
+ render(g);glassStains(c,g,1366,768,false,true)
  assert.ok(canvas.hidden&&caption.hidden)
 })

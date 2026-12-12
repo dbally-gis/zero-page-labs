@@ -81,7 +81,7 @@ export function trainingView(scene,block,car,residents){
    box(side*.24,1,2,.13,2,.13,0x463a30)
    const lamp=box(side*.24,2,2,.35,.47,.35,0xffc86a,true)
    animate=p=>lamp.material.color.set(p.night?0xffdb86:0xb19b76)
-  }else if(['deer','dog','cat','squirrel','duck'].includes(type)){
+  }else if(['cow','deer','dog','cat','squirrel','duck'].includes(type)){
    const move=creature(root,type,0)
    const leash=box(0,.62,0,.035,.035,1,0xd32e12)
    animate=(p,t)=>{

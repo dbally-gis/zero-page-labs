@@ -438,7 +438,7 @@ export function world(canvas,display){
   uniforms.bottomColor.value.copy(scene.fog.color)
   uniforms.day.value=day*(rain?.24:1);uniforms.shine.value=glow
   uniforms.seconds.value=land.time.value=g.elapsed
-  land.gust.value=rain?2.7:1+cloud
+  land.gust.value=g.life.days?.weatherSeed!=null?1+cloud*(1.8+.58*Math.sin(g.elapsed*1.3)):rain?2.7:1+cloud
   land.materials.lit.emissiveIntensity=night?1.5:rain?.45:0
   ambient.intensity=(mode==='Night'?1.76:fill)*day+.31*(1-day)+flash*2.4;sun.color.set(light).lerp(dayHaze,morning*.62);sun.intensity=(mode==='Night'?2.72:power)*day+.18*(1-day)
   beam.visible=!g.walk&&(headlights||g.life.high)
