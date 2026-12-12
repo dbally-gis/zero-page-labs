@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slideways Open Road — Drive</title>
+<link rel="stylesheet" href="road.css">
+</head>
+<body>
+<canvas id="world" aria-label="First-person drive around Cedar County"></canvas>
+<canvas id="dash" aria-hidden="true"></canvas>
+<canvas id="aftermath" aria-hidden="true" hidden></canvas>
+<section id="consequence" hidden role="alert"><span>COLLISION  /  DRIVE STOPPED</span><strong></strong><b></b><p></p></section>
+<header><a href="./" style="color:inherit;text-decoration:none" aria-label="Back to Open Road"><b><span>←</span> SLIDEWAYS</b> / OPEN ROAD</a></header>
+<nav>
+<button id="paperBtn">Gazette · U</button>
+<button id="weather" title="Change conditions (T)">Sunrise</button>
+<button id="blood" aria-pressed="false" title="Toggle simulated blood for pedestrian and dog collisions">Blood effects off</button>
+<button id="sound" title="Sound (M)">Sound on</button>
+<button id="mapBtn">Map · J</button>
+<button id="pause" hidden>Pause Ⅱ</button>
+</nav>
+<section id="menu">
+<div id="eyebrow">SPRING HOLLOW &nbsp; • &nbsp; TEXAS</div>
+<h1 id="title">Open Road</h1>
+<div id="tabs"><button id="schoolTab">Driver School</button><button id="practiceTab">Other drills</button><button id="townTab">Free drive</button></div>
+<div id="schoolOptions">
+<label>Session<select id="session"><option value="instruction">Instruction · live coaching</option><option value="practice">Practice · feedback afterward</option><option value="county">County exam · 20 minutes</option><option value="final">Independent drive · 30 minutes</option><option value="assessment">Assessment · unannounced hazards</option></select></label>
+<label id="lessonRow">Encounter<select id="lesson"></select></label>
+<div class="schoolPair"><label>Vehicle<select id="trainingCar"></select></label><label>Assistance<select id="support"><option value="0">Manual</option><option value="1">Steering</option><option value="2">Steer + brake</option></select></label></div>
+<div class="schoolPair"><label>Tires<select id="tires"></select></label><label>Instructor<select id="voice"><option value="off">Text only</option><option value="on">Voice + text</option></select></label></div>
+</div>
+<label id="scenarioRow" hidden>Encounter<select id="scenario"></select></label>
+<div id="startRow"><label for="departure">Start from</label><select id="departure"><option value="">Current location</option></select><label id="parkingChoice" hidden><input type="checkbox" id="parkHere"> Start parked at the stop</label></div><div id="picker"><label>Trip<select id="job"></select></label><label>Vehicle<select id="vehicle"></select></label></div>
+<p id="description">Pick up breakfast at Sunrise Diner and bring it home. Easy on the brakes once you’ve got the coffee.</p>
+<div id="stats"></div>
+<div class="buttons"><button id="go">Start drive ↗</button><button id="academyBtn">Academy</button><button id="profileBtn">Progress</button><button id="replay" hidden>Replay 10s</button></div>
+<div class="buttons"><button id="assist">Lane assist on</button><button id="restart" hidden>New trip</button></div>
+<div id="resumeNote"></div><p id="help">↑ Gas &nbsp; ↓ Brake &nbsp; ← → Steer &nbsp; B Reverse<br>Z Left · X Right · V Straight · J Map<br>C Adaptive cruise &nbsp; Shift + ↓ Gentle brake<br>Hold Q / E to look &nbsp; W Wipers &nbsp; R Reset lane<br>F Get out &nbsp; H High beams &nbsp; G Horn<br>K View · N Radio · I Season · P Photo · Y Album<br>U Gazette · Space Pause · A Assist · ? More</p>
+</section>
+<section id="report" hidden aria-label="Driving report">
+<div class="reportHead"><b id="verdict"></b><button id="closeReport">Menu</button></div>
+<h2 id="summary"></h2><div id="reviewList"></div>
+<div id="findings"></div>
+<div class="buttons"><button id="watch">Replay</button><button id="compare">What if?</button><button id="retryLesson">Retry</button><button id="varyLesson">New variation</button></div>
+<small>Simulation estimates. Cue time marks a scripted change. Input timing cannot measure attention or fitness to drive.</small>
+</section>
+<dialog class="lab" id="academy">
+<div class="reportHead"><b>CEDAR COUNTY / AWARENESS</b><button onclick="this.closest('dialog').close()">Close</button></div>
+<h2>Defensive driving academy</h2><p>Choose a course to load its next exercise. Manual drives count toward progress.</p>
+<div id="courses"></div><small>Retry missed encounters or pick a specific one from Driver School. Course 10 requires three stops during one continuous drive.</small>
+</dialog>
+<dialog class="lab" id="recall" aria-labelledby="question">
+<div class="reportHead"><b>OBSERVATION / TIME PAUSED</b><button id="skipQuiz">Skip</button></div>
+<h2 id="question"></h2><div id="answers"></div><p id="reveal"></p>
+<canvas id="memoryMap" width="640" height="230" hidden aria-label="Recorded positions relative to your vehicle"></canvas>
+<button id="resumeQuiz" hidden>Continue driving ↗</button>
+</dialog>
+<dialog id="profile" class="lab">
+<div class="reportHead"><b>DRIVER SCHOOL / LOCAL RECORD</b><button onclick="this.closest('dialog').close()">Close</button></div>
+<h2>Learning record</h2><p id="recordSummary"></p><div id="skillList"></div>
+<p id="recommendation"></p><button id="nextLesson">Practice next</button> <button id="erase">Reset record</button>
+<small>Manual observations from up to 60 recent sessions in this browser. Mark cues with F to track recognition. Practice estimates only.</small>
+</dialog>
+<dialog id="sandbox" class="lab">
+<div class="reportHead"><b>RECONSTRUCTION / OVERHEAD</b><button onclick="this.closest('dialog').close()">Back to report</button></div>
+<h2>What if you braked earlier?</h2>
+<div class="reportHead"><button id="splitView" aria-pressed="true">Split view</button><button id="prevFrame">‹ Frame</button><button id="nextFrame">Frame ›</button><button id="rate">½ speed</button></div>
+<div class="legend"><b>Recorded</b><b>Trial</b><b>Traffic</b><span id="testTime"></span></div>
+<canvas id="planView" width="900" height="340" aria-label="Overhead paths of recorded and trial vehicles"></canvas>
+<small id="visibility"></small><input id="testSeek" type="range" aria-label="Comparison frame" min="0" step="1">
+<div class="schoolPair"><label>Approach speed · <output id="speedValue"></output><input id="testSpeed" type="range" min="1" max="75"></label>
+<label>Brake delay · <output id="delayValue"></output><input id="testDelay" type="range" min="0" max="4" step=".05"></label></div>
+<div class="reportHead"><button id="runTest">Play comparison</button><b id="trialResult"></b></div>
+<small>Trial coasts from the cue or clip start, then brakes fully with recorded steering. Traffic follows recorded positions. Road drawing extends the starting road. Results cover only this clip.</small>
+</dialog>
+<div id="strip" hidden>
+<div class="reportHead"><strong id="moment"></strong><span id="controls"></span></div>
+<input aria-label="Replay time" type="range" step="0.01" min="0" id="seek">
+<div class="reportHead"><button id="playClip">Play</button><button id="cueFrame">First cue</button><button id="reactionFrame">Input</button><button id="earlier">‹</button><button id="later">›</button><button id="angle">Chase</button><button id="backReport">Report</button></div>
+</div>
+<aside id="shop" hidden><div id="shopKicker"></div><h2 id="place"></h2><p id="talk"></p><div id="offers"></div><p id="balance"></p><small>Arrow keys · Walk around indoors</small><button id="leave">F &nbsp; Step outside</button></aside>
+<dialog id="outing"><canvas id="viewfinder" width="660" height="430"></canvas><p id="hint" aria-live="polite"></p><button id="action"></button> <button onclick="this.parentNode.close()">Back</button></dialog>
+<dialog id="paper"><div class="mast"><span id="stamp"></span><button id="fold">Close ×</button></div><h2>The Cedar Gazette</h2><div id="columns"></div><div id="ledger"></div><button id="fronts"></button></dialog>
+<dialog id="album"><button onclick="this.parentNode.close()">Close ×</button><h2>County album</h2><p>Last 12 photos · select to download</p><div id="photos"></div></dialog>
+<aside id="manual" hidden><strong>At the wheel</strong><p>↑ Accelerate · ↓ Brake · B Reverse<br>← → Steer · A Change assistance<br>Z / X Signal & turn · V Straight<br>H High beams · W Wipers · G Horn<br>L Hazard lights · [ ] Mirror angle<br>Q / E Look · C Adaptive cruise<br>J Map · T Conditions · M Sound</p><strong>Cedar County</strong><p>K Camera · P Photo · Y Album<br>N Radio · O Window · I Season<br>D Wash glass · R Repair flat when parked<br>U Gazette · − / + Field of view<br>1 / 2 Seat height · Shift Jog · E Greet</p><strong>Around town</strong><p>Stop and press F to step out. Use the arrow keys to walk and turn. E enters a nearby stop. F returns you to the car.</p><strong>Practice</strong><p>Brake for hazards yourself. R retries. Space pauses. Select Town to return to your saved car.</p><button id="closeHelp">Close · ?</button></aside>
+<aside id="board"  hidden>
+<div class="mapTop"><b>Cedar County</b><button id="closeMap">Close ×</button></div>
+<canvas width="1160" height="1200" id="atlas" aria-label="Cedar County road map"></canvas>
+<div id="legend">Select a landmark for a free drive.</div>
+<div class="buttons"><select aria-label="Destination" id="pin"></select><button id="route">Set route</button><button id="log">Trips</button></div>
+<div id="history" hidden></div>
+</aside>
+<div id="mission" hidden><strong id="destination"></strong><div id="cue"></div></div>
+<div id="toast" hidden role="status"></div>
+<footer id="keys" hidden>↑ Gas　 ↓ Brake　 ← → Steer　 Z / X Turn　 J Map　 F Get out　 ? Help</footer>
+<script type="module" src="main.mjs"></script>
+</body></html>
