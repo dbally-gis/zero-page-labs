@@ -52,7 +52,7 @@ export const RULES = {
   stalkAt: { value: 0.3, unit: 'interest needed to start stalking', source: null },
   boredBelow: { value: 0.12, unit: 'interest below which it gives up and lies down', source: null },
   approach: { value: '0.4 → 2', unit: 'm/s stalking: slow when far, faster as it closes in', source: 'hunting-approach-speeds-up' },
-  chaseAt: { value: 1.8, unit: 'm: a toy running away beyond this is chased', source: 'play-mirrors-predatory-sequence' },
+  chaseAt: { value: 1.8, unit: 'm: a toy that ran off beyond this in the last half second is chased', source: 'play-mirrors-predatory-sequence' },
   chaseSpeed: { value: 3.5, unit: 'm/s chasing', source: 'play-mirrors-predatory-sequence' },
   wiggleRange: { value: 1.2, unit: 'm: close enough to crouch and wiggle', source: null },
   minWiggleS: { value: 0.4, unit: 's: the shortest wiggle before a pounce', source: null },
@@ -88,7 +88,7 @@ export function newCat({ seed = 1, coat = 'tabby', roomW = ROOM.w } = {}) {
   return {
     coat, roomW, t: 0, x: Math.min(1, roomW / 4), facing: 1, interest: R.startInterest, phase: 'watch', phaseT: 0, speed: 0,
     toy: 'wand', exposure: { wand: 0, mouse: 0, ribbon: 0 }, toyTime: { wand: 0, mouse: 0, ribbon: 0 },
-    prev: null, anchor: null, stillT: 0, stillBefore: 0, movingT: 0, highT: 0, lastDashT: -Infinity, sinceMove: Infinity,
+    prev: null, anchor: null, stillT: 0, stillBefore: 0, lastFleeT: -Infinity, movingT: 0, highT: 0, lastDashT: -Infinity, sinceMove: Infinity,
     pounce: null, missesInRow: 0, frustration: 0, rand: rng(seed),
     log: { away: 0, toward: 0, dashes: 0, reachDashes: 0, longestMove: 0, longestStill: 0, steady: 0, still: 0, switches: 0, pounces: 0, catches: 0, misses: 0,
       highUp: 0, bored: 0, chase: 0, interestSum: 0, peak: 0, events: [] },
@@ -176,7 +176,8 @@ export function step(cat, toyPos) {
   cat.phaseT += dt;
   cat.speed = 0;
   const dx = pos.x - cat.x;
-  const fleeing = speed > R.stillSpeed && Math.abs(pos.x - cat.x) > Math.abs(prev.x - cat.x) + 0.005; // the toy is running away
+  if (speed > R.stillSpeed && Math.abs(pos.x - cat.x) > Math.abs(prev.x - cat.x) + 0.005) cat.lastFleeT = cat.t; // the toy is running away
+  const fled = cat.t - cat.lastFleeT < 0.5; // it ran off within the last half second
   const live = cat.sinceMove < R.forgetS; // a toy that has stopped for good stops being prey
   if (Math.abs(dx) > 0.05 && cat.phase !== 'pounce' && cat.phase !== 'catch') cat.facing = Math.sign(dx);
   switch (cat.phase) {
@@ -195,8 +196,8 @@ export function step(cat, toyPos) {
       if (!reachable || !live) { setPhase(cat, 'watch'); break; }
       if (Math.abs(dx) < R.wiggleRange) { setPhase(cat, 'wiggle'); break; }
       // a toy that has run well out of range is chased; otherwise stalked, faster as the cat closes in
-      if (Math.abs(dx) > R.chaseAt && fleeing) setPhase(cat, 'chase');
-      else if (cat.phase === 'chase' && (Math.abs(dx) < R.wiggleRange * 1.3 || cat.stillT > 0.5)) setPhase(cat, 'stalk');
+      if (Math.abs(dx) > R.chaseAt && fled) setPhase(cat, 'chase');
+      else if (cat.phase === 'chase' && Math.abs(dx) < R.wiggleRange * 1.3) setPhase(cat, 'stalk');
       const closeness = 1 - clamp((Math.abs(dx) - R.wiggleRange) / 2.5);
       cat.speed = cat.phase === 'chase' ? R.chaseSpeed : 0.4 + (2 - 0.4) * closeness;
       cat.x += Math.sign(dx) * cat.speed * dt;

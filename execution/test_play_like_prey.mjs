@@ -593,3 +593,13 @@ test('a switch to a toy that is only slightly fresher still counts as a switch',
   switchToy(c, 'mouse');
   assert.equal(c.log.switches, 1);
 });
+
+test('a fast run away that stops beyond 1.8 m sets off a chase', () => {
+  let chased = 0;
+  for (let seed = 1; seed <= 30; seed++) {
+    const c = newCat({ seed }); c.x = 1.5; c.interest = 0.8; c.phase = 'stalk'; c.sinceMove = 0;
+    run(t => ({ x: 2.2 + Math.min(2.6, t * 8), y: 0.05 }), { seconds: 1, cat: c }); // 2.6 m in about a third of a second, then still
+    if (c.log.chase > 0) chased += 1;
+  }
+  assert.equal(chased, 30);
+});

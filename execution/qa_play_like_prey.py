@@ -40,7 +40,7 @@ def play(page, seconds):
     while t < seconds:
         cat_x = page.evaluate("(() => { const m = document.getElementById('cat').style.transform.match(/translate\\(([-\\d.]+)px/); return m ? +m[1] : 0; })()")
         k = int(t / 1.3)
-        side = 1 if k % 4 != 3 else -1
+        side = 1 if (k % 4 != 3 or k % 5 == 4) else -1  # long runs always go away from the cat
         long_run = k % 5 == 4
         offset = box['width'] * (((0.45 if box['width'] > 600 else 0.65) if long_run else 0.12 + 0.05 * (k % 3)) * side)  # short dashes ahead, now and then a long run or a dash back
         target = box['x'] + min(box['width'] - 20, max(20, cat_x + box['width'] * 0.14 + offset))
