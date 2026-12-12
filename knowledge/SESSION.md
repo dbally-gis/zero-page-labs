@@ -443,6 +443,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-12-11 12:08 — commit: Bird Race: meta description within 160 characters | experiments/bird-race/index.html
 - 2026-12-11 12:11 — commit: Session log: Bird Race live | knowledge/SESSION.md,task.md
 - 2026-12-11 17:32 — commit: Play Like Prey: move a cat toy, watch a cat hunt | .github/workflows/sync-pebble.yml,assets/experiment-play-like-prey.jpg,assets/share/experiments.png,assets/share/play-like-prey.png,data/experiments.json
+- 2026-12-11 22:15 — commit: Play Like Prey: chase a toy that has just run off | execution/qa_play_like_prey.py,execution/test_play_like_prey.mjs,experiments/play-like-prey/cat.mjs
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 
