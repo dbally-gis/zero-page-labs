@@ -158,6 +158,7 @@ export function castModels(scene,outfit){
    if(a.type==='dog')continue
    if(!models.has(a.id)){
     const root=joint(scene,0,0,0)
+    root.name="cedar-"+a.id
     const animate=a.type==='car'?vehicle(root,a):person(root,a.id)
     models.set(a.id,{root,animate,dress:outfit?.(root,a,animate)})
    }

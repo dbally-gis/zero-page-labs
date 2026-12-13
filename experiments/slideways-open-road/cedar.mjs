@@ -1,13 +1,52 @@
 import {trip,place,reference,manualStep,duration} from './cedar-route.mjs'
+import {response} from './sightline.mjs'
 import {world} from './world.mjs'
 import {cockpit} from './cockpit.mjs'
 import {studyLight} from './cedar-study.mjs'
 
 const $=id=>document.getElementById(id),g=trip()
-const {draw,display}=cockpit($('dash')),render=world($('world'),display,studyLight)
-const names=['Cinema','Detail','Showcase'],buttons=[...document.querySelectorAll('[data-tier]')]
+const {draw,display}=cockpit($('dash')),render=world($('world'),display,studyLight,true)
+const names=['Showcase','Atmosphere','Driver'],buttons=[...document.querySelectorAll('[data-tier]')]
 let t=0,tier=2,playing=false,manual=false,manualCar,carry=0,last=0,dirty=true,bench=null
 let measured=false,sound,loadTime,brakeAt=null,lastStats=0
+let drill=null,peek=0
+function observe(point){
+ if(!drill||!point)return
+ if(drill.first==null)drill.first=t
+ if(drill.review&&t>=drill.first){
+  $('ring').hidden=false
+  $('ring').style.left=point.x*100+'%'
+  $('ring').style.top=point.y*100+'%'
+ }
+}
+function signal(){
+ if(!drill||!playing||drill.done||drill.mark!=null)return
+ drill.mark=t;refresh()
+}
+function startDrill(){
+ jump(56,false,true)
+ drill={first:null,mark:null,done:false,review:false}
+ $('metrics').hidden=true;$('stats').setAttribute('aria-expanded','false');refresh()
+}
+function showDrill(){
+ $('signal').hidden=!drill;$('ring').hidden=true
+ $('drill').disabled=!!bench
+ if(!drill)return
+ $('cue').hidden=true
+ $('stage').textContent=drill.review?'Replay · ¼ speed':drill.done?'Your sightline':'Library crossing · Guided'
+ $('result').textContent=drill.done?response(drill.first,drill.mark)+' Watch the gap beside the van.':
+  drill.mark!=null?'Signal recorded. Keep watching.':'Press F when you first see a pedestrian entering the road.'
+ $('mark').hidden=drill.done||drill.mark!=null
+ $('mark').disabled=!playing
+ $('again').hidden=!drill.done
+ $('reveal').hidden=!drill.done||drill.first==null
+}
+$('drill').onclick=$('again').onclick=startDrill
+$('exit').onclick=()=>jump(54)
+$('mark').onclick=signal
+$('reveal').onclick=()=>{
+ drill.finished=false;drill.review=true;t=drill.first-.65;playing=true;refresh()
+}
 const history=[]
 const samples=names.map(()=>[]),first=[],held=new Set()
 function mix(){
@@ -23,6 +62,7 @@ function mix(){
   n.connect(filter).connect(gain).connect(pan).connect(master);n.start(0,hz%2.7)
   return {gain:gain.gain,pan:pan.pan}
  }
+ const wash=noise(1650,'bandpass'),joint=noise(112,'lowpass')
  const rain=noise(2400,'lowpass'),pass=noise(610,'bandpass'),tires=noise(430,'lowpass'),blade=noise(1300,'bandpass')
  return {enabled:true,update(s){
   const set=(p,v)=>p.setTargetAtTime(v,ctx.currentTime,.042)
@@ -30,7 +70,12 @@ function mix(){
   set(volume.gain,.032+.004*s.v);set(engine.frequency,45+4.5*s.v)
   set(rain.gain,.105);set(tires.gain,.026*s.v)
   const delta=Math.min(Math.abs(497-12*t-s.x),Math.abs(1410-10*t-s.x))
-  set(pass.gain,.88/(1+(delta/7)**2));set(pass.pan,-.88)
+  const driver=tier===2,car=g.actors.find(a=>a.v>3)
+  const dx=car?car.x-s.x:200,dz=car?car.z-g.z:-4
+  set(pass.gain,.88/(1+(delta/7)**2));set(pass.pan,driver?dz/Math.hypot(dx,dz,1):-.88)
+  set(wash.gain,driver?.016*s.v*(.56+.36*Math.sin(s.x*.41)+Math.max(0,Math.abs(s.d)-2.6)):0)
+  set(wash.pan,Math.max(-1,Math.min(1,s.d-2.15)))
+  set(joint.gain,driver?.074*s.v*Math.sin(s.x*.41)**24:0)
   set(blade.gain,.13*Math.abs(Math.sin(t*Math.PI/1.2))**12)
   set(blade.pan,.55*Math.cos(t*Math.PI/1.2))
  }}
@@ -45,8 +90,10 @@ function stats(){
 }
 function drawFrame(s){
  const start=performance.now()
- place(g,t,s);g.treatment=tier
- draw(g,'Rain',0,true,0,false);render(g,'Rain',0)
+ place(g,t,s);g.treatment=2;g.lens=tier;g.observe=drill?observe:null
+ g.peek=tier===2&&!bench&&!drill?peek:0
+ const look=g.peek*.115
+ draw(g,'Rain',look,true,0,false);render(g,'Rain',look)
  first[tier]??=Math.round(performance.now()-start)
  loadTime??=Math.round(performance.now())
  $('seek').value=t
@@ -56,7 +103,7 @@ function drawFrame(s){
 }
 function refresh(){
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(tier===i)))
- $('play').textContent=playing?'Ⅱ Pause':t>=duration?'↻ Again':t===0&&!manual?'▶ Watch':'▶ Resume'
+ $('play').textContent=playing?'Ⅱ Pause':drill?.finished?'↻ Drill':t>=duration?'↻ Again':t===0&&!manual?'▶ Watch':'▶ Resume'
  $('drive').textContent=manual?'Guided view':'Take the wheel'
  $('drive').setAttribute('aria-pressed',String(manual))
  $('seek').disabled=manual||!!bench
@@ -68,13 +115,13 @@ function refresh(){
  $('headline').textContent=bench?'Matched pass · '+names[tier]:hit?hit+' contact':done?'End of drive':manual?'Drive · 18 mph cruise':t===0?'Spring Hollow to Main Street':'Guided view · paused'
  $('detail').textContent=bench?'Library crossing · 54–62 seconds per look.':hit||done?
   (manual?(brakeAt===null?'No brake input.':'First brake at '+brakeAt.toFixed(1)+' s.')+' '+(hit?'Check the gap before committing.':manualCar.x>502?'You cleared the crossing.':'You finished short of the crossing.'):'Choose Approach and take the wheel before the van.') :
-  manual?'← → steer · ↓ brake · ↑ accelerate · Release to cruise · Space to drive':
-  'Watch the 90-second drive or take the wheel. Switch A / B / C at any time. Space pauses.'
- dirty=true;last=0
+  manual?'← → steer · ↓ brake · ↑ accelerate · Q / E lean in Driver · Space to drive':
+  'Space to watch · A / B / C to compare · In Driver, hold Q or E to lean around a pillar.'
+ showDrill();dirty=true;last=0
  sound?.update(manual?manualCar:reference(t))
 }
 function jump(at,drive=false,run=false){
- bench=null;manual=drive;t=at;playing=run;carry=0;brakeAt=null;held.clear()
+ drill=null;bench=null;manual=drive;t=at;playing=run;carry=0;brakeAt=null;held.clear()
  manualCar=reference(t);history.length=0;refresh()
 }
 function finishPass(success=false){
@@ -85,6 +132,7 @@ function finishPass(success=false){
  held.clear();refresh()
 }
 function toggle(){
+ if(drill?.finished&&!playing){startDrill();return}
  if(bench){finishPass();return}
  if(t>=duration||manual&&manualCar.contact){jump(0,manual,true);return}
  playing=!playing;refresh()
@@ -106,7 +154,7 @@ $('stats').onclick=()=>{
 }
 $('bench').onclick=()=>{
  if(bench){finishPass();return}
- bench={time:t,tier,manual};manual=false;t=54;playing=true;tier=0;measured=false;held.clear()
+ drill=null;bench={time:t,tier,manual};manual=false;t=54;playing=true;tier=0;measured=false;held.clear()
  samples.forEach(s=>s.length=0);refresh()
 }
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
@@ -121,12 +169,18 @@ window.addEventListener('keydown',e=>{
  const k=e.key.toLowerCase()
  if(k.startsWith('arrow')&&manual){held.add(k);e.preventDefault();return}
  if(e.repeat)return
+ if((k==='q'||k==='e')&&!bench&&!drill){peek=k==='q'?-1:1;dirty=true}
+ if(k==='f')signal()
  if(k===' '){e.preventDefault();toggle()}
  if(k==='r'&&!bench)jump(0,manual)
  if(['a','b','c'].includes(k))change('abc'.indexOf(k))
 })
-window.addEventListener('keyup',e=>held.delete(e.key.toLowerCase()))
-window.addEventListener('blur',()=>{held.clear();if(bench)finishPass();else if(playing){playing=false;refresh()}})
+window.addEventListener('keyup',e=>{
+ const key=e.key.toLowerCase()
+ held.delete(key)
+ if(key==='q'||key==='e'){peek=0;dirty=true}
+})
+window.addEventListener('blur',()=>{peek=0;dirty=true;held.clear();if(bench)finishPass();else if(playing){playing=false;refresh()}})
 for(const event of ['resize','roadtexture','fullscreenchange'])window.addEventListener(event,()=>dirty=true)
 function frame(now){
  const ms=last?now-last:0;last=now
@@ -144,6 +198,10 @@ function frame(now){
     t+=1/90;carry-=1/90;manualCar=manualStep(manualCar,t,keys,1/90)
     if(manualCar.contact){playing=false;held.clear();refresh();break}
    }
+  }else if(drill){
+   t+=dt*(drill.review?.25:1)
+   const end=drill.review?drill.first+.42:61.5
+   if(t>=end){t=end;playing=false;drill.done=drill.finished=true;refresh()}
   }else t+=dt
   if(bench&&t>=62){
    if(tier===2)finishPass(true)
@@ -158,4 +216,4 @@ function frame(now){
  }
  requestAnimationFrame(frame)
 }
-refresh();drawFrame(reference(0));$('ready').hidden=true;requestAnimationFrame(frame)
+if(location.hash==='#spot')startDrill();else refresh();drawFrame(reference(t));$('ready').hidden=true;requestAnimationFrame(frame)

@@ -473,9 +473,9 @@ export function world(canvas,display,extension,cinematic=false){
   cam.updateProjectionMatrix()
  }
  resize();window.addEventListener('resize',resize)
- const study=extension?.({scene,renderer,roadMat,land,cam,ambient,sun,sky,beam},cinematic)
+ const study=extension?.({scene,renderer,roadMat,land,cam,ambient,sun,sky,beam,mat},cinematic)
  let treatment,arena
- return function render(g,mode,look){
+ return function render(g,mode,look,wipers=false){
   if(g.arcade){arena??=breakers(renderer);arena(g);return}
   if(treatment!==g.treatment){mirrorTime=-1;treatment=g.treatment}
   if(g.inside){room(g);return}
@@ -607,7 +607,7 @@ export function world(canvas,display,extension,cinematic=false){
    highlight.position.set(marked.x,1,marked.z)
    highlight.scale.setScalar(marked.type==='car'?2.6:.95)
   }
-  const alternate=study?.prepare(rendered,skyWeather,mode)
+  const alternate=study?.prepare(rendered,skyWeather,mode,wipers,look)
   drawTraining(alternate??(view===6&&g.focusActor?{...rendered,actors:rendered.actors.filter(b=>b.id!==g.focusActor)}:rendered))
   for(const m of cars)m.visible=false
   for(const m of special)m.visible=false
@@ -631,7 +631,7 @@ export function world(canvas,display,extension,cinematic=false){
   if(target.visible){target.position.set(dest.x,elevation(dest.x,dest.z)+.08,dest.z);target.rotation.y=-dest.h}
   marker.position.y=3.45+.16*Math.sin(g.elapsed*3);marker.rotation.y=g.elapsed
   study?.reflect(g)
-  renderer.render(scene,cam)
+  if(!study?.present?.(g))renderer.render(scene,cam)
   let subject=null
   if(g.capture){
    const screen=new T.Vector3()

@@ -39,14 +39,24 @@ td:first-child,th:first-child{text-align:left}
 button:disabled{opacity:.6;cursor:default}
 @media(max-width:1050px){footer{flex-wrap:wrap}nav{order:3;flex-basis:100%}#counter{padding:0}#metrics{max-height:55vh;overflow:auto}}
 @media(max-width:1320px){footer{flex-wrap:wrap}nav{order:3;flex-basis:100%;max-width:none}}
+#drill,#mark{background:#84ebcf;color:#152421}
+#signal{position:fixed;left:22px;top:90px;padding:13px;max-width:315px;font-size:13px;line-height:1.4}
+#signal p{margin:5px 0 8px}
+#signal button{padding:7px 8px;background-color:#ffffff16}
+#signal #mark{background:#84ebcf}
+#ring{position:fixed;width:66px;height:86px;transform:translate(-50%,-50%);border:2px solid #ffda82;border-radius:50%;box-shadow:0 0 0 2px #142a30aa;pointer-events:none}
+@media(max-width:1440px){footer{flex-wrap:wrap}nav{order:3;flex-basis:100%;max-width:none}footer button{padding:7px 10px}}
 </style>
 </head>
-<body>
+<body id="spot">
 <canvas id="world" aria-label="Driver view of Cedar County"></canvas><canvas id="dash" hidden></canvas>
 <header>
-<div class="panel" id="brand"><i></i><div><small>Open Road / 62–65</small><h1>Cedar County</h1></div></div>
-<div class="row panel"><button id="audio" aria-pressed="false">Sound off</button><button id="stats" aria-expanded="false">Compare</button><button id="full" aria-label="Full screen" title="Full screen">⛶</button></div>
+<div class="panel" id="brand"><i></i><div><small>Open Road / 68–69</small><h1>Cedar County</h1></div></div>
+<div class="row panel"><button id="drill">Spot the hazard</button><button id="audio" aria-pressed="false">Sound off</button><button id="stats" aria-expanded="false">Compare</button><button id="full" aria-label="Full screen" title="Full screen">⛶</button></div>
 </header>
+<div id="ring" hidden></div>
+<aside id="signal" hidden aria-live="polite"><small id="stage"></small><p id="result"></p>
+<button id="mark">F · Spotted</button><button id="reveal">Replay sightline</button><button id="again">Try again</button><button id="exit">Exit</button></aside>
 <aside id="metrics" hidden>
 <small>Local measurements</small>
 <table><thead><tr><th>Look</th><th>First draw</th><th>FPS</th><th>p95</th></tr></thead><tbody id="rows"></tbody></table>
@@ -56,7 +66,7 @@ button:disabled{opacity:.6;cursor:default}
 </aside>
 <aside id="cue" hidden><b id="headline"></b><p id="detail"></p><button hidden id="retry">Retry approach</button></aside>
 <footer>
-<div class="panel switch" aria-label="Visual treatment"><button data-tier="0">A · Cinema</button><button data-tier="1">B · Detail</button><button data-tier="2">C · Showcase</button></div>
+<div class="panel switch" aria-label="Visual treatment"><button data-tier="0">A · Showcase</button><button data-tier="1">B · Atmosphere</button><button data-tier="2">C · Driver</button></div>
 <nav class="panel">
 <button id="play">▶ Watch</button><button id="restart" title="Restart (R)">↺</button>
 <input type="range" aria-label="Route time" min="0" max="90" step=".05" value="0" id="seek">

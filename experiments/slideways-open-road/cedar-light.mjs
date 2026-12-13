@@ -1,3 +1,4 @@
+import {atmosphere} from './cedar-air.mjs'
 import {surface,autumn} from './showcase.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {castModels} from './cedar-models.mjs'
@@ -76,7 +77,7 @@ function dressing(scene,study){
 }
 export function cedarLight(ctx,county=false,study=null){
  const {scene,renderer,roadMat,land,cam,ambient,sun,sky,beam}=ctx
- const people=county?null:castModels(scene,study?.outfit),detail=county?countyLeaves(scene):dressing(scene,study)
+ const people=county?null:castModels(scene,study?.outfit),detail=county||study?.countyGeometry?countyLeaves(scene):dressing(scene,study)
  const reflection=new T.WebGLRenderTarget(county?1280:640,county?640:320)
  const time={value:0},rain={value:0},trees=county?autumn(land):null
  const mirror=new T.PerspectiveCamera(),projection=new T.Matrix4()
@@ -110,6 +111,7 @@ export function cedarLight(ctx,county=false,study=null){
  }
  if(county)surface(roadMat,land.verge.map,{value:2},time,rain)
  else study?.surface(roadMat)
+ const air=county?atmosphere(ctx):null
  const visible=[]
  function maskGround(o){
   if(!o.isMesh)return
@@ -117,7 +119,8 @@ export function cedarLight(ctx,county=false,study=null){
   if(m===roadMat||m?.map===land.lawn.map||o.userData.ground||Array.isArray(m)&&m.includes(land.lawn))visible.push(o)
  }
  return {
-  prepare(g,weather,mode){
+  present:air?.present,
+  prepare(g,weather,mode,wipers,look){
    if(county){
     const h=g.h-(g.yaw||0),x=Math.cos(h),z=Math.sin(h)
     roadAxis.value.set(g.x-x*(g.d||0),g.z-z*(g.d||0),x,z)
@@ -125,6 +128,7 @@ export function cedarLight(ctx,county=false,study=null){
     trees(g.life.season===1?2:0)
     detail(g)
     tier.value=lightCounty(ctx,g,weather,mode)?2:0
+    air.prepare(g,weather,wipers,look)
     return
    }
    const c=!!study||g.treatment===2

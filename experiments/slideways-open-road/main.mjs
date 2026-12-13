@@ -108,7 +108,7 @@ $('choice').addEventListener('click',e=>{
 },true)
 let town=null,practiceMenu=false,playSounds
 let look=0,mouse=0,replayTime=0,previous,board=false,writeFailed=false,lastSave=g.elapsed
-let passTone,passPan,audio,engine,volume,rainGain,thunder,roadNoise,roadTone,harmonic,harmGain
+let roadPan,passTone,passPan,audio,engine,volume,rainGain,thunder,roadNoise,roadTone,harmonic,harmGain
 function save(){
  if(town||g.school||g.roam)return
  try{localStorage.setItem(slot,saveTrip(g,weather,sound,wipers));lastSave=g.elapsed;writeFailed=false}
@@ -133,7 +133,8 @@ function audioStart(){
  roadTone=audio.createBiquadFilter();roadTone.type='bandpass';roadNoise=audio.createGain();roadNoise.gain.value=0
  passTone=audio.createGain();passPan=audio.createStereoPanner();passTone.gain.value=0
  low.connect(passTone).connect(passPan).connect(audio.destination)
- noise.connect(roadTone).connect(roadNoise).connect(audio.destination)
+ roadPan=audio.createStereoPanner()
+ noise.connect(roadTone).connect(roadNoise).connect(roadPan).connect(audio.destination)
  noise.connect(low).connect(thunder).connect(audio.destination)
 }
 function ping(){
@@ -911,15 +912,17 @@ function driveFrame(now){
   const mist=(g.walk||g),waterfall=clamp(1-Math.hypot(mist.x-places.park.x,mist.z-places.park.z)/77,0,1)
   set(rainGain.gain,active||outdoors?duck*((sky.rain?.14:0)+waterfall*(outdoors||g.life.window?.28:.046)):0)
   let distance=42,side=0
-  for(const other of g.cars){
+  for(const other of [...g.cars,...(g.actors||[]).filter(a=>a.type==='car')]){
    const dx=other.x-g.x,dz=other.z-g.z,r=Math.hypot(dx,dz)
    if(r<distance&&other.v>4){distance=r;side=dx*Math.cos(g.h)+dz*Math.sin(g.h)}
   }
   set(passPan.pan,clamp(side/5,-1,1))
   set(passTone.gain,active?duck*(g.life.window?1:.62)*(1-distance/42)**3:0)
   const gravel=view.surface==='gravel'
-  set(roadTone.frequency,gravel?460:sky.wet?2100:940)
-  set(roadNoise.gain,active?duck*(g.life.window?1.85:1)*Math.abs(view.v)*(gravel?.019:sky.wet?.008:.004):0)
+  const seam=Math.sin((view.s||0)*.41)**24
+  set(roadPan.pan,clamp(((view.d??2.15)-2.15)*.28,-.65,.65))
+  set(roadTone.frequency,(gravel?460:sky.wet?2100:940)*(1-.35*seam))
+  set(roadNoise.gain,active?duck*(g.life.window?1.85:1)*Math.abs(view.v)*(1+.38*seam)*(gravel?.019:sky.wet?.008:.004):0)
  }
  const onRoad=mode==='drive'||mode==='replay'
  consequenceView(onRoad||mode==='watch'?view:null,graphic)
@@ -929,7 +932,7 @@ function driveFrame(now){
   const gaze=mode==='watch'&&view.life.camera===0?view.life.look||0:look
   if(!view.walk)draw(view,conditions[view.clipWeather??weather],gaze,wipers||view.elapsed-view.life.washed<2.4,view.assist,graphic)
   view.capture=photo
-  const subject=render(view,conditions[view.clipWeather??weather],gaze)
+  const subject=render(view,conditions[view.clipWeather??weather],gaze,wipers||view.elapsed-view.life.washed<2.4)
   delete view.capture
   if(photo){photo=false;snap(g,subject);save()}
   previousFrame=keyframe
