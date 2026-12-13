@@ -23,7 +23,7 @@ function person(root,id,clothes,tone){
  shape(head,ball,skin,0,0,-.02,.122,.166,.132)
  shape(head,ball,skin,0,-.02,-.15,.026,.034,.029)
  shape(head,ball,0x382727,0,.063,.02,.138,.132,.14)
- shape(head,ball,0x263643,0,.117,0,.15,.102,.159)
+ shape(head,ball,id==='rider'?0xf59b24:0x263643,0,.117,0,.15,.102,.159)
  shape(head,ball,0x263643,0,.076,-.1,.155,.022,.154)
  const legs=[],arms=[]
  for(const s of [-1,1]){
@@ -41,6 +41,10 @@ function person(root,id,clothes,tone){
   legs.push([leg,shin]);arms.push(arm)
  }
  const pose=(a,t)=>{
+  const fall=a.fall
+  if(fall)t=0
+  const riding=id==='rider'&&!fall
+  body.rotation.x=riding?-.21:0
   const q=(a.phase||0)*.62,walking=id!=='coat'||t>57.1&&t<64.1
   body.position.y=.95+(walking?.033*Math.sin(q*2):0)
   head.rotation.y=id==='coat'&&t<59?-1.08+.28*Math.sin(t*3):.15*Math.sin(t*2)
@@ -49,13 +53,24 @@ function person(root,id,clothes,tone){
    legs[j][0].rotation.x=.48*swing+.085
    legs[j][1].rotation.x=walking?-.12-.61*Math.max(0,Math.cos(q+j*Math.PI)):-.08
    arms[j].rotation.x=-swing*.44
+   if(riding){
+    legs[j][0].rotation.x=1.07+.52*swing
+    legs[j][1].rotation.x=-1.28-.49*swing
+   }
+   if(fall){
+    legs[j][0].rotation.x=.085+.35*fall.fold
+    legs[j][1].rotation.x=-.12-.54*fall.fold
+    arms[j].rotation.x=.23*fall.fold
+   }
+   legs[j][0].rotation.z=(j?1:-1)*(fall?.spread||0)*.21
+   arms[j].rotation.z=(j?1:-1)*(fall?.spread||0)*.91
   }
  }
  pose.head=head;pose.arms=arms
  return pose
 }
-export function residentRig(group,shirt,skin){
- const pose=person(group,'local',shirt,skin)
+export function residentRig(group,shirt,skin,bike=false){
+ const pose=person(group,bike?'rider':'local',shirt,skin)
  return {head:pose.head,arms:pose.arms,pose}
 }
 // Cross sections around the vehicle's longitudinal axis, in metres.
@@ -153,7 +168,7 @@ export function castModels(scene){
     models.set(a.id,{root,animate:a.type==='car'?vehicle(root,a):person(root,a.id)})
    }
    const {root,animate}=models.get(a.id)
-   root.visible=true;root.position.set(a.x,.045,a.z);root.rotation.y=-a.h
+   root.visible=true;root.position.set(a.x,.045+(a.fall?.lift||0)+.2*(a.fall?.spread||0),a.z);root.rotation.set(-(a.fall?.angle||0),-a.h,0,'YXZ')
    animate(a,g.elapsed)
   }
   return {...g,actors:g.actors.filter(a=>a.type==='dog')}

@@ -139,14 +139,21 @@ export function neighborhood(g){
    if(door>0)add('panel',0,4.76-.58*door,{width:.58*door,length:.4})
    add('cat',-2.4-alarm,side*(5.62+2.7*alarm),{turn:side*1.57})
   }else if(i%3===1){
-   add('bike',Math.sin(t*.21)*18,-side*5.63,{turn:Math.cos(t*.21)>0?0:Math.PI})
+   // Look toward the lane before making room for a curbside obstacle.
+   const glance=Math.max(0,Math.sin(t*.83+i))**8
+   const pass=Math.max(0,Math.sin((t-1.32)*.83+i))**4
+   add('bike',Math.sin(t*.21)*18,-side*(5.63-.86*pass),{turn:Math.cos(t*.21)>0?0:Math.PI,glance:side*glance})
    if(g.hour<12)add('person',12+wave*2,side*7,{bag:true})
-   add('person',wave*6,side*6.3,{phone:true,turn:Math.cos(t*.61+i)>0?0:Math.PI})
+   const check=clamp((Math.sin(t*.61+i)-.53)*3,0,1)
+   const approach=check*(1-alarm)
+   add('person',wave*6,side*(6.3-1.32*approach),{phone:check<.3,glance:side*check,phase:check>.4?0:7*t,turn:Math.cos(t*.61+i)>0?0:Math.PI})
    add('person',-10+wave*4,-side*6.4,{jog:true,phase:t*12,turn:Math.cos(t*.61+i)>0?0:Math.PI})
   }else{
    add('person',1.45,7.2,{turn:Math.PI,wave:true})
-   add('person',0,6.9,{wave:alarm>.2})
-   add('dog',1,5.47+alarm,{turn:-1.57,leash:1.43-alarm})
+   const pull=Math.max(0,Math.sin(t*1.52+i))**4*(1-alarm)
+   const follow=Math.max(0,Math.sin((t-.34)*1.52+i))**4*(1-alarm)
+   add('person',0,6.9-.38*follow,{wave:alarm>.2,glance:-pull})
+   add('dog',1,5.47+alarm-.98*pull,{turn:-1.57,leash:1.43-alarm+.98*pull-.38*follow})
   }
  }
  return items

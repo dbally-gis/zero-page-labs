@@ -14,13 +14,6 @@ function placard(group,word,color,w=1.3,h=1.3,y=2.25){
  mesh.position.y=y;group.add(mesh);return mesh
 }
 
-export function animalHop(g,b){
- const fx=g.life?.impact,a=fx?.animal
- if(!a||fx.species!==b.type||g[a.group]?.[a.index]!==b)return 0
- const age=g.elapsed-fx.at
- if(age<0||age>=1.16||Math.hypot(b.x-a.x,b.z-a.z)>1+age*10)return 0
- return age/1.16
-}
 export function trainingView(scene,block,car,residents){
  const pools=new Map(),people=residents(scene,block,true)
  function make(b){
@@ -99,8 +92,8 @@ export function trainingView(scene,block,car,residents){
    const move=creature(root,type,b.small?1:0)
    const leash=box(0,.62,0,.035,.035,1,0xd32e12)
    animate=(p,t)=>{
-    move({x:0,z:0,h:0,scale:p.small?.65:1,moving:true,phase:p.phase,hop:p.hop,flight:p.hop?1:0},t)
-    leash.visible=!!p.leash;leash.scale.z=p.leash||0;leash.position.z=leash.scale.z*.5;leash.position.x=.5
+    move({x:0,z:0,h:0,scale:p.small?.65:1,moving:!p.flightPose,phase:p.phase,flightPose:p.flightPose},t)
+    leash.visible=!!p.leash;leash.scale.z=p.leash||0;leash.position.z=leash.scale.z*.5;leash.position.x=-.5
     leash.rotation.y=-Math.atan2(1,Math.max(.01,p.leash||0));leash.scale.z=Math.hypot(1,p.leash||0)
    }
   }else if(type==='ball'){
@@ -199,12 +192,14 @@ export function trainingView(scene,block,car,residents){
    let entry=pool.find(x=>!x.root.visible)
    if(!entry){entry=make(b);pool.push(entry)}
    const {root,animate}=entry
-   const fx=g.life?.impact
-   const hop=animalHop(g,b),heading=fx?.animal?.h??g.h
-   const side=hop?(fx.side<0?-1:1)*Math.sin(Math.PI*hop)**2*3.6:0
    root.visible=true
-   root.position.set(b.x+Math.cos(heading)*side,elevation(b.x,b.z)+(b.lift||0)+.04+13*hop*(1-hop),b.z+Math.sin(heading)*side)
-   root.rotation.set(0,-b.h,0,'YXZ');animate(hop?{...b,hop,leash:0}:b,g.elapsed)
+   root.position.set(b.x,elevation(b.x,b.z)+(b.lift||0)+.04,b.z)
+   root.rotation.set(0,-b.h,0,'YXZ')
+   if(b.fall&&b.type==='motorcycle'){
+    root.rotation.z=b.fall.angle
+    root.position.y+=.22*b.fall.spread
+   }
+   animate(b,b.flightPose?0:g.elapsed)
   }
   people({walk:g.walk,x:g.x,z:g.z,folks,elapsed:g.elapsed})
  }

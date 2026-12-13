@@ -27,7 +27,7 @@ test('Low-speed taps are softer than high-speed crashes with peak headroom',()=>
  const peak=a=>a.reduce((x,v)=>Math.max(x,Math.abs(v)),0)
  assert.ok(peak(loud)<.58&&peak(loud)>peak(soft)*2)
 })
-for(const id of Object.keys(animals))test('Cartoon contact preserves control · '+id,()=>{
+for(const id of Object.keys(animals))test('Wildlife contact preserves control · '+id,()=>{
  const g=create('free',.2);setupPractice(g,id,put)
  const o=g.life.encounters[0]
  put(g,edges[o.edge],o.u-1)
@@ -44,7 +44,8 @@ for(const id of Object.keys(animals))test('Cartoon contact preserves control · 
  assert.equal(recoil(g),0)
  assert.ok(g.trip>start)
  assert.equal(g.bumps,1)
- assert.ok(Math.abs(o.members[0].off)>9)
+ assert.ok(Math.abs(o.members[0].off-o.members[0].bounce.from)>.5)
+ assert.ok(o.members[0].along>o.members[0].bounce.along)
 })
 test('Retry at identical time plays one fresh crunch',async t=>{
  const count=[]
@@ -73,7 +74,7 @@ function renderHit(g,graphic=true){
   {get:(o,k)=>o[k]??(()=>{})})
  const canvas={getContext:()=>c},caption={querySelector:k=>labels[k]}
  const render=consequence(canvas,caption,{innerWidth:1280,innerHeight:720,matchMedia:()=>({matches:false})})
- render(g);drops.length=0 // Count only windshield marks, excluding the cartoon eyes.
+ render(g);drops.length=0
  glassStains(c,g,1280,720,false,graphic);windscreenImpact(c,g,1280,720,false)
  return {drops,words,caption:!caption.hidden}
 }
@@ -90,12 +91,12 @@ test('traffic spatter follows closing speed and reproduces on replay without the
  impact(g,22);g.elapsed+=.3
  assert.equal(renderHit(g).drops.length,0)
 })
-test('wildlife gets a comic burst without blood, including cattle',()=>{
+test('wildlife stays in the scene without a comic burst or blood, including cattle',()=>{
  for(const type of ['duck','dog','squirrel','cow','opossum','armadillo','deer','raccoon']){
   const g=newDrive(.1)
   impact(g,16,1,contactKind(type));g.elapsed+=.4
   const fx=renderHit(g)
-  assert.equal(g.life.sound,'animal');assert.equal(fx.words.length,1)
+  assert.equal(g.life.sound,'animal');assert.equal(fx.words.length,0)
   assert.equal(fx.drops.length,0);assert.equal(fx.caption,false)
  }
 })
@@ -234,9 +235,9 @@ test('Only adult street contacts get the delayed family line',()=>{
  }
 })
 
-import {cast,gagTime} from '../experiments/slideways-open-road/cartoon.mjs'
-for(const [kind,[,,first,second]] of Object.entries(cast)){
- test('Animal preview · '+kind+' keeps both punchlines and leaves the car intact',()=>{
+import {cast} from '../experiments/slideways-open-road/cartoon.mjs'
+for(const kind of Object.keys(cast)){
+ test('Animal preview · '+kind+' omits punchlines and leaves the car intact',()=>{
   const frames=impactPreview(kind),start=frames[0],end=frames.at(-1),fx=end.life.impact
   assert.equal(fx.species,kind)
   assert.equal(end.bumps,1)
@@ -246,12 +247,12 @@ for(const [kind,[,,first,second]] of Object.entries(cast)){
   assert.ok(end.trip>frames.find(f=>f.life.impact).trip+5)
   assert.ok(end.v>0)
   const gag=age=>renderHit({...end,elapsed:fx.at+age})
-  assert.deepEqual(gag(.4),{drops:[],words:[first],caption:false})
-  assert.deepEqual(gag(1.55).words,[second])
-  assert.deepEqual(gag(gagTime+.01).words,[])
+  assert.deepEqual(gag(.4),{drops:[],words:[],caption:false})
+  assert.deepEqual(gag(1.55).words,[])
+  assert.deepEqual(gag(2.66).words,[])
  })
 }
-test('Animal reaction precedes the driver and mute cancels the scheduled punchline',async t=>{
+test('Animal reaction precedes the driver and mute cancels the scheduled response',async t=>{
  const clips=[]
  const prior=globalThis.document
  globalThis.document={getElementById:()=>null}
@@ -269,9 +270,9 @@ test('Animal reaction precedes the driver and mute cancels the scheduled punchli
   impact(g,12,.5,kind)
   play(g,true);play(g,true)
   assert.equal(clips.length,2)
-  assert.ok(clips[0].buffer.name.endsWith(config[4]+'.mp3'))
+  assert.ok(clips[0].buffer.name.endsWith(config[0]+'.mp3'))
   assert.match(clips[1].buffer.name,/driver-/)
-  assert.ok(clips[1].time>=clips[0].time+1/config[5])
+  assert.ok(clips[1].time>=clips[0].time+1/config[1])
   play(g,false);assert.ok(clips.every(clip=>clip.stopped))
   clips.length=0
  }
@@ -337,6 +338,6 @@ test('animal contacts remain free of glass and airbag effects even with a stale 
   const g=newDrive(.1)
   impact(g,21,-1,species)
   g.life.impact.traffic=true;g.elapsed+=.35
-  assert.deepEqual(renderHit(g).words,[cast[species][2]])
+  assert.deepEqual(renderHit(g).words,[])
  }
 })

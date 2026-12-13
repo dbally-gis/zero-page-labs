@@ -1,0 +1,230 @@
+import {alternatives,attempt,prediction,questions,recorder,retry,summarize} from './second-chance.mjs'
+import {profileKey,skills,lessonOutcome,priority,historyOf} from './habits.mjs'
+import {relative} from './network.mjs'
+import {mph} from './drive.mjs'
+
+const $=id=>document.getElementById(id)
+function element(parent,tag,text){
+ const node=document.createElement(tag)
+ if(text!=null)node.textContent=text
+ parent.append(node)
+ return node
+}
+function compare(content,runs){
+ const metrics=element(content,'div');metrics.className='runs'
+ const canvas=element(content,'canvas');canvas.width=1440;canvas.height=448
+ canvas.setAttribute('aria-label','Recorded positions seen from above. The colored vehicle is yours. Red lights show braking.')
+ const ctx=canvas.getContext('2d');ctx.scale(2,2)
+ const bar=element(content,'label','Time from start')
+ const slider=element(bar,'input');slider.type='range';slider.min=0;slider.step=.01
+ const output=element(bar,'output')
+ const duration=Math.max(...runs.map(r=>r.end-r.state.elapsed))
+ const origin=runs[0].state
+ const hit=runs[0].track.find(p=>p.bumps>origin.bumps)
+ slider.max=duration;slider.value=hit?hit.time-origin.elapsed:duration
+ const colors=['#ffcb63','#66e3c3']
+ const fields=runs.map(({track},i)=>{
+  const panel=element(metrics,'div'),s=summarize(track)
+  element(panel,'strong',(i?'Second Chance':'First attempt')+' · '+(s.contact?'Contact at ~'+mph(s.speed)+' mph':'No contact'))
+  element(panel,'div',(s.brake==null?'No braking':'Brake at '+s.brake.toFixed(2)+' s')+' · '+(isFinite(s.gap)?s.gap.toFixed(1)+' m min gap':'No gap sample'))
+  return element(panel,'div')
+ })
+ function draw(){
+  const time=Number(slider.value)
+  output.textContent=time.toFixed(2)+' s'
+  runs.forEach(({track,state},i)=>{
+   const f=track.findLast(p=>p.time<=state.elapsed+time+.0051)||track[0]
+   fields[i].textContent='At cursor · '+mph(f.v)+' mph'+(f.bumps>state.bumps?' after contact':'')+(f.brake?' · Braking':'')+(f===track.at(-1)?' · End':'')
+   ctx.save();ctx.translate(i*366,0)
+   const w=runs.length===1?720:354
+   ctx.beginPath();ctx.rect(0,0,w,224);ctx.clip()
+   ctx.fillStyle='#192f2f';ctx.fillRect(0,0,w,224)
+   const x=w/2,scale=5.2,center=relative(origin,f).ahead
+   ctx.fillStyle='#35464a';ctx.fillRect(x-6.45*scale,0,8.6*scale,224)
+   ctx.strokeStyle='#f1e4bd8c';ctx.lineWidth=1.3
+   for(const lane of [-6.45,-2.15,2.15]){
+    ctx.setLineDash(lane===-2.15?[9,8]:[])
+    ctx.lineDashOffset=-center*scale
+    ctx.beginPath();ctx.moveTo(x+scale*lane,0);ctx.lineTo(x+scale*lane,224);ctx.stroke()
+   }
+   ctx.setLineDash([])
+   const xy=p=>{const q=relative(f,p);return [x+scale*q.side,183-q.ahead*scale]}
+   ctx.beginPath()
+   for(const point of track){
+    if(point.time>f.time)break
+    ctx.lineTo(...xy(point))
+   }
+   ctx.strokeStyle=colors[i];ctx.lineWidth=3;ctx.stroke()
+   function shape(p,mine=false){
+    const [u,v]=xy(p)
+    ctx.save();ctx.translate(u,v);ctx.rotate(p.h-f.h)
+    const a=mine?.96*scale:Math.max(3,p.width*scale),b=mine?2.2*scale:Math.max(3,p.length*scale)
+    ctx.fillStyle=mine?colors[i]:'#fff2d2'
+    ctx.fillRect(-a,-b,a*2,b*2)
+    if(b>10){
+     ctx.fillStyle='#162f39';ctx.fillRect(-a+2,-b*.56,a*2-4,b*.46)
+     if(mine&&p.brake){ctx.fillStyle='#ff473d';ctx.fillRect(-a,b-3,2*a,4)}
+    }
+    ctx.restore()
+   }
+   for(const b of f.objects)shape(b)
+   shape(f,true)
+   ctx.fillStyle=colors[i];ctx.font='bold 12px system-ui'
+   ctx.fillText(i?'RETRY':'FIRST',13,22)
+   ctx.restore()
+  })
+ }
+ let frame
+ slider.oninput=()=>{cancelAnimationFrame(frame);draw()};draw()
+ return ()=>{
+  cancelAnimationFrame(frame)
+  const start=performance.now()
+  const step=now=>{
+   if(!slider.isConnected||!$('practiceLoop').open)return
+   slider.value=(now-start)/1000;draw()
+   if(now-start<duration*1000)frame=requestAnimationFrame(step)
+  }
+  frame=requestAnimationFrame(step)
+ }
+}
+
+export function practiceLoop({current,enter,leave}){
+ const dialog=$('practiceLoop'),body=$('loopContent'),actions=$('loopActions')
+ let log=[],saved=true,record,drill,first,quiz,exit,session,trialEnd
+ try{log=historyOf(localStorage.getItem(profileKey))}catch{saved=false}
+ function persist(){
+  try{localStorage.setItem(profileKey,JSON.stringify(log));saved=true}catch{saved=false}
+ }
+ function learn(event){
+  if(!event)return
+  log=[...log,event].slice(-24)
+  persist()
+  current().roam.focus=priority(log)?.skill
+ }
+ function close(){dialog.close()}
+ function panel(label,title,copy,back,layout='report'){
+  body.replaceChildren();actions.replaceChildren()
+  dialog.dataset.layout=layout
+  $('loopLabel').textContent=label;$('loopTitle').textContent=title;$('loopCopy').textContent=copy
+  exit=back
+  if(!dialog.open)dialog.showModal()
+  $('loopTitle').focus()
+ }
+ function button(text,click,parent=actions){
+  const b=element(parent,'button',text);b.onclick=click
+ }
+ $('loopExit').onclick=()=>exit()
+ dialog.oncancel=e=>{e.preventDefault();exit()}
+ function done(){
+  close()
+  drill=quiz=first=null
+  const restore=session;session=null
+  leave(restore)
+ }
+ function begin(state,weather,wipers){
+  close()
+  const original=enter(state,weather,wipers)
+  session??=original
+  drill=attempt(state)
+ }
+ let scene=0
+ function next(){
+  quiz=prediction(scene)
+  scene=(scene+1)%questions.length
+  first=null
+  begin(quiz.g,1,false)
+ }
+ function ask(){
+  const [,,answer,reason]=questions[quiz.index]
+  panel('PREDICT THE HAZARD　 /　 '+(quiz.index+1)+' OF '+questions.length,'What could happen next?','',done,'question')
+  const choices=element(body,'div');choices.className='answers'
+  const answers=[answer,...alternatives[quiz.index]]
+  const rotate=(quiz.index*2+1)%3
+  for(const choice of [...answers.slice(rotate),...answers.slice(0,rotate)]){
+   button(choice,()=>{
+    quiz.correct=choice===answer
+    quiz.reason=reason
+    panel('PREDICT THE HAZARD',quiz.correct?'You spotted the risk.':'Watch for this instead.',reason+' Take the wheel and respond with the arrow keys.',done,'question')
+    button('Continue driving',close)
+   },choices)
+  }
+ }
+ function again(){
+  const state=retry(first)
+  const settings=quiz?{weather:1,wipers:false}:first
+  begin(state,settings.weather,settings.wipers)
+  trialEnd=first.end
+  panel('SECOND CHANCE　 /　 LIVE CONTROLS','Take the wheel again',mph(state.v)+' mph · '+(first.end-state.elapsed).toFixed(1)+' seconds to the original endpoint. Use the arrow keys to steer, brake or accelerate.',done,'question')
+  button('Start retry',close)
+ }
+ function report(){
+  const run=drill.finish(),isRetry=!!first
+  const runs=isRetry?[first,run]:[run]
+  first??=run
+  const s=summarize(run.track)
+  if(quiz&&!isRetry)learn(lessonOutcome(questions[quiz.index][0],quiz.correct,s))
+  const title=s.contact?'Contact recorded':s.gap<1.1?'A close pass':'No contact in this window'
+  const before=summarize(first.track)
+  let tip=quiz?quiz.reason:skills[first.skill]?.[1]
+  if(isRetry){
+   if(before.brake!=null&&s.brake!=null&&Math.abs(before.brake-s.brake)>.01)
+    tip='You braked '+Math.abs(before.brake-s.brake).toFixed(2)+' seconds '+(before.brake>s.brake?'earlier.':'later.')
+   else if(before.contact&&!s.contact)tip='You avoided the original contact.'+(Math.abs(run.track.at(-1).v)<.3?' You came to a stop.':'')
+  }
+  panel(isRetry?'SECOND CHANCE　 /　 MATCHED TIMELINE':'PREDICT THE HAZARD　 /　 '+(quiz.correct?'CORRECT PREDICTION':'REVIEW'),title,tip||'Compare the timing of your brake input and the space you left.',done)
+  const play=compare(body,runs)
+  element(body,'small','Schematic view · Estimated gaps to nearby road users and obstacles. '+(isRetry?'Both clocks start together. The shorter run holds its last frame.':'Red lights show braking.'))
+  button('Try again',again);button(isRetry?'Play both':'Play trace',play)
+  if(quiz)button('Next scene',next)
+  button(quiz?'Back to menu':'Return to drive',done)
+ }
+ function pause(){
+  panel('PRACTICE PAUSED','Ready when you are','Your original drive is saved in this session.',done,'question')
+  button('Resume',close);button('Leave practice',done)
+ }
+ $('predictRoad').onclick=next
+ $('chanceRoad').onclick=()=>{if(record?.latest){first=record.latest;again()}}
+ $('coachRoad').onclick=()=>{
+  const focus=priority(log)
+  panel('PERSONAL COACH　 /　 JUST DRIVE',focus?skills[focus.skill][0]:'Building your driving history',focus?skills[focus.skill][1]+' Similar encounters will appear more often where conditions allow.':'Two recent misses in the same skill can change what you encounter. Predict the hazard also contributes.',close)
+  for(const [key,[name]] of Object.entries(skills)){
+   const items=log.filter(x=>x.skill===key).slice(-6)
+   const row=element(body,'div');row.className='record'
+   element(row,'b',name);element(row,'span',items.length?items.filter(x=>x.result!=='clear').length+' to review / '+items.length:'No observations')
+  }
+  element(body,'small','Counts contacts, close calls and missed predictions. '+(saved?'Last 24 outcomes on this device only.':'Device storage unavailable. This session only.'))
+  button('Back to pause',close)
+  if(log.length)button('Reset coach',()=>{log=[];persist();delete current().roam.focus;close()})
+ }
+ return {
+  get active(){return !!drill},get open(){return dialog.open},pause,
+  start(g){record=recorder(g);g.roam.focus=priority(log)?.skill},
+  menu(){
+   $('chanceRoad').disabled=!record?.latest
+   $('chanceRoad').textContent=record?.latest?'Second Chance ↗':'Retry after a close call'
+  },
+  hud(g){
+   if(drill){
+    $('destination').textContent=first?'Second Chance':'Predict the hazard'
+    $('cue').textContent=first?'Drive the same approach again':quiz.asked?'Take the wheel · ↓ Brake':'Scan ahead · The scene will pause'
+   }else if(record?.latest&&g.elapsed-record.latest.end<9)$('cue').textContent='Space → Second Chance · Retry this approach'
+  },
+  step(g,input,dt,weather,wipers){
+   if(!drill){
+    const previous=record.latest
+    const result=record.tick(input,dt)
+    learn(result)
+    if(previous!==record.latest)Object.assign(record.latest,{weather,wipers,skill:result?.skill})
+    return false
+   }
+   if(quiz&&!first&&!quiz.asked)input={...input,gas:g.v<13,brake:false,reverse:false,turn:0}
+   drill.tick(input,dt)
+   if(quiz&&!first&&!quiz.asked&&g.elapsed>=quiz.freeze){quiz.asked=true;drill=attempt(g);ask();return true}
+   const end=first?trialEnd+(quiz?0:1.6):8.5
+   if(g.elapsed>=end&&(!drill.hitAt||g.elapsed-drill.hitAt>=(g.life.impact?.serious?4.3:1.7))){
+    report();return true
+   }
+   return false
+  }
+ }
+}

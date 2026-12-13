@@ -1,3 +1,4 @@
+import {airborne} from './contact-motion.mjs'
 import {creature} from './animals.mjs'
 export {creature}
 import {animalsNear} from './days.mjs'
@@ -26,12 +27,10 @@ function obstacle(root,k){
   return (o,t)=>members(o).forEach((p,i)=>{
    const b=o.members[i].bounce
    if(b){
-    const x=clamp((o.t-b.start)/1.24,0,1)
-    const hop=Math.min(1,x/.72)
-    p.lift=13*hop*(1-hop)+.93*Math.max(0,Math.sin((x-.72)*Math.PI/.28))
-    p.hop=hop;p.flight=1;p.h=o.h+Math.sign(b.to)*1.57
+    p.flightPose=airborne(b.path,o.t-b.start)
+    p.lift=p.flightPose.lift;p.h+=p.flightPose.turn;p.moving=false
    }
-   models[i](p,t)
+   models[i](p,b?0:t)
   })
  }
  const base=group(root)
@@ -175,9 +174,9 @@ export function neighbors(g,view,draw){
   if(dist(y.anchor,view)>73)continue
   const t=g.elapsed,phase=y.phase+g.seed*5
   for(let i=0;i<y.squirrels;i++){
-   const f=(t*.88+phase+i*4.1),run=Math.tanh(Math.sin(f)*3)
+   const f=(t-i*.48)*.88+phase,run=Math.tanh(Math.sin(f)*3)
    const moving=Math.abs(run)<.946
-   const p=point(y.edge,y.u+run*2.15+i*3.5,y.side*(5.21+.18*Math.cos(f*2)))
+   const p=point(y.edge,y.u+run*2.15+i*.56,y.side*(5.21+i*.53+.18*Math.cos(f*2)))
    p.h+=Math.cos(f)<0?Math.PI:0
    const danger=g.folks.some(a=>a.activity==='dogwalk'&&!a.away&&dist(a,p)<4)
    draw('squirrel',0,{...shift(p,danger?y.side*1.42:0),phase:f*19,moving:danger||moving,graze:!danger&&!moving,scale:1.21})
@@ -262,7 +261,7 @@ export function wildlife(scene){
    const model=garden[key][slot]
    model.root.visible=true;model.move(p,g.elapsed)
   }
-  neighbors(g,cam,draw);vergeLife(g,cam,draw)
+  if(!g.contactSample){neighbors(g,cam,draw);vergeLife(g,cam,draw)}
   for(const key in garden)for(let i=count[key]||0;i<garden[key].length;i++)garden[key][i].root.visible=false
   for(const entry of pool)entry.root.visible=false
   for(const o of g.life.encounters){

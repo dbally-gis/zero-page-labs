@@ -422,12 +422,12 @@ export function simulate(g,input,dt){
    if(Math.abs(g.v)<.35)continue
    if(Math.abs(side)<1.24&&Math.abs(ahead)<2.22){
     const kind=a.activity==='bike'?'cyclist':a.activity==='child'?'child':'pedestrian'
-    collision(g,'Road user contact',side,kind)
+    collision(g,'Road user contact',side,kind,Math.abs(g.v),a)
    }else if(a.activity==='dogwalk'){
     const dog=relative(g,shift(a,.61,.82))
-    if(Math.abs(dog.side)<1.21&&Math.abs(dog.ahead)<2.58)collision(g,'Dog contact',dog.side,'dog')
+    if(Math.abs(dog.side)<1.21&&Math.abs(dog.ahead)<2.58)collision(g,'Dog contact',dog.side,'dog',Math.abs(g.v),a)
    }
-  }else if(Math.abs(side)<(a.motorcycle?1.32:1.85)&&Math.abs(ahead)<4.1)collision(g,'Vehicle contact',side,a.motorcycle?'cyclist':'',Math.hypot(g.v-a.v*Math.cos(g.h-a.h),a.v*Math.sin(g.h-a.h)))
+  }else if(Math.abs(side)<(a.motorcycle?1.32:1.85)&&Math.abs(ahead)<4.1)collision(g,'Vehicle contact',side,a.motorcycle?'cyclist':'',Math.hypot(g.v-a.v*Math.cos(g.h-a.h),a.v*Math.sin(g.h-a.h)),a)
  }
  if(g.community)for(const a of g.community){
   if(Math.abs(a.x-g.x)>5||Math.abs(a.z-g.z)>5)continue

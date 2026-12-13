@@ -231,3 +231,29 @@ body.market #mission #cue{font-size:14px}
 body.market header{max-width:21vw;font-size:0}
 body.market nav{right:14px;max-width:21vw;flex-wrap:wrap;justify-content:flex-end}
 body.market nav button{font-size:12px;padding:9px}
+#predictRoad{display:flex;justify-content:space-between;align-items:center;width:100%;color:#9af4db;border-color:#568e80;margin-top:7px;background:#21403d}
+#predictRoad span{font-size:12px;font-weight:600}
+#predictRoad:hover,#predictRoad:focus-visible{background:#335751;color:white}
+#chanceRoad:enabled,#loopActions button:first-child{background:#ffca56;color:#102727}
+#practiceLoop{width:min(840px,92vw);border-radius:15px;box-shadow:0 22px 85px #07172066}
+#practiceLoop::backdrop{background:#07171995}
+#practiceLoop[data-layout=question]{position:fixed;inset:auto 0 4vh;width:min(900px,94vw);padding:17px 22px}
+#practiceLoop[data-layout=question]::backdrop{background:linear-gradient(transparent 56%,#081a1f90)}
+#loopTitle{outline:0}
+#loopLabel{font:800 12px system-ui;letter-spacing:.12em}
+#loopExit{padding:7px 14px}
+#loopCopy{line-height:1.5;margin:9px 0}
+#loopCopy:empty,#loopActions:empty{display:none}
+#loopActions{flex-wrap:wrap}
+#loopActions button{flex:1}
+#loopContent .answers,#loopContent .runs{display:flex;gap:12px}
+#loopContent .answers button{flex:1;min-height:64px;text-align:left}
+#loopContent .runs>div{width:50%;font-size:13px;line-height:1.7;color:#d2e5dd}
+#loopContent .runs strong{display:block;color:#ffcf77;font-size:16px}
+#loopContent .runs>div+div strong{color:#79e5c8}
+#loopContent canvas{position:static;width:100%;height:auto;max-height:36vh;object-fit:contain;border-radius:9px;display:block;margin:12px auto}
+#loopContent label{display:flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums}
+#loopContent input{min-width:0;flex:1}
+#loopContent output{min-width:66px;text-align:right}
+#loopContent .record{border-top:1px solid #ffffff26;padding:10px 0;display:flex;justify-content:space-between}
+@media(max-height:760px){#practiceLoop h2{font-size:25px;margin:6px 0}#practiceLoop #loopContent canvas{max-height:27vh}#practiceLoop p{font-size:14px}}

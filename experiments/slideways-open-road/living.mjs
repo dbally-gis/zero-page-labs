@@ -1,3 +1,4 @@
+import {launch,airborne} from './contact-motion.mjs'
 import {clamp,message,angle} from './drive.mjs'
 import {edges,point,places,relative,dist,shift,strip} from './network.mjs'
 
@@ -123,11 +124,10 @@ function animalStep(o,dt){
  const speed=animals[o.kind][0]
  for(const m of o.members){
   if(m.bounce){
-   const b=m.bounce,x=Math.min(1,(o.t-b.start)/1.24)
-   m.off=b.from+(b.to-b.from)*x*x
-   m.along=b.along+5.7*x
-   m.phase+=dt*39
-   m.moving=true
+   const b=m.bounce,flight=airborne(b.path,o.t-b.start)
+   m.off=b.from+flight.side*Math.cos(b.angle)+flight.forward*Math.sin(b.angle)
+   m.along=b.along+flight.forward*Math.cos(b.angle)-flight.side*Math.sin(b.angle)
+   m.moving=false
    continue
   }
   const t=o.t-m.delay
@@ -143,7 +143,7 @@ function animalStep(o,dt){
   if(m.moving)m.phase+=dt*(o.kind==='deer'?13:18)
   m.along=(o.seed-.5)*2+Math.sin(progress*1.6)*.4+Math.min(progress,5)*.24
  }
- if(o.members.every(m=>m.bounce?o.t-m.bounce.start>=1.24:Math.abs(m.off)>8.8&&o.t>m.delay+pauseFor(o)))o.clear=true
+ if(o.members.every(m=>m.bounce?o.t-m.bounce.start>=m.bounce.path.duration+.48:Math.abs(m.off)>8.8&&o.t>m.delay+pauseFor(o)))o.clear=true
 }
 const pauseFor=o=>o.kind==='opossum'?1.5:.7
 export function roadUsers(g){
@@ -294,7 +294,7 @@ export function advance(g,input,dt,contact){
     if(k==='dog'&&Math.abs(g.v)<.35){o.hit=false;continue}
     if(animals[k]){
      const m=o.members[p.index]
-     m.bounce={start:o.t,from:m.off,along:m.along,to:m.off>=2.15?10:-10}
+     m.bounce={start:o.t,from:m.off,along:m.along,angle:g.h-o.h+(g.v<0?Math.PI:0),path:launch(g.v,r.side,k)}
     }
     const vehicle=['reverse','queue','brake','glare','fog','parked','parking'].includes(k)
     contact(g,animals[k]?'Wildlife contact':vehicle?'Vehicle contact':'Obstacle contact',r.side,animals[k]?k:'')

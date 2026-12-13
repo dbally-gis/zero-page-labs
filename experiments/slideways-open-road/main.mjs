@@ -2,7 +2,8 @@ import {turns,courseDrive,courseStep} from './roadcraft.mjs'
 import {mock,nextTask,gradePart,teach} from './examiner.mjs'
 import {cedarLight} from './cedar-light.mjs'
 import {cast} from './cartoon.mjs'
-import {impactPreview,intensity,newDrive,driveStep,service,tune} from './anything.mjs'
+import {practiceLoop} from './practice-loop.mjs'
+import {impactPreview,intensity,newDrive,service,tune} from './anything.mjs'
 import {spray} from './sight.mjs'
 import {countyLight} from './community.mjs'
 import {academy,freeze} from './study.mjs'
@@ -105,7 +106,7 @@ function vehicles(){
 vehicles()
 for(const [id,a] of Object.entries(drills))$('scenario').add(new Option(a[0],id))
 const review=debrief(),countyHelp=$('help').innerHTML
-let homeMenu=true,replayClip=null,schoolMenu=false,group
+let roadsidePreview=false,homeMenu=true,replayClip=null,schoolMenu=false,group
 const narrator=coach()
 $('voice').disabled=!narrator.available
 for(const [id,[name]] of Object.entries(setups))$('tires').add(new Option(name,id))
@@ -205,26 +206,43 @@ for(const [n,title] of intensity.entries())$('intensity').add(new Option(title,n
 for(const [id,v] of Object.entries(fleet))$('swapCar').add(new Option(v.name,id))
 $('intensity').value='2'
 $('intensity').onchange=()=>tune(g,$('intensity').value)
+const loop=practiceLoop({
+ current:()=>g,
+ enter(state,sky,rain){
+  const restore={g,weather,wipers,mode,homeMenu}
+  g=state;weather=sky;wipers=rain;homeMenu=false;acc=0
+  $('manual').hidden=true
+  $('weather').hidden=$('mapBtn').hidden=true
+  audioStart();screen('drive')
+  return restore
+ },
+ leave(before){
+  ;({g,weather,wipers,homeMenu}=before)
+  acc=0;screen(before.mode)
+ }
+})
 function roll(){
  if(!town){save();town={g,weather,wipers}}
  const vehicle=g.roam?g.vehicle:'sedan'
  g=newDrive(Math.random(),Number($('intensity').value),vehicle)
+ loop.start(g)
  weather=0;wipers=climate(conditions[weather],0,g.life).rain
  schoolMenu=practiceMenu=homeMenu=false
  $('manual').hidden=true;acc=0;replayClip=null
  $('weather').hidden=$('mapBtn').hidden=true
  audioStart();screen('drive')
 }
-function instant(clip){
+function instant(clip,preview=false){
+ roadsidePreview=preview&&$('impactAngle').checked
  if(!clip?.length)return
  replayClip=clip;previous=mode;replayTime=0;screen('replay')
 }
 $('quickRoad').onclick=$('roll').onclick=$('anotherRoad').onclick=roll
 for(const kind of Object.keys(cast))$('critter').add(new Option(kind[0].toUpperCase()+kind.slice(1),kind))
-$('animalGag').onclick=()=>{audioStart();instant(impactPreview($('critter').value))}
+$('animalGag').onclick=()=>{audioStart();instant(impactPreview($('critter').value),true)}
 for(const button of document.querySelectorAll('[data-crash]'))button.onclick=()=>{
  audioStart()
- instant(impactPreview(button.dataset.crash))
+ instant(impactPreview(button.dataset.crash),true)
 }
 function parkRoad(){
  $('session').value='yard';$('maneuver').value='market'
@@ -252,6 +270,7 @@ function simpleMenu(){
  $('description').textContent=r?fleet[g.vehicle].name+' · '+Math.round(100*(g.life.damage||0))+'% damage · '+Math.ceil(g.life.fuel)+'% fuel':'Take the wheel. The weather changes, the traffic has a mind of its own and a quiet street can surprise you.'
  $('help').innerHTML='↑ Gas · ↓ Brake · ← → Steer · Z / X Signal · Space Pause<br>Q / E Look · H Beams · W Wipers · D Defrost · K Camera · R Recenter'+(r?'<br>V Straight · B Reverse · J Replay · Stop for roadside service':'')
  if(!r)return
+ loop.menu()
  $('intensity').value=String(r.level);$('swapCar').value=g.vehicle
  $('pitStop').disabled=$('swapCar').disabled=Math.abs(g.v)>.25||seriousStop(g)
  $('pitStop').textContent=$('pitStop').disabled?'Stop for service':'Repair & refuel'
@@ -475,6 +494,7 @@ function go(fresh=false,pin=null){
  save();audioStart();screen('drive')
 }
 function pause(){
+ if(loop.active){if(!loop.open){held.clear();loop.pause()}return}
  if(!$('manual').hidden){$('manual').hidden=true;return}
  if(g.inside){$('leave').click();return}
  if(mode==='replay')screen(previous)
@@ -485,7 +505,7 @@ function pause(){
 $('go').onclick=()=>go()
 $('restart').onclick=()=>{if(!town)recover(g);go(true)}
 $('restart').textContent='Restart here'
-$('pause').onclick=pause
+$('pause').onclick=()=>{if(mode==='drive'||mode==='replay')pause()}
 $('replay').onclick=()=>instant(g.history)
 function toggleAssist(){
  g.assist=(g.assist+2)%3
@@ -535,6 +555,7 @@ function indicate(label){
  message(g,choose(g,label))
 }
 addEventListener('keydown',e=>{
+ if(loop.open)return
  if(document.querySelector('#profile[open],#sandbox[open],#academy[open],#recall[open]'))return
  if(e.metaKey||e.altKey||e.ctrlKey||['SELECT','INPUT'].includes(e.target.tagName))return
  if($('album').open||$('outing').open)return
@@ -581,11 +602,12 @@ addEventListener('keydown',e=>{
   return
  }
  if(g.roam){
+  if(loop.active&&['r','j','t','u','k','f'].includes(k))return
   if(sound&&audio?.state==='suspended'&&mode==='drive')audio.resume()
   if(k==='d'&&mode==='drive'&&!e.repeat){g.life.defrost=!g.life.defrost;message(g,g.life.defrost?'Defrost on':'Defrost off');return}
   if(k==='j'){if(!e.repeat&&mode==='drive')instant(g.roam.clip.length?g.roam.clip:g.history);return}
   if(['a','t','i','p','y','f','n','?','/'].includes(k)||k==='u'&&!g.life.turnBack)return
-  if(k==='r'&&mode==='drive'&&!e.repeat){if(!seriousStop(g)){recover(g);g.life.flat=false}return}
+  if(k==='r'&&mode==='drive'&&!e.repeat){if(!seriousStop(g)){recover(g);loop.start(g);g.life.flat=false}return}
  }
  if(k==='u'&&!g.life.turnBack&&!e.repeat){news();return}
  if(k==='y'&&!e.repeat&&!g.inside){if(mode==='drive')pause();$('album').showModal();return}
@@ -643,7 +665,7 @@ addEventListener('mouseup',()=>mouse=0)
 const down=k=>held.has(k)
 let buttons=[]
 function controller(){
- if($('recall').open||$('academy').open)return {}
+ if(loop.open||$('recall').open||$('academy').open)return {}
  const pads=navigator.getGamepads?.()||[]
  if(g.yard&&$('wheel').checked){
   const wheel=pads.find(p=>p?.mapping===''&&p.axes.length>=3)
@@ -662,7 +684,7 @@ function controller(){
   if(pressed(5))indicate('Right')
   if(g.school&&pressed(0))recognize(g)
   if(!g.school&&pressed(0))cruise()
-  if(!g.school&&pressed(3))recover(g)
+  if(!g.school&&!loop.active&&pressed(3)){recover(g);if(g.roam)loop.start(g)}
  }
  buttons=pad.buttons.map(b=>b.pressed)
  const x=pad.axes[0]
@@ -700,6 +722,7 @@ function updateHUD(){
   $('destination').textContent=nav.e.road.name+' · '+sky.clock+' · '+sky.label
   $('cue').textContent=g.life.turnBack?'Road closed · stop, then U to turn back':g.life.condensation>.28?'D · Defrost windshield':g.life.flat?'Flat tire · stop for service':!g.life.fuel?'Out of fuel · pause for service':nav.junction<120?nav.turn+' · '+nav.next.road.name+' · '+Math.round(nav.junction*3.28)+' ft':g.trip<45?'↑ Gas · ↓ Brake · ← → Steer':'Just Drive'
   $('keys').textContent='Z / X Signal　 V Straight　 Q / E Look　 H Beams　 J Replay　 Space Pause'
+  loop.hud(g)
   $('keys').hidden=g.elapsed>16
   return
  }
@@ -758,7 +781,7 @@ function driveFrame(now){
  $('weather').textContent=sky.snow?'Snow':sky.front>.6?sky.storm?'Storm':'Showers':conditions[weather]
  const dt=Math.min(.1,(now-last)/1000);last=now
  let view=g
- const reading=$('paper').open||$('album').open||$('recall').open
+ const reading=loop.open||$('paper').open||$('album').open||$('recall').open
  if(mode==='drive'&&!reading){
   if(g.roam){g.life.flurries=sky.snow;if(sound&&!audio&&held.size)audioStart()}
   if(g.inside)indoorStep(g,Number(down('arrowright'))-Number(down('arrowleft')),Number(down('arrowup'))-Number(down('arrowdown')),dt)
@@ -774,7 +797,9 @@ function driveFrame(now){
   g.life.spray=Math.max(spray(g,sky.wet),(g.life.spray||0)-dt*(wipers?1.8:.9))
   const input={look,mirror:down('c'),turn:Number(down('arrowright'))-Number(down('arrowleft'))||pad.turn,gas:down('arrowup')||pad.gas,hour:sky.hour,weekend:g.school?.mode==='saturday'||['Sat','Sun'].includes(day(g,weather)),storm:sky.storm,night:sky.night,gust:sky.gust,fog:sky.bank>.4||conditions[weather]==='Fog',brake:down('arrowdown')||pad.brake,gentle:down('shift'),reverse:down('b')||pad.reverse,wet:sky.wet}
   while(acc>=1/90&&g.leg!==2){if(g.walk)walk(g,{step:Number(down('arrowup'))-Number(down('arrowdown')),turn:input.turn||0,side:0,fast:down('shift')},1/90)
-   if(g.roam)driveStep(g,input,1/90)
+   if(g.roam){
+    if(loop.step(g,input,1/90,weather,wipers)){held.clear();acc=0;break}
+   }
    else if(g.road)courseStep(g,input,1/90)
    else if(g.yard)yardStep(g,input,1/90)
    else if(g.school?.county)countyStep(g,input,1/90)
@@ -792,8 +817,15 @@ function driveFrame(now){
   if(g.elapsed-lastSave>5)save()
  }else if(mode==='watch')view=review.frame(dt)
  else if(mode==='replay'){
-  replayTime+=dt
-  view=replayClip.find(item=>item.elapsed>=replayClip[0].elapsed+replayTime)
+  const start=replayClip[0].elapsed
+  const fx=roadsidePreview&&replayClip.at(-1).life?.impact
+  const age=start+replayTime-fx?.at
+  replayTime+=dt*(fx?.target&&age>=0&&age<1.55?.56:1)
+  const clock=start+replayTime
+  view=replayClip.find(item=>item.elapsed>=clock)
+  if(view&&fx?.target&&clock>=fx.at&&(!fx.launch||clock-fx.at<fx.launch.duration+.45)){
+   view={...view,elapsed:clock,roadsideImpact:true,life:{...view.life,camera:3}}
+  }
   if(!view){view=g;screen(previous)}
  }
  if(audio){

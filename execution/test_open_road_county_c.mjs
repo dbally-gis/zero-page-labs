@@ -8,7 +8,7 @@ import {newDrive,driveStep} from '../experiments/slideways-open-road/anything.mj
 import {put} from '../experiments/slideways-open-road/town.mjs'
 import {stage} from '../experiments/slideways-open-road/situations.mjs'
 import {impact,closingSpeed,reportDelay} from '../experiments/slideways-open-road/impact.mjs'
-import {animalHop} from '../experiments/slideways-open-road/training-view.mjs'
+import {contactScene} from '../experiments/slideways-open-road/contact-motion.mjs'
 import {roadView} from '../experiments/slideways-open-road/roadcraft-view.mjs'
 import {yardView} from '../experiments/slideways-open-road/yard-view.mjs'
 
@@ -70,13 +70,13 @@ test('a red light runner can strike a stopped driver',()=>{
  assert.equal(g.life.impact.traffic,true)
  assert.equal(reportDelay(g.life.impact,1),2.8)
 })
-test('only the struck duck hops, then lands without windshield damage',()=>{
+test('only the struck duck leaves the road, then lands without windshield damage',()=>{
  const g={elapsed:0,h:0,life:{},actors:[0,1].map(x=>({type:'duck',x,z:0}))}
  impact(g,20,1,'duck',true,g.actors[1]);g.elapsed=.58
- assert.equal(animalHop(g,g.actors[0]),0)
- assert.equal(animalHop(g,g.actors[1]),.5)
+ assert.equal(contactScene(g).actors[0],g.actors[0])
+ assert.ok(contactScene(g).actors[1].lift>1)
  assert.equal(g.life.fracture,undefined)
  assert.equal(g.life.crush,undefined)
- g.elapsed=2
- assert.equal(animalHop(g,g.actors[1]),0)
+ g.elapsed=g.life.impact.launch.duration
+ assert.equal(contactScene(g).actors[1].lift,0)
 })

@@ -8,8 +8,8 @@ for(const kind of ['squirrel','duck','dog','deer','raccoon','opossum','armadillo
  test(kind+' has finite geometry and independent poses',()=>{
   const a=new Group(),b=new Group(),move=creature(a,kind),other=creature(b,kind)
   other(pose,0)
-  move({...pose,hop:.25,lift:2},1)
-  assert.equal(a.children[0].rotation.x,Math.PI)
+  move({...pose,flightPose:{pitch:.54,roll:.8},lift:2},1)
+  assert.equal(a.children[0].rotation.x,.54)
   assert.equal(b.children[0].rotation.x,0)
   move(pose,0)
   assert.deepEqual(new Box3().setFromObject(a,true),new Box3().setFromObject(b,true))

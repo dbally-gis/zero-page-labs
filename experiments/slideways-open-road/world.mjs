@@ -44,6 +44,7 @@ function texture(grass){
  map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=8
  return map
 }
+import {contactScene,reviewShot} from './contact-motion.mjs'
 import {recoil} from './impact.mjs'
 export function world(canvas,display,extension,cinematic=false){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -515,6 +516,14 @@ export function world(canvas,display,extension,cinematic=false){
     cam.lookAt(g.x,elevation(g.x,g.z)+1,g.z)
    }else cam.lookAt(aim.x,elevation(aim.x,aim.z)+1,aim.z)
   }
+  if(g.roadsideImpact){
+   const fx=g.life.impact
+   // Track along the roadway, never laterally through storefronts or trees.
+   const {center,eye}=reviewShot(g,fx)
+   const ground=elevation(center.x,center.z)
+   cam.position.set(eye.x,ground+(fx.launch?3.74:2.15),eye.z)
+   cam.lookAt(center.x,ground+(fx.launch?1.37:.78),center.z)
+  }
   const kick=reduced.matches?0:recoil(g)
   if(kick&&view!==3){
    cam.translateZ(-.34*kick)
@@ -545,15 +554,16 @@ export function world(canvas,display,extension,cinematic=false){
    l.visible=night&&!e.road.dirt&&s>0&&s<e.len;l.position.set(a.x,6+elevation(a.x,a.z),a.z)
   })
   signals.forEach(([m,e,j])=>m.material.color.set((g.controlLight&&g.controlEdge===e.id?g.controlLight:g.life.days?countyLight(e,g.elapsed):lightAt(e,g.elapsed))===['red','amber','green'][j]?[0xff3015,0xffb51a,0x24ff91][j]:0x161919))
-  updatePeople(g);drawYard(g.yard,view===5);drawRoad(g)
+  const rendered=contactScene(g)
+  updatePeople(rendered);drawYard(g.yard,view===5);drawRoad(g)
   const marked=view===5&&g.focusActor&&g.actors.find(b=>b.id===g.focusActor)
   highlight.visible=!!marked
   if(marked){
    highlight.position.set(marked.x,1,marked.z)
    highlight.scale.setScalar(marked.type==='car'?2.6:.95)
   }
-  const alternate=study?.prepare(g,skyWeather,mode)
-  drawTraining(alternate??(view===6&&g.focusActor?{...g,actors:g.actors.filter(b=>b.id!==g.focusActor)}:g))
+  const alternate=study?.prepare(rendered,skyWeather,mode)
+  drawTraining(alternate??(view===6&&g.focusActor?{...rendered,actors:rendered.actors.filter(b=>b.id!==g.focusActor)}:rendered))
   for(const m of cars)m.visible=false
   for(const m of special)m.visible=false
   g.cars.forEach((c,i)=>{

@@ -25,6 +25,7 @@
 <h1 id="title">Open Road</h1>
 <div id="driveHome" hidden>
 <button id="roll">Just Drive <span>↗</span></button>
+<button id="predictRoad">Predict the hazard <span>6 scenes　↗</span></button>
 <div id="lotSetup">
 <button id="lotRoad">Parking Lot Free Drive <span>↗</span></button>
 <div class="schoolPair"><label>Destination<select id="lotSite"><option value="">Surprise me</option></select></label><label>Equipment<select id="lotGear"><option value="aids">Camera + alerts</option><option value="classic">Mirrors only</option></select></label></div>
@@ -33,12 +34,14 @@
 <details id="impactSamples">
 <summary>Preview collision effects</summary>
 <small>Graphic simulated blood, gore and screams. Use the controls above to turn off blood or sound.</small>
+<label><input type="checkbox" id="impactAngle" checked> Roadside view on contact with people or animals</label>
 <div class="buttons"><button data-crash="wheels">Traffic</button><button data-crash="tailstop">Pedestrian</button><button data-crash="rider">Cyclist</button></div>
 <div class="buttons"><select id="critter" aria-label="Animal preview"></select><button id="animalGag">Animal preview ↗</button></div>
 </details>
 </div>
 <div id="roamPanel" hidden>
 <label>Intensity<select id="intensity"></select></label>
+<div class="buttons"><button id="chanceRoad">Second Chance</button><button id="coachRoad">Personal coach</button></div>
 <div id="runStats"></div><div id="moments"></div>
 <div class="buttons"><button id="backWheel">Resume ↗</button><button id="lastClip">Replay incident</button><button id="rewind">Last 10 s</button></div>
 <div class="buttons"><select id="swapCar" aria-label="Vehicle for roadside service"></select><button id="pitStop">Repair &amp; refuel</button></div>
@@ -83,6 +86,13 @@
 <h2 id="question"></h2><div id="answers"></div><p id="reveal"></p>
 <canvas id="memoryMap" width="640" height="230" hidden aria-label="Recorded positions relative to your vehicle"></canvas>
 <button id="resumeQuiz" hidden>Continue driving ↗</button>
+</dialog>
+<dialog id="practiceLoop" class="lab" aria-labelledby="loopTitle">
+<div class="reportHead"><b id="loopLabel"></b><button id="loopExit">Close</button></div>
+<h2 id="loopTitle" tabindex="-1"></h2>
+<p id="loopCopy"></p>
+<div id="loopContent"></div>
+<div id="loopActions" class="buttons"></div>
 </dialog>
 <dialog id="profile" class="lab">
 <div class="reportHead"><b>DRIVER SCHOOL / LOCAL RECORD</b><button onclick="this.closest('dialog').close()">Close</button></div>

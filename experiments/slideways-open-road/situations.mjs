@@ -149,7 +149,7 @@ export function stage(e,t){
  }
  case 'hidden':
   for(const offset of [-4,4])car(s+offset,5.23,{tall:true})
-  person(s,6.34-2.12*smooth(a/.95)-walk(1.12,11,5.6));break
+  person(s,6.34-2.12*smooth(a/.95)-walk(1.12,11,5.6)+1.6*smooth((a-1.32)/.75)*Number(!!quiet)).glance=smooth(a/.74);break
  case 'crest':
   car(585,2.15,{v:0,braking:x>=0,observe:true})
   break

@@ -1,3 +1,4 @@
+import {guidedPick} from './habits.mjs'
 import {cast} from './cartoon.mjs'
 import {create,put,simulate,collision,recordFrame,seriousStop,fleet} from './town.mjs'
 import {enable,incident,members,animals} from './living.mjs'
@@ -73,7 +74,7 @@ export function pool(g,input){
 function compose(g,i){
  const r=g.roam,road=edges[g.edge],left=road.len-g.u
  const picks=pool(g,i).filter(id=>!r.recent.includes(id))
- let id=picks[Math.floor(random(r)*picks.length)]
+ let id=guidedPick(picks,random(r),r.focus)
  const compound=random(r)<rates[r.level][2],v=Math.max(6,g.v)
  const quiet=!compound&&random(r)<.32
  const range=Math.max(48,Math.min(144,v*4.2+12))
@@ -137,12 +138,19 @@ function finish(g,e,contact=false){
  // Keep a collision visible in the mirror until its animation finishes.
  r.retire=g.elapsed+(contact?2.6:0)
 }
-export function driveStep(g,i,dt){
+export function driveStep(g,i,dt,onCompose){
  const r=g.roam,prior=g.bumps
- if(g.v>2){
+ if(r.locked){
+  if(g.elapsed+1e-6>=r.locked.event.start){
+   const lock=r.locked
+   r.active=lock.event;r.state=lock.state;r.recent=lock.recent;r.seen++
+   g.life.encounters=lock.props
+   delete r.locked
+  }
+ }else if(g.v>2){
   if(!r.active&&(r.wait-=dt)<=0){
    if(g.life.impact&&g.elapsed-g.life.impact.at<15)r.wait=3
-   else{compose(g,i);if(!r.active)r.wait=1.5}
+   else{compose(g,i);if(!r.active)r.wait=1.5;else onCompose?.()}
   }
  }
  const e=r.active
@@ -193,13 +201,13 @@ export function service(g,vehicle){
 // No player state, random county traffic or saved progress participates.
 export function impactPreview(id){
  const cartoon=Object.hasOwn(cast,id)?id:null
- const [v,distance,delay]=cartoon?[14,48,1.47]:{wheels:[21,68,.1],tailstop:[15,53,.6],rider:[17,59,.9],returner:[14,55,2.8]}[id]
+ const [v,distance,delay]=cartoon?[14,48,1.29]:{wheels:[21,68,.1],tailstop:[15,53,.6],rider:[17,59,.9],returner:[14,55,2.8]}[id]
  const g=newDrive(.2)
  put(g,edges.WA,145)
  g.v=v;g.cars=[];g.assist=1;g.life.season=0
  g.life.days.offset=0;g.life.days.weatherSeed=0
  g.roam.active={id:cartoon?'animalPreview':id,cartoon,edge:g.edge,u:g.u,site:g.u+distance,v,delay,start:0,r:.5,min:Infinity}
  for(let i=0;i<765;i++)driveStep(g,{gas:g.v<v&&!g.bumps,brake:!cartoon&&g.bumps>0,hour:12},1/90)
- for(const f of g.history)f.clipWeather=1
+ for(const f of g.history){f.clipWeather=1;f.contactSample=true}
  return g.history
 }

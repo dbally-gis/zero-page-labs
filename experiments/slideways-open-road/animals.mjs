@@ -240,10 +240,13 @@ export function creature(parent,k,index=0){
   root.scale.setScalar((p.scale??1)*size)
   root.position.set(p.x,elevation(p.x,p.z)+.012+(p.lift||0),p.z)
   root.rotation.set(p.climb||0,-p.h,0,'YXZ')
-  if(p.hop){
-   root.rotation.x+=p.hop*4*Math.PI
-   const stretch=1-.42*Math.cos(p.hop*6*Math.PI)*(1-p.hop)
-   root.scale.y*=stretch;root.scale.x/=Math.sqrt(stretch);root.scale.z/=Math.sqrt(stretch)
+  if(p.flightPose){
+   const {roll,pitch}=p.flightPose
+   // Pivot about the torso instead of swinging the feet around a point on the road.
+   const center=(builds[k]?.[0]??.24)*root.scale.y
+   root.rotation.set(pitch,-p.h,roll,'YXZ')
+   root.position.add(V(0,-center,0).applyQuaternion(root.quaternion))
+   root.position.y+=center*(1-.44*Math.sin(roll)**2)
   }
   body.position.y=pondLife?(k==='frog'&&p.moving?.16*Math.abs(Math.sin(t*9)):0)
     :bound?(1+wave)*(p.moving?(deer?.087:.045):0):Math.abs(wave)*.023

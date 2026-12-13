@@ -137,7 +137,9 @@ export function residents(scene,block,extras=false,makeRig=null){
  const people=Array.from({length:44},(_,i)=>{
   const bike=i>=10&&i<14||!extras&&i===34,a=new T.Group(),legs=[],arms=[]
   const shirt=colors[i%colors.length],tone=skin[i%4]
-  const rig=!bike&&makeRig?.(a,shirt,tone)
+  const rig=makeRig?.(a,shirt,tone,bike)
+  const frame=new T.Group()
+  if(bike)scene.add(frame)
   let head
   if(rig){head=rig.head;arms.push(...rig.arms)}
   else{
@@ -155,20 +157,25 @@ export function residents(scene,block,extras=false,makeRig=null){
    block(leg,0,-.38,0,.159,.77,.18,0x273d50);block(leg,0,-.77,-.04,.17,.12,.3,0x252425);legs.push(leg)
    const arm=new T.Group();arm.position.set(.267*side,1.36,0);a.add(arm)
    block(arm,0,-.17,0,.13,.36,.15,shirt);block(arm,0,-.46,0,.116,.29,.126,tone);arms.push(arm)
-   if(bike){
+  }
+  }
+  if(bike){
+   for(const side of [-1,1]){
     const wheel=new T.Mesh(new T.TorusGeometry(.341,.039,6,20),new T.MeshLambertMaterial({color:0x191c1e}))
-    wheel.rotation.y=Math.PI/2;wheel.position.set(0,.35,side*.58);a.add(wheel)
-    block(a,0,.59,side*.37,.09,.72,.082,0xe66525).rotation.x=-side*.68
+    wheel.rotation.y=Math.PI/2;wheel.position.set(0,.35,side*.58);frame.add(wheel)
+    block(frame,0,.59,side*.37,.09,.72,.082,0xe66525).rotation.x=-side*.68
    }
+   block(frame,0,.77,0,.08,.08,1,0xe66525)
+   block(frame,0,.82,-.54,.045,.56,.045,0x243238)
+   block(frame,0,1.06,-.54,.56,.045,.045,0x243238)
+   block(frame,0,.88,.1,.16,.06,.27,0x243238)
   }
-  if(bike)block(a,0,.77,0,.08,.08,1,0xe66525)
-  }
-  let pet
+  let pet,leash,companion
   if(!extras&&(i===0||i>=18&&i<22)){
-   pet=creature(a,'dog',i)
+   companion=new T.Group();a.add(companion);pet=creature(companion,'dog',i)
    // Collar to the walker's hand, both in the walker's local coordinates.
    const start=new T.Vector3(.27,.76,-.19),end=new T.Vector3(.61,.43,-1.11)
-   const leash=block(a,0,0,0,.025,.025,start.distanceTo(end),0xc63624)
+   leash=block(a,0,0,0,.025,.025,start.distanceTo(end),0xc63624)
    leash.position.lerpVectors(start,end,.5);leash.lookAt(end)
   }
   const prop=extras?block(a,.25,1.25,-.38,.15,.25,.05,0x15283c):null
@@ -176,14 +183,16 @@ export function residents(scene,block,extras=false,makeRig=null){
   const bag=extras?block(a,-.31,.59,-.16,.35,.44,.32,0xc49a5e):null
   const band=extras?block(a,0,1.11,0,.46,.095,.29,0xffef81,true):null
   if(band)band.visible=false
-  scene.add(a);return {a,legs,arms,pet,head,prop,bag,phones,band,rig}
+  scene.add(a);return {a,frame,legs,arms,pet,leash,companion,head,prop,bag,phones,band,rig}
  })
  return g=>{
-  for(const model of people)model.a.visible=false
+  for(const model of people)model.frame.visible=model.a.visible=false
   g.folks.forEach((f,i)=>{
-  const {a,legs,arms,pet,head,prop,bag,phones,band,rig}=people[f.model??(g.life?.practice==='crosswalk'?1:i)],bike=f.activity==='bike'
+  const {a,frame,legs,arms,pet,leash,companion,head,prop,bag,phones,band,rig}=people[f.model??(g.life?.practice==='crosswalk'?1:i)],bike=f.activity==='bike'
   a.visible=!f.away&&dist(g.walk||g,f)<(pet?85:185)
+  frame.visible=a.visible&&bike
   if(!a.visible)return
+  const fall=f.fall
   for(const m of phones)m.visible=!!f.jog
   if(band)band.visible=!!f.reflective
   if(prop){prop.visible=!!f.phone;bag.visible=!!f.bag}
@@ -192,10 +201,33 @@ export function residents(scene,block,extras=false,makeRig=null){
   head.position.z=f.phone?-.16:bike?-.1:0
   a.scale.setScalar(f.activity==='child'?.71:1)
   a.position.set(f.x,elevation(f.x,f.z)+.06+.023*Math.abs(Math.sin(f.phase)),f.z);a.rotation.y=-f.h
+  a.rotation.set(0,-f.h,0,'YXZ')
+  if(fall){
+   a.position.y=elevation(f.x,f.z)+.06+fall.lift+.195*a.scale.y*fall.spread
+   a.rotation.x=-fall.angle
+   head.rotation.y=.42*fall.spread
+  }
+  if(bike){
+   frame.position.set(f.x,elevation(f.x,f.z)+.055,f.z)
+   frame.rotation.set(0,-f.h,0,'YXZ')
+   if(fall){
+    frame.translateX(-fall.separation)
+    frame.rotation.z=Math.sign(fall.separation)*fall.frame
+    frame.position.y+=.046*fall.spread
+   }
+  }
+  if(pet)companion.visible=leash.visible=!f.loose&&!fall
   if(pet)pet({x:.61,z:-.82,h:f.alert?-.75:0,graze:!f.alert&&Math.sin(f.phase*.15)>.6,phase:f.phase*1.65,moving:!f.alert,scale:.81+.07*(i%3)},g.elapsed)
   arms.forEach((arm,k)=>{
-   const stride=Math.sin(f.phase+k*Math.PI)
+   const stride=Math.sin((f.phase||0)+k*Math.PI)
    if(!rig)legs[k].rotation.x=bike?.6+.3*stride:.44*stride
+   arm.rotation.z=(k?1:-1)*(fall?.spread||0)*.92
+   if(!rig)legs[k].rotation.z=(k?1:-1)*(fall?.spread||0)*.23
+   if(fall){
+    if(!rig)legs[k].rotation.x=.35*fall.fold
+    arm.rotation.x=.32*fall.fold
+    return
+   }
    arm.rotation.x=f.phone&&k===1?1.38:f.jog?.6-.65*stride:f.wave&&k===1?2.45+.28*Math.sin(f.phase):bike?.88:pet&&k===1?.33:-.36*stride
   })
  })

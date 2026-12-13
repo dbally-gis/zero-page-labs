@@ -180,20 +180,12 @@ export function roadSound(audio){
     if(l.sound==='animal'){
      activeEffect=true
      const side=l.impact.side<0?-.55:.55
-     const [,,,,voice,rate]=cast[l.species]||cast.squirrel
-     // Spring release, wobbly pitch slide, then the driver's delayed double take.
-     note(137,.19,.24,side,'triangle',0,1140)
-     note(1140,.28,.12,side,'sine',.13,195)
-     const duration=play(voice,.035,1.14,side,rate)
-     if(!duration)note(730,.32,.11,side,'triangle',.17,180)
-     if(l.species==='dog'||l.species==='duck'){
-      for(const delay of [.47,.65])note(410,.17,.112,side,'triangle',delay,118)
-     }
-     const response=duration?duration+.09:.8
-     play(l.species==='squirrel'?'driver-whoops-v1':'driver-gasp-v1',response,.92,-side,1.16)
-     for(const [j,hz] of [523,659,784,1047].entries())note(hz,.18,.059,side,'sine',1.76+j*.085,hz*1.04)
-     note(430,.48,.088,side,'sine',2.05,1860)
-     note(128,.16,.104,side,'triangle',2.49,62)
+     const [voice,rate]=cast[l.species]||cast.squirrel
+     const force=l.impact.force
+     note(126,.17,.10+.21*force,side,'sine',0,39)
+     const duration=play(voice,.035,.42,side,rate*.86)
+     play('driver-gasp-v1',duration?duration+.09:.65,.54,-side,1)
+     note(84,.15,.12,side,'sine',l.impact.launch?.duration??1,31)
      activeEffect=false
     }else if(l.impact?.at===l.soundAt){
      metal(l.impact)

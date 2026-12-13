@@ -1,4 +1,5 @@
 import {clamp} from './drive.mjs'
+import {capture,launch} from './contact-motion.mjs'
 import {cast} from './cartoon.mjs'
 const kinds={child:'child',guard:'pedestrian',worker:'pedestrian',person:'pedestrian',motorcycle:'cyclist',bike:'cyclist'}
 export function contactKind(type){
@@ -17,10 +18,8 @@ export function impact(g,speed,side=0,species='',traffic=false,target=null){
  const force=clamp(Math.abs(speed)/23,.09,1)
  const serious=['pedestrian','cyclist','child'].includes(species)
  l.impact={at:g.elapsed,force,side:clamp(side,-1,1),species,serious,traffic:traffic&&!species,speed:Math.abs(speed),braking:!!l.pedal,auto:!!l.autoBrake}
- if(target&&Object.hasOwn(cast,species)){
-  const group=g.actors?.includes(target)?'actors':'community'
-  l.impact.animal={group,index:g[group]?.indexOf(target),x:target.x,z:target.z,h:g.h}
- }
+ if(target&&species)l.impact.target=capture(g,target,species)
+ if(Object.hasOwn(cast,species))l.impact.launch=launch(speed,side,species)
  // Replace damage records instead of mutating them: clip frames share their references.
  if(force>.43&&((traffic&&!species)||serious)&&force>=(l.fracture?.force||0))l.fracture=l.impact
  if(force>.43&&traffic&&!species&&force>=(l.crush?.force||0))l.crush=l.impact
@@ -34,7 +33,7 @@ export function impact(g,speed,side=0,species='',traffic=false,target=null){
  else l.shock=force
 }
 export function reportDelay(fx,ordinary){
- // Leave room for the longest animal voice and the driver's response.
+ // Allow the landing and driver's response to finish.
  if(fx.traffic&&fx.force>.43)return Math.max(ordinary,2.8)
  return fx.serious?4.2:Object.hasOwn(cast,fx.species)?3.6:ordinary
 }
