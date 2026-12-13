@@ -3,9 +3,11 @@ import {shift,relative} from './network.mjs'
 import {fleet} from './town.mjs'
 import {lesson} from './instructor.mjs'
 import {capture} from './perception.mjs'
+import {market,marketRows,marketTraffic,marketContact} from './market-lot.mjs'
 import {scan} from './academy.mjs'
 
 export const drillsLow={
+ market:['Market parking lot','Back out between parked vans. Watch the aisle, then stop inside the gold box.'],
  parallel:['Parallel parking','Reverse into the gold bay on your right. Finish facing forward.'],
  three:['Three-point turn','Turn around between the curbs. Reverse at least once and return through the gold bay.'],
  blind:['Blind driveway','Back out past the vans. Stop in the gold bay facing the driveway.'],
@@ -20,7 +22,10 @@ export function yard(id,seed,vehicle){
  const car=(x,z,tall=false)=>add(tall?'van':'car',x,z,1.94,tall?5.4:4.4)
  const bay=(x,z,h=0,w=3,l=6.8)=>({...shift(origin,x,-z),w,l,h})
  let goal
- if(id==='parallel'){
+ if(id==='market'){
+  goal=bay(0,7,0,3.72,6.8)
+  marketRows(add);s.market=market(seed);g.cars=[]
+ }else if(id==='parallel'){
   goal=bay(3,6,0,2.8,7.6)
   const extra=Math.max(0,fleet[vehicle].wheelbase-2.7)
   car(3,-.65-extra);car(3,12+.9*seed+extra);curb(4.5,4,.24,48);curb(-5,4,.24,48)
@@ -57,7 +62,15 @@ export function separation(a,b){
 export function yardStep(g,i,dt){
  const s=g.school,e=s.event,{id,boxes,origin,goal}=g.yard
  if(s.done)return
- s.time+=dt;g.elapsed+=dt;scan(g,i)
+ s.time+=dt;g.elapsed+=dt
+ const lot=s.market
+ if(lot?.finish){
+  s.done=s.time>=lot.finish
+  if(s.done){e.end=s.time;e.result='Review';s.results=[e]}
+  if(s.done||s.time>=s.sample){s.frames.push(capture(g,{},s.time));s.sample=s.time+.05}
+  return
+ }
+ scan(g,i)
  const wb=fleet[g.vehicle].wheelbase,hill=id==='hill',rev=!!i.reverse
  g.reverse=rev;g.braking=!!i.brake
  g.steer+=clamp(.63*(i.turn||0)-g.steer,-dt*1.55,dt*1.55)
@@ -77,18 +90,30 @@ export function yardStep(g,i,dt){
   if(s.last&&s.last!==Math.sign(d))s.changes++
   s.last=Math.sign(d)
  }
+ const moving=lot?marketTraffic(g,i):[]
  const obstacles=boxes.slice()
  if(id==='blind')obstacles.push({...shift(origin,((s.time+2+s.seed)*5)%54-27,-8),h:Math.PI/2,type:'car',w:1.94,l:4.4})
- g.actors=obstacles.filter(b=>['car','van'].includes(b.type)).map((b,j)=>({...b,tall:b.type==='van',paint:[0x517d92,0xf2e1be,0xbf4638][j]}))
+ if(lot){
+  g.yard.parked??=boxes.filter(b=>b.type!=='curb').map((b,j)=>({...b,type:'car',tall:b.type==='van',parked:true,paint:[0x547589,0x334451,0xefe0b9,0x8e433e,0xb1b7b3][j%5]}))
+  g.actors=[...g.yard.parked,...moving]
+  obstacles.push(...moving)
+ }else g.actors=obstacles.filter(b=>['car','van'].includes(b.type)).map((b,j)=>({...b,tall:b.type==='van',paint:[0x517d92,0xf2e1be,0xbf4638][j]}))
  const body={x:g.x,z:g.z,h:g.h,w:1.92,l:wb+1.47}
  g.bodyLength=body.l
  let gap=Infinity,hit
  for(const b of obstacles){
+  if(b.decor)continue
   const margin=separation(body,b)
+  if(lot&&b.moving&&Math.abs(g.v)>.05)lot.nearest=Math.min(lot.nearest,margin)
   if(margin<gap){gap=margin;hit=b}
  }
  g.margin=gap
  e.gap=Math.min(e.gap,gap)
+ if(gap<=0&&lot){
+  marketContact(g,hit);s.direction=e.reason
+  s.frames.push(capture(g,i,s.time));s.sample=s.time+.05
+  return
+ }
  if(gap<=0){e.hit=true;e.reason='Contact with '+hit.type;g.v=0;if(hit.type==='curb')g.life.springs[0]=.11}
  const {side,ahead}=relative(goal,g),yaw=Math.abs(angle(goal.h-g.h))
  const aligned=Math.abs(side)+(body.w+body.l*Math.sin(yaw))/2<=goal.w/2&&Math.abs(ahead)+(body.l+body.w*Math.sin(yaw))/2<=goal.l/2&&yaw<.15
@@ -96,6 +121,11 @@ export function yardStep(g,i,dt){
  s.hold=ready&&Math.abs(g.v)<.08?s.hold+dt:0
  const prompt=hill&&s.time<3?'Hold ↓ · '+Math.ceil(3-s.time):ready?'Stop and hold':aligned?'Use reverse during the turn':drillsLow[id][1]
  s.direction=(aligned||hill&&s.time<3?prompt:({parallel:'Reverse right into gold',three:'Turn around · return in gold',blind:'Back out · watch for traffic',garage:'Turn right · park in gold',hill:'Stop uphill in gold'})[id])+' · '+(gap<2?'Clearance '+Math.max(0,Math.round(gap*100))+' cm':Math.hypot(side,ahead).toFixed(1)+' m to bay')
+ if(lot){
+  const left=goal.z-g.z
+  s.direction=ready?'Hold the brake':left<-.9?'Pull forward into gold':left<1.1?'Straighten inside gold':lot.start==null?'Check both sides · B to back out':'Stop in gold · '+Math.max(0,left).toFixed(1)+' m'
+  if(s.hold>=1)e.reason='Stopped clear in the aisle'
+ }
  if(s.hold>=1||e.hit||s.time>=120||Math.hypot(side,ahead)>34){
   e.end=s.time;e.result=s.hold>=1?'Clear':'Review'
   e.reason??=s.hold>=1?'Aligned inside the bay':s.time>=120?'Time expired':'Left practice area'
@@ -107,8 +137,8 @@ export function pathChart(el,s,wb){
  const {origin,goal,boxes}=s.yard
  const rect=(b,c)=>{const x=b.x-origin.x,z=b.z-origin.z;return '<rect x="'+(x-b.w/2)+'" y="'+(z-b.l/2)+'" width="'+b.w+'" height="'+b.l+'" transform="rotate('+b.h*180/Math.PI+' '+x+' '+z+')" fill="'+c+'"/>'}
  const points=s.frames.map(p=>relative(origin,p))
- const x=Math.min(-7,...points.map(p=>p.side-4)),z=Math.min(-9,...points.map(p=>-p.ahead-5))
- const w=Math.max(13,...points.map(p=>p.side+4))-x,h=Math.max(15,...points.map(p=>-p.ahead+5))-z
+ const x=Math.min(s.market?-16:-7,...points.map(p=>p.side-4)),z=Math.min(s.market?-5:-9,...points.map(p=>-p.ahead-5))
+ const w=Math.max(s.market?16:13,...points.map(p=>p.side+4))-x,h=Math.max(s.market?18:15,...points.map(p=>-p.ahead+5))-z
  let svg='<svg height="235" viewBox="'+[x,z,w,h].join(' ')+'">'+rect(goal,'#997827')+boxes.map(b=>rect(b,'#65888a')).join('')
  for(const side of [-.78,.78])for(const axle of [-1,1]){
   const path=s.frames.map(p=>shift(p,side,axle*wb/2)).map(p=>(p.x-origin.x)+','+(p.z-origin.z)).join(' ')

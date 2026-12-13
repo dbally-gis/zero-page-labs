@@ -78,12 +78,17 @@ export function debrief(){
   if(s.yard){
    pathChart($('journey'),s,fleet[s.frames[0].vehicle].wheelbase)
    line(e.reason,seconds(e.end)+' · '+s.changes+' direction changes')
+   if(s.market){
+    line(s.market.name,s.market.tip)
+    if(Number.isFinite(s.market.nearest))line('Moving hazard gap',Math.max(0,s.market.nearest).toFixed(2)+' m while your car was moving')
+    line('Peak reverse speed',(s.market.peak*2.237).toFixed(1)+' mph'+(s.market.waited?' · Paused while backing out':''))
+   }
    line('Closest margin',Math.max(0,Math.round(e.gap*100))+' cm estimated')
    if(e.id==='hill')line('Rollback',Math.round(s.rollback*100)+' cm')
    line('View inputs',(s.left||0)+' left · '+(s.right||0)+' right · '+(s.mirrors||0)+' mirror selections')
    $('watch').disabled=false
    $('retryLesson').textContent='Retry maneuver'
-   $('varyLesson').textContent='New run'
+   $('varyLesson').textContent=s.market?'Different encounter':'New run'
    return
   }
   if(s.pressure){
@@ -170,8 +175,9 @@ export function debrief(){
   },
   start(){
    const e=s.results[index]
+   if(s.market)camera=0
    $('seek').min=e.start;$('seek').max=e.end
-   $('cueFrame').textContent=s.road?'Closest gap':e.manual?'Your mark':'First cue'
+   $('cueFrame').textContent=s.market?'First movement':s.road?'Closest gap':e.manual?'Your mark':'First cue'
    $('cueFrame').disabled=!s.road&&e.cue===null&&!e.manual
    $('reactionFrame').disabled=e.response===null
    seek((focusTime??e.markTime??e.cue??e.start)-1.8);playing=true

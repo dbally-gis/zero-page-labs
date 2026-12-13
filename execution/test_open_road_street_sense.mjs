@@ -18,9 +18,9 @@ const dt=1/90
 function drive(id,segments){
  const g=yard(id,.35,'sedan'),s=g.school
  const tick=i=>yardStep(g,i,1/90)
- for(const [length,turn] of segments){
+ for(const [length,turn,wait=78] of segments){
   const start=g.trip
-  for(let j=0;j<78;j++)tick({brake:true,turn})
+  for(let j=0;j<wait;j++)tick({brake:true,turn})
   for(let j=0;j<2000&&!s.done;j++){
    const left=Math.abs(length)-(g.trip-start)
    const brake=left<=g.v*g.v/11.6+.02
@@ -31,7 +31,7 @@ function drive(id,segments){
  for(let j=0;j<110;j++)tick({brake:true})
  return g
 }
-const segments={parallel:[[-3.5,1],[-3.5,-1]],blind:[[-8,0]],garage:[[6.7,0],[5.85,1],[3,0]],three:[[5,-1],[-2.5,1],[4.2,-1],[5,0]],hill:[[13,0]]}
+const segments={market:[[-.22,0],[-6.78,0,540]],parallel:[[-3.5,1],[-3.5,-1]],blind:[[-8,0]],garage:[[6.7,0],[5.85,1],[3,0]],three:[[5,-1],[-2.5,1],[4.2,-1],[5,0]],hill:[[13,0]]}
 for(const id in drillsLow)test('Manual parking geometry · '+id,()=>{
  const g=drive(id,segments[id])
  assert.equal(g.school.event.result,'Clear')

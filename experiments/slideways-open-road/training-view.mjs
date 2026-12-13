@@ -25,6 +25,7 @@ export function trainingView(scene,block,car,residents){
   let animate=()=>{}
   if(type==='car'){
    const a=car(null,b.rescue?22:b.bus?13:b.tall?7:0)
+   const reverseLamps=[-1,1].map(side=>box(side*.47,.86,2.25,.22,.18,.04,0xfffff1,true))
    root.add(a)
    if(b.paint&&a.userData.body){
     a.userData.body.material.color.set(b.paint)
@@ -44,9 +45,9 @@ export function trainingView(scene,block,car,residents){
    const stop=box(0,1.59,1.6,1.22,.15,.12,0xff1c11,true)
    const indicator=box(-.95,1.05,2.23,.28,.14,.08,0xffb70e,true)
    animate=(p,t)=>{
-    driver.visible=p.dip!=null||!!p.w
+    driver.visible=!p.parked&&(p.dip!=null||!!p.w)
     driver.rotation.y=p.indicator?-.55*p.indicator:Math.sin(t*1.5)*.3
-    hair.visible=!!p.w;passenger.visible=!!p.w&&p.paint===0xe6c87f
+    hair.visible=!p.parked&&!!p.w;passenger.visible=!p.parked&&!!p.w&&p.paint===0xe6c87f
     reflection.visible=!!p.braking&&!!p.wet
     a.userData.head?.forEach(m=>m.scale.x=p.flash?.84:.42)
     a.userData.blinkers?.forEach((m,i)=>m.visible=p.indicator===i*2-1&&Math.sin(t*10)>0)
@@ -57,7 +58,8 @@ export function trainingView(scene,block,car,residents){
     door.visible=!!p.door;door.rotation.y=-(p.door||0)*1.33;truck.visible=!!p.truck
     stop.visible=!!p.braking;stop.position.y=p.beacon?2.16:1.54
     indicator.visible=!!p.indicator&&Math.sin(t*10)>0
-    a.userData.brakes.forEach(m=>m.material.color.set(p.reverse?0xffffff:p.braking?0xff1900:0x791619))
+    reverseLamps.forEach(lamp=>lamp.visible=!!p.reverse)
+    a.userData.brakes.forEach(m=>m.material.color.set(p.braking?0xff1900:0x791619))
     a.userData.front.forEach(m=>m.rotation.y=-(p.steer||0))
    }
   }else if(type==='motorcycle'){
@@ -120,8 +122,20 @@ export function trainingView(scene,block,car,residents){
    m.material.transparent=true;m.material.opacity=.71
    animate=p=>m.visible=p.wet
   }else if(type==='cart'){
-   box(0,.75,0,.82,.58,1.14,0xb9c5c5);box(0,1,0,.86,.14,1.16,0xc73724)
-   for(const i of [-1,1])box(i*.32,.24,0,.09,.44,.95,0x283133)
+   box(0,.49,0,.75,.045,1,0x879697)
+   box(0,1,.54,.87,.078,.068,0xd84b25)
+   for(const s of [-1,1]){
+    box(.35*s,.88,0,.055,.08,1.04,0xe45025)
+    box(.32*s,.21,0,.05,.06,.96,0x8b999d)
+    box(.33*s,.59,.46,.05,.82,.05,0x899497)
+    for(let j=-3;j<=3;j++)box(.354*s,.68,j*.15,.022,.38,.021,0xced5d6)
+    for(const z of [-1,1]){
+     box(.31*s,.32,z*.4,.038,.36,.037,0x8c9b9d)
+     shape(new T.CylinderGeometry(.095,.095,.057,10),0x18272a,.31*s,.1,z*.4).rotation.z=1.57
+    }
+    box(0,.87,s*.49,.75,.055,.05,0xd44822)
+    for(let j=-2;j<=2;j++)box(j*.14,.69,s*.49,.023,.38,.023,0xc4d2d4)
+   }
   }else if(type==='tractor'){
    box(0,1.1,0,2,1.4,4,0x367f43);box(0,2.1,.96,1.86,1.45,1.83,0x283e47);box(0,2.9,.96,2,.16,2,0xffc344)
    for(const i of [-1,1])for(const j of [-1,1])shape(new T.CylinderGeometry(.84,.84,.55,16),0x171d1d,i*1.15,.84,j*1.29).rotation.z=1.57

@@ -214,3 +214,9 @@ nav{z-index:5}
 
 #impactSamples summary{cursor:pointer;color:#d2dedb;font:600 13px system-ui;padding:7px 0}
 #impactSamples .buttons{margin:0 0 6px}
+
+body.market #mission{max-width:21vw;top:82px;left:14px;padding:10px 13px}
+body.market #mission #cue{font-size:14px}
+body.market header{max-width:21vw;font-size:0}
+body.market nav{right:14px;max-width:21vw;flex-wrap:wrap;justify-content:flex-end}
+body.market nav button{font-size:12px;padding:9px}

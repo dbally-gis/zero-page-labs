@@ -548,11 +548,15 @@ export function world(canvas,display){
    }
   }
   if(g.walk||view)return subject
-  const backing=g.yard&&g.reverse
-  if(Math.abs(g.elapsed-mirrorTime)>.09||mirrorTime<0){
-   rear.fov=backing?68:22;rear.aspect=backing?2:4;rear.updateProjectionMatrix()
+  const lot=g.yard?.id==='market',backing=lot||g.yard&&g.reverse
+  if(glass.width!==(lot?1024:512)){
+   glass.setSize(lot?1024:512,lot?512:128)
+   mirrorTime=-1
+  }
+  if(Math.abs(g.elapsed-mirrorTime)>(lot?.03:.09)||mirrorTime<0){
+   rear.fov=lot?72:backing?68:22;rear.aspect=backing?2:4;rear.updateProjectionMatrix()
    rear.position.copy(cam.position)
-   if(backing){const tail=shift(g,0,-2.1);rear.position.set(tail.x,elevation(tail.x,tail.z)+1.04,tail.z)}
+   if(backing){const tail=shift(g,0,lot?-g.bodyLength/2:-2.1);rear.position.set(tail.x,elevation(tail.x,tail.z)+1.04,tail.z)}
    rear.rotation.set((backing?-.36:-.052)-grade(g),Math.PI-h,0,'YXZ')
    renderer.shadowMap.autoUpdate=false
    renderer.setRenderTarget(glass);renderer.render(scene,rear);renderer.setRenderTarget(null)
@@ -567,9 +571,9 @@ export function world(canvas,display){
   }
   windshield.needsUpdate=true
   renderer.autoClear=false;renderer.render(front,flat)
-  const mw=backing?Math.min(420,innerWidth*.31):g.life.check?Math.min(544,innerWidth*.42):Math.min(256,innerWidth*.195),mh=mw/(backing?2:4)
+  const mw=lot?Math.min(innerWidth*.53,innerHeight*.88,850):backing?Math.min(420,innerWidth*.31):g.life.check?Math.min(544,innerWidth*.42):Math.min(256,innerWidth*.195),mh=mw/(backing?2:4)
   renderer.setViewport((innerWidth-mw)/2,innerHeight-20-mh,mw,mh)
-  const mask=g.vehicle+'-'+rain+!!backing
+  const mask=g.vehicle+'-'+rain+!!backing+lot
   if(mask!==previousMask){
    previousMask=mask
    ink.clearRect(0,0,512,128)
@@ -578,6 +582,12 @@ export function world(canvas,display){
     for(let i=0;i<92;i++){
      ink.fillStyle='#d9f2ff75';ink.beginPath();ink.ellipse((i*77)%512,(i*57)%128,1,2+i%3,0,0,6.29);ink.fill()
     }
+   }
+   if(lot){
+    ink.save();ink.lineWidth=3;ink.strokeStyle='#0b171b';ink.strokeRect(1,1,510,126)
+    ink.fillStyle='#0b171be0';ink.fillRect(210,2,92,12)
+    ink.fillStyle='#ffda83';ink.textAlign='center';ink.font='bold 9px sans-serif'
+    ink.scale(1.65,1);ink.fillText('REAR VIEW',256/1.65,11);ink.restore()
    }
    if(!backing&&g.vehicle==='van'){
     for(let i=0;i<4;i++){

@@ -4,15 +4,15 @@ export function feedback(fx){
  const subject=fx.species==='dog'?'Dog':fx.species==='cyclist'?'Cyclist':'Pedestrian'
  const pedal=fx.braking?'Brake applied':fx.auto?'Brake assist active':'No brake input'
  return [subject+' struck',mph(fx.speed)+' mph at contact   ·   '+pedal,
-  fx.species==='dog'?'Watch the verge. Leave room for a sudden change of direction.':
+  fx.parkingTip|| (fx.species==='dog'?'Watch the verge. Leave room for a sudden change of direction.':
   fx.species==='cyclist'?'Leave room beside the rider and wait for space to pass.':
-  'Scan both sidewalks. Slow earlier and wait for the crossing to clear.']
+  'Scan both sidewalks. Slow earlier and wait for the crossing to clear.')]
 }
 
 // The same droplets stay attached to the glass when the clip is replayed.
 export function glassStains(c,g,w,h,reduced,graphic){
  const fx=g.life?.impact
- if(!graphic||!fx||fx.species==='child'||fx.speed<=1.5)return
+ if(!graphic||!fx||fx.parkingTip||fx.species==='child'||fx.speed<=1.5)return
  const t=g.elapsed-fx.at
  if(t<0||!(fx.serious&&t<4.2||fx.traffic&&fx.force>.43&&t<2.8))return
  const f=.28+.72*fx.force

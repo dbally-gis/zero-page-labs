@@ -174,7 +174,8 @@ $('targetPractice').onclick=()=>{$('session').value='focus';$('support').value='
 $('retryLesson').onclick=()=>startLesson(g.school.book?.seed??g.school.seed,g.school.baseline)
 $('varyLesson').onclick=()=>{
  const s=g.school
- if(s.pressure&&s.complete&&!s.baseline)startLesson(s.seed,measurements(s))
+ if(s.market)startLesson((s.seed+(1+Math.floor(Math.random()*6))/7)%1)
+ else if(s.pressure&&s.complete&&!s.baseline)startLesson(s.seed,measurements(s))
  else startLesson()
 }
 function tabs(on,school=false){
@@ -213,6 +214,11 @@ for(const button of document.querySelectorAll('[data-crash]'))button.onclick=()=
  audioStart()
  instant(impactPreview(button.dataset.crash))
 }
+function parkRoad(){
+ $('session').value='yard';$('maneuver').value='market'
+ tabs(false,true);startLesson()
+}
+$('parkRoad').onclick=parkRoad
 $('studyRoad').onclick=()=>tabs(false,true)
 $('exploreRoad').onclick=()=>tabs(false)
 $('lastClip').onclick=()=>instant(g.roam.clip)
@@ -399,6 +405,8 @@ for(const select of document.querySelectorAll('select'))select.addEventListener(
 function screen(next){
  narrator.stop()
  $('blood').hidden=next==='drive'||next==='replay'
+ document.title=g.school?.market?'Slideways Open Road — Market parking lot':'Slideways Open Road — Cedar County'
+ document.body.classList.toggle('market',!!g.school?.market&&next==='drive')
  mode=next;held.clear();look=mouse=0
  previousFrame=null
  $('report').hidden=next!=='report';$('strip').hidden=next!=='watch'
@@ -514,6 +522,7 @@ addEventListener('keydown',e=>{
   return
  }
  if(schoolMenu){
+  if(g.school?.market&&mode==='drive'&&sound&&audio?.state==='suspended')audio.resume()
   if((k==='enter'||k===' ')&&e.target.tagName==='BUTTON')return
   if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault()
   if(e.repeat)return
@@ -646,7 +655,7 @@ function updateHUD(){
    if(s.announcement&&sound&&$('voice').value==='on')narrator.say(s.announcement)
    s.announcement=''
   }else narrator.update(g,coach&&sound&&$('voice').value==='on')
-  $('keys').textContent=s.road?'↑ Gas　↓ Brake　Z / X Signal　C Mirrors　Q / E Shoulder　Space Pause':s.yard?'↑ Drive　B Reverse　↓ Brake　Q / E Look　C Mirrors　R Retry':s.mode==='saturday'||s.pressure?'↑ Gas　 ↓ Brake　 ← → Steer　 Z / X Signal　 V Straight　 W Wipers　 Space Pause':'↑ Gas　 ↓ Brake　 ← → Steer　 F Mark hazard　 Q / E Shoulder　 C Mirrors　 Space Pause'
+  $('keys').textContent=s.road?'↑ Gas　↓ Brake　Z / X Signal　C Mirrors　Q / E Shoulder　Space Pause':s.market?'B Back up　↓ Brake　↑ Forward　Q / E Look　C Mirrors　R Retry　Space Pause':s.yard?'↑ Drive　B Reverse　↓ Brake　Q / E Look　C Mirrors　R Retry':s.mode==='saturday'||s.pressure?'↑ Gas　 ↓ Brake　 ← → Steer　 Z / X Signal　 V Straight　 W Wipers　 Space Pause':'↑ Gas　 ↓ Brake　 ← → Steer　 F Mark hazard　 Q / E Shoulder　 C Mirrors　 Space Pause'
   const marked=s.time-(s.lastMark??-1)<.65
   $('toast').hidden=!g.life.autoBrake&&!marked&&!s.tip&&!s.message
   $('toast').textContent=g.life.autoBrake?'Brake assist':marked?'Marked':s.tip||s.message||''
@@ -787,4 +796,5 @@ const entry=new URLSearchParams(location.search).get('mode')
 if(entry==='free')tabs(false)
 if(entry==='school')tabs(false,true)
 if(entry==='drive')roll()
+if(entry==='market')parkRoad()
 requestAnimationFrame(frame)

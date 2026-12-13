@@ -93,11 +93,12 @@ export function cockpit(canvas){
    c.save();c.beginPath();c.rect(-118,-70,236,135);c.clip()
    shape(goal,amber,true)
    for(const b of boxes)shape(b,'#87a4aa')
-   for(const b of g.actors)shape(b,'#b0c3c6')
+   if(g.yard.id!=='market')for(const b of g.actors)shape(b,'#b0c3c6')
    shape({x:g.x,z:g.z,h:g.h,w:1.92,l:g.bodyLength},'#42dcb8')
    c.translate((g.x-x)*scale,(g.z-z)*scale);c.rotate(g.h)
    path([[-4,0],[0,-7],[4,0]],'#122c31',2)
    c.restore()
+   if(g.yard.id==='market'){text('STOP IN GOLD',0,78,15,amber);return}
    text(g.margin<2?Math.max(0,Math.round(g.margin*100))+' CM CLEAR':'PARKING VIEW',0,78,15,g.margin<.35?'#ff8262':amber)
    return
   }
