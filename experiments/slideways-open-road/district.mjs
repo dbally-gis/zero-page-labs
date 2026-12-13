@@ -6,6 +6,10 @@ import {neighbors,schedule} from './days.mjs'
 // Reuse fixed pools for details that live near the viewer, even on foot.
 export function district(scene,block,car){
  const parked=neighbors.map((_,i)=>car(null,4+i))
+ for(const auto of parked){
+  auto.userData.occupants?.({parked:true},0)
+  for(const halo of auto.userData.halos||[])halo.visible=false
+ }
  const stall=new T.Group();scene.add(stall)
  const market=shift(places.market,7,0)
  stall.position.set(market.x,0,market.z);stall.rotation.y=-market.h

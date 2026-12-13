@@ -32,14 +32,8 @@ export function trainingView(scene,block,car,residents){
     a.userData.body.material.color.set(b.paint)
     a.userData.roof.material.color.set(b.paint)
    }
-   const driver=shape(new T.SphereGeometry(.155,12,8),0x985e43,-.41,1.38,-1.2)
-   const passenger=shape(new T.SphereGeometry(.145,10,7),0xcca080,.41,1.36,-1.19)
-   const hair=shape(new T.SphereGeometry(.157,10,7),0x382b24,-.41,1.46,-1.18)
-   const nose=shape(new T.SphereGeometry(.042,6,5),0xb16e51,0,0,0)
-   driver.add(nose);nose.position.set(0,-.018,-.145)
    const reflection=box(0,.002,3.84,1.7,.014,3.4,0xff3218,true)
    reflection.material.transparent=true;reflection.material.opacity=.23
-   const phone=box(-.43,1.17,-1.32,.14,.22,.035,0x98ebff,true)
    const hand=box(-1.04,1.5,-1.15,.1,.55,.13,0xd59668)
    const hatch=box(0,2.02,2.46,1.85,.09,1.08,0x334451)
    const door=new T.Group();door.position.set(-.98,0,-1.21);root.add(door)
@@ -50,21 +44,18 @@ export function trainingView(scene,block,car,residents){
    animate=(p,t)=>{
     hand.visible=!!p.wave;hand.rotation.z=.65*Math.sin(t*6)
     hatch.visible=!!p.loading
-    driver.visible=!p.parked&&(p.dip!=null||!!p.w)
-    driver.rotation.y=p.indicator?-.55*p.indicator:Math.sin(t*1.5)*.3
-    hair.visible=!p.parked&&!!p.w;passenger.visible=!p.parked&&!!p.w&&p.paint===0xe6c87f
+    a.userData.occupants?.(p,t)
     reflection.visible=!!p.braking&&!!p.wet
+    for(const lamp of a.userData.halos||[])lamp.visible=!p.parked&&(p.night||p.wet||p.flash||p.dip!=null)
     a.userData.head?.forEach(m=>m.scale.x=(a.userData.lampWidth||.42)*(p.flash?2:1))
     a.userData.blinkers?.forEach((m,i)=>m.visible=p.indicator===i*2-1&&Math.sin(t*10)>0)
-    driver.position.y=1.38-.19*(p.dip||0)
-    driver.position.z=-1.2-.08*(p.dip||0)
-    phone.visible=p.dip>.15
     a.userData.lights?.forEach((m,i)=>m.visible=Math.floor(t*8)%2===i)
     door.visible=!!p.door;door.rotation.y=-(p.door||0)*1.33;truck.visible=!!p.truck
     stop.visible=!!p.braking;stop.position.y=p.beacon?2.16:1.54
     indicator.visible=!!p.indicator&&Math.sin(t*10)>0
     reverseLamps.forEach(lamp=>lamp.visible=!!p.reverse)
     a.userData.brakes.forEach(m=>m.material.color.set(p.braking?0xff1900:0x791619))
+    for(const wheel of a.userData.wheels||[])wheel.rotation.x=-t*(p.v||0)/.368
     a.userData.front.forEach(m=>m.rotation.y=-(p.steer||0))
    }
   }else if(type==='motorcycle'){

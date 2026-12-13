@@ -38,29 +38,30 @@ td:first-child,th:first-child{text-align:left}
 @media(max-width:1350px){button{padding:9px 8px;font-size:12px}header,footer{padding:10px}#brand i,#counter span{display:none}nav{gap:3px}#brand{padding:7px 10px}}
 button:disabled{opacity:.6;cursor:default}
 @media(max-width:1050px){footer{flex-wrap:wrap}nav{order:3;flex-basis:100%}#counter{padding:0}#metrics{max-height:55vh;overflow:auto}}
+@media(max-width:1320px){footer{flex-wrap:wrap}nav{order:3;flex-basis:100%;max-width:none}}
 </style>
 </head>
 <body>
 <canvas id="world" aria-label="Driver view of Cedar County"></canvas><canvas id="dash" hidden></canvas>
 <header>
-<div class="panel" id="brand"><i></i><div><small>Slideways / Open Road</small><h1>Cedar County</h1></div></div>
+<div class="panel" id="brand"><i></i><div><small>Open Road / 62–65</small><h1>Cedar County</h1></div></div>
 <div class="row panel"><button id="audio" aria-pressed="false">Sound off</button><button id="stats" aria-expanded="false">Compare</button><button id="full" aria-label="Full screen" title="Full screen">⛶</button></div>
 </header>
 <aside id="metrics" hidden>
 <small>Local measurements</small>
 <table><thead><tr><th>Look</th><th>First draw</th><th>FPS</th><th>p95</th></tr></thead><tbody id="rows"></tbody></table>
 <div id="load"></div>
-<p>First draw measures CPU submission. FPS and 95th percentile frame time use playback only. Assets load once for the three looks.</p>
+<p>First draw measures CPU submission. FPS and 95th percentile frame time use playback only. Shared assets load once. The pass repeats the library crossing.</p>
 <button id="bench">Run matched 3 × 8 s pass</button>
 </aside>
 <aside id="cue" hidden><b id="headline"></b><p id="detail"></p><button hidden id="retry">Retry approach</button></aside>
 <footer>
-<div class="panel switch" aria-label="Visual treatment"><button data-tier="0">A · Current</button><button data-tier="1">B · Enhanced</button><button data-tier="2">C · Cinematic</button></div>
+<div class="panel switch" aria-label="Visual treatment"><button data-tier="0">A · Cinema</button><button data-tier="1">B · Detail</button><button data-tier="2">C · Showcase</button></div>
 <nav class="panel">
 <button id="play">▶ Watch</button><button id="restart" title="Restart (R)">↺</button>
 <input type="range" aria-label="Route time" min="0" max="90" step=".05" value="0" id="seek">
 <time id="counter">0:00 <span>/ 1:30</span></time>
-<button data-time="5">Walker</button><button data-time="21.5">Drift</button><button data-time="54">Approach</button><button data-time="59.25">Crossing</button>
+<button data-time="5.75">Walker</button><button data-time="21.5">Drift</button><button data-time="54">Approach</button><button data-time="59.25">Crossing</button><button data-time="76">Cyclist</button>
 </nav>
 <div class="panel"><button id="drive">Take the wheel</button></div>
 </footer>

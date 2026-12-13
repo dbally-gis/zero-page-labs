@@ -162,6 +162,18 @@ export function residents(scene,block,extras=false,makeRig=null){
   if(bike){
    for(const side of [-1,1]){
     const wheel=new T.Mesh(new T.TorusGeometry(.341,.039,6,20),new T.MeshLambertMaterial({color:0x191c1e}))
+    if(makeRig){
+     const spokes=[]
+     for(let k=0;k<12;k++){
+      const angle=k*Math.PI/12
+      for(const r of [-.322,.322])spokes.push(0,r*Math.sin(angle),r*Math.cos(angle))
+     }
+     const wire=new T.BufferGeometry()
+     wire.setAttribute('position',new T.Float32BufferAttribute(spokes,3))
+     const rays=new T.LineSegments(wire,new T.LineBasicMaterial({color:0xa6a8ab}))
+     rays.position.set(0,.35,side*.58);rays.name='Spokes';frame.add(rays)
+     block(frame,0,.39,side*.293,.039,.043,.615,0x31475b).rotation.x=side*.12
+    }
     wheel.rotation.y=Math.PI/2;wheel.position.set(0,.35,side*.58);frame.add(wheel)
     block(frame,0,.59,side*.37,.09,.72,.082,0xe66525).rotation.x=-side*.68
    }
@@ -208,6 +220,7 @@ export function residents(scene,block,extras=false,makeRig=null){
    head.rotation.y=.42*fall.spread
   }
   if(bike){
+   for(const child of frame.children)if(child.name==='Spokes')child.rotation.x=fall?0:-(f.phase||0)
    frame.position.set(f.x,elevation(f.x,f.z)+.055,f.z)
    frame.rotation.set(0,-f.h,0,'YXZ')
    if(fall){

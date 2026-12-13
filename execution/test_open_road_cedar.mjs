@@ -64,3 +64,30 @@ test('cinematic cast is pooled and hidden when returning to the original rendere
  assert.equal(render(g,false),g)
  assert.ok(scene.children.every(m=>!m.visible))
 })
+
+import {pavement} from '../experiments/slideways-open-road/cedar-study.mjs'
+import {streetscape,riderAt} from '../experiments/slideways-open-road/cedar-detail.mjs'
+test('pavement is repeatable with independently varying relief and sparse repairs',()=>{
+ const a=pavement(128)
+ assert.deepEqual(a,pavement(128))
+ for(const channel of [0,1,2])assert.ok(new Set(a.filter((_,i)=>i%4===channel)).size>180)
+ const repaired=a.filter((v,i)=>i%4===3&&v).length
+ assert.ok(repaired>50&&repaired<128*128*.05)
+})
+test('detail batches switch back to Cinema without accumulating geometry',()=>{
+ const scene=new T.Scene(),render=streetscape(scene)
+ for(const treatment of [0,2,1,2,0]){
+  render({treatment})
+  assert.deepEqual(scene.children.map(o=>o.visible),[treatment>0,treatment===2])
+  assert.equal(scene.children.length,2)
+  for(const group of scene.children){
+   const mesh=group.children[0]
+   assert.ok(mesh.count>100)
+   assert.ok(mesh.instanceMatrix.array.every(Number.isFinite))
+  }
+ }
+})
+test('cyclist passes outside the drivable area after the crossing',()=>{
+ assert.equal(riderAt(76).x-reference(76).x,11)
+ for(let t=0;t<=90;t+=.25)assert.ok(riderAt(t).z<134)
+})

@@ -1,3 +1,5 @@
+import {cladding} from './showcase.mjs'
+import {chassis,panelGeometry,finish as lacquer} from './coachwork.mjs'
 import {trafficModel,residentRig} from './cedar-models.mjs'
 import {roadView} from './roadcraft-view.mjs'
 import {yardView} from './yard-view.mjs'
@@ -109,6 +111,13 @@ export function world(canvas,display,extension,cinematic=false){
  const pick=a=>a[Math.floor(r()*a.length)]
  const geo={box:new T.BoxGeometry(),leaf:new T.DodecahedronGeometry(.5,0),pine:new T.ConeGeometry(.5,1,8),pole:new T.CylinderGeometry(.5,.5,1,10)}
  Object.assign(geo,land.shapes)
+ if(cinematic){
+  geo.siding=geo.brick=geo.box
+  land.materials.siding=cladding(false);land.materials.brick=cladding(true)
+  geo.parked=panelGeometry(chassis(),true)
+  geo.glazing=panelGeometry([[-1.34,.82,.902,.967],[-.55,.839,.896,1.498],[.11,.851,.91,1.557],[.69,.827,.91,1.505],[1.63,.81,.935,1.017]])
+  land.materials.parked=lacquer(0xffffff);land.materials.glazing=lacquer(0x344957,true)
+ }
  const mat=new T.MeshLambertMaterial(),dummy=new T.Object3D()
  const groups=[],signs=new Map(),signals=[],lamps=[]
  let batches,group,origin
@@ -154,8 +163,29 @@ export function world(canvas,display,extension,cinematic=false){
  }
  function house(side){
   const x=side*23,wall=pick([0xb86b51,0xeccda7,0xc6c6a9,0x98afae,0xd9ac89]),roof=pick([0x534640,0x564d48,0x444750])
-  box(x,1.85,0,11,3.7,17,wall)
+  prop(cinematic?'siding':'box',x,1.85,0,11,3.7,17,wall)
   if(cinematic){
+   const trim=0xf6e7cf,iron=0x283136
+   // Vary the street elevation on a fixed lot without consuming the simulation RNG.
+   const lot=Math.floor(origin.x*.027+origin.z*.063+side*5)
+   box(side*16.82,3.46,0,.17,.19,18.4,trim)
+   for(const end of [-1,1]){
+    box(side*17.32,1.72,end*8.36,.16,3.44,.16,trim)
+    for(let i=0;i<5;i++)box(x,4.09+i*.107,end*8.61,1.26-i*.12,.06,.12,iron)
+   }
+
+   const mail=side*7.72
+   box(mail,.59,2,.12,1.14,.12,0x604432)
+   box(mail,1.21,2,.56,.29,.35,lot%2?0x24464c:0x813c28)
+   box(mail,1.37,2,.59,.04,.39,iron)
+   box(mail,1.4,1.817,.04,.31,.025,0xd13b1f)
+   if(lot%3)for(let k=0;k<2;k++){
+    const z=-1.9+.68*k
+    box(side*8,.53,z,.6,.94,.59,k?0x255377:0x294337)
+    box(side*8,1.04,z,.67,.1,.64,iron)
+    for(const end of [-1,1])prop('pole',side*8.2,.13,z+end*.25,.25,.08,.25,iron,Math.PI/2,Math.PI/2)
+   }
+   for(let j=-5;j<=5;j++)box(side*4.61,.038,j*.078,.31,.016,.042,iron)
    for(const end of [-1,1])for(const dx of [-2.7,2.7]){
     box(x+dx,1.86,end*8.57,1.62,1.97,.14,0xf5e5ca)
     prop('lit',x+dx,1.86,end*8.67,1.37,1.73,.07,0x324650)
@@ -206,11 +236,17 @@ export function world(canvas,display,extension,cinematic=false){
   }
   if(r()<.54){
    const px=10.6*side,paint=pick([0x9c3c29,0x25475c,0x537065,0xe6ded3,0x47484b])
-   box(px,.68,-5,4.55,.88,1.99,paint);box(px,1.32,-5,2.64,.58,1.78,0x24333b)
-   box(px,1.65,-5,2.7,.14,1.87,paint)
+   if(cinematic){
+    prop('parked',px,.04,-5,1,1,1,paint,side*PI/2)
+    prop('glazing',px,.04,-5,1,1,1,0xffffff,side*PI/2)
+    box(px,1.58,-5,1.22,.08,1.31,paint)
+   }else{
+    box(px,.68,-5,4.55,.88,1.99,paint);box(px,1.32,-5,2.64,.58,1.78,0x24333b)
+    box(px,1.65,-5,2.7,.14,1.87,paint)
+   }
    box(px-side*2.3,.47,-5,.1,.18,1.9,0x161e22)
    box(px-side*2.32,.49,-5,.1,.16,.49,0xe3deb9)
-   box(px,1.32,-5,.14,.69,1.85,paint)
+   box(px,1.29,-5,.11,.57,cinematic?1.69:1.85,paint)
    for(const a of [-1,1]){
     for(const b of [-1,1]){
      prop('pole',px+a*1.45,.39,-5+b*.93,.8,.26,.8,0x191b1b,Math.PI/2,Math.PI/2)
@@ -347,7 +383,7 @@ export function world(canvas,display,extension,cinematic=false){
   const a=new T.Group(),paint=pick([0xb34232,0xfdecd1,0x334e65,0x393839,0x568782,0xadaca4])
   if(cinematic&&(!services[index]||services[index]==='delivery')){
    const van=services[index]==='delivery'
-   trafficModel(a,paintOverride??(van?0xeadfc7:paint),van)
+   trafficModel(a,paintOverride??(van?0xeadfc7:paint),van,index%3===1)
    scene.add(a);return a
   }
   a.userData.body=block(a,0,.65,0,1.92,.81,4.4,paint);block(a,0,1.26,.14,1.7,.63,2.65,0x233643)
@@ -580,6 +616,8 @@ export function world(canvas,display,extension,cinematic=false){
    const a=c.service==='rescue'?special[0]:c.van?special[1]:cars[i];a.visible=dist(p,c)<fog
    if(!a.visible)return
    a.position.set(c.x,elevation(c.x,c.z)+.04,c.z);a.rotation.set(grade(c),-c.h,0,'YXZ')
+   for(const lamp of a.userData.halos||[])lamp.visible=c.lit!==false&&(night||rain||!!c.flash)
+   for(const wheel of a.userData.wheels||[])wheel.rotation.x=-(c.u??0)/.368
    a.userData.head.forEach(m=>m.scale.x=(a.userData.lampWidth||.42)*(c.flash?1.74:1))
    a.userData.lights.forEach((m,j)=>m.visible=c.lit!==false&&Math.floor(g.elapsed*7)%2===j)
    a.userData.blinkers.forEach((m,j)=>m.visible=c.indicator===j*2-1&&Math.sin(g.elapsed*8)>0)

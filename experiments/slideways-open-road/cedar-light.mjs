@@ -1,9 +1,10 @@
+import {surface,autumn} from './showcase.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {castModels} from './cedar-models.mjs'
 import {countyLeaves,lightCounty,wetEye} from './county-cinema.mjs'
 import {site} from './cedar-route.mjs'
 
-function dressing(scene){
+function dressing(scene,study){
  const group=new T.Group(),matrix=new T.Object3D()
  scene.add(group)
  let seed=4321
@@ -23,11 +24,13 @@ function dressing(scene){
   if(Math.abs(x-340)<12)continue
   add(pieces,x,5.33*s,.062,5,.134,.166,0x918a78)
   add(pieces,x,6.42*s,.056,.024,.008,1.95,0x554f42)
-  if(x%60===0){
+  // Main Street pole spacing restarts at the junction.
+  const along=x<340?x:x-340
+  if(study?along>=30&&along%60===0&&x<(x<340?312:712):x%60===0){
    add(bulbs,x,5.15*s,5.83,.51,.12,.74,0xffdb94)
    add(pieces,x,5.3*s,5.96,.78,.09,1.14,0x292e31)
   }
-  if(x%40===0&&!(s>0&&Math.abs(x-545)<39)){
+  if((study?along>=30&&along%40===0&&x<(x<340?312:712):x%40===0)&&!(s>0&&Math.abs(x-545)<39)){
    for(let n=0;n<11;n++){
     add(pieces,x-5.25,12.23*s,.456+n*.08,4.1,.067,.11,0xeee2c9)
    }
@@ -71,10 +74,11 @@ function dressing(scene){
   drift.instanceMatrix.needsUpdate=true
  }
 }
-export function cedarLight(ctx,county=false){
+export function cedarLight(ctx,county=false,study=null){
  const {scene,renderer,roadMat,land,cam,ambient,sun,sky,beam}=ctx
- const people=county?null:castModels(scene),detail=county?countyLeaves(scene):dressing(scene)
- const reflection=new T.WebGLRenderTarget(640,320)
+ const people=county?null:castModels(scene,study?.outfit),detail=county?countyLeaves(scene):dressing(scene,study)
+ const reflection=new T.WebGLRenderTarget(county?1280:640,county?640:320)
+ const time={value:0},rain={value:0},trees=county?autumn(land):null
  const mirror=new T.PerspectiveCamera(),projection=new T.Matrix4()
  const roadAxis={value:new T.Vector4(0,140,0,1)},tier={value:0},reflectMap={value:null}
  const original=roadMat.onBeforeCompile
@@ -104,6 +108,8 @@ export function cedarLight(ctx,county=false){
    }
    #include <opaque_fragment>`)
  }
+ if(county)surface(roadMat,land.verge.map,{value:2},time,rain)
+ else study?.surface(roadMat)
  const visible=[]
  function maskGround(o){
   if(!o.isMesh)return
@@ -115,13 +121,15 @@ export function cedarLight(ctx,county=false){
    if(county){
     const h=g.h-(g.yaw||0),x=Math.cos(h),z=Math.sin(h)
     roadAxis.value.set(g.x-x*(g.d||0),g.z-z*(g.d||0),x,z)
+    time.value=g.elapsed;rain.value=Number(!!weather.rain&&!weather.snow)
+    trees(g.life.season===1?2:0)
     detail(g)
     tier.value=lightCounty(ctx,g,weather,mode)?2:0
     return
    }
-   const c=g.treatment===2
-   tier.value=g.treatment;detail(g)
-   if(g.treatment){
+   const c=!!study||g.treatment===2
+   tier.value=study?2:g.treatment;detail(study?{...g,treatment:2}:g)
+   if(study||g.treatment){
     const u=sky.material.uniforms
     u.bottomColor.value.set(c?0xffce96:0xf3dfc2)
     u.topColor.value.set(c?0x485e74:0x63768b)
@@ -133,7 +141,8 @@ export function cedarLight(ctx,county=false){
     land.materials.lit.emissiveIntensity=.92
     roadMat.roughness=.46
    }
-   return people(g,c)
+   study?.update(g)
+   return people(study?.filter(g)??g,c)
   },
   reflect(g){
    reflectMap.value=null
@@ -148,8 +157,9 @@ export function cedarLight(ctx,county=false){
    for(const m of visible)m.visible=false
    renderer.shadowMap.autoUpdate=false
    try{
-    renderer.setRenderTarget(reflection);renderer.render(scene,mirror)
-    reflectMap.value=reflection.texture
+    const target=study?.target(g)??reflection
+    renderer.setRenderTarget(target);renderer.render(scene,mirror)
+    reflectMap.value=target.texture
    }finally{
     renderer.setRenderTarget(null);renderer.shadowMap.autoUpdate=true
     for(const m of visible)m.visible=true

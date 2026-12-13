@@ -60,8 +60,15 @@ export function county({box,prop,pole,sign,tree,begin,finish,setOrigin,roadMat,l
   if(lake)strip([()=>10,()=>76],-.021,water)
   function building(s,z,name,brick=false){
    const x=s*(fast?20:14),h=brick?7.4+1.9*Math.sin((z+start)*2.37+s):4.3,paint=[0x9b4936,0x9f6747,0xc19068,0x834237][Math.abs(Math.floor(z+start))%4]
-   box(x,h/2,z,9,h,13,brick?paint:wood)
+   prop(land.materials?.brick?(brick?'brick':'siding'):'box',x,h/2,z,9,h,13,brick?paint:wood)
    box(x,h,z,9.7,.38,13.6,brick?cream:0x334749)
+   if(brick){
+    for(const height of [.38,3.38,h-.48])box(x-s*4.53,height,z,.18,.145,13.12,cream)
+    for(const side of [-1,1]){
+     box(x-s*4.57,h*.5,z+side*6.13,.31,h,.34,paint)
+     for(let j=0;j<7;j++)box(x-s*4.72,h-.27,z+side*(.46+j*.91),.41,.33,.23,cream)
+    }
+   }
    if(!brick)for(const a of [-1,1])box(x+a*2.43,h+1,z,5.65,.29,13.7,0x39544f,0,-a*.39)
    for(let i=-2;i<=2;i++){
     const d=z+i*2.45
@@ -95,6 +102,10 @@ export function county({box,prop,pole,sign,tree,begin,finish,setOrigin,roadMat,l
     if(town)box(s*7,.02,0,4.15,.16,10.1,0xb9ad98)
     if(u%40===0&&!(fast&&s===1&&u>=1190&&u<=1530)){
      pole(d,town||fast?7:1,0)
+     if(town){
+      box(d,4.54,.42,.09,1.82,.74,s>0?0x276667:0x843324)
+      for(let n=0;n<3;n++)box(d-s*.049,4.31+.18*n,.41,.02,.063,.46,cream)
+     }
      if(town||fast){
       box(d-s*.7,7,0,1.55,.09,.12,steel)
       prop('lit',d-s*1.45,6.91,0,.66,.13,.4,cream)

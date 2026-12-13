@@ -1,11 +1,11 @@
 import {trip,place,reference,manualStep,duration} from './cedar-route.mjs'
 import {world} from './world.mjs'
 import {cockpit} from './cockpit.mjs'
-import {cedarLight} from './cedar-light.mjs'
+import {studyLight} from './cedar-study.mjs'
 
 const $=id=>document.getElementById(id),g=trip()
-const {draw,display}=cockpit($('dash')),render=world($('world'),display,cedarLight)
-const names=['Current','Enhanced','Cinematic'],buttons=[...document.querySelectorAll('[data-tier]')]
+const {draw,display}=cockpit($('dash')),render=world($('world'),display,studyLight)
+const names=['Cinema','Detail','Showcase'],buttons=[...document.querySelectorAll('[data-tier]')]
 let t=0,tier=2,playing=false,manual=false,manualCar,carry=0,last=0,dirty=true,bench=null
 let measured=false,sound,loadTime,brakeAt=null,lastStats=0
 const history=[]
@@ -30,9 +30,9 @@ function mix(){
   set(volume.gain,.032+.004*s.v);set(engine.frequency,45+4.5*s.v)
   set(rain.gain,.105);set(tires.gain,.026*s.v)
   const delta=Math.min(Math.abs(497-12*t-s.x),Math.abs(1410-10*t-s.x))
-  set(pass.gain,tier?.88/(1+(delta/7)**2):0);set(pass.pan,tier===2?-.88:-.24)
-  set(blade.gain,tier?.13*Math.abs(Math.sin(t*Math.PI/1.2))**12:0)
-  set(blade.pan,tier===2?.55*Math.cos(t*Math.PI/1.2):0)
+  set(pass.gain,.88/(1+(delta/7)**2));set(pass.pan,-.88)
+  set(blade.gain,.13*Math.abs(Math.sin(t*Math.PI/1.2))**12)
+  set(blade.pan,.55*Math.cos(t*Math.PI/1.2))
  }}
 }
 function stats(){
@@ -66,7 +66,7 @@ function refresh(){
  $('cue').hidden=playing&&!bench||!playing&&!manual&&t>0&&!done
  $('retry').hidden=!manual||(!hit&&!done)
  $('headline').textContent=bench?'Matched pass · '+names[tier]:hit?hit+' contact':done?'End of drive':manual?'Drive · 18 mph cruise':t===0?'Spring Hollow to Main Street':'Guided view · paused'
- $('detail').textContent=bench?'Same eight seconds for each look.':hit||done?
+ $('detail').textContent=bench?'Library crossing · 54–62 seconds per look.':hit||done?
   (manual?(brakeAt===null?'No brake input.':'First brake at '+brakeAt.toFixed(1)+' s.')+' '+(hit?'Check the gap before committing.':manualCar.x>502?'You cleared the crossing.':'You finished short of the crossing.'):'Choose Approach and take the wheel before the van.') :
   manual?'← → steer · ↓ brake · ↑ accelerate · Release to cruise · Space to drive':
   'Watch the 90-second drive or take the wheel. Switch A / B / C at any time. Space pauses.'
@@ -106,7 +106,7 @@ $('stats').onclick=()=>{
 }
 $('bench').onclick=()=>{
  if(bench){finishPass();return}
- bench={time:t,tier,manual};manual=false;t=16;playing=true;tier=0;measured=false;held.clear()
+ bench={time:t,tier,manual};manual=false;t=54;playing=true;tier=0;measured=false;held.clear()
  samples.forEach(s=>s.length=0);refresh()
 }
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
@@ -131,7 +131,7 @@ for(const event of ['resize','roadtexture','fullscreenchange'])window.addEventLi
 function frame(now){
  const ms=last?now-last:0;last=now
  if(playing){
-  if(!measured&&ms>0&&!dirty&&(!bench||t>16.5)){
+  if(!measured&&ms>0&&!dirty&&(!bench||t>54.5)){
    const list=samples[tier];list.push(ms);if(list.length>1200)list.shift()
   }
   const dt=Math.min(ms/1000,.15)
@@ -145,9 +145,9 @@ function frame(now){
     if(manualCar.contact){playing=false;held.clear();refresh();break}
    }
   }else t+=dt
-  if(bench&&t>=24){
+  if(bench&&t>=62){
    if(tier===2)finishPass(true)
-   else {tier++;t=16;refresh()}
+   else {tier++;t=54;refresh()}
   }
   if(t>=duration){t=duration;playing=false;refresh()}
   dirty=true

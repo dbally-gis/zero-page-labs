@@ -74,18 +74,18 @@ export function lightCounty(ctx,g,skyWeather,mode){
   u.bottomColor.value.lerp(gold,autumnSky)
   u.topColor.value.lerp(slate,autumnSky)
   u.day.value+=autumnSky*(.54-u.day.value)
-  u.shine.value+=autumnSky*.72
-  u.sunDir.value.y+=autumnSky*(.19-u.sunDir.value.y)
+  u.shine.value+=autumnSky*1.12
+  u.sunDir.value.y+=autumnSky*(.165-u.sunDir.value.y)
   u.sunDir.value.normalize()
   scene.fog.color.lerp(haze,autumnSky*.82)
   sun.position.copy(sun.target.position).addScaledVector(u.sunDir.value,114)
-  sun.intensity+=autumnSky*(2.42-sun.intensity)
-  ambient.intensity+=autumnSky*(1.52-ambient.intensity)
-  if(!g.life.high)beam.intensity*=1-.89*autumnSky
+  sun.intensity+=autumnSky*(3.1-sun.intensity)
+  ambient.intensity+=autumnSky*(1.29-ambient.intensity)
+  if(!g.life.high)beam.intensity*=1-.864*autumnSky
  }
  sun.color.lerp(warm,glow)
  if(skyWeather.wet)roadMat.roughness=.46
  land.materials.lit.emissiveIntensity=Math.max(land.materials.lit.emissiveIntensity,clamp(.92*autumnSky,0,1))
  return conditions.reflect
 }
-const gold=new T.Color(0xffce96),slate=new T.Color(0x485e74),warm=new T.Color(0xffd099),haze=new T.Color(0xe0c4a7)
+const gold=new T.Color(0xffbe82),slate=new T.Color(0x334e68),warm=new T.Color(0xffcf98),haze=new T.Color(0xdcb995)

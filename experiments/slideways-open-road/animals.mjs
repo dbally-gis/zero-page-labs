@@ -10,7 +10,7 @@ function joint(parent,name,x=0,y=0,z=0){
  g.name=name;g.position.set(x,y,z);parent.add(g)
  return g
 }
-function sculpt(parent){
+export function sculpt(parent){
  const xyz=[],rgb=[],indices=[]
  // Sweep elliptical sections along a spine. Keep the transverse axis continuous around bends.
  function sweep(color,path,n=10){
@@ -53,7 +53,7 @@ function sculpt(parent){
   geo.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
   geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
   geo.setIndex(indices);geo.computeVertexNormals()
-  const m=new T.Mesh(geo,paint);m.castShadow=m.receiveShadow=true;parent.add(m)
+  const m=new T.Mesh(geo,paint);m.castShadow=m.receiveShadow=true;parent.add(m);return m
  }
  return {oval,sweep,taper,finish}
 }
@@ -85,6 +85,10 @@ function mallard(body,young){
   wing.oval(young?back:0x82776a,0,0,.12,.049,.094,.191,-.06)
   for(let i=0;i<5;i++){
    wing.oval(young?0xa96930:i===2?0x28599e:i===3?white:back,s*.033,-.051+i*.023,.133+i*.013,.021,.019,.127+i*.005,-.11)
+  }
+  if(!young)for(let k=0;k<8;k++){
+   const a=k*.012
+   wing.taper(k%2?0xa49178:0x514337,[s*.046,.035-a,.055],[s*.033,.016-a,.213-a*.4],.007,.002,5)
   }
   wing.finish()
   const leg=sculpt(joint(body,'leg'+s,s*.059,.146,0))
@@ -141,6 +145,13 @@ function mammal(body,k,index){
  if(dog){
   n.taper(0xb71922,[0,.06,-.066],[0,.111,-.143],.184,.173)
   n.oval(0xffbd39,0,-.078,-.211,.043,.047,.018)
+ }
+ // Short guard hairs break up the outline without adding draw calls or random poses.
+ if(red||dog||deer||bunny||mask)for(let j=0;j<96;j++){
+  const u=Math.sin(j*13.171)*.69,t=j*2.39996
+  const k=Math.sqrt(1-u*u),x=r*.795*Math.sin(t)*k,h=r*.94*Math.cos(t)*k
+  const z=l*u,dy=y+h+.027*Math.max(0,u),color=j%3?coat:shade
+  b.taper(color,[x*.89,dy-.09*h,z],[x*1.09,dy+.08*h,z+l*.16],r*.067,.0004,4)
  }
  if(shell)for(let i=-4;i<=4;i++){
   const a=Math.sqrt(1-(i/5)**2)

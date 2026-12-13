@@ -102,6 +102,14 @@ export function cabin(renderer,display){
   key.position.set(Math.cos(weather.solar)*3,1.5,2)
   key.intensity=weather.night?.34:weather.rain?.84:2.25
   ambient.intensity=weather.night?.67:1.72
+  if(g.treatment>0||g.treatment==null){
+   leather.bumpScale=.58;leather.roughness=.51
+   trim.metalness=.67;trim.roughness=.21
+   key.color.set(weather.night?0xa1bbd0:0xffcc91);key.intensity=weather.night?.34:weather.rain?1.36:2.25
+  }else if(g.treatment===0){
+   leather.bumpScale=.34;leather.roughness=.66
+   trim.metalness=.38;trim.roughness=.33;key.color.set(0xffdfa7)
+  }
   breakfast.visible=g.leg===1
   cup.visible=g.job==='breakfast'
   const level=Math.round(g.coffee)

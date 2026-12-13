@@ -102,7 +102,7 @@ export function landscape(r){
   geom.computeVertexNormals()
   const mesh=new T.Mesh(geom,[verge,lawn]);mesh.receiveShadow=true;group.add(mesh)
  }
- return {materials,shapes,depth,bank,time,gust,lawn}
+ return {materials,shapes,depth,bank,time,gust,lawn,verge}
 }
 
 export function ornament({s,side,r,prop,box,pole,sign,group}){

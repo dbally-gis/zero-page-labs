@@ -1,3 +1,4 @@
+import {finish} from './coachwork.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {RoundedBoxGeometry} from './trim.mjs'
 import {crushShape} from './impact.mjs'
@@ -7,9 +8,9 @@ import {shift} from './network.mjs'
 
 export function playerCar(scene){
  const car=new T.Group();scene.add(car)
- const paint=new T.MeshStandardMaterial({roughness:.32,metalness:.24}),rubber=new T.MeshLambertMaterial({color:0x14181a})
+ const paint=finish(0xffffff),rubber=new T.MeshLambertMaterial({color:0x14181a})
  const chrome=new T.MeshStandardMaterial({color:0xbec9cb,roughness:.22,metalness:.32})
- const glass=new T.MeshStandardMaterial({color:0x223743,roughness:.18})
+ const glass=finish(0x223743,true)
  const brake=new T.MeshBasicMaterial(),head=new T.MeshBasicMaterial(),wheels=[],indicators=[]
  function add(parent,geometry,m,x,y,z){
   const a=new T.Mesh(geometry,m);parent.add(a);a.position.set(x,y,z);a.castShadow=true;return a
@@ -31,6 +32,13 @@ export function playerCar(scene){
  const cargo=panel(0,1.57,.81,1.96,1.76,2.79,chrome,.12)
  const bed=panel(0,1.066,1.315,1.66,.087,1.63,rubber)
  for(const s of [-1,1]){
+  // Rear quarter panel, lamp surrounds, split lines and lower diffuser.
+  panel(s*.939,.682,.04,.057,.44,.018,rubber,.006)
+  panel(s*.679,.807,2.22,.522,.21,.078,rubber,.037)
+  panel(s*.561,.471,2.266,.168,.098,.061,rubber,.027)
+  panel(s*.46,.324,2.238,.205,.083,.102,chrome,.036)
+  panel(s*.46,.322,2.277,.173,.061,.049,rubber,.023)
+  panel(s*.959,.323,.012,.086,.084,1.982,rubber,.032)
   panel(s*.86,1.231,.06,.058,.589,.106,rubber)
   panel(s*.831,1.24,-1.056,.085,.805,.092,paint).rotation.x=.78
   panel(s*.98,1.123,-.79,.29,.15,.224,paint,.068)
