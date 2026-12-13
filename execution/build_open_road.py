@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ROAD = ROOT / "experiments/slideways-open-road"
 SOUNDS = (
     "critter-yell-v2", "armadillo-yell-v1", "opossum-yell-v1", "duck-yell-v1",
-    "raccoon-yell-v1", "driver-gasp-v1", "debris-hit-v1",
+    "raccoon-yell-v1", "driver-gasp-v1", "driver-whoops-v1", "cartoon-yell-v2", "debris-hit-v1",
 )
 
 

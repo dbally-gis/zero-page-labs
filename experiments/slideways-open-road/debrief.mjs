@@ -46,13 +46,13 @@ export function describe(e){
  return lines.join(' ')
 }
 export function debrief(){
- let s,focusTime,index=0,camera=2,at=0,playing=false
+ let s,focusTime,pointOfView,index=0,camera=2,at=0,playing=false
  function select(i){
-  index=i;focusTime=null
+  index=i;focusTime=pointOfView=null
   const e=s.results[i],exam=s.exam
   $('summary').textContent=e.manual?'Your observation':e.subject||catalog[e.id]?.[0]||s.assignment
   const passed=s.results.filter(a=>a.result==='Clear').length
-  $('verdict').textContent=s.county?(s.mode==='saturday'?'SATURDAY  /  ':s.focus?'MY PRACTICE  /  ':s.final?'INDEPENDENT DRIVE  /  ':'COUNTY EXAM  /  ')+(s.complete?'COMPLETE':'INCOMPLETE'):exam?'ASSESSMENT  /  '+passed+' OF '+s.ids.length+' CLEAR'+(s.results.length<s.ids.length?' · ENDED EARLY':''):s.mode.toUpperCase()+'  /  '+e.result.toUpperCase()
+  $('verdict').textContent=s.county?(s.mode==='saturday'?'SATURDAY  /  ':s.focus?'MY PRACTICE  /  ':s.final?'INDEPENDENT DRIVE  /  ':'COUNTY EXAM  /  ')+(s.complete?'COMPLETE':'INCOMPLETE'):exam?'ASSESSMENT  /  '+passed+' OF '+s.ids.length+' CLEAR'+(s.results.length<s.ids.length?' · ENDED EARLY':''):(s.lot?'PARKING TRIP':s.mode.toUpperCase())+'  /  '+e.result.toUpperCase()
   const list=$('reviewList')
   list.hidden=!exam;list.replaceChildren()
   s.results.forEach((item,j)=>{
@@ -77,9 +77,30 @@ export function debrief(){
   if(!s.yard)practiceRows(s,line)
   if(s.yard){
    pathChart($('journey'),s,fleet[s.frames[0].vehicle].wheelbase)
-   line(e.reason,seconds(e.end)+' · '+s.changes+' direction changes')
+   line(e.reason,seconds(e.end)+' · '+s.changes+' direction change'+(s.changes===1?'':'s'))
    if(s.market){
-    line(s.market.name,s.market.tip)
+    if(s.lot){
+     const t=s.lot
+     line(t.name,t.equipped?'Camera and alerts':'Mirrors only')
+     line(s.market.name,t.entryTip)
+     if(t.returned)line('Backing out',t.reverseTip)
+     for(const n of t.notes)line(seconds(n.time),n.msg)
+     if(Number.isFinite(t.best)){
+      line(t.best<=0?'Contact':t.best<.6?'Close call':'Closest moving encounter',seconds(e.closest)+' · '+(t.lastBrake<2?'Brake used in preceding two seconds':'No brake input in preceding two seconds'))
+      if(t.best<.6&&t.lastBrake>=2){
+       const earlier=s.frames.find(f=>f.time>=e.closest-1.5&&f.time<e.closest&&Math.abs(f.v)>.4)
+       if(earlier)line('Watch from '+seconds(earlier.time),'Try braking here on your next run. Compare the gap in replay.')
+      }
+      focusTime=e.closest
+     }
+     if(e.hit){focusTime=e.hitAt;if(!t.contact||t.contact.startsWith('parked-'))line('Next attempt',s.market.tip)}
+     if(t.child){
+      const child=document.createElement('button')
+      child.textContent='Replay from child height'
+      child.onclick=()=>{focusTime=t.child.time;pointOfView=t.child.id;$('watch').click()}
+      panel.append(child)
+     }
+    }else line(s.market.name,s.market.tip)
     if(Number.isFinite(s.market.nearest))line('Moving hazard gap',Math.max(0,s.market.nearest).toFixed(2)+' m while your car was moving')
     line('Peak reverse speed',(s.market.peak*2.237).toFixed(1)+' mph'+(s.market.waited?' · Paused while backing out':''))
    }
@@ -87,8 +108,8 @@ export function debrief(){
    if(e.id==='hill')line('Rollback',Math.round(s.rollback*100)+' cm')
    line('View inputs',(s.left||0)+' left · '+(s.right||0)+' right · '+(s.mirrors||0)+' mirror selections')
    $('watch').disabled=false
-   $('retryLesson').textContent='Retry maneuver'
-   $('varyLesson').textContent=s.market?'Different encounter':'New run'
+   $('retryLesson').textContent=s.lot?'Retry trip':'Retry maneuver'
+   $('varyLesson').textContent=s.lot?'Another trip':s.market?'Different encounter':'New run'
    return
   }
   if(s.pressure){
@@ -155,7 +176,7 @@ export function debrief(){
  $('seek').oninput=()=>seek(Number($('seek').value))
  $('cueFrame').onclick=()=>seek(s.results[index].closest??s.results[index].markTime??s.results[index].cue??s.results[index].start)
  $('reactionFrame').onclick=()=>{const e=s.results[index];seek(e.cue+e.response)}
- $('angle').onclick=()=>camera=({0:2,2:3,3:4,4:0})[camera]
+ $('angle').onclick=()=>camera=(s.lot?{5:6,6:0,0:2,2:5}:{0:2,2:3,3:4,4:0})[camera]
  function jog(dir){
   const e=s.results[index],clip=s.frames.filter(f=>f.time>=e.start&&f.time<=e.end)
   const f=dir>0?clip.find(f=>f.time>at+.00001):clip.findLast(f=>f.time<at-.00001)
@@ -175,10 +196,10 @@ export function debrief(){
   },
   start(){
    const e=s.results[index]
-   if(s.market)camera=0
+   if(s.market)camera=pointOfView?6:s.lot?5:0
    $('seek').min=e.start;$('seek').max=e.end
-   $('cueFrame').textContent=s.market?'First movement':s.road?'Closest gap':e.manual?'Your mark':'First cue'
-   $('cueFrame').disabled=!s.road&&e.cue===null&&!e.manual
+   $('cueFrame').textContent=s.lot?'Closest gap':s.market?'First movement':s.road?'Closest gap':e.manual?'Your mark':'First cue'
+   $('cueFrame').disabled=s.lot?e.closest==null:!s.road&&e.cue===null&&!e.manual
    $('reactionFrame').disabled=e.response===null
    seek((focusTime??e.markTime??e.cue??e.start)-1.8);playing=true
   },
@@ -192,10 +213,32 @@ export function debrief(){
    const t=at-(e.cue??e.start)
    $('seek').value=at
    $('playClip').textContent=playing?'Pause':'Play'
-   $('angle').textContent=['Driver','','Chase','Witness','Other vehicle'][camera]+' · K'
+   $('angle').textContent=['Driver','','Chase','Witness','Other vehicle','Overhead','Their view'][camera]+' · K'
    $('moment').textContent=(e.manual?'Your mark · '+(at-e.markTime).toFixed(2)+' s':s.yard||s.road?seconds(at):e.cue===null?'Approach':Math.abs(t)<.08?'FIRST CUE':(t<0?'Before cue · ':'After cue · ')+seconds(Math.abs(t)))
    $('controls').textContent=[mph(Math.abs(f.v))+' mph',f.brake?'Brake':f.reverse?'Reverse':f.gas?'Gas':'Coast',f.turn?'Steer':'',f.life.autoBrake?'Auto brake':'',Math.abs(f.life.guide)>.0001?'Auto steer':'',f.life.abs?'ABS':''].filter(Boolean).join(' · ')
-   return {...f,clipWeather:s.weather,life:{...f.life,camera}}
+   const focusActor=pointOfView||s.lot&&(e.hit&&Math.abs(at-e.hitAt)<2?s.lot.contact:s.lot.focus)
+   if(s.lot){
+    const b=focusActor&&f.actors.find(b=>b.id===focusActor)
+    const note=s.lot.notes.find(n=>Math.abs(at-n.time)<1)
+    if(e.hit&&Math.abs(at-e.hitAt)<.6)$('moment').textContent+=' · '+e.reason
+    else if(note)$('moment').textContent+=' · '+note.msg
+    else if(Math.abs(at-e.closest)<.6)$('moment').textContent+=' · Closest gap'
+    if(b){
+     const blocked=f.yard.boxes.some(p=>{
+      if(p.type!=='van')return false
+      const dx=b.x-f.x,dz=b.z-f.z
+      const u=((p.x-f.x)*dx+(p.z-f.z)*dz)/(dx*dx+dz*dz)
+      if(!(u>0&&u<1))return false
+      // Intersect the sight line with the axis-aligned van footprint.
+      const interval=(a,d,w)=>Math.abs(d)<1e-6?(Math.abs(a)<=w?[-Infinity,Infinity]:[Infinity,-Infinity]):
+       [(-w-a)/d,(w-a)/d].sort((l,r)=>l-r)
+      const [x0,x1]=interval(f.x-p.x,dx,p.w/2),[z0,z1]=interval(f.z-p.z,dz,p.l/2)
+      return Math.max(x0,z0,0)<Math.min(x1,z1,1)
+     })
+     $('controls').textContent+=' · '+b.type+(blocked?' · Van in sight line':'')
+    }
+   }
+   return {...f,focusActor,clipWeather:s.weather,life:{...f.life,camera}}
   }
  }
 }

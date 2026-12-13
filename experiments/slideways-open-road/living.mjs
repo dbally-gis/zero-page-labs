@@ -292,13 +292,12 @@ export function advance(g,input,dt,contact){
    if(!o.hit&&Math.abs(r.ahead)<(k==='rail'?6:p.radius>=1&&['queue','parked','parking','brake','glare','fog'].includes(k)?4.25:2.3)){
     o.hit=true
     if(k==='dog'&&Math.abs(g.v)<.35){o.hit=false;continue}
-    if(animals[k]&&k!=='dog'){
+    if(animals[k]){
      const m=o.members[p.index]
      m.bounce={start:o.t,from:m.off,along:m.along,to:m.off>=2.15?10:-10}
     }
     const vehicle=['reverse','queue','brake','glare','fog','parked','parking'].includes(k)
     contact(g,animals[k]?'Wildlife contact':vehicle?'Vehicle contact':'Obstacle contact',r.side,animals[k]?k:'')
-    if(k==='dog'){o.reported=true;continue}
     result(g,o,false,animals[k]?'Give the crossing more time':'Leave more stopping distance')
     if(!animals[k]&&k!=='rail')o.clear=true
    }

@@ -1,3 +1,4 @@
+import {cast} from './cartoon.mjs'
 import {create,put,simulate,collision,recordFrame,seriousStop,fleet} from './town.mjs'
 import {enable,incident,members,animals} from './living.mjs'
 import {initialize} from './days.mjs'
@@ -104,6 +105,8 @@ function compose(g,i){
 function staged(e,t){
  const road=edges[e.edge],a=Math.max(0,t-e.delay)
  const obj=(type,u,d,w,l,props)=>({...point(road,u,d),type,u,d,width:w,length:l,...props})
+ if(e.cartoon)return [obj(e.cartoon,e.site,8.2-3.15*a,.43,.56,{h:point(road,e.site).h-Math.PI/2,phase:15*t})]
+ if(e.id==='rider')return [obj('bike',e.site,9.4-3.1*a,.39,.96,{h:point(road,e.site).h-Math.PI/2,v:3.1,phase:t*9})]
  if(e.id==='cow')return [obj('cow',e.site,7-1.8*a,.55,1.16,{h:point(road,e.site).h-Math.PI/2,phase:t*4})]
  if(e.junction){
   const d=24-11*(t-e.delay)
@@ -154,11 +157,13 @@ export function driveStep(g,i,dt){
    if(!b.width&&!animals[e.id])continue
    const gap=b.width?actorGap(g,b):actorGap(g,{...b,width:b.radius,length:b.radius})
    if(gap<e.min){e.min=gap;e.moving=g.v>2}
-   if(b.width&&gap<=0&&Math.abs(g.v)>.35&&prior===g.bumps){
+   if(b.width&&gap<=0&&prior===g.bumps){
     const species=contactKind(b.type)
     const traffic=['car','tractor','panel'].includes(b.type)
+    const speed=traffic?closingSpeed(g,b):Math.abs(g.v)
+    if(!(speed>.35))continue
     hit=true
-    collision(g,species?'Road user contact':traffic?'Vehicle contact':'Obstacle contact',relative(g,b).side,species,traffic?closingSpeed(g,b):Math.abs(g.v))
+    collision(g,species?'Road user contact':traffic?'Vehicle contact':'Obstacle contact',relative(g,b).side,species,speed,b)
     if(g.bumps>prior){
      // Staged contacts resolve after the town simulation records its frame.
      if(g.history.at(-1)?.elapsed===g.elapsed)g.history.pop()
@@ -184,16 +189,17 @@ export function service(g,vehicle){
  return true
 }
 
-// Reproduce three encounters with the normal physics, recorder and reaction code.
+// Reproduce encounters with the normal physics, recorder and reaction code.
 // No player state, random county traffic or saved progress participates.
 export function impactPreview(id){
- const [v,distance,delay]={wheels:[21,68,.1],tailstop:[15,53,.6],returner:[14,55,2.8]}[id]
+ const cartoon=Object.hasOwn(cast,id)?id:null
+ const [v,distance,delay]=cartoon?[14,48,1.47]:{wheels:[21,68,.1],tailstop:[15,53,.6],rider:[17,59,.9],returner:[14,55,2.8]}[id]
  const g=newDrive(.2)
  put(g,edges.WA,145)
  g.v=v;g.cars=[];g.assist=1;g.life.season=0
  g.life.days.offset=0;g.life.days.weatherSeed=0
- g.roam.active={id,edge:g.edge,u:g.u,site:g.u+distance,v,delay,start:0,r:.5,min:Infinity}
- for(let i=0;i<765;i++)driveStep(g,{gas:g.v<v&&!g.bumps,brake:g.bumps>0,hour:12},1/90)
+ g.roam.active={id:cartoon?'animalPreview':id,cartoon,edge:g.edge,u:g.u,site:g.u+distance,v,delay,start:0,r:.5,min:Infinity}
+ for(let i=0;i<765;i++)driveStep(g,{gas:g.v<v&&!g.bumps,brake:!cartoon&&g.bumps>0,hour:12},1/90)
  for(const f of g.history)f.clipWeather=1
  return g.history
 }

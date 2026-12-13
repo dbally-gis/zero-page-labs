@@ -1,4 +1,7 @@
-import {crunch} from './impact.mjs'
+import {cast} from './cartoon.mjs'
+import {reaction} from './witness.mjs'
+import {takes} from './witness-takes.mjs'
+import {crunch,humanStrike} from './impact.mjs'
 import {outing} from './outings.mjs'
 import {edition,neighbors,schedule} from './days.mjs'
 import {drills,setupPractice} from './living.mjs'
@@ -59,9 +62,10 @@ export function roadSound(audio){
  const bank=new Map()
  function metal(fx){
   const level=Math.ceil(fx.force*8)
-  const key=fx.serious?-level:level
+  const profile=fx.force>.43&&!fx.parkingTip?(humanStrike(fx)?fx.species:fx.traffic&&fx.force>.59?'traffic':''):''
+  const key=profile+':'+(fx.serious?-level:level)
   if(!bank.has(key)){
-   const data=crunch(audio.sampleRate,level/8,fx.serious)
+   const data=crunch(audio.sampleRate,level/8,fx.serious,profile)
    const clip=audio.createBuffer(1,data.length,audio.sampleRate)
    clip.copyToChannel(data,0);bank.set(key,clip)
   }
@@ -74,18 +78,42 @@ export function roadSound(audio){
  }
  // Match the original Slideways impact order. The portable build embeds the same files.
  const clips={},playing=new Set()
- for(const name of ['critter-yell-v2','armadillo-yell-v1','opossum-yell-v1','duck-yell-v1','raccoon-yell-v1','driver-gasp-v1','debris-hit-v1']){
+ for(const [name,src] of Object.entries(takes)){
+  const bytes=Uint8Array.from(atob(src),c=>c.charCodeAt(0))
+  audio.decodeAudioData(bytes.buffer).then(b=>clips[name]=b).catch(()=>{})
+ }
+ for(const name of ['critter-yell-v2','armadillo-yell-v1','opossum-yell-v1','duck-yell-v1','raccoon-yell-v1','driver-gasp-v1','driver-whoops-v1','cartoon-yell-v2','debris-hit-v1']){
   const url=document.getElementById(name)?.src||'../slideways/audio/'+name+'.mp3'
   fetch(url).then(r=>r.arrayBuffer()).then(b=>audio.decodeAudioData(b)).then(b=>clips[name]=b).catch(()=>{})
  }
- function play(name,offset=0,level=.42){
+ function play(name,offset=0,level=.42,side=0,rate=1){
   if(!clips[name])return 0
   const node=audio.createBufferSource(),volume=audio.createGain()
   node.buffer=clips[name];volume.gain.value=level
-  node.connect(volume).connect(audio.destination)
+  if(rate!==1)node.playbackRate.value=rate
+  if(side){
+   const pan=audio.createStereoPanner()
+   pan.pan.value=side;node.connect(volume).connect(pan).connect(audio.destination)
+  }else node.connect(volume).connect(audio.destination)
   playing.add(node);node.onended=()=>playing.delete(node)
   node.start(audio.currentTime+offset)
-  return node.buffer.duration
+  return node.buffer.duration/rate
+ }
+ function witness(fx){
+  const rider=fx.species==='cyclist',side=fx.side<0?-.52:.52
+  if(clips['witness-cry-v1']&&clips['witness-call-v1']&&(!rider||clips['rider-crash-v1'])){
+   play('witness-cry-v1',.095,.56,side)
+   play('witness-call-v1',1.33,.52,-side)
+   if(rider)play('rider-crash-v1',.08,.47,side)
+  }else{
+   const key=rider?'spokes':'cry'
+   if(!clips[key]){
+    const pcm=reaction(audio.sampleRate,rider)
+    clips[key]=audio.createBuffer(1,pcm.length,audio.sampleRate)
+    clips[key].copyToChannel(pcm,0)
+   }
+   play(key,0,1,side)
+  }
  }
  function note(hz,duration,amp,pan=0,type='sine',delay=0,end=hz){
   const a=audio.createOscillator(),v=audio.createGain(),p=audio.createStereoPanner(),t=audio.currentTime+delay
@@ -126,18 +154,15 @@ export function roadSound(audio){
    last=l.soundAt
    if(l.sound==='critical'){
     activeEffect=true
-    const {side,force,species}=l.impact
+    const {side,force}=l.impact
     if(force>.43)metal(l.impact)
     note(132,.42,.17+.11*force,side,'sine',0,32)
     note(185,.22,.13,side,'triangle',.074,45)
     play('debris-hit-v1',0,.1+.14*force)
-    if(species==='dog'){
-     note(803,.31,.086,side,'triangle',.05,1320)
-     note(1250,.32,.072,side,'triangle',.21,472)
-    }
-    play('driver-gasp-v1',.24,.49)
-    note(2270,2.3,.024,0,'sine',.17,1960)
-    for(const beat of [.61,1.24,1.87,2.5,3.13,3.76]){
+    if(humanStrike(l.impact))witness(l.impact)
+    else play('driver-gasp-v1',.24,.49)
+    note(2270,2.3,.016,0,'sine',.17,1960)
+    for(const beat of (humanStrike(l.impact)?[.55,1.06,1.62,2.24,2.92]:[.61,1.24,1.87,2.5,3.13,3.76])){
      note(91,.23,.195,0,'sine',beat,37)
      note(76,.18,.128,0,'sine',beat+.15,42)
     }
@@ -154,13 +179,21 @@ export function roadSound(audio){
    }else{
     if(l.sound==='animal'){
      activeEffect=true
-     const side=l.impact?.side||0
-     note(155,.19,.14,side,'triangle',0,1020)
-     note(1020,.29,.065,side,'sine',.16,212)
-     note(384,.13,.064,side,'triangle',.58,813)
-     const duration=play(l.species+'-yell-v1')||play('critter-yell-v2')
-     if(!duration)note(730,.32,.11,.45,'triangle',0,180)
-     play('driver-gasp-v1',(duration||.32)+.06)
+     const side=l.impact.side<0?-.55:.55
+     const [,,,,voice,rate]=cast[l.species]||cast.squirrel
+     // Spring release, wobbly pitch slide, then the driver's delayed double take.
+     note(137,.19,.24,side,'triangle',0,1140)
+     note(1140,.28,.12,side,'sine',.13,195)
+     const duration=play(voice,.035,1.14,side,rate)
+     if(!duration)note(730,.32,.11,side,'triangle',.17,180)
+     if(l.species==='dog'||l.species==='duck'){
+      for(const delay of [.47,.65])note(410,.17,.112,side,'triangle',delay,118)
+     }
+     const response=duration?duration+.09:.8
+     play(l.species==='squirrel'?'driver-whoops-v1':'driver-gasp-v1',response,.92,-side,1.16)
+     for(const [j,hz] of [523,659,784,1047].entries())note(hz,.18,.059,side,'sine',1.76+j*.085,hz*1.04)
+     note(430,.48,.088,side,'sine',2.05,1860)
+     note(128,.16,.104,side,'triangle',2.49,62)
      activeEffect=false
     }else if(l.impact?.at===l.soundAt){
      metal(l.impact)

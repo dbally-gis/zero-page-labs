@@ -1,7 +1,7 @@
 import {scan} from './academy.mjs'
 import {situations,clues,perception,junctions,launch} from './situations.mjs'
 import {prepare,inspect,capture} from './perception.mjs'
-import {impact} from './impact.mjs'
+import {reportDelay,impact} from './impact.mjs'
 import {clamp} from './drive.mjs'
 import {edges,point,relative,shift} from './network.mjs'
 import {enable} from './living.mjs'
@@ -205,12 +205,12 @@ export function step(g,input,dt){
   // Keep the impact in simulation time so pause and replay use the same clock.
   g.elapsed+=dt
   const age=g.elapsed-e.hitAt
-  g.life.shock=Math.max(0,g.life.impact.force-3*age)
+  g.life.shock=g.life.sound==='animal'?0:Math.max(0,g.life.impact.force-3*age)
   if(s.time-s.frames.at(-1).time>=.032){
    const last=s.frames.at(-1)
    s.frames.push({...last,time:s.time,elapsed:g.elapsed,life:{...last.life,shock:g.life.shock}})
   }
-  if(age>=(g.life.impact.serious?4.2:.48+.72*g.life.impact.force))finish(g)
+  if(age>=reportDelay(g.life.impact,.48+.72*g.life.impact.force))finish(g)
   return
  }
  g.cars=traffic(e,t)

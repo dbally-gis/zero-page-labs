@@ -101,8 +101,9 @@ export function creature(parent,k,index){
    w.rotation.z=(i?1:-1)*f*Math.sin(t*19)
   })
   if(p.hop){
-   root.rotation.x+=p.hop*2*Math.PI
-   root.scale.y*=1+.26*Math.sin(p.hop*4*Math.PI)
+   root.rotation.x+=p.hop*4*Math.PI
+   const stretch=1-.42*Math.cos(p.hop*6*Math.PI)*(1-p.hop)
+   root.scale.y*=stretch;root.scale.x/=Math.sqrt(stretch);root.scale.z/=Math.sqrt(stretch)
   }
   const wave=p.moving?Math.sin(p.phase):0
   body.position.y=Math.abs(wave)*(deer?.126:.022)
@@ -125,7 +126,7 @@ function obstacle(root,k){
    if(b){
     const x=clamp((o.t-b.start)/1.24,0,1)
     const hop=Math.min(1,x/.72)
-    p.lift=8.24*hop*(1-hop)+.56*Math.max(0,Math.sin((x-.72)*Math.PI/.28))
+    p.lift=13*hop*(1-hop)+.93*Math.max(0,Math.sin((x-.72)*Math.PI/.28))
     p.hop=hop;p.flight=1;p.h=o.h+Math.sign(b.to)*1.57
    }
    models[i](p,t)

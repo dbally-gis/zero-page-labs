@@ -7,7 +7,7 @@ import {shift} from '../experiments/slideways-open-road/network.mjs'
 
 const dt=1/90
 for(const id of ['crosswalk','dog']){
- test(id+' stops the car and records the impact without comic effects',()=>{
+ if(id==='crosswalk')test(id+' stops the car and records the impact without comic effects',()=>{
   const g=create('free',.25)
   setupPractice(g,id,put)
   for(let i=0;i<1200&&!g.life.impact;i++)simulate(g,{gas:true},dt)
@@ -15,7 +15,7 @@ for(const id of ['crosswalk','dog']){
   assert.ok(fx.serious)
   assert.equal(g.life.sound,'critical')
   assert.equal(g.life.encounters[0].members[0].bounce,undefined)
-  assert.match(feedback(fx)[0],id==='dog'?/Dog/:/Pedestrian/)
+  assert.match(feedback(fx)[0],/Pedestrian/)
   assert.match(feedback(fx)[1],/44 mph.*No brake input/)
   assert.match(g.life.result,/Review/)
   const at=g.trip
@@ -49,6 +49,8 @@ function encounter(activity,side,ahead,speed=8){
 test('The dog walking beside a person can be contacted independently',()=>{
  const g=encounter('dogwalk',-1.65,.1)
  assert.equal(g.life.impact.species,'dog')
+ assert.equal(g.life.sound,'animal')
+ assert.equal(seriousStop(g),false)
  assert.match(feedback(g.life.impact)[1],/Brake applied/)
  assert.equal(encounter('walk',-1.65,.1).bumps,0)
 })

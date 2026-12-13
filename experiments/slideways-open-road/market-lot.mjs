@@ -1,6 +1,6 @@
 import {clamp} from './drive.mjs'
 import {shift} from './network.mjs'
-import {impact,contactKind} from './impact.mjs'
+import {reportDelay,impact,contactKind} from './impact.mjs'
 
 const cases=[
  ['shopper','Shopper crossing','Look past both vans for feet and bags at the edge of the aisle.'],
@@ -32,7 +32,7 @@ export function marketTraffic(g,input){
  const s=g.school,m=s.market,e=s.event,t=s.time
  if(m.start==null&&g.v<-.02){m.start=t;e.cue=t}
  const age=m.start==null?0:t-m.start
- const a=age-m.offset,d=m.side,items=[]
+ const a=age-m.offset-(m.delay||0),d=m.side,items=[]
  const put=(type,x,z,w,l,h,extra={})=>items.push({...shift(g.yard.origin,x,-z),type,h,w,l,...extra})
  const cross=(type,start,speed,z,dir=d,extras={})=>{
   const distance=(a-start)*speed
@@ -68,10 +68,10 @@ export function marketTraffic(g,input){
 export function marketContact(g,b){
  const s=g.school,e=s.event
  const kind=contactKind(b.type)
- const name=({car:'car',van:'van',person:'pedestrian',child:'child',cart:'shopping cart',curb:'curb'})[b.type]
+ const name=({car:'car',van:'van',person:'pedestrian',child:'child',cart:'shopping cart',curb:'curb',panel:'open door',dog:'dog'})[b.type]
  e.hit=true;e.hitAt=s.time;e.reason='Contact with '+name;e.contacts++;g.bumps++
- impact(g,Math.abs(g.v),Math.sign(b.x-g.x),kind)
+ impact(g,Math.abs(g.v),Math.sign(b.x-g.x),kind,false,b)
  g.life.impact.parkingTip=s.market.tip
  g.v=0;g.load=0
- s.market.finish=s.time+(g.life.impact.serious?4.2:1)
+ s.market.finish=s.time+reportDelay(g.life.impact,1)
 }

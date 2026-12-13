@@ -1,6 +1,6 @@
 import {angle,clamp} from './drive.mjs'
 import {shift,relative} from './network.mjs'
-import {impact,contactKind,closingSpeed} from './impact.mjs'
+import {reportDelay,impact,contactKind,closingSpeed} from './impact.mjs'
 import {fleet} from './town.mjs'
 import {lesson} from './instructor.mjs'
 import {separation} from './maneuvers.mjs'
@@ -179,8 +179,8 @@ export function courseStep(g,i,dt){
   if(gap<=0){
    const kind=contactKind(b.type)
    e.hit=true;e.hitAt=g.elapsed;e.impact=kind?g.v:closingSpeed(g,b)
-   impact(g,e.impact,relative(g,b).side,kind,b.type==='car')
-   s.reportAt=g.elapsed+(g.life.impact.serious?4.2:1.2)
+   impact(g,e.impact,relative(g,b).side,kind,b.type==='car',b)
+   s.reportAt=g.elapsed+reportDelay(g.life.impact,1.2)
    g.bumps++;g.v=0;g.load=0
    fault(s,'Critical','Contact with '+b.type+'.');break
   }

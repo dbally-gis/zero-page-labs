@@ -1,5 +1,6 @@
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {elevation} from './living.mjs'
+import {cast} from './cartoon.mjs'
 import {creature} from './wild.mjs'
 
 function placard(group,word,color,w=1.3,h=1.3,y=2.25){
@@ -13,6 +14,13 @@ function placard(group,word,color,w=1.3,h=1.3,y=2.25){
  mesh.position.y=y;group.add(mesh);return mesh
 }
 
+export function animalHop(g,b){
+ const fx=g.life?.impact,a=fx?.animal
+ if(!a||fx.species!==b.type||g[a.group]?.[a.index]!==b)return 0
+ const age=g.elapsed-fx.at
+ if(age<0||age>=1.16||Math.hypot(b.x-a.x,b.z-a.z)>1+age*10)return 0
+ return age/1.16
+}
 export function trainingView(scene,block,car,residents){
  const pools=new Map(),people=residents(scene,block,true)
  function make(b){
@@ -24,7 +32,7 @@ export function trainingView(scene,block,car,residents){
   }
   let animate=()=>{}
   if(type==='car'){
-   const a=car(null,b.rescue?22:b.bus?13:b.tall?7:0)
+   const a=car(null,b.rescue?22:b.bus?13:b.tall?7:0,b.paint)
    const reverseLamps=[-1,1].map(side=>box(side*.47,.86,2.25,.22,.18,.04,0xfffff1,true))
    root.add(a)
    if(b.paint&&a.userData.body){
@@ -39,17 +47,21 @@ export function trainingView(scene,block,car,residents){
    const reflection=box(0,.002,3.84,1.7,.014,3.4,0xff3218,true)
    reflection.material.transparent=true;reflection.material.opacity=.23
    const phone=box(-.43,1.17,-1.32,.14,.22,.035,0x98ebff,true)
+   const hand=box(-1.04,1.5,-1.15,.1,.55,.13,0xd59668)
+   const hatch=box(0,2.02,2.46,1.85,.09,1.08,0x334451)
    const door=new T.Group();door.position.set(-.98,0,-1.21);root.add(door)
    block(door,0,.92,.61,.1,1.12,1.22,0xe5cf86)
    const truck=box(0,1.01,1.05,2,.35,2.42,0x824737)
    const stop=box(0,1.59,1.6,1.22,.15,.12,0xff1c11,true)
    const indicator=box(-.95,1.05,2.23,.28,.14,.08,0xffb70e,true)
    animate=(p,t)=>{
+    hand.visible=!!p.wave;hand.rotation.z=.65*Math.sin(t*6)
+    hatch.visible=!!p.loading
     driver.visible=!p.parked&&(p.dip!=null||!!p.w)
     driver.rotation.y=p.indicator?-.55*p.indicator:Math.sin(t*1.5)*.3
     hair.visible=!p.parked&&!!p.w;passenger.visible=!p.parked&&!!p.w&&p.paint===0xe6c87f
     reflection.visible=!!p.braking&&!!p.wet
-    a.userData.head?.forEach(m=>m.scale.x=p.flash?.84:.42)
+    a.userData.head?.forEach(m=>m.scale.x=(a.userData.lampWidth||.42)*(p.flash?2:1))
     a.userData.blinkers?.forEach((m,i)=>m.visible=p.indicator===i*2-1&&Math.sin(t*10)>0)
     driver.position.y=1.38-.19*(p.dip||0)
     driver.position.z=-1.2-.08*(p.dip||0)
@@ -83,11 +95,11 @@ export function trainingView(scene,block,car,residents){
    box(side*.24,1,2,.13,2,.13,0x463a30)
    const lamp=box(side*.24,2,2,.35,.47,.35,0xffc86a,true)
    animate=p=>lamp.material.color.set(p.night?0xffdb86:0xb19b76)
-  }else if(['cow','deer','dog','cat','squirrel','duck'].includes(type)){
+  }else if(type==='cat'||Object.hasOwn(cast,type)){
    const move=creature(root,type,0)
    const leash=box(0,.62,0,.035,.035,1,0xd32e12)
    animate=(p,t)=>{
-    move({x:0,z:0,h:0,scale:p.small?.65:1,moving:true,phase:p.phase},t)
+    move({x:0,z:0,h:0,scale:p.small?.65:1,moving:true,phase:p.phase,hop:p.hop,flight:p.hop?1:0},t)
     leash.visible=!!p.leash;leash.scale.z=p.leash||0;leash.position.z=leash.scale.z*.5;leash.position.x=.5
     leash.rotation.y=-Math.atan2(1,Math.max(.01,p.leash||0));leash.scale.z=Math.hypot(1,p.leash||0)
    }
@@ -121,6 +133,9 @@ export function trainingView(scene,block,car,residents){
    const m=box(0,.1,0,2.28,.034,19,0x92afbd)
    m.material.transparent=true;m.material.opacity=.71
    animate=p=>m.visible=p.wet
+  }else if(type==='keys'){
+   shape(new T.TorusGeometry(.085,.022,6,10),0xffdd62,0,.04,0).rotation.x=Math.PI/2
+   box(.12,.04,0,.19,.045,.08,0xeaeaea)
   }else if(type==='cart'){
    box(0,.49,0,.75,.045,1,0x879697)
    box(0,1,.54,.87,.078,.068,0xd84b25)
@@ -171,11 +186,11 @@ export function trainingView(scene,block,car,residents){
   const folks=[]
   const visible=[...(g.actors||[]),...(g.community||[])]
   for(const c of g.cars||[])if(c.motorcycle&&Math.hypot(g.x-c.x,g.z-c.z)<280)visible.push({...c,type:'motorcycle'})
-  let resident=0
+  let resident=0,rider=10
   for(const b of visible){
    if(b.type==='panel')continue // geometry is attached to the van
    if(['person','guard','child','worker','bike'].includes(b.type)){
-    if(resident<24)folks.push({...b,reflective:b.reflective&&(!g.life?.dark||Math.hypot(b.x-g.x,b.z-g.z)<(g.life.high?162:80)),activity:b.type,model:b.type==='bike'?10:resident++ + 14})
+    if(b.type==='bike'?rider<14:resident<24)folks.push({...b,reflective:b.reflective&&(!g.life?.dark||Math.hypot(b.x-g.x,b.z-g.z)<(g.life.high?162:80)),activity:b.type,model:b.type==='bike'?rider++:resident++ + 14})
     if(!['worker','guard'].includes(b.type))continue
    }
    const key=b.type+(b.paint||b.speed||'')+(b.rescue?'rescue':'')+(b.variant??'')+(b.bus?'bus':b.tall?'van':'')
@@ -184,8 +199,12 @@ export function trainingView(scene,block,car,residents){
    let entry=pool.find(x=>!x.root.visible)
    if(!entry){entry=make(b);pool.push(entry)}
    const {root,animate}=entry
-   root.visible=true;root.position.set(b.x,elevation(b.x,b.z)+(b.lift||0)+.04,b.z)
-   root.rotation.set(0,-b.h,0,'YXZ');animate(b,g.elapsed)
+   const fx=g.life?.impact
+   const hop=animalHop(g,b),heading=fx?.animal?.h??g.h
+   const side=hop?(fx.side<0?-1:1)*Math.sin(Math.PI*hop)**2*3.6:0
+   root.visible=true
+   root.position.set(b.x+Math.cos(heading)*side,elevation(b.x,b.z)+(b.lift||0)+.04+13*hop*(1-hop),b.z+Math.sin(heading)*side)
+   root.rotation.set(0,-b.h,0,'YXZ');animate(hop?{...b,hop,leash:0}:b,g.elapsed)
   }
   people({walk:g.walk,x:g.x,z:g.z,folks,elapsed:g.elapsed})
  }

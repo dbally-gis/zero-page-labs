@@ -46,11 +46,17 @@ export function navigate(g,pin){
  if(!Object.hasOwn(places,pin))return
  takeJob(g,'free');g.pin=pin
 }
-import {impact} from './impact.mjs'
-export function collision(g,text,side=0,species='',speed=Math.abs(g.v)){
- const serious=['dog','pedestrian','child','cyclist'].includes(species)
+import {cast} from './cartoon.mjs'
+import {impact,contactKind} from './impact.mjs'
+export function collision(g,text,side=0,species='',speed=Math.abs(g.v),target=null){
+ const serious=['pedestrian','child','cyclist'].includes(species)
  if(g.cooldown>0&&(!serious||g.life?.impact?.serious))return
- if(text!=='Floodwater')impact(g,speed,side,species,text==='Vehicle contact')
+ if(text!=='Floodwater')impact(g,speed,side,species,text==='Vehicle contact',target)
+ if(Object.hasOwn(cast,species)){
+  g.cooldown=2;g.bumps++
+  if(g.life?.practice)g.life.result='Review · Give the crossing more time'
+  return
+ }
  if((g.school?.county||g.roam)&&['Vehicle contact','Road edge','Obstacle contact'].includes(text)){
   g.life.damage=Math.min(.85,(g.life.damage||0)+.022*speed)
  }
@@ -58,7 +64,7 @@ export function collision(g,text,side=0,species='',speed=Math.abs(g.v)){
  g.cooldown=2;g.bumps++;g.v*=.12;g.cruise=0
  if(serious&&g.life){
   g.v=0;g.load=0;g.cooldown=5
-  if(g.life.practice)g.life.result=species==='dog'?'Review · Stop before the dog crosses':'Review · Wait for the pedestrian to clear'
+  if(g.life.practice)g.life.result='Review · Wait for the pedestrian to clear'
  }
  if(g.leg===1)g.coffee=Math.max(0,g.coffee-14)
  message(g,text)
@@ -428,10 +434,13 @@ export function simulate(g,input,dt){
   const r=relative(g,a)
   if(a.type==='island'&&Math.abs(r.side)<1.78&&Math.abs(r.ahead)<2.68){
    collision(g,'Road edge',r.side)
+  }else if(contactKind(a.type)){
+   const kind=contactKind(a.type)
+   const length=kind==='cyclist'?.91:.31
+   if(Math.abs(r.side)<.96+(a.width??.29)&&Math.abs(r.ahead)<2.2+(a.length??length)&&Math.abs(g.v)>.35)
+    collision(g,'Road user contact',r.side,kind,Math.abs(g.v),a)
   }else if(a.width&&Math.abs(r.side)<.96+a.width&&Math.abs(r.ahead)<2.2+a.length){
-   collision(g,'Vehicle contact',r.side)
-  }else if(['child','person','dog'].includes(a.type)&&Math.abs(r.side)<1.25&&Math.abs(r.ahead)<2.32&&Math.abs(g.v)>.35){
-   collision(g,'Road user contact',r.side,a.type==='person'?'pedestrian':a.type)
+   collision(g,['car','panel'].includes(a.type)?'Vehicle contact':'Obstacle contact',r.side)
   }
  }
  if(!g.life)for(const e of g.events){

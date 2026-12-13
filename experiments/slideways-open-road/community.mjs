@@ -121,7 +121,8 @@ export function neighborhood(g){
   const alarm=clamp(1-range/29+(g.life.horn&&range<55?.95:0),0,1)
   const wave=Math.sin(t*.61+i)
   function add(type,along,d,extra={}){
-   items.push({...point(e,u+along,d),type,phase:t*7+i,...extra})
+   const place=point(e,u+along,d)
+   items.push({...place,type,phase:t*7+i,...extra,h:place.h+(extra.turn||0)})
   }
   const side=i%2?-1:1
   add('yard',0,side*9.1,{variant:i%3,night:g.hour>17.6||g.hour<7})

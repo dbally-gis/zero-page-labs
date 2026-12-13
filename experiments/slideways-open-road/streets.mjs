@@ -4,7 +4,7 @@ import {edges,roads,nodes,point,places,dist,lightAt,shift} from './network.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 
 // Town buildings use the same local coordinates and instanced materials as the perimeter.
-export function streets({box,prop,pole,sign,tree,house,begin,finish,setOrigin,roadMat,land,signals}){
+export function streets({box,prop,pole,sign,tree,house,begin,finish,setOrigin,roadMat,land,signals,cinematic}){
  function building(id){
   const p=places[id]
   const wall={books:0xad5843,school:0xc49a62,farm:0xaa3927,market:0x437667,fuel:0x426272}
@@ -80,6 +80,10 @@ export function streets({box,prop,pole,sign,tree,house,begin,finish,setOrigin,ro
      if(!r.dirt){
       box(side*4.38,.04,0,.13,.016,5.04,0xe8e5d9)
       box(side*6.42,.011,0,2,.08,5.04,0xbfb299)
+      if(cinematic){
+       box(side*5.33,.061,0,.166,.134,5,0x918a78)
+       box(side*6.42,.056,0,1.95,.008,.024,0x554f42)
+      }
      }
      if(s%10===0&&!r.dirt&&side===1)box(0,.045,0,.14,.02,4,0xffc04b)
      if(s%20!==0||s<28||s>r.len-28)continue
@@ -128,14 +132,18 @@ export function streets({box,prop,pole,sign,tree,house,begin,finish,setOrigin,ro
   finish()
  }
 }
-export function residents(scene,block,extras=false){
+export function residents(scene,block,extras=false,makeRig=null){
  const skin=[0x895334,0xf4bb83,0xb87853,0x663d2d],colors=[0xcd5639,0x226973,0xffbe36,0x704371,0x528658]
  const people=Array.from({length:44},(_,i)=>{
   const bike=i>=10&&i<14||!extras&&i===34,a=new T.Group(),legs=[],arms=[]
   const shirt=colors[i%colors.length],tone=skin[i%4]
+  const rig=!bike&&makeRig?.(a,shirt,tone)
+  let head
+  if(rig){head=rig.head;arms.push(...rig.arms)}
+  else{
   const torso=block(a,0,1.07,0,.44,.63,.27,shirt)
   torso.rotation.x=bike?-.24:0
-  const head=new T.Mesh(new T.SphereGeometry(.186,12,9),new T.MeshLambertMaterial({color:tone}))
+  head=new T.Mesh(new T.SphereGeometry(.186,12,9),new T.MeshLambertMaterial({color:tone}))
   head.position.set(0,1.57,bike?-.1:0);a.add(head)
   block(head,0,.15,0,.35,.15,.35,bike?0xe59e18:0x392a20)
   if(bike){
@@ -154,6 +162,7 @@ export function residents(scene,block,extras=false){
    }
   }
   if(bike)block(a,0,.77,0,.08,.08,1,0xe66525)
+  }
   let pet
   if(!extras&&(i===0||i>=18&&i<22)){
    pet=creature(a,'dog',i)
@@ -167,26 +176,27 @@ export function residents(scene,block,extras=false){
   const bag=extras?block(a,-.31,.59,-.16,.35,.44,.32,0xc49a5e):null
   const band=extras?block(a,0,1.11,0,.46,.095,.29,0xffef81,true):null
   if(band)band.visible=false
-  scene.add(a);return {a,legs,arms,pet,head,prop,bag,phones,band}
+  scene.add(a);return {a,legs,arms,pet,head,prop,bag,phones,band,rig}
  })
  return g=>{
   for(const model of people)model.a.visible=false
   g.folks.forEach((f,i)=>{
-  const {a,legs,arms,pet,head,prop,bag,phones,band}=people[f.model??(g.life?.practice==='crosswalk'?1:i)],bike=f.activity==='bike'
+  const {a,legs,arms,pet,head,prop,bag,phones,band,rig}=people[f.model??(g.life?.practice==='crosswalk'?1:i)],bike=f.activity==='bike'
   a.visible=!f.away&&dist(g.walk||g,f)<(pet?85:185)
   if(!a.visible)return
   for(const m of phones)m.visible=!!f.jog
   if(band)band.visible=!!f.reflective
   if(prop){prop.visible=!!f.phone;bag.visible=!!f.bag}
+  if(rig)rig.pose(f,g.elapsed)
   head.rotation.y=f.glance?-f.glance*1.18:f.activity==='bike'?.85*Math.max(0,Math.sin(g.elapsed*.82)-.25):0
   head.position.z=f.phone?-.16:bike?-.1:0
   a.scale.setScalar(f.activity==='child'?.71:1)
   a.position.set(f.x,elevation(f.x,f.z)+.06+.023*Math.abs(Math.sin(f.phase)),f.z);a.rotation.y=-f.h
   if(pet)pet({x:.61,z:-.82,h:f.alert?-.75:0,graze:!f.alert&&Math.sin(f.phase*.15)>.6,phase:f.phase*1.65,moving:!f.alert,scale:.81+.07*(i%3)},g.elapsed)
-  legs.forEach((leg,k)=>{
+  arms.forEach((arm,k)=>{
    const stride=Math.sin(f.phase+k*Math.PI)
-   leg.rotation.x=bike?.6+.3*stride:.44*stride
-   arms[k].rotation.x=f.phone&&k===1?1.38:f.jog?.6-.65*stride:f.wave&&k===1?2.45+.28*Math.sin(f.phase):bike?.88:pet&&k===1?.33:-.36*stride
+   if(!rig)legs[k].rotation.x=bike?.6+.3*stride:.44*stride
+   arm.rotation.x=f.phone&&k===1?1.38:f.jog?.6-.65*stride:f.wave&&k===1?2.45+.28*Math.sin(f.phase):bike?.88:pet&&k===1?.33:-.36*stride
   })
  })
 }}

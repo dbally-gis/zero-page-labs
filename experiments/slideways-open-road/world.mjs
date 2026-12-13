@@ -1,3 +1,4 @@
+import {trafficModel,residentRig} from './cedar-models.mjs'
 import {roadView} from './roadcraft-view.mjs'
 import {yardView} from './yard-view.mjs'
 import {eyeHeight,verticalFov} from './sight.mjs'
@@ -44,7 +45,7 @@ function texture(grass){
  return map
 }
 import {recoil} from './impact.mjs'
-export function world(canvas,display){
+export function world(canvas,display,extension,cinematic=false){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
@@ -152,6 +153,18 @@ export function world(canvas,display){
  function house(side){
   const x=side*23,wall=pick([0xb86b51,0xeccda7,0xc6c6a9,0x98afae,0xd9ac89]),roof=pick([0x534640,0x564d48,0x444750])
   box(x,1.85,0,11,3.7,17,wall)
+  if(cinematic){
+   for(const end of [-1,1])for(const dx of [-2.7,2.7]){
+    box(x+dx,1.86,end*8.57,1.62,1.97,.14,0xf5e5ca)
+    prop('lit',x+dx,1.86,end*8.67,1.37,1.73,.07,0x324650)
+    box(x+dx,1.86,end*8.72,1.37,.074,.046,0xefead7)
+    box(x+dx,1.86,end*8.72,.065,1.74,.046,0xefead7)
+    for(const j of [-1,1])box(x+dx+j*1.02,1.86,end*8.58,.36,1.93,.13,roof)
+   }
+   for(let j=0;j<8;j++)box(side*12.53,.69,j-1,.084,.99,.09,0xf9eada)
+   box(side*12.53,1.22,2.5,.172,.13,7.55,0xffedda)
+   box(x,3.62,8.56,11,.15,.14,0xf1e4d1)
+  }
   for(const a of [-1,1])box(x+a*2.95,4.5,0,6.8,.4,18.4,roof,0,-a*.34)
   box(x,4.12,0,6,1,17,wall)
   box(x+1,5,5,1.1,3,1.25,0x975b47)
@@ -318,7 +331,7 @@ export function world(canvas,display){
    if(type==='grass')m.userData.near=true
   }
  }
- streets({box,prop,pole,sign,tree,house,begin,finish,setOrigin:p=>{origin=p},roadMat,land,signals})
+ streets({box,prop,pole,sign,tree,house,begin,finish,setOrigin:p=>{origin=p},roadMat,land,signals,cinematic})
  const stream=county({box,prop,pole,sign,tree:(x,z,h,pine)=>{
   const old=r;r=random(Math.floor((origin.x+x)*773+(origin.z+z)*193))
   tree(x,z,h,pine);r=old
@@ -328,8 +341,13 @@ export function world(canvas,display){
   const m=new T.Mesh(geo.box,glow?new T.MeshBasicMaterial({color}):new T.MeshLambertMaterial({color}))
   m.position.set(x,y,z);m.scale.set(w,h,l);parent.add(m);m.castShadow=!glow;return m
  }
- function car(_,index){
+ function car(_,index,paintOverride){
   const a=new T.Group(),paint=pick([0xb34232,0xfdecd1,0x334e65,0x393839,0x568782,0xadaca4])
+  if(cinematic&&(!services[index]||services[index]==='delivery')){
+   const van=services[index]==='delivery'
+   trafficModel(a,paintOverride??(van?0xeadfc7:paint),van)
+   scene.add(a);return a
+  }
   a.userData.body=block(a,0,.65,0,1.92,.81,4.4,paint);block(a,0,1.26,.14,1.7,.63,2.65,0x233643)
   a.userData.roof=block(a,0,1.59,.14,1.75,.12,2.67,paint);block(a,0,.61,-2.21,.94,.34,.05,0x222321)
   a.userData.head=[];a.userData.brakes=[];a.userData.front=[]
@@ -372,11 +390,14 @@ export function world(canvas,display){
  const outsideCar=playerCar(scene),air=atmosphere(scene),room=interior(renderer)
  const special=[car(null,22),car(null,7)]
  special.forEach(a=>a.visible=false)
- const cars=Array.from(services,car),updatePeople=residents(scene,block)
+ const makeResidents=(scene,block,extras)=>residents(scene,block,extras,cinematic?residentRig:null)
+ const cars=Array.from(services,car),updatePeople=makeResidents(scene,block)
  cars.forEach(a=>a.visible=false)
- const drawRoad=roadView(scene)
- const drawYard=yardView(scene,block)
- const drawTraining=trainingView(scene,block,car,residents)
+ const drawRoad=roadView(scene,cinematic?roadMat:null)
+ const drawYard=yardView(scene,block,cinematic?roadMat:null)
+ const highlight=new T.Mesh(new T.RingGeometry(.89,1,40),new T.MeshBasicMaterial({color:0xff7849,depthTest:false,transparent:true}))
+ highlight.rotation.x=-Math.PI/2;highlight.renderOrder=100;scene.add(highlight)
+ const drawTraining=trainingView(scene,block,car,makeResidents)
  const locals=district(scene,block,car)
  const wild=wildlife(scene),rural=countryside(scene)
  const target=new T.Group();scene.add(target)
@@ -414,9 +435,13 @@ export function world(canvas,display){
   cam.updateProjectionMatrix()
  }
  resize();window.addEventListener('resize',resize)
+ const study=extension?.({scene,renderer,roadMat,land,cam,ambient,sun,sky,beam},cinematic)
+ let treatment
  return function render(g,mode,look){
+  if(treatment!==g.treatment){mirrorTime=-1;treatment=g.treatment}
   if(g.inside){room(g);return}
-  const {top,bottom,light,power,fill,fog,solar,front:cloud,snow,day,night,rain,wet,flash,sun:glow,beam:headlights}=climate(mode,g.elapsed,g.life)
+  const skyWeather=climate(mode,g.elapsed,g.life)
+  const {top,bottom,light,power,fill,fog,solar,front:cloud,snow,day,night,rain,wet,flash,sun:glow,beam:headlights}=skyWeather
   if(mode!==weather){
    mirrorTime=-1;weather=mode;scene.fog=new T.Fog(bottom,mode==='Fog'?3:15,fog)
    roadMat.roughness=wet?.19:.93;roadMat.color.set(wet?0x969ba3:0xffffff)
@@ -481,7 +506,14 @@ export function world(canvas,display){
      cam.position.set(p.x,elevation(p.x,p.z)+1.58,p.z)
     }else cam.position.set(a.x,elevation(a.x,a.z)+10,a.z)
    }
-   cam.lookAt(aim.x,elevation(aim.x,aim.z)+1,aim.z)
+   if(view===5){
+    cam.position.set(g.x,19+elevation(g.x,g.z),g.z+.001)
+    cam.lookAt(g.x,0,g.z)
+   }else if(view===6){
+    const other=g.focusActor&&g.actors.find(b=>b.id===g.focusActor)
+    if(other)cam.position.set(other.x,elevation(other.x,other.z)+(other.type==='child'?1.05:other.type==='dog'?.55:1.63),other.z)
+    cam.lookAt(g.x,elevation(g.x,g.z)+1,g.z)
+   }else cam.lookAt(aim.x,elevation(aim.x,aim.z)+1,aim.z)
   }
   const kick=reduced.matches?0:recoil(g)
   if(kick&&view!==3){
@@ -513,7 +545,15 @@ export function world(canvas,display){
    l.visible=night&&!e.road.dirt&&s>0&&s<e.len;l.position.set(a.x,6+elevation(a.x,a.z),a.z)
   })
   signals.forEach(([m,e,j])=>m.material.color.set((g.controlLight&&g.controlEdge===e.id?g.controlLight:g.life.days?countyLight(e,g.elapsed):lightAt(e,g.elapsed))===['red','amber','green'][j]?[0xff3015,0xffb51a,0x24ff91][j]:0x161919))
-  updatePeople(g);drawYard(g.yard);drawRoad(g);drawTraining(g)
+  updatePeople(g);drawYard(g.yard,view===5);drawRoad(g)
+  const marked=view===5&&g.focusActor&&g.actors.find(b=>b.id===g.focusActor)
+  highlight.visible=!!marked
+  if(marked){
+   highlight.position.set(marked.x,1,marked.z)
+   highlight.scale.setScalar(marked.type==='car'?2.6:.95)
+  }
+  const alternate=study?.prepare(g,skyWeather,mode)
+  drawTraining(alternate??(view===6&&g.focusActor?{...g,actors:g.actors.filter(b=>b.id!==g.focusActor)}:g))
   for(const m of cars)m.visible=false
   for(const m of special)m.visible=false
   g.cars.forEach((c,i)=>{
@@ -521,7 +561,7 @@ export function world(canvas,display){
    const a=c.service==='rescue'?special[0]:c.van?special[1]:cars[i];a.visible=dist(p,c)<fog
    if(!a.visible)return
    a.position.set(c.x,elevation(c.x,c.z)+.04,c.z);a.rotation.set(grade(c),-c.h,0,'YXZ')
-   a.userData.head.forEach(m=>m.scale.x=c.flash?.73:.42)
+   a.userData.head.forEach(m=>m.scale.x=(a.userData.lampWidth||.42)*(c.flash?1.74:1))
    a.userData.lights.forEach((m,j)=>m.visible=c.lit!==false&&Math.floor(g.elapsed*7)%2===j)
    a.userData.blinkers.forEach((m,j)=>m.visible=c.indicator===j*2-1&&Math.sin(g.elapsed*8)>0)
    a.userData.brakes.forEach(b=>b.material.color.set(c.braking?0xff2516:0x76211a))
@@ -533,6 +573,7 @@ export function world(canvas,display){
   target.visible=!g.walk&&!!dest&&dist(g,dest)<fog
   if(target.visible){target.position.set(dest.x,elevation(dest.x,dest.z)+.08,dest.z);target.rotation.y=-dest.h}
   marker.position.y=3.45+.16*Math.sin(g.elapsed*3);marker.rotation.y=g.elapsed
+  study?.reflect(g)
   renderer.render(scene,cam)
   let subject=null
   if(g.capture){
@@ -548,7 +589,7 @@ export function world(canvas,display){
    }
   }
   if(g.walk||view)return subject
-  const lot=g.yard?.id==='market',backing=lot||g.yard&&g.reverse
+  const trip=g.yard?.id==='lot',lot=g.yard?.id==='market'||trip&&g.backCamera&&!g.life.check,backing=lot||!trip&&g.yard&&g.reverse
   if(glass.width!==(lot?1024:512)){
    glass.setSize(lot?1024:512,lot?512:128)
    mirrorTime=-1
@@ -573,7 +614,7 @@ export function world(canvas,display){
   renderer.autoClear=false;renderer.render(front,flat)
   const mw=lot?Math.min(innerWidth*.53,innerHeight*.88,850):backing?Math.min(420,innerWidth*.31):g.life.check?Math.min(544,innerWidth*.42):Math.min(256,innerWidth*.195),mh=mw/(backing?2:4)
   renderer.setViewport((innerWidth-mw)/2,innerHeight-20-mh,mw,mh)
-  const mask=g.vehicle+'-'+rain+!!backing+lot
+  const mask=g.vehicle+'-'+rain+!!backing+lot+(trip&&lot?Math.round(g.steer*80)+'guides':'')
   if(mask!==previousMask){
    previousMask=mask
    ink.clearRect(0,0,512,128)
@@ -589,6 +630,31 @@ export function world(canvas,display){
     ink.fillStyle='#ffda83';ink.textAlign='center';ink.font='bold 9px sans-serif'
     ink.scale(1.65,1);ink.fillText('REAR VIEW',256/1.65,11);ink.restore()
    }
+   if(trip&&lot){
+    // Project the two swept edges of the bumper through the actual mirrored camera.
+    const wheelbase=g.bodyLength-1.47,curvature=Math.tan(g.steer)/wheelbase
+    const axle=shift(g,0,-wheelbase/2)
+    ink.lineWidth=1.6
+    for(const side of [-1,1]){
+     let last
+     for(let k=1;k<=30;k++){
+      const d=-k*.2,a=d*curvature
+      const mid=shift({...axle,h:g.h+a/2},0,a?2*Math.sin(a/2)/curvature:d)
+      const p=shift({...mid,h:g.h+a},side*.96,-.735)
+      const v=new T.Vector3(p.x,elevation(p.x,p.z)+.035,p.z).project(rear)
+      const pos=[256*(1-v.x),64*(1-v.y)]
+      if(last){
+       ink.strokeStyle=k<=6?'#ff6447':k<=14?'#ffda57':'#52f5ba'
+       ink.beginPath();ink.moveTo(...last);ink.lineTo(...pos);ink.stroke()
+      }
+      last=pos
+     }
+    }
+    if(rain||g.life.flurries){
+     ink.fillStyle='#5f514653'
+     for(let j=0;j<20;j++){ink.beginPath();ink.ellipse(j*97%512,j*j*23%128,4+j%9,2+j%4,0,0,7);ink.fill()}
+    }
+   }
    if(!backing&&g.vehicle==='van'){
     for(let i=0;i<4;i++){
      const h=[62,41,57,76][i]
@@ -603,7 +669,7 @@ export function world(canvas,display){
   obstruction.visible=false
   for(const view of flanks){
    const sw=innerWidth*(g.life.check?.18:.106),sh=sw*.54
-   renderer.setViewport(innerWidth*(view.side<0?.014:.88),innerHeight*.42-sh,sw,sh)
+   renderer.setViewport(view.side<0?innerWidth*.014:innerWidth*.986-sw,innerHeight*.42-sh,sw,sh)
    reflection.material.map=view.glass.texture
    renderer.render(overlay,flat)
   }

@@ -2,7 +2,7 @@ import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {X,towns,spur,taper} from './roadcraft.mjs'
 
 const paint=0xf2f1df,tar=0x454b50,gold=0xffbc35,rail=0xb1bbc0
-export function roadView(scene){
+export function roadView(scene,roadMat){
  const tiles=new Map(),unit=new T.BoxGeometry(),flat=new T.PlaneGeometry()
  function build(road,index,connector){
   const group=new T.Group(),batch=new Map(),dummy=new T.Object3D()
@@ -112,7 +112,9 @@ export function roadView(scene){
    for(const side of [-1,1])box(tx+(road.back?1.7*side:0),.03,tz+(road.back?0:1.7*side),road.back?.18:9,.03,road.back?9:.18,gold)
   }
   for(const [color,matrices] of batch){
-   const m=new T.InstancedMesh(unit,new T.MeshLambertMaterial({color}),matrices.length)
+   const m=new T.InstancedMesh(unit,color===tar&&roadMat?roadMat:new T.MeshLambertMaterial({color}),matrices.length)
+   if(color===0x839b5e)m.userData.ground=true
+   if(color===tar)m.receiveShadow=true
    matrices.forEach((matrix,i)=>m.setMatrixAt(i,matrix));group.add(m)
   }
   return group
@@ -123,7 +125,7 @@ export function roadView(scene){
    needed.set([g.road.id,j,g.connector||0].join('/'),j)
   for(const [key,group] of tiles)if(!needed.has(key)){
    scene.remove(group);tiles.delete(key)
-   for(const m of group.children){m.material.map?.dispose();m.material.dispose();m.dispose?.()}
+   for(const m of group.children){if(m.material!==roadMat){m.material.map?.dispose();m.material.dispose()}m.dispose?.()}
   }
   for(const [key,j] of needed){
    if(!tiles.has(key))tiles.set(key,build(g.road,j,g.connector))

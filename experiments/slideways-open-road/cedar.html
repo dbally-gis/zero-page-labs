@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedar County · Open Road</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#182524;color:#fff9e9;font:14px system-ui,sans-serif;overflow:hidden}
+#world{position:fixed;inset:0;width:100%;height:100%}
+header,footer,nav,.row,.switch{display:flex;align-items:center;gap:8px}
+header,footer{position:fixed;left:0;right:0;justify-content:space-between;pointer-events:none;padding:18px 22px}
+header{top:0;align-items:flex-start;background:linear-gradient(#07100f66,transparent)}
+footer{bottom:0;background:linear-gradient(transparent,#07100fe6);padding-top:36px}
+header>*,footer>*,aside{pointer-events:auto}
+.panel,aside{background:#111d1ef2;border:1px solid #fff3;border-radius:12px;box-shadow:0 5px 28px #00141436;padding:6px}
+#brand{padding:10px 16px;display:flex;align-items:center;gap:13px}
+#brand i{display:block;width:21px;height:31px;transform:skew(-18deg);border-inline:6px solid #ffa85f}
+h1,b{display:block;margin:0;font-size:16px;letter-spacing:-.3px}
+small,output,code,time{font:600 11px ui-monospace,monospace;letter-spacing:.08em}
+small{color:#ffb46d;text-transform:uppercase}
+button{font:600 13px system-ui;color:inherit;background:transparent;padding:10px 13px;border:none;border-radius:7px;cursor:pointer;white-space:nowrap}
+button:hover{background:#ffffff20}
+button[aria-pressed=true],#play,#retry{background:#ffc078;color:#1f2623}
+button:focus-visible,input:focus-visible{outline:3px solid #68decb}
+.switch{gap:2px}
+#play{min-width:96px}
+nav{flex:1;max-width:950px}
+input{accent-color:#ffb166;min-width:80px;width:100%;cursor:pointer}
+#counter{white-space:nowrap;padding-inline:8px}
+#metrics{position:fixed;right:22px;top:86px;width:320px;font-size:13px;padding:18px;line-height:1.5}
+table{width:100%;font-variant-numeric:tabular-nums;text-align:right;margin:12px 0}
+td:first-child,th:first-child{text-align:left}
+#cue{position:fixed;top:15%;left:50%;transform:translateX(-50%);padding:10px 16px;max-width:580px;text-align:center;line-height:1.55}
+#cue p{margin:3px}
+[hidden]{display:none!important}
+#ready{position:fixed;inset:0;display:grid;place-content:center;background:#142524;font-size:20px}
+@media(max-width:1350px){button{padding:9px 8px;font-size:12px}header,footer{padding:10px}#brand i,#counter span{display:none}nav{gap:3px}#brand{padding:7px 10px}}
+button:disabled{opacity:.6;cursor:default}
+@media(max-width:1050px){footer{flex-wrap:wrap}nav{order:3;flex-basis:100%}#counter{padding:0}#metrics{max-height:55vh;overflow:auto}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="Driver view of Cedar County"></canvas><canvas id="dash" hidden></canvas>
+<header>
+<div class="panel" id="brand"><i></i><div><small>Slideways / Open Road</small><h1>Cedar County</h1></div></div>
+<div class="row panel"><button id="audio" aria-pressed="false">Sound off</button><button id="stats" aria-expanded="false">Compare</button><button id="full" aria-label="Full screen" title="Full screen">⛶</button></div>
+</header>
+<aside id="metrics" hidden>
+<small>Local measurements</small>
+<table><thead><tr><th>Look</th><th>First draw</th><th>FPS</th><th>p95</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="load"></div>
+<p>First draw measures CPU submission. FPS and 95th percentile frame time use playback only. Assets load once for the three looks.</p>
+<button id="bench">Run matched 3 × 8 s pass</button>
+</aside>
+<aside id="cue" hidden><b id="headline"></b><p id="detail"></p><button hidden id="retry">Retry approach</button></aside>
+<footer>
+<div class="panel switch" aria-label="Visual treatment"><button data-tier="0">A · Current</button><button data-tier="1">B · Enhanced</button><button data-tier="2">C · Cinematic</button></div>
+<nav class="panel">
+<button id="play">▶ Watch</button><button id="restart" title="Restart (R)">↺</button>
+<input type="range" aria-label="Route time" min="0" max="90" step=".05" value="0" id="seek">
+<time id="counter">0:00 <span>/ 1:30</span></time>
+<button data-time="5">Walker</button><button data-time="21.5">Drift</button><button data-time="54">Approach</button><button data-time="59.25">Crossing</button>
+</nav>
+<div class="panel"><button id="drive">Take the wheel</button></div>
+</footer>
+<div id="ready">Loading Spring Hollow…</div>
+<script>window.addEventListener('error',e=>{const el=document.getElementById('ready');el.hidden=false;el.textContent=e.message+' · '+e.lineno})</script>
+<script type="module" src="cedar.mjs"></script>
+</body></html>

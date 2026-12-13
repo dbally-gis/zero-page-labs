@@ -13,6 +13,8 @@ test('The impact plays before the report and remains in the clip',()=>{
  assert.equal(g.school.done,false)
  assert.equal(g.life.sound,'bump')
  for(let i=0;i<150;i++)step(g,{},1/90)
+ assert.equal(g.school.done,false)
+ for(let i=0;i<110;i++)step(g,{},1/90)
  assert.ok(g.school.done)
  const frames=g.school.frames.filter(f=>f.life.impact)
  assert.ok(frames.length>25)
@@ -25,7 +27,7 @@ test('Low-speed taps are softer than high-speed crashes with peak headroom',()=>
  const peak=a=>a.reduce((x,v)=>Math.max(x,Math.abs(v)),0)
  assert.ok(peak(loud)<.58&&peak(loud)>peak(soft)*2)
 })
-for(const id of Object.keys(animals).filter(k=>k!=='dog'))test('Cartoon contact preserves control · '+id,()=>{
+for(const id of Object.keys(animals))test('Cartoon contact preserves control · '+id,()=>{
  const g=create('free',.2);setupPractice(g,id,put)
  const o=g.life.encounters[0]
  put(g,edges[o.edge],o.u-1)
@@ -71,24 +73,25 @@ function renderHit(g,graphic=true){
   {get:(o,k)=>o[k]??(()=>{})})
  const canvas={getContext:()=>c},caption={querySelector:k=>labels[k]}
  const render=consequence(canvas,caption,{innerWidth:1280,innerHeight:720,matchMedia:()=>({matches:false})})
- render(g);glassStains(c,g,1280,720,false,graphic);windscreenImpact(c,g,1280,720,false)
+ render(g);drops.length=0 // Count only windshield marks, excluding the cartoon eyes.
+ glassStains(c,g,1280,720,false,graphic);windscreenImpact(c,g,1280,720,false)
  return {drops,words,caption:!caption.hidden}
 }
 test('traffic spatter follows closing speed and reproduces on replay without the pedestrian caption',()=>{
  const g=newDrive(.2);g.v=11
- const b={v:10,h:g.h,turn:Math.PI}
+ const b={v:10,h:g.h+Math.PI,turn:Math.PI}
  impact(g,closingSpeed(g,b),1,'',true);g.elapsed+=.3
  const first=renderHit(g)
  assert.ok(first.drops.length>100);assert.equal(first.caption,false)
  assert.deepEqual(renderHit(structuredClone(g)),first)
  assert.equal(renderHit(g,false).drops.length,0)
- b.turn=0;impact(g,closingSpeed(g,b),1,'',true);g.elapsed+=.3
+ b.h=g.h;b.turn=0;impact(g,closingSpeed(g,b),1,'',true);g.elapsed+=.3
  assert.equal(renderHit(g).drops.length,0)
  impact(g,22);g.elapsed+=.3
  assert.equal(renderHit(g).drops.length,0)
 })
 test('wildlife gets a comic burst without blood, including cattle',()=>{
- for(const type of ['duck','squirrel','cow','opossum','armadillo','deer','raccoon']){
+ for(const type of ['duck','dog','squirrel','cow','opossum','armadillo','deer','raccoon']){
   const g=newDrive(.1)
   impact(g,16,1,contactKind(type));g.elapsed+=.4
   const fx=renderHit(g)
@@ -97,7 +100,7 @@ test('wildlife gets a comic burst without blood, including cattle',()=>{
  }
 })
 test('serious contacts retain the debrief with blood disabled',()=>{
- for(const type of ['person','guard','worker','child','bike','dog']){
+ for(const type of ['person','guard','worker','child','bike']){
   const g=newDrive(.2)
   impact(g,14,0,contactKind(type));g.elapsed+=1
   assert.deepEqual(renderHit(g,false),{drops:[],words:[],caption:true})
@@ -188,4 +191,123 @@ test('hard impacts scatter glass after the first second and duck the cabin smoot
  assert.ok(data.slice(72000).some(n=>Math.abs(n)>.015))
  assert.ok(data.slice(-4800).every(n=>Math.abs(n)<.001))
  assert.ok(crunch(48000,1,true).every(n=>Math.abs(n)<.33))
+})
+
+import {reaction} from '../experiments/slideways-open-road/witness.mjs'
+test('Cyclist preview strikes the rider through normal physics and stops',()=>{
+ const clip=impactPreview('rider')
+ const g=clip.at(-1)
+ assert.equal(g.life.impact.species,'cyclist')
+ assert.equal(g.bumps,1)
+ assert.equal(g.life.sound,'critical')
+ assert.ok(clip.some(f=>f.actors.some(a=>a.type==='bike')))
+ assert.ok(g.elapsed-g.life.impact.at>=4.2)
+})
+test('Witness sounds are bounded and the bicycle has a separate metallic tail',()=>{
+ const a=reaction(44100,false),b=reaction(44100,true)
+ assert.ok(a.every(x=>Math.abs(x)<.221))
+ assert.ok(b.every(x=>Math.abs(x)<.221))
+ assert.ok(a.subarray(6000,28000).some(x=>Math.abs(x)>.04))
+ assert.deepEqual(a,reaction(44100,false))
+ assert.notDeepEqual(a.slice(70000,80000),b.slice(70000,80000))
+})
+test('Human impact strokes replay identically and stay off for a parking contact',()=>{
+ const g=newDrive(.2)
+ impact(g,18,-1,'cyclist');g.elapsed+=.37
+ const first=renderHit(g)
+ assert.ok(first.drops.length>350)
+ assert.deepEqual(first,renderHit(structuredClone(g)))
+ g.life.impact.parkingTip='Check both ways'
+ assert.equal(renderHit(g).drops.length,0)
+})
+test('Only adult street contacts get the delayed family line',()=>{
+ for(const species of ['cyclist','pedestrian','child','dog']){
+  const g=newDrive(.12),labels={strong:{},p:{},b:{},em:{hidden:true}}
+  const c=new Proxy({createRadialGradient:()=>({addColorStop(){}})},{get:(o,k)=>o[k]??(()=>{})})
+  const view=consequence({getContext:()=>c},{querySelector:k=>labels[k]},
+   {innerWidth:1280,innerHeight:720,matchMedia:()=>({matches:false})})
+  impact(g,12,1,species);g.elapsed+=1;view(g)
+  assert.equal(labels.em.hidden,true)
+  g.elapsed+=1;view(g)
+  if(species==='dog')assert.equal(labels.em.textContent,undefined)
+  else assert.equal(labels.em.hidden,species==='child')
+ }
+})
+
+import {cast,gagTime} from '../experiments/slideways-open-road/cartoon.mjs'
+for(const [kind,[,,first,second]] of Object.entries(cast)){
+ test('Animal preview · '+kind+' keeps both punchlines and leaves the car intact',()=>{
+  const frames=impactPreview(kind),start=frames[0],end=frames.at(-1),fx=end.life.impact
+  assert.equal(fx.species,kind)
+  assert.equal(end.bumps,1)
+  assert.equal(end.life.wear,start.life.wear)
+  assert.equal(end.life.damage,start.life.damage)
+  assert.ok(!end.life.fracture&&!end.life.crush&&!fx.serious)
+  assert.ok(end.trip>frames.find(f=>f.life.impact).trip+5)
+  assert.ok(end.v>0)
+  const gag=age=>renderHit({...end,elapsed:fx.at+age})
+  assert.deepEqual(gag(.4),{drops:[],words:[first],caption:false})
+  assert.deepEqual(gag(1.55).words,[second])
+  assert.deepEqual(gag(gagTime+.01).words,[])
+ })
+}
+test('Animal reaction precedes the driver and mute cancels the scheduled punchline',async t=>{
+ const clips=[]
+ const prior=globalThis.document
+ globalThis.document={getElementById:()=>null}
+ t.after(()=>{globalThis.document=prior})
+ t.mock.method(globalThis,'fetch',async url=>({arrayBuffer:async()=>url}))
+ const param={setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}}
+ const node=()=>({playbackRate:{},pan:{},gain:param,frequency:param,connect(){return this},
+  start(time){if(this.buffer){this.time=time;clips.push(this)}},stop(){this.stopped=true}})
+ const audio={currentTime:0,decodeAudioData:async name=>({name,duration:1}),createOscillator:node,
+  createGain:node,createBufferSource:node,createStereoPanner:node}
+ const play=roadSound(audio)
+ await new Promise(resolve=>setImmediate(resolve))
+ for(const [kind,config] of Object.entries(cast)){
+  const g=newDrive(.1)
+  impact(g,12,.5,kind)
+  play(g,true);play(g,true)
+  assert.equal(clips.length,2)
+  assert.ok(clips[0].buffer.name.endsWith(config[4]+'.mp3'))
+  assert.match(clips[1].buffer.name,/driver-/)
+  assert.ok(clips[1].time>=clips[0].time+1/config[5])
+  play(g,false);assert.ok(clips.every(clip=>clip.stopped))
+  clips.length=0
+ }
+})
+
+import {hardStrike,airbag} from '../experiments/slideways-open-road/hard-hit.mjs'
+
+function severeMarks(species,graphic=true,t=.32,options={},reduced=false){
+ const marks=[]
+ const c=new Proxy({createRadialGradient:()=>({addColorStop(){}}),
+  fill(){marks.push(typeof this.fillStyle==='string'?this.fillStyle:'gradient')},ellipse(...args){marks.push(args)}},
+  {get:(o,k)=>o[k]??(()=>{})})
+ const fx={species,traffic:!species,force:.9,at:5,side:-1,...options}
+ for(const draw of [hardStrike,airbag])draw(c,fx,t,1280,720,reduced,graphic)
+ return marks
+}
+test('hard contacts have distinct repeatable marks with optional blood',()=>{
+ for(const [species,color] of [['','#820519cd'],['pedestrian','#9c0013'],['cyclist','#6d0109da']]){
+  const marks=severeMarks(species)
+  assert.ok(marks.includes(color))
+  assert.deepEqual(marks,severeMarks(species))
+  assert.ok(!severeMarks(species,false).includes(color))
+  assert.deepEqual(severeMarks(species,true,5),[])
+  assert.deepEqual(severeMarks(species,true,.3,{parkingTip:'Stop'}),[])
+  assert.deepEqual(severeMarks(species,true,.3,{force:.2}),[])
+  assert.deepEqual(severeMarks(species,true,.25,{},true),severeMarks(species,true,.62,{},true))
+ }
+ assert.ok(severeMarks('cyclist',false).includes('#ffb320'))
+ assert.deepEqual(severeMarks('pedestrian',false),[])
+ for(const species of ['child','dog','squirrel','duck'])assert.deepEqual(severeMarks(species),[])
+})
+test('hard contact mixes stay bounded with separate transients',()=>{
+ for(const profile of ['traffic','pedestrian','cyclist']){
+  const adult=profile!=='traffic',mix=crunch(24000,.9,adult,profile)
+  assert.ok(mix.every(x=>Math.abs(x)<(adult?.33:.58)))
+  assert.notDeepEqual(mix,crunch(24000,.9,adult))
+  assert.deepEqual(crunch(24000,.2,adult,profile),crunch(24000,.2,adult))
+ }
 })

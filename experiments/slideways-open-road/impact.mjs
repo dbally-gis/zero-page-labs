@@ -1,22 +1,28 @@
 import {clamp} from './drive.mjs'
-
-const words={cow:'MOOOVE!',duck:'QUAAACK!',squirrel:'NUTS!',armadillo:'CLONK!',opossum:'EEK!',deer:'OH DEER!',raccoon:'YIKES!'}
-const kinds={child:'child',guard:'pedestrian',worker:'pedestrian',person:'pedestrian',dog:'dog',motorcycle:'cyclist',bike:'cyclist'}
+import {cast} from './cartoon.mjs'
+const kinds={child:'child',guard:'pedestrian',worker:'pedestrian',person:'pedestrian',motorcycle:'cyclist',bike:'cyclist'}
 export function contactKind(type){
- return kinds[type]|| (Object.hasOwn(words,type)?type:'')
+ return kinds[type]|| (Object.hasOwn(cast,type)?type:'')
 }
 export function closingSpeed(g,b){
- const v=b.v||0,angle=b.h-g.h+(b.turn||0)
+ const v=b.v||0,angle=b.h-g.h // stage() already folds turns into the world heading
  return Math.hypot(g.v-v*Math.cos(angle),v*Math.sin(angle))
 }
-export function impact(g,speed,side=0,species='',traffic=false){
+export function humanStrike(fx){
+ return fx?.species==='pedestrian'||fx?.species==='cyclist'
+}
+export function impact(g,speed,side=0,species='',traffic=false,target=null){
  const l=g.life
  if(!l)return
  const force=clamp(Math.abs(speed)/23,.09,1)
- const serious=['pedestrian','dog','cyclist','child'].includes(species)
+ const serious=['pedestrian','cyclist','child'].includes(species)
  l.impact={at:g.elapsed,force,side:clamp(side,-1,1),species,serious,traffic:traffic&&!species,speed:Math.abs(speed),braking:!!l.pedal,auto:!!l.autoBrake}
+ if(target&&Object.hasOwn(cast,species)){
+  const group=g.actors?.includes(target)?'actors':'community'
+  l.impact.animal={group,index:g[group]?.indexOf(target),x:target.x,z:target.z,h:g.h}
+ }
  // Replace damage records instead of mutating them: clip frames share their references.
- if(force>.43&&(traffic||serious)&&force>=(l.fracture?.force||0))l.fracture=l.impact
+ if(force>.43&&((traffic&&!species)||serious)&&force>=(l.fracture?.force||0))l.fracture=l.impact
  if(force>.43&&traffic&&!species&&force>=(l.crush?.force||0))l.crush=l.impact
  l.soundAt=g.elapsed
  if(serious){
@@ -26,6 +32,11 @@ export function impact(g,speed,side=0,species='',traffic=false){
  l.sound=species?'animal':'bump'
  if(species)l.species=species
  else l.shock=force
+}
+export function reportDelay(fx,ordinary){
+ // Leave room for the longest animal voice and the driver's response.
+ if(fx.traffic&&fx.force>.43)return Math.max(ordinary,2.8)
+ return fx.serious?4.2:Object.hasOwn(cast,fx.species)?3.6:ordinary
 }
 export function restoreBody(l){
  delete l.fracture;delete l.crush;delete l.impact
@@ -51,37 +62,12 @@ export function recoil(g){
  const fx=g.life?.impact
  if(!fx||fx.species&&!fx.serious||g.walk)return 0
  const t=g.elapsed-fx.at
- return t<0||t>.86?0:fx.force*Math.exp(-5*t)*(Math.sin(36*t)+.31*Math.sin(91*t))
-}
-function burst(c,count,r,inner){
- c.beginPath()
- for(let i=0;i<count*2;i++){
-  const a=i*Math.PI/count,d=i%2?inner:r*(1+.09*Math.sin(i*17))
-  c.lineTo(Math.cos(a)*d,Math.sin(a)*d)
- }
- c.closePath();c.fill();c.stroke()
-}
-function comic(c,fx,t,w,h){
- const side=fx.side<0?-1:1
- const scale=Math.min(w/1340,h/735)
- const pop=1-Math.exp(-11*t)*Math.cos(25*t)
- c.globalAlpha=clamp((1.22-t)*5,0,1)
- c.translate(w*(.5+side*(.15+.16*Math.min(1,t*1.6))),h*(.5-.23*Math.sin(t*2.15)))
- c.scale(scale*pop,scale*pop)
- c.rotate(side*(.14-.29*t))
- c.lineJoin='round';c.strokeStyle='#231933'
- for(let i=0;i<7;i++){
-  const a=i*2.4+t*side,r=93+25*Math.sin(i+6*t)
-  c.save();c.translate(Math.cos(a)*r*1.6,Math.sin(a)*r);c.rotate(a+t*5)
-  c.fillStyle=i%2?'#ffd937':'#fff7c2';c.lineWidth=2.5;burst(c,5,13,6);c.restore()
- }
- c.save();c.scale(1.83,1)
- c.lineWidth=4;c.fillStyle='#ff7040';burst(c,15,73,44)
- c.fillStyle='#ffe354';c.lineWidth=2;burst(c,15,59,38)
- c.restore()
- c.font='italic 1000 41px Arial';c.textAlign='center';c.textBaseline='middle'
- const word=words[fx.species]||'BOING!'
- c.lineWidth=8;c.strokeText(word,0,4,211);c.fillStyle='#fffcdf';c.fillText(word,0,2,211)
+ if(t<0||t>.86)return 0
+ const severe=fx.force>.43&&!fx.parkingTip&&(fx.traffic||humanStrike(fx))
+ const recoil=(severe?1.32:1)*fx.force*Math.exp(-5*t)*(Math.sin(36*t)+.31*Math.sin(91*t))
+ if(!humanStrike(fx)||t<.12)return recoil
+ const age=t-.12
+ return recoil-fx.force*.64*Math.exp(-8*age)*Math.sin(28*age)
 }
 // Stable radial fractures, with the same pattern when replayed or scrubbed.
 export function windscreenImpact(c,g,w,h,reduce){
@@ -90,9 +76,7 @@ export function windscreenImpact(c,g,w,h,reduce){
  if(!fx||fx===glass||fx.at===glass?.at)return
  const t=g.elapsed-fx.at
  if(t<0||t>2.8||fx.serious)return
- if(fx.species){
-  if(t<1.22){c.save();comic(c,fx,reduce?.48:t,w,h);c.restore()}
- }else drawStrike(c,fx,t,w,h,reduce,false)
+ if(!fx.species)drawStrike(c,fx,t,w,h,reduce,false)
 }
 function drawStrike(c,fx,t,w,h,reduce,persistent){
  c.save()
@@ -150,7 +134,7 @@ function drawStrike(c,fx,t,w,h,reduce,persistent){
 }
 
 // A short, peak-bounded mix of crumple transients, panel resonance and loose glass.
-export function crunch(rate,force,serious=false){
+export function crunch(rate,force,serious=false,profile=''){
  const hard=force>.43
  const samples=new Float32Array(Math.ceil(rate*(hard?2.85:1.12)))
  let seed=719,low=0
@@ -171,8 +155,40 @@ export function crunch(rate,force,serious=false){
   samples[i]=(.15+.85*force)*(.76*thud+shell*(.32*bend+fold*(low*2+n*.56)+force*.16*ring+force*.43*scrape)+force*.86*slam)
  }
  if(hard){
-  // A dense initial break followed by individual fragments bouncing on the dash.
   const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+  // A low secondary slam follows the brittle onset. Mix before the peak limiter.
+  if(profile){
+   const at=profile==='traffic'?.184:.124
+   for(let i=Math.ceil(rate*at);i<rate*(at+.55);i++){
+    const u=i/rate-at
+    samples[i]+=force*Math.exp(-10*u)*(.83*Math.sin(6.283*(36*u+1.55*(1-Math.exp(-59*u))))+.53*Math.sin(6.283*76*u))
+   }
+  }
+  if(profile==='traffic'&&force>.59){
+   // The sharp inflator discharge falls away into escaping gas.
+   let prev=0
+   for(let i=Math.floor(rate*.018);i<rate*.8;i++){
+    const u=i/rate-.018,n=rand()-.5
+    samples[i]+=force*(n-prev)*(.93*Math.exp(-47*u)+.22*Math.exp(-5*u))
+    prev=n
+   }
+  }else if(profile==='pedestrian'||profile==='cyclist'){
+   // Offset the brittle break, low slap and scattered wet impacts on the glass.
+   const rider=profile==='cyclist'
+   for(let j=0;j<64;j++){
+    const at=j<3?[.067,.115,rider?.213:.171][j]:.105+rand()**2*.55
+    const decay=j<3?28:55+rand()*155,hz=j<3?87:130+rand()*490
+    const amp=force*(j<3?1.18:.47*rand())/(1+at*2)
+    let body=0
+    for(let i=Math.ceil(rate*at);i<rate*(at+5/decay);i++){
+     const u=i/rate-at,n=rand()*2-1
+     body+=.24*(n-body)
+     const bend=Math.sin(6.283*hz*u*(.5+Math.exp(-u*decay)))
+     samples[i]+=amp*Math.exp(-u*decay)*(body*2.4+.54*bend+n*Math.exp(-210*u))
+    }
+   }
+  }
+  // A dense initial break followed by individual fragments bouncing on the dash.
   for(let j=0;j<Math.floor(force*(serious?53:138));j++){
    let at=.035+rand()**3*1.96,delay=.055+rand()*.16
    const freq=1350+rand()*4720,decay=21+rand()*68
@@ -192,9 +208,10 @@ export function crunch(rate,force,serious=false){
 }
 export function cabinGain(g){
  const fx=g.life?.impact
- if(!fx||fx.species&&!fx.serious)return 1
+ if(!fx)return 1
  const t=g.elapsed-fx.at
  if(t<0)return 1
+ if(Object.hasOwn(cast,fx.species))return .32+.68*clamp((t-2.55)/.9,0,1)
  const hold=fx.serious?3.5:.15+fx.force*.62
  const recovery=clamp((t-hold)/(fx.serious?.7:1.35),0,1)
  return 1-(fx.serious?.975:.91*fx.force)*(1-recovery*recovery*(3-2*recovery))

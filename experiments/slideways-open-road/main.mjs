@@ -1,10 +1,13 @@
 import {turns,courseDrive,courseStep} from './roadcraft.mjs'
 import {mock,nextTask,gradePart,teach} from './examiner.mjs'
+import {cedarLight} from './cedar-light.mjs'
+import {cast} from './cartoon.mjs'
 import {impactPreview,intensity,newDrive,driveStep,service,tune} from './anything.mjs'
 import {spray} from './sight.mjs'
 import {countyLight} from './community.mjs'
 import {academy,freeze} from './study.mjs'
 import {consequence} from './consequence.mjs'
+import {locations} from './parking-trip.mjs'
 import {yard,yardStep,drillsLow} from './maneuvers.mjs'
 import {measurements,challenges} from './pressure.mjs'
 import {planPractice,coach,skills,readProfile,resetProfile,tally,recommendation,record} from './coach.mjs'
@@ -39,7 +42,7 @@ $('blood').onclick=()=>{
  $('blood').setAttribute('aria-pressed',String(graphic))
 }
 let render
-try{render=world($('world'),display)}catch(error){
+try{render=world($('world'),display,cedarLight,true)}catch(error){
  $('title').textContent='WebGL unavailable'
  $('description').textContent='Open this drive in a desktop browser with graphics acceleration enabled.'
  $('go').disabled=true
@@ -141,17 +144,22 @@ for(const [id,[name]] of Object.entries(catalog)){
 for(const [id,v] of Object.entries(fleet))$('trainingCar').add(new Option(v.name,id))
 $('trainingCar').value='sedan'
 for(const [target,entries] of [['turnCase',turns],['maneuver',drillsLow],['challenge',challenges]])for(const [key,[name]] of Object.entries(entries))$(target).add(new Option(name,key))
-for(const key of ['session','turnCase','examMinutes','maneuver','challenge','lesson','trainingCar','support','tires','voice'])$(key).onchange=menu
+$('maneuver').add(new Option('Parking Lot Free Drive','lot'))
+locations.forEach(([name],j)=>$('lotSite').add(new Option(name,j)))
+function lotOptions(){
+ return {site:$('lotSite').value===''?undefined:Number($('lotSite').value),equipped:$('lotGear').value==='aids'}
+}
+for(const key of ['lotSite','lotGear','session','turnCase','examMinutes','maneuver','challenge','lesson','trainingCar','support','tires','voice'])$(key).onchange=menu
 function matches(){
  const s=g.school
- return s&&!s.done&&s.mode===$('session').value&&(!s.pressure||s.pressure===$('challenge').value)&&(!s.book||s.book.minutes===Number($('examMinutes').value))&&(s.exam||s.mode==='freeway'||s.ids[0]===$(s.road?'turnCase':s.yard?'maneuver':'lesson').value)&&g.assist===Number($('support').value)&&g.vehicle===$('trainingCar').value&&g.life.setup===$('tires').value
+ return s&&!s.done&&(!s.lot||s.lot.equipped===lotOptions().equipped&&(lotOptions().site==null||s.lot.site===lotOptions().site))&&s.mode===$('session').value&&(!s.pressure||s.pressure===$('challenge').value)&&(!s.book||s.book.minutes===Number($('examMinutes').value))&&(s.exam||s.mode==='freeway'||s.ids[0]===$(s.road?'turnCase':s.yard?'maneuver':'lesson').value)&&g.assist===Number($('support').value)&&g.vehicle===$('trainingCar').value&&g.life.setup===$('tires').value
 }
 function startLesson(seed=Math.random(),baseline,book){
  if(!town){save();town={g,weather,wipers}}
  const session=$('session').value,final=session==='final'
  if(session==='mock')g=nextTask(book||mock(seed,$('trainingCar').value,Number($('examMinutes').value)))
  else if(session==='turns'||session==='freeway')g=courseDrive(session==='turns'?$('turnCase').value:'freeway',seed,$('trainingCar').value)
- else if(session==='yard')g=yard($('maneuver').value,seed,$('trainingCar').value)
+ else if(session==='yard')g=yard($('maneuver').value,seed,$('trainingCar').value,lotOptions())
  else if(session==='pressure')g=countyExam(seed,$('trainingCar').value,true,session,{kind:$('challenge').value,baseline})
  else g=['final','county','saturday','focus'].includes(session)?countyExam(seed,$('trainingCar').value,final,session,session==='focus'?(g.school?.focus&&g.school.seed===seed?g.school.focus:planPractice(readProfile())):null):lesson($('session').value,$('lesson').value,seed,Number($('support').value),$('trainingCar').value)
  g.life.setup=$('tires').value
@@ -160,7 +168,8 @@ function startLesson(seed=Math.random(),baseline,book){
   const [clear,n]=tally(readProfile().slice(-5),skill)
   if(n>clear)g.school.historyCue=g.road.high?'Remember your shoulder checks as you merge.':'Think back to your last turn. What could be hidden here?'
  }
- weather=g.school.book?g.school.weather:g.road?1:g.school.pressure==='night'?3:g.school.county?0:({loading:3,mist:7,snow:1,dusk:4,wet:2,spray:2})[g.school.ids[0]]??1
+ weather=g.school.lot?g.school.lot.weather:g.school.book?g.school.weather:g.road?1:g.school.pressure==='night'?3:g.school.county?0:({loading:3,mist:7,snow:1,dusk:4,wet:2,spray:2})[g.school.ids[0]]??1
+ if(g.school.lot)g.school.weather=weather
  wipers=weather===2
  acc=0;audioStart();screen('drive')
 }
@@ -174,7 +183,8 @@ $('targetPractice').onclick=()=>{$('session').value='focus';$('support').value='
 $('retryLesson').onclick=()=>startLesson(g.school.book?.seed??g.school.seed,g.school.baseline)
 $('varyLesson').onclick=()=>{
  const s=g.school
- if(s.market)startLesson((s.seed+(1+Math.floor(Math.random()*6))/7)%1)
+ if(s.lot)startLesson()
+ else if(s.market)startLesson((s.seed+(1+Math.floor(Math.random()*6))/7)%1)
  else if(s.pressure&&s.complete&&!s.baseline)startLesson(s.seed,measurements(s))
  else startLesson()
 }
@@ -210,6 +220,8 @@ function instant(clip){
  replayClip=clip;previous=mode;replayTime=0;screen('replay')
 }
 $('quickRoad').onclick=$('roll').onclick=$('anotherRoad').onclick=roll
+for(const kind of Object.keys(cast))$('critter').add(new Option(kind[0].toUpperCase()+kind.slice(1),kind))
+$('animalGag').onclick=()=>{audioStart();instant(impactPreview($('critter').value))}
 for(const button of document.querySelectorAll('[data-crash]'))button.onclick=()=>{
  audioStart()
  instant(impactPreview(button.dataset.crash))
@@ -218,6 +230,11 @@ function parkRoad(){
  $('session').value='yard';$('maneuver').value='market'
  tabs(false,true);startLesson()
 }
+function lotRoad(seed){
+ $('session').value='yard';$('maneuver').value='lot'
+ tabs(false,true);startLesson(seed)
+}
+$('lotRoad').onclick=()=>lotRoad()
 $('parkRoad').onclick=parkRoad
 $('studyRoad').onclick=()=>tabs(false,true)
 $('exploreRoad').onclick=()=>tabs(false)
@@ -315,6 +332,10 @@ $('route').onclick=()=>{const pin=$('pin').value;$('job').value='free';go(false,
 $('log').onclick=()=>{$('history').hidden=!$('history').hidden}
 function menu(){
  $('menu').classList.toggle('simple',!!g.roam||homeMenu)
+ const lotMenu=schoolMenu&&$('session').value==='yard'&&$('maneuver').value==='lot'
+ const setup=$('lotSetup'),options=$('lotSite').closest('.schoolPair')
+ if(lotMenu&&setup.contains(options))$('yardRow').after(options)
+ if(!lotMenu&&!setup.contains(options))setup.append(options)
  $('driveHome').hidden=!homeMenu;$('roamPanel').hidden=!g.roam
  if(homeMenu||g.roam){simpleMenu();return}
  $('tabs').hidden=false
@@ -350,7 +371,11 @@ function menu(){
    $('description').textContent=plan.skill+' · '+plan.reason+' Drive your own route. Encounters vary with the road.'
    $('stats').textContent='5 min · Manual · Move for 2½ min and cover 500 m'
   }
-  if(mode==='yard'){
+  if(mode==='yard'&&$('maneuver').value==='lot'){
+   $('description').textContent='Park in gold, return to your car, then turn right at the exit.'
+   $('stats').textContent='No time limit · '+($('lotGear').value==='aids'?'Camera + alerts':'Mirrors only')
+   $('help').textContent='↑ Drive · ↓ Brake · B Reverse · ← → Steer · Q / E Look · C Mirrors · R Retry · Space Pause'
+  }else if(mode==='yard'){
    $('description').textContent=drillsLow[$('maneuver').value][1]
    $('stats').textContent='Hold still in gold for 1 s · 2 min limit'
    $('help').innerHTML='↑ Drive · B Reverse + camera · ↓ Brake · ← → Steer<br>Q / E Look · C Mirrors · [ ] Adjust · 1 / 2 Seat · R Retry · Space Pause'
@@ -405,7 +430,7 @@ for(const select of document.querySelectorAll('select'))select.addEventListener(
 function screen(next){
  narrator.stop()
  $('blood').hidden=next==='drive'||next==='replay'
- document.title=g.school?.market?'Slideways Open Road — Market parking lot':'Slideways Open Road — Cedar County'
+ document.title=g.school?.lot?'Slideways Open Road — Parking Lot Free Drive':g.school?.market?'Slideways Open Road — Market parking lot':'Slideways Open Road — Cedar County'
  document.body.classList.toggle('market',!!g.school?.market&&next==='drive')
  mode=next;held.clear();look=mouse=0
  previousFrame=null
@@ -655,7 +680,12 @@ function updateHUD(){
    if(s.announcement&&sound&&$('voice').value==='on')narrator.say(s.announcement)
    s.announcement=''
   }else narrator.update(g,coach&&sound&&$('voice').value==='on')
-  $('keys').textContent=s.road?'↑ Gas　↓ Brake　Z / X Signal　C Mirrors　Q / E Shoulder　Space Pause':s.market?'B Back up　↓ Brake　↑ Forward　Q / E Look　C Mirrors　R Retry　Space Pause':s.yard?'↑ Drive　B Reverse　↓ Brake　Q / E Look　C Mirrors　R Retry':s.mode==='saturday'||s.pressure?'↑ Gas　 ↓ Brake　 ← → Steer　 Z / X Signal　 V Straight　 W Wipers　 Space Pause':'↑ Gas　 ↓ Brake　 ← → Steer　 F Mark hazard　 Q / E Shoulder　 C Mirrors　 Space Pause'
+  $('keys').textContent=s.road?'↑ Gas　↓ Brake　Z / X Signal　C Mirrors　Q / E Shoulder　Space Pause':s.lot?'↑ Drive　↓ Brake　← → Steer　B Reverse　Q / E Look　C Mirrors　R Retry　Space Pause':s.market?'B Back up　↓ Brake　↑ Forward　Q / E Look　C Mirrors　R Retry　Space Pause':s.yard?'↑ Drive　B Reverse　↓ Brake　Q / E Look　C Mirrors　R Retry':s.mode==='saturday'||s.pressure?'↑ Gas　 ↓ Brake　 ← → Steer　 Z / X Signal　 V Straight　 W Wipers　 Space Pause':'↑ Gas　 ↓ Brake　 ← → Steer　 F Mark hazard　 Q / E Shoulder　 C Mirrors　 Space Pause'
+  if(s.lot){
+   const a=g.alert,side=a?.side<0?'LEFT':a?.side>0?'RIGHT':'CENTER'
+   $('destination').textContent=g.sessionLabel+' · '+(g.life.flurries?'Snow':conditions[weather])
+   if(a)$('cue').textContent+=' · '+(a.cross?'Cross traffic':(a.rear?'Rear ':'Front ')+Math.round(a.distance*100)+' cm')+' '+side
+  }
   const marked=s.time-(s.lastMark??-1)<.65
   $('toast').hidden=!g.life.autoBrake&&!marked&&!s.tip&&!s.message
   $('toast').textContent=g.life.autoBrake?'Brake assist':marked?'Marked':s.tip||s.message||''
@@ -705,7 +735,23 @@ function updateHUD(){
 }
 addEventListener('roadtexture',()=>previousFrame=null)
 let previousFrame,last=performance.now(),acc=0
+// Keep a recovery path visible if a renderer failure interrupts the frame loop.
 function frame(now){
+ try{driveFrame(now)}
+ catch(error){
+  held.clear()
+  audio?.suspend()
+  const box=document.createElement('dialog')
+  box.setAttribute('aria-label','Drive interrupted')
+  const message=document.createElement('p'),retry=document.createElement('button')
+  message.textContent='Drive interrupted. '+error.message
+  retry.textContent='Reload Open Road'
+  retry.onclick=()=>location.reload()
+  box.append(message,retry);document.body.append(box);box.showModal()
+  throw error
+ }
+}
+function driveFrame(now){
  const sky=climate(conditions[weather],g.elapsed,g.life),pad=controller()
  if(g.life.days)g.life.days.base=sky.start
  $('paperBtn').hidden=homeMenu||!!g.roam||schoolMenu||!!g.life.practice||!!g.inside
@@ -755,6 +801,14 @@ function frame(now){
   const set=(param,val)=>param.setTargetAtTime(val,t,.07)
   if(mode==='replay')playSounds(view,sound,false,replayClip)
   else playSounds(g,active,mode==='drive'&&sound&&!!g.walk&&!g.inside&&!reading)
+  if(active&&g.alert&&t>=(g.nextBeep||0)){
+   const a=g.alert,tone=audio.createOscillator(),pan=audio.createStereoPanner(),gain=audio.createGain()
+   tone.frequency.value=a.cross?1240:840;pan.pan.value=a.side*.86
+   gain.gain.setValueAtTime(.001,t);gain.gain.linearRampToValueAtTime(.065,t+.008)
+   gain.gain.exponentialRampToValueAtTime(.001,t+.105)
+   tone.connect(gain).connect(pan).connect(audio.destination);tone.start(t);tone.stop(t+.11)
+   g.nextBeep=t+(a.cross?.22:.13+a.distance*.36)
+  }
   const duck=cabinGain(g)
   radio(g,active&&duck>.75,conditions[weather])
   const frequency=fleet[view.vehicle].pitch*view.rpm/25*(1+.043*view.load)
@@ -777,7 +831,7 @@ function frame(now){
   set(roadNoise.gain,active?duck*(g.life.window?1.85:1)*Math.abs(view.v)*(gravel?.019:sky.wet?.008:.004):0)
  }
  const onRoad=mode==='drive'||mode==='replay'
- consequenceView(onRoad||mode==='watch'?view:null)
+ consequenceView(onRoad||mode==='watch'?view:null,graphic)
  if(onRoad&&!$('recall').open)updateHUD()
  const keyframe=[mode,weather,wipers,g.assist,innerWidth,innerHeight].join()
  if(mode==='drive'||mode==='replay'||mode==='watch'||keyframe!==previousFrame){
@@ -797,4 +851,8 @@ if(entry==='free')tabs(false)
 if(entry==='school')tabs(false,true)
 if(entry==='drive')roll()
 if(entry==='market')parkRoad()
+if(entry==='lot'){
+ const trip=new URLSearchParams(location.search).get('trip')
+ lotRoad(/^[0-9]{4}$/.test(trip)?Number(trip)/10000:undefined)
+}
 requestAnimationFrame(frame)

@@ -1,5 +1,6 @@
 import {X,spur,towns} from './roadcraft.mjs'
 import {windscreenImpact,crushShape} from './impact.mjs'
+import {hardStrike} from './hard-hit.mjs'
 import {glassStains} from './consequence.mjs'
 import {windshield,sweep} from './windshield.mjs'
 import {climate} from './climate.mjs'
@@ -93,11 +94,13 @@ export function cockpit(canvas){
    c.save();c.beginPath();c.rect(-118,-70,236,135);c.clip()
    shape(goal,amber,true)
    for(const b of boxes)shape(b,'#87a4aa')
-   if(g.yard.id!=='market')for(const b of g.actors)shape(b,'#b0c3c6')
+   if(g.yard.bays)for(const bay of g.yard.bays)shape(bay,amber,true)
+   if(!g.yard.bays&&g.yard.id!=='market')for(const b of g.actors)shape(b,'#b0c3c6')
    shape({x:g.x,z:g.z,h:g.h,w:1.92,l:g.bodyLength},'#42dcb8')
    c.translate((g.x-x)*scale,(g.z-z)*scale);c.rotate(g.h)
    path([[-4,0],[0,-7],[4,0]],'#122c31',2)
    c.restore()
+   if(g.yard.bays){text(g.lotPhase==='enter'?'PARK IN GOLD':'EXIT  →',0,78,15,amber);return}
    if(g.yard.id==='market'){text('STOP IN GOLD',0,78,15,amber);return}
    text(g.margin<2?Math.max(0,Math.round(g.margin*100))+' CM CLEAR':'PARKING VIEW',0,78,15,g.margin<.35?'#ff8262':amber)
    return
@@ -122,7 +125,7 @@ export function cockpit(canvas){
   text('CEDAR COUNTY',0,-38,9,dim)
   box(-117,48,234,41,9,'#233f3f')
   text(g.school?.final&&dest?(g.school.mode==='saturday'&&pin==='fuel'?'RX LOCKER':dest.label):g.sessionLabel|| (g.life?.practice?'PRACTICE':dest?.label||'FREE DRIVE'),-103,69,13,ivory,'left')
-  if(!dest){text(g.sessionLabel?'':g.life?.practice?'R  RETRY':'J  MAP',103,69,14,amber,'right');return}
+  if(!dest){text(g.roam?'J  REPLAY':g.sessionLabel?'':g.life?.practice?'R  RETRY':'J  MAP',103,69,14,amber,'right');return}
   text(dist< -8?'REVERSE':Math.abs(dist)<8?'STOP':dist>161? (dist/1609).toFixed(1)+' mi':Math.round(dist*3.281)+' ft',103,69,17,amber,'right')
  }
  function draw(g,mode,look,wipers,assist,graphic){
@@ -157,6 +160,8 @@ export function cockpit(canvas){
   }
   windscreenImpact(c,g,w,h,reduced.matches)
   glassStains(c,g,w,h,reduced.matches,graphic)
+  const hit=g.life?.impact
+  if(hit)hardStrike(c,hit,g.elapsed-hit.at,w,h,reduced.matches,graphic)
   for(const i of [0,1]){
    c.save();c.translate(w*(.42+i*.4),edge-8*k)
    c.rotate(wipers?sweep(g.elapsed):.02)

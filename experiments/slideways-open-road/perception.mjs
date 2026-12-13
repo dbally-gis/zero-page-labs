@@ -63,7 +63,7 @@ export function inspect(g,e,t){
   if(d>0||kind&&g.v<.35)continue
   e.hit=true;e.hitAt=g.elapsed;e.contacts++;g.bumps++
   e.impact=closingSpeed(g,b)
-  impact(g,kind?g.v:e.impact,r.side,kind,['car','tractor','panel'].includes(b.type))
+  impact(g,kind?g.v:e.impact,r.side,kind,['car','tractor','panel'].includes(b.type),b)
   if(!kind)g.life.damage=Math.min(.85,(g.life.damage||0)+.025*e.impact)
   g.v=0;g.cruise=0
   return
