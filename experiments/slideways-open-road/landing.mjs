@@ -1,0 +1,16 @@
+// Keep ordinary direct links and the still image available while WebGL starts.
+async function livingPreview(){
+ const [{world},{cedarLight},{front}]=await Promise.all([import('./world.mjs'),import('./cedar-light.mjs'),import('./front.mjs')])
+ const display=document.createElement('canvas')
+ const preview=front(world(document.getElementById('world'),display,cedarLight,true))
+ function frame(now){
+  try{preview.draw(now);requestAnimationFrame(frame)}
+  catch(error){fallback(error)}
+ }
+ frame(performance.now())
+}
+function fallback(error){
+ console.warn('Scenery unavailable',error)
+ document.getElementById('world').hidden=document.getElementById('still').hidden=true
+}
+livingPreview().catch(fallback)

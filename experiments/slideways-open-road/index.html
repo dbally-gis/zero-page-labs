@@ -8,38 +8,29 @@
 <meta name="description" content="Take the wheel in Cedar County. Practice spotting hazards in 58 driving lessons, replay close calls or explore freely in your desktop browser.">
 <link rel="canonical" href="https://zeropagelabs.com/experiments/slideways-open-road/">
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="landing.css">
-</head>
-<body id="top">
-<a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/" aria-label="Zero Page Labs home"><span class="brand-mark" aria-hidden="true">ø</span><span>ZERO PAGE<br>LABS</span></a><nav aria-label="Main navigation"><a href="/thumbwords/">Thumbwords</a><a href="/chroma-run/">Chroma Run</a><a href="/watchfaces/">Watchfaces</a><a href="/gridcore/">Gridcore</a><a href="/experiments/">Experiments</a><a href="/notes/">Notes</a><a href="/#about">The human</a></nav><span class="header-note"><i></i> INDEPENDENT & CURIOUS</span></header>
-<main class="wrap" id="main">
-<section class="road-hero">
-<div>
-<a class="back-link" href="/experiments/">← All experiments</a>
-<h1>Slideways<br><span class="serif">Open Road</span></h1>
-<p>A storm rolls in. The van ahead stops. Something moves behind it. Take the wheel in Cedar County and see what happens next.</p>
-<div class="launch">
-<a href="./drive.html?mode=drive">Just Drive <span aria-hidden="true">↗</span></a>
-<a href="./drive.html?mode=lot">Parking Lot Free Drive <span aria-hidden="true">↗</span></a>
-<a href="./drive.html?mode=market">Quick backing drill <span aria-hidden="true">↗</span></a>
-<a href="./drive.html?mode=school">Driver School <span aria-hidden="true">↗</span></a>
-<a href="./drive.html?mode=free">Explore Cedar County <span aria-hidden="true">↗</span></a>
+</head><body class="roadLanding">
+<main id="main">
+<canvas id="world" aria-hidden="true"></canvas>
+<a class="labLink" href="/experiments/">← Zero Page Labs</a>
+<div class="front" id="driveHome">
+<div class="routes"><div class="routeBrand"><em></em> SLIDEWAYS <span>/</span> CEDAR COUNTY</div>
+<h1>Open Road</h1>
+<div class="routeList" aria-label="Driving modes" role="group">
+<a href="./drive.html?mode=drive" data-scene="drive"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19 9 5h6l6 14M12 5v3m0 4v2m0 3v3"/></svg><span><b>Just Drive</b><small>Traffic, weather and unexpected encounters</small></span><i aria-hidden="true">↗</i></a>
+<a href="./drive.html?mode=predict" data-scene="predict"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12ZM15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg><span><b>Predict the Hazard</b><small>Read the scene before it unfolds</small></span><i aria-hidden="true">↗</i></a>
+<a href="./drive.html?mode=school" data-scene="school"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5ZM6 11v5q6 5 12 0v-5m4-3v8"/></svg><span><b>Driver School</b><small>58 lessons with live coaching or feedback</small></span><i aria-hidden="true">↗</i></a>
+<a href="./drive.html?mode=challenges" data-scene="challenges"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20h18M6 20l4-16h4l4 16M9 9h6m-8 6h10"/></svg><span><b>Driving Challenges</b><small>Parking, turns, freeway merges and pressure</small></span><i aria-hidden="true">↗</i></a>
+<a href="./drive.html?mode=exam" data-scene="exam"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9ZM8 14l3 3 5-6"/></svg><span><b>Driving Exam</b><small>Timed routes and a printable review</small></span><i aria-hidden="true">↗</i></a>
+<a href="./drive.html?mode=free" data-scene="free"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2ZM9 3v15m6-12v15"/></svg><span><b>Explore Cedar County</b><small>Choose a car, a destination and the weather</small></span><i aria-hidden="true">↗</i></a>
+<a href="./drive.html?mode=mayhem" data-scene="mayhem"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7Z"/></svg><span><b>Mayhem</b><small>Scrapyard demolition · 90 seconds</small></span><i aria-hidden="true">↗</i></a>
+</div></div>
+<div class="postcard"><small id="roadType">CEDAR COUNTY　 /　 01</small><strong id="roadName">Spring Hollow Dr</strong><span id="roadTime">Sunrise</span></div>
+<button id="still" type="button" aria-pressed="false">Ⅱ　Pause scenery</button>
 </div>
-<small>Free · No sign-up · Desktop keyboard + WebGL</small>
-<small>Includes graphic simulated blood, gore and screams. Pause for blood and sound controls.</small>
-</div>
-<figure>
-<img src="/assets/open-road-drive.jpg" width="1890" height="940" alt="Behind the wheel on Spring Hollow Drive at sunrise, with a walker on the right and traffic ahead.">
-<figcaption><span>Spring Hollow Drive</span><span>06:47 AM &nbsp; / &nbsp; 28 MPH</span></figcaption>
-</figure>
-</section>
-<section class="trip" aria-label="Ways to practice">
-<article><b>01 / Just Drive</b><h2>Anything can happen.</h2><p>Start somewhere new. Weather changes, traffic builds and wildlife crosses. Pause to change the pace or replay a close call.</p></article>
-<article><b>02 / Driver School</b><h2>Learn the signs.</h2><p>Choose from 58 hazard lessons, practice six turns, join I-17 or take a timed mock exam.</p></article>
-<article><b>03 / Explore Cedar County</b><h2>Take the long way.</h2><p>Pick a vehicle and set out for the diner. Try the same streets in rain or after dark. Keep an eye out for the last duck in line.</p></article>
-</section>
-<section class="road-keys" aria-label="Keyboard controls"><strong>At the wheel</strong>
-<span><kbd>↑</kbd> Gas</span><span><kbd>↓</kbd> Brake</span><span><kbd>←</kbd> <kbd>→</kbd> Steer</span><span><kbd>Space</kbd> Pause</span><span><kbd>?</kbd> Help</span></section>
-<footer class="road-foot"><p>Open Road is a practice simulation. Its results can’t assess your fitness to drive. Collisions can be intense. Blood effects can be turned off.</p><a href="../slideways/">Try the original Slideways ↗</a></footer>
-</main></body></html>
+<div class="frontNotes">Free · Desktop keyboard + WebGL　 /　 Simulated collisions include graphic effects and screams.</div>
+</main>
+<footer><details><summary>Controls &amp; practice shortcuts</summary><p>↑ Gas　 ↓ Brake　 ← → Steer　 Space Pause　 ? Help</p>
+<a href="./drive.html?mode=lot">Parking Lot Free Drive</a> · <a href="./drive.html?mode=market">Quick backing drill</a> · <a href="../slideways/">Original Slideways</a>
+<p>Practice only. Results can’t assess fitness to drive. Sound and graphic effects can be turned off in the simulator.</p></details></footer>
+<script type="module" src="landing.mjs"></script></body></html>

@@ -37,6 +37,7 @@ def build(esbuild: str, revision: str | None) -> str:
         data = b64encode(sound(name, revision)).decode()
         media.append(f'<audio hidden preload="none" id="{name}" src="data:audio/mpeg;base64,{data}"></audio>')
     for src, replacement in [
+        ('<link rel="stylesheet" href="landing.css">', "<style>" + (ROAD / "landing.css").read_text() + "</style>"),
         ('<link rel="stylesheet" href="road.css">', f"<style>{css}</style>"),
         ('<script type="module" src="main.mjs"></script>', "".join(media) + f"<script>{js}</script>"),
     ]:

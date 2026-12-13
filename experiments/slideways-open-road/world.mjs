@@ -46,6 +46,7 @@ function texture(grass){
 }
 import {contactScene,reviewShot} from './contact-motion.mjs'
 import {recoil} from './impact.mjs'
+import {breakers} from './breaker-view.mjs'
 export function world(canvas,display,extension,cinematic=false){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
@@ -437,8 +438,9 @@ export function world(canvas,display,extension,cinematic=false){
  }
  resize();window.addEventListener('resize',resize)
  const study=extension?.({scene,renderer,roadMat,land,cam,ambient,sun,sky,beam},cinematic)
- let treatment
+ let treatment,arena
  return function render(g,mode,look){
+  if(g.arcade){arena??=breakers(renderer);arena(g);return}
   if(treatment!==g.treatment){mirrorTime=-1;treatment=g.treatment}
   if(g.inside){room(g);return}
   const skyWeather=climate(mode,g.elapsed,g.life)
@@ -515,6 +517,13 @@ export function world(canvas,display,extension,cinematic=false){
     if(other)cam.position.set(other.x,elevation(other.x,other.z)+(other.type==='child'?1.05:other.type==='dog'?.55:1.63),other.z)
     cam.lookAt(g.x,elevation(g.x,g.z)+1,g.z)
    }else cam.lookAt(aim.x,elevation(aim.x,aim.z)+1,aim.z)
+  }
+  if(g.preview){
+   const a=shift(g,g.preview.side,-g.preview.distance),aim=shift(g,0,2)
+   cam.fov=42;cam.updateProjectionMatrix()
+   cam.position.set(a.x,elevation(a.x,a.z)+g.preview.height,a.z)
+   cam.lookAt(aim.x,elevation(aim.x,aim.z)+1.02,aim.z)
+   cam.rotateY(.19)
   }
   if(g.roadsideImpact){
    const fx=g.life.impact

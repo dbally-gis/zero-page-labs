@@ -84,7 +84,7 @@ export function playerCar(scene){
  return (g,visible,roll,lights)=>{
   car.visible=visible
   if(!visible)return
-  car.position.set(g.x,elevation(g.x,g.z)+.026,g.z);car.rotation.set(grade(g),-g.h,roll,'YXZ')
+  car.position.set(g.x,g.arcade?(g.lift||0)+.026:elevation(g.x,g.z)+.026,g.z);car.rotation.set(g.arcade?0:grade(g),-g.h,roll,'YXZ')
   const truck=g.vehicle==='truck',wagon=['wagon','suv'].includes(g.vehicle),damage=g.life.damage||0
   cargo.visible=g.vehicle==='van'
   const fold=crushShape(g)

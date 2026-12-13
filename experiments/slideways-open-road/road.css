@@ -201,8 +201,7 @@ nav{z-index:5}
 
 #driveHome[hidden],#roamPanel[hidden],#tabs[hidden],#menu.simple>.buttons,#menu.simple>#stats,#menu.simple>#resumeNote{display:none}
 #menu.simple{width:min(465px,46vw);padding:clamp(17px,2.4vh,26px)}
-#roll,#backWheel{background:var(--gold);color:#122526}
-#roll{display:flex;justify-content:space-between;width:100%;padding:15px 19px;font-size:21px;margin:19px 0 10px}
+#backWheel{background:var(--gold);color:#122526}
 #roamPanel select{padding:9px;margin:5px 0}
 #roamPanel .buttons{display:flex;gap:6px;align-items:center}
 #roamPanel button,#driveHome .buttons button{flex:1;font-size:13px;padding:10px 7px}
@@ -231,9 +230,6 @@ body.market #mission #cue{font-size:14px}
 body.market header{max-width:21vw;font-size:0}
 body.market nav{right:14px;max-width:21vw;flex-wrap:wrap;justify-content:flex-end}
 body.market nav button{font-size:12px;padding:9px}
-#predictRoad{display:flex;justify-content:space-between;align-items:center;width:100%;color:#9af4db;border-color:#568e80;margin-top:7px;background:#21403d}
-#predictRoad span{font-size:12px;font-weight:600}
-#predictRoad:hover,#predictRoad:focus-visible{background:#335751;color:white}
 #chanceRoad:enabled,#loopActions button:first-child{background:#ffca56;color:#102727}
 #practiceLoop{width:min(840px,92vw);border-radius:15px;box-shadow:0 22px 85px #07172066}
 #practiceLoop::backdrop{background:#07171995}

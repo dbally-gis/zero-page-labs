@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Slideways Open Road — Cedar County</title>
 <link rel="stylesheet" href="road.css">
+<link rel="stylesheet" href="landing.css">
 </head>
 <body>
 <canvas id="world" aria-label="First-person drive around Cedar County"></canvas>
@@ -20,25 +21,53 @@
 <button id="mapBtn">Map · J</button>
 <button id="pause" hidden>Pause Ⅱ</button>
 </nav>
-<section id="menu">
-<div id="eyebrow">SPRING HOLLOW &nbsp; • &nbsp; TEXAS</div>
-<h1 id="title">Open Road</h1>
-<div id="driveHome" hidden>
-<button id="roll">Just Drive <span>↗</span></button>
-<button id="predictRoad">Predict the hazard <span>6 scenes　↗</span></button>
+<div class="front" id="driveHome">
+<div class="routes"><div class="routeBrand"><em></em> SLIDEWAYS <span>/</span> CEDAR COUNTY</div>
+<h2>Open Road</h2>
+<div class="routeList" aria-label="Driving modes" role="group">
+<button id="roll" data-scene="drive"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19 9 5h6l6 14M12 5v3m0 4v2m0 3v3"/></svg><span><b>Just Drive</b><small>Traffic, weather and unexpected encounters</small></span><i aria-hidden="true">↗</i></button>
+<button id="predictRoad" data-scene="predict"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12ZM15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg><span><b>Predict the Hazard</b><small>Read the scene before it unfolds</small></span><i aria-hidden="true">↗</i></button>
+<button id="studyRoad" data-scene="school"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5ZM6 11v5q6 5 12 0v-5m4-3v8"/></svg><span><b>Driver School</b><small>58 lessons with live coaching or feedback</small></span><i aria-hidden="true">↗</i></button>
+<button id="challengesRoad" data-scene="challenges"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20h18M6 20l4-16h4l4 16M9 9h6m-8 6h10"/></svg><span><b>Driving Challenges</b><small>Parking, turns, freeway merges and pressure</small></span><i aria-hidden="true">↗</i></button>
+<button id="examRoad" data-scene="exam"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9ZM8 14l3 3 5-6"/></svg><span><b>Driving Exam</b><small>Timed routes and a printable review</small></span><i aria-hidden="true">↗</i></button>
+<button id="exploreRoad" data-scene="free"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2ZM9 3v15m6-12v15"/></svg><span><b>Explore Cedar County</b><small>Choose a car, a destination and the weather</small></span><i aria-hidden="true">↗</i></button>
+<button id="mayhemRoad" data-scene="mayhem"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7Z"/></svg><span><b>Mayhem</b><small>Scrapyard demolition · 90 seconds</small></span><i aria-hidden="true">↗</i></button>
+</div></div>
+<div class="postcard"><small id="roadType">CEDAR COUNTY　 /　 01</small><strong id="roadName">Spring Hollow Dr</strong><span id="roadTime">Sunrise</span></div>
+<button id="still" type="button" aria-pressed="false">Ⅱ　Pause scenery</button>
+</div>
+<button id="homeButton" hidden>← All modes</button>
+<div id="homeTools"><button id="myProgress">My progress</button><button id="extras">Controls &amp; demos</button></div>
+<dialog id="choice" class="lab" aria-labelledby="choiceTitle">
+<form method="dialog"><button>Close ×</button></form><h2 id="choiceTitle">Driving Challenges</h2>
+<div id="challenges">
+<div class="challengeList">
+<button data-course="turns">Turning &amp; intersections</button><button data-course="freeway">Freeway merges</button>
+<button data-course="yard">Low-speed maneuvers</button><button data-course="pressure">Under pressure</button>
+<button id="parkRoad">Quick backing drill</button><button id="otherDrills">Other hazard drills</button></div>
 <div id="lotSetup">
 <button id="lotRoad">Parking Lot Free Drive <span>↗</span></button>
 <div class="schoolPair"><label>Destination<select id="lotSite"><option value="">Surprise me</option></select></label><label>Equipment<select id="lotGear"><option value="aids">Camera + alerts</option><option value="classic">Mirrors only</option></select></label></div>
 </div>
-<div class="buttons"><button id="parkRoad">Quick backing drill</button><button id="studyRoad">Driver School</button><button id="exploreRoad">Explore Cedar County</button></div>
-<details id="impactSamples">
+</div>
+<div id="demonstrations"><p>↑ Gas　 ↓ Brake　 ← → Steer　 Space Pause<br>Q / E Look　 H Beams　 W Wipers　 M Sound</p><details id="impactSamples">
 <summary>Preview collision effects</summary>
 <small>Graphic simulated blood, gore and screams. Use the controls above to turn off blood or sound.</small>
 <label><input type="checkbox" id="impactAngle" checked> Roadside view on contact with people or animals</label>
 <div class="buttons"><button data-crash="wheels">Traffic</button><button data-crash="tailstop">Pedestrian</button><button data-crash="rider">Cyclist</button></div>
 <div class="buttons"><select id="critter" aria-label="Animal preview"></select><button id="animalGag">Animal preview ↗</button></div>
-</details>
-</div>
+</details></div></dialog>
+<section id="smash" hidden aria-label="Mayhem">
+<div id="raceHUD"><div>MAYHEM <strong id="points"></strong></div><div id="chain"></div><div id="timer"></div></div>
+<div id="combo"></div>
+<canvas id="yardRadar" width="320" height="320" aria-label="Remaining targets, with moving cars in orange"></canvas>
+<div id="rev"><strong id="velocity"></strong>　BOOST <meter id="nitro" min="0" max="1"></meter></div>
+<div id="raceKeys">↑ Gas　 ↓ Brake / reverse　 ← → Steer　 Shift Boost　 Space Pause　 R Restart</div>
+<dialog id="raceBreak" class="lab"><small>MAYHEM　 /　 BREAKERS YARD</small><h2 id="raceTitle"></h2><p id="raceStats"></p><div class="buttons"><button id="raceResume">Resume</button><button id="raceAgain">Run again</button><button id="raceLeave">All modes</button></div></dialog>
+</section>
+<section id="menu">
+<div id="eyebrow">SPRING HOLLOW &nbsp; • &nbsp; TEXAS</div>
+<h1 id="title">Open Road</h1>
 <div id="roamPanel" hidden>
 <label>Intensity<select id="intensity"></select></label>
 <div class="buttons"><button id="chanceRoad">Second Chance</button><button id="coachRoad">Personal coach</button></div>

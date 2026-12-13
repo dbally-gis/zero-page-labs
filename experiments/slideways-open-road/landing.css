@@ -1,25 +1,70 @@
-.road-hero{display:grid;grid-template-columns:4fr 6fr;gap:4%;align-items:center;padding:clamp(40px,5vw,80px) 0}
-.road-hero h1{font-size:clamp(64px,7.3vw,100px);letter-spacing:-.08em;line-height:.93;margin:30px 0 24px;font-weight:850}
-.road-hero h1 span{white-space:nowrap}
-.road-hero p{font-size:clamp(17px,1.42vw,20px);line-height:1.45;max-width:38ch}
-.launch{display:flex;gap:10px;margin:30px 0 14px;flex-wrap:wrap}
-.launch a{display:inline-flex;gap:18px;align-items:center;font-weight:750;background:var(--orange);padding:13px 21px;border:1px solid transparent;border-radius:30px}
-.launch a+a{background:transparent;border-color:currentColor}
-.launch a:hover{color:white;background:var(--ink)}
-.road-hero small,.road-foot{color:var(--muted);font-size:14px}
-.road-hero figure{margin:0;background:#1a241f;border-radius:16px;overflow:hidden;color:var(--paper)}
-.road-hero img{width:100%;aspect-ratio:1.62;object-fit:cover}
-.road-hero figcaption{padding:14px 20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:inherit;text-transform:uppercase}
-.road-hero figcaption span:first-child:before{content:"";display:inline-block;background:var(--orange);height:9px;width:9px;border-radius:50%;margin-right:10px}
-.trip{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding:38px 0 46px;border-top:1px solid var(--line)}
-.trip b{font:500 12px var(--mono);letter-spacing:.06em;color:#99401e;text-transform:uppercase}
-.trip h2{margin:16px 0 12px;font-size:clamp(25px,2.4vw,34px)}
-.trip p{color:var(--muted)}
-.road-keys,.road-foot{display:flex;align-items:center;flex-wrap:wrap;gap:20px 4%;padding:25px 0;border-top:1px solid var(--line)}
-.road-keys kbd{font:500 15px var(--mono);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:4px 8px;margin-right:3px}
-.road-foot{justify-content:space-between;margin-bottom:32px}.road-foot p{max-width:76ch}.road-foot a{text-decoration:underline}
-@media(max-width:1050px){.launch a{gap:10px;padding:11px 14px}.road-hero img{aspect-ratio:1.34}}
-@media(max-width:860px){.road-hero,.trip{grid-template-columns:1fr;gap:32px}.road-hero p{max-width:55ch}.road-hero img{aspect-ratio:auto}.road-hero h1{font-size:clamp(54px,12vw,84px)}.road-hero figcaption{padding:12px;font-size:11px}}
+/* Cedar County route selector, shared by the public page and the simulator. */
+.roadLanding{margin:0;background:#0c2025;color:#fff9e9;font:16px system-ui,sans-serif}
+.roadLanding main,.front{height:100vh;min-height:625px;position:relative;isolation:isolate}
+.roadLanding [hidden]{display:none!important}
+.roadLanding main{background:#0c2025 url(/assets/open-road-drive.jpg) center/cover}
+.roadLanding canvas{position:absolute;inset:0;width:100%;height:100%}
+.roadLanding footer{padding:18px 4vw;font-size:14px}
+.roadLanding summary{cursor:pointer}
+.roadLanding a{color:inherit}
+.front{box-sizing:border-box;display:flex;align-items:center;overflow:hidden;color:#fff9e9;--amber:#ffcb56;background:linear-gradient(90deg,#071a20fa 0%,#071b21e8 22%,#08181e61 47%,transparent 70%),linear-gradient(0deg,#081417de,transparent 26%,transparent 78%,#08141799)}
+body.atHome .front{position:fixed;inset:0;z-index:2;min-height:0;overflow-y:auto}
+body.atHome :is(#menu,#dash,#board,#toast,#mission,#keys,#aftermath,header){display:none!important}
+body.atHome nav{top:19px;right:3vw}
+body.atHome nav button{font-size:13px;padding:8px 13px}
+body.atHome nav button:not(#sound,#blood){display:none}
+.routes{margin-left:clamp(32px,5.8vw,122px);width:clamp(365px,31vw,515px);padding:60px 0 50px}
+.routeBrand,.postcard small,#raceHUD,#raceBreak small{font:900 12px/1.2 system-ui;letter-spacing:.19em;color:#ffd471}
+.routeBrand{display:flex;gap:13px;align-items:center}
+.routeBrand span{opacity:.44}
+.routeBrand em{width:21px;height:13px;transform:skewX(-24deg);background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 8px)}
+.routes :is(h1,h2){font:italic 950 clamp(55px,min(5.3vw,8.7vh),94px)/1 Arial,sans-serif;letter-spacing:-.075em;margin:6px 0 clamp(15px,2.8vh,36px);color:#fff9e9;white-space:nowrap}
+.routeList{display:grid;gap:clamp(3px,.58vh,10px)}
+.routeList [data-scene]{box-sizing:border-box;width:100%;display:flex;align-items:center;text-align:left;color:#fff9e9;border:1px solid #fff3;background:#0c2329b8;border-radius:8px;padding:0 18px;height:clamp(54px,7.7vh,85px);text-decoration:none;gap:16px;cursor:pointer;transition:background .18s,transform .18s}
+.routeList svg{flex:none;width:25px;height:25px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.routeList b{display:block;font:800 clamp(17px,2.18vh,24px)/1.14 system-ui;letter-spacing:-.025em}
+.routeList small{display:block;margin-top:3px;color:#c0d0cd;font:500 clamp(12px,1.5vh,15px)/1.22 system-ui}
+.routeList i{margin-left:auto;font:600 21px system-ui}
+.routeList [data-scene=drive]{height:clamp(63px,9.3vh,103px);color:#112128;background:var(--amber);border-color:#ffdf91}
+.routeList [data-scene=drive] b{font-size:clamp(23px,3vh,32px)}
+.routeList [data-scene=drive] small{color:#443718}
+.routeList [data-scene=mayhem]{margin-top:clamp(3px,.9vh,14px);border-color:#ff9062;background:repeating-linear-gradient(-55deg,#ff753511 0 10px,transparent 10px 20px),#4e2019;color:#ff9466}
+.routeList [data-scene=mayhem] b{font-style:italic;text-transform:uppercase;letter-spacing:.025em}
+.routeList [data-scene=mayhem] small{color:#ffe2cd}
+.routeList [data-scene]:is(:hover,:focus-visible){outline:2px solid #fffbdd;outline-offset:1px;background:#fff6dc;color:#122327;transform:translateX(7px)}
+.routeList [data-scene]:is(:hover,:focus-visible) small{color:#29423d}
+.postcard{position:absolute;bottom:10vh;right:5vw;text-align:right;text-shadow:0 2px 14px #000}
+.postcard strong{display:block;font:italic 900 clamp(32px,3.6vw,72px)/1.12 Arial,sans-serif;letter-spacing:-.045em;margin:7px 0}
+.postcard span{font:600 15px system-ui}
+#still,.labLink,#homeTools button,#homeButton{background:#0b1e24c9;color:#fff9e9;padding:9px 14px;border-radius:6px;border:1px solid #fff4;cursor:pointer;font:700 13px system-ui;text-decoration:none}
+#still{position:absolute;bottom:3vh;right:5vw}
+.labLink,#homeButton{position:absolute;top:18px;left:3vw;z-index:6}
+.roadLanding .labLink{left:auto;right:5vw}
+#homeTools,.frontNotes{position:absolute;bottom:2.5vh;left:5.8vw;z-index:3;display:flex;gap:8px}
+.frontNotes{font-size:12px;color:#fff2d5}
+#homeButton{position:fixed;left:24px;top:20px}
+body:has(#homeButton:not([hidden])) header{display:none}
+#homeTools button:hover,#still:hover,#homeButton:hover{border-color:#ffca55;color:#ffdf96}
+#choice form{float:right}
+.challengeList{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#choice button{padding:13px 17px}
+#choice #lotSetup{margin-top:10px}
+body.racing :is(header,#menu,#dash,#board,#mission,#keys,#toast,#aftermath,#homeButton,#consequence,nav button:not(#sound,#pause)){display:none!important}
+#smash{position:fixed;inset:0;background:linear-gradient(#1c0d0891,transparent 22%,transparent 78%,#130e0be0);pointer-events:none}
+#raceHUD,#rev,#raceKeys,#combo{position:absolute;text-shadow:0 2px 5px #171619;font-weight:800}
+#raceHUD{display:flex;left:3%;top:4%;width:65%;justify-content:space-between;align-items:center;font-size:16px}
+#points,#timer,#velocity,#combo{font:italic 950 38px Arial;letter-spacing:-.04em;color:white}
+#points{display:block}#chain{font-size:23px;color:#ffed86}
+#rev{bottom:8%;left:4%}#nitro{width:170px;accent-color:#4fe}
+#combo{top:21%;left:50%;transform:translateX(-50%);color:#ffde57}
+#raceKeys{bottom:2%;left:4%;font-size:14px}
+#raceBreak{pointer-events:auto}
+@media(max-height:740px){.routes{padding:42px 0}.routeList [data-scene]{height:53px}.routeList [data-scene=drive]{height:61px}.routeList small{margin-top:1px}.routes :is(h1,h2){font-size:51px;margin-bottom:13px}#homeTools,.frontNotes{bottom:9px}}
+@media(max-height:610px){body.atHome .front{align-items:flex-start}#homeTools{left:auto;right:4vw;top:70px;bottom:auto}}
+@media(max-width:900px){.postcard{display:none}.frontNotes{max-width:64%}}
+@media(prefers-reduced-motion:reduce){.routeList [data-scene]{transition:none!important;transform:none!important}}
 
-.launch a:first-child{flex-basis:100%;justify-content:space-between;font-size:1.2rem;padding:16px 24px}
-.launch a+a{font-size:.9rem;gap:8px;padding:11px 14px}
+#yardRadar{position:absolute;inset:auto 3% 4% auto;width:min(19vh,15vw);height:auto}
+#raceKeys{max-width:76%;line-height:1.6}
+body.atHome .routes button{margin:0}
+body.atHome .routes button[data-scene=mayhem]{margin-top:clamp(3px,.9vh,14px)}
