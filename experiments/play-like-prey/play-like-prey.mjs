@@ -56,6 +56,14 @@ const RULE_TEXT = {
   wiggleLimit: 'It will not wiggle forever',
   landM: 'How close a pounce must land',
 };
+const params = new URLSearchParams(location.search);
+const SEED = Number(params.get('seed')) || null; // replay the same round (used by QA)
+const PERF = params.has('perf'); // time each draw (used by QA)
+window.__drawMs = [];
+const swing = { x: null, y: null, vx: 0, vy: 0 }; // the drawn toy: a damped spring hanging from the hand
+const look = { last: null, stepPhase: 0, prevPhase: null, landedAt: -1e9 };
+const TOY_HEIGHT_M = { wand: 0.42, mouse: 0.16, ribbon: 0.34 }; // drawn sizes; a toy mouse is about mouse-sized
+const SPRING_W = 16, SPRING_Z = 0.32; // rad/s and damping ratio: swings a few times, settles in about half a second
 const CAT_M = 1.7; // a pose canvas is this many metres wide, so a crouched cat is about 0.8 m nose to tail-tip (ours)
 
 const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } })();
@@ -130,6 +138,7 @@ function announce(cat) { // a quiet status line for screen readers: only the mom
 }
 
 function draw() {
+  const t0 = PERF ? performance.now() : 0;
   const cat = state.cat ?? newCat({ coat: state.coat });
   const k = px();
   const p = pose(cat);
@@ -142,24 +151,44 @@ function draw() {
   const left = cat.x * k - centre * w;
   const top = floorY() - box[3] * h;
   img.style.width = `${w}px`;
-  img.style.transform = `translate(${left}px, ${top}px) scaleX(${cat.facing})`;
-  img.style.transformOrigin = `${centre * 100}% 50%`;
+  const now = performance.now();
+  const dtv = look.last === null ? 0 : Math.min(0.05, (now - look.last) / 1000);
+  look.last = now;
+  // How the cat moves within a pose is drawn here; what it does comes from the model, which this never changes.
+  const m = catMotion(cat, k, now, dtv);
+  img.style.transform = `translate(${left + m.dx}px, ${top + m.dy}px) rotate(${m.rot * cat.facing}deg) scale(${cat.facing * m.sx}, ${m.sy})`;
+  img.style.transformOrigin = `${centre * 100}% ${box[3] * 100}%`; // around the feet, so a squash stays on the floor
   // toy: in the cat's paws after a catch, otherwise on its string at the pointer
   const toy = $('toy');
   const held = state.cat && holdsToy(cat);
   const room = state.cat?.roomW ?? roomW();
   const tx = held ? cat.x + 0.35 * cat.facing : Math.min(room - TOY_EDGE_M, Math.max(TOY_EDGE_M, state.pointer.x)); // where the model has it
   const ty = held ? 0.05 : state.pointer.y;
-  const toyPx = { x: tx * k, y: floorY() - ty * k };
-  const tw = Math.max(40, 0.32 * k);
+  // The toy hangs on a damped spring from the hand, so it swings and settles. Drawing only: the model follows the hand.
+  {
+    if (held || swing.x === null) Object.assign(swing, { x: tx, y: ty, vx: 0, vy: 0 });
+    else for (let s = 0; s < 4; s++) { // four small sub-steps keep the spring stable on slow frames
+      const h = dtv / 4;
+      swing.vx += (SPRING_W ** 2 * (tx - swing.x) - 2 * SPRING_Z * SPRING_W * swing.vx) * h;
+      swing.vy += (SPRING_W ** 2 * (ty - swing.y) - 2 * SPRING_Z * SPRING_W * swing.vy) * h;
+      swing.x += swing.vx * h; swing.y += swing.vy * h;
+      if (swing.y < 0) { swing.y = 0; swing.vy *= -0.3; } // the floor
+    }
+  }
+  const toyPx = { x: swing.x * k, y: floorY() - swing.y * k };
+  const handX = tx * k; // the string hangs from the hand
+  const [natW, natH] = meta.toys[state.toy];
+  const th = Math.max(36, TOY_HEIGHT_M[state.toy] * k); // drawn height; width keeps the picture's shape
+  const tw = th * natW / natH;
   const toySrc = `art/toy-${state.toy}.webp`;
   if (!toy.src.endsWith(toySrc)) toy.src = toySrc;
   toy.style.width = `${tw}px`;
-  toy.style.transform = `translate(${toyPx.x - tw / 2}px, ${toyPx.y - tw * 0.45}px)`;
+  const toyTop = toyPx.y - th * 0.45; // the toy's middle is where the model has it
+  toy.style.transform = `translate(${toyPx.x - tw / 2}px, ${toyTop}px)`;
   toy.style.opacity = held ? '0' : '1';
   const line = $('string-line');
-  line.setAttribute('x1', toyPx.x); line.setAttribute('y1', 0);
-  line.setAttribute('x2', toyPx.x); line.setAttribute('y2', toyPx.y - tw * 0.3);
+  line.setAttribute('x1', handX); line.setAttribute('y1', 0);
+  line.setAttribute('x2', toyPx.x); line.setAttribute('y2', toyTop + th * 0.04); // to the toy's tie
   $('string').style.opacity = held ? '0' : '1';
   // meter and labels
   const pct = Math.round(cat.interest * 100);
@@ -171,6 +200,38 @@ function draw() {
   const text = state.running ? PHASE_TEXT[cat.phase === 'watch' ? (p === 'alert' ? 'alert' : 'watch') : cat.phase] : '';
   if ($('phase').textContent !== text) $('phase').textContent = text;
   $('clock').textContent = state.running ? String(Math.ceil(ROUND_S - cat.t)) : String(ROUND_S);
+  if (PERF) window.__drawMs.push(performance.now() - t0);
+}
+
+/** How the cat moves within a pose. Purely visual: reads the model, never changes it. */
+function catMotion(cat, k, now, dtv) {
+  const m = { dx: 0, dy: 0, rot: 0, sx: 1, sy: 1 };
+  const t = now / 1000;
+  if (look.prevPhase === 'pounce' && cat.phase !== 'pounce') look.landedAt = now;
+  look.prevPhase = cat.phase;
+  switch (cat.phase) {
+    case 'pounce': { // a leap: up and over, nose up then down
+      const f = Math.min(1, cat.phaseT / RULES.pounceS.value);
+      m.dy = -0.35 * k * 4 * f * (1 - f);
+      m.rot = -12 * (1 - 2 * f);
+      break;
+    }
+    case 'wiggle': // the hip shake before the pounce
+      m.dx = Math.sin(t * 2 * Math.PI * 7) * 0.012 * k;
+      m.rot = Math.sin(t * 2 * Math.PI * 7) * 1.2;
+      break;
+    case 'stalk':
+    case 'chase': { // a step bob that keeps time with the cat's speed
+      look.stepPhase += (cat.speed * dtv * Math.PI) / (cat.phase === 'chase' ? 0.5 : 0.3);
+      m.dy = -Math.abs(Math.sin(look.stepPhase)) * (cat.phase === 'chase' ? 0.03 : 0.01) * k;
+      break;
+    }
+    default: // breathing
+      m.sy = 1 + 0.012 * Math.sin((t * 2 * Math.PI) / 2.6);
+  }
+  const since = now - look.landedAt;
+  if (since < 180) { const q = 0.1 * (1 - since / 180); m.sy *= 1 - q; m.sx = 1 + q * 0.6; } // landing squash
+  return m;
 }
 
 // ---------- the round ----------
@@ -207,7 +268,7 @@ function tick(now) {
 
 function start() {
   cancelAnimationFrame(state.frame);
-  state.cat = newCat({ seed: (Date.now() & 0xffff) + 1, coat: state.coat, roomW: roomW() });
+  state.cat = newCat({ seed: SEED ?? (Date.now() & 0xffff) + 1, coat: state.coat, roomW: roomW() });
   state.lastPointer = null;
   state.cat.toy = state.toy;
   state.running = true;

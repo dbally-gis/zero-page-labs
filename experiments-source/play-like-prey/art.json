@@ -1,8 +1,9 @@
 {
   "generator": "OpenAI image generation via Codex (generate_image.py)",
-  "generated": "2026-12-11",
+  "generated": "2026-12-13",
   "style": "Naturalist gouache and fine ink on warm paper (#f4efe4); tabby poses generated from the Bird Race peregrine as style reference, tuxedo and ragdoll poses from the matching tabby pose plus that coat's idle image.",
   "rejected": "First tabby \"bored\" (looked attentive) and \"frustrated\" (tail held high, which reads as a friendly greeting) were regenerated.",
+  "wand": "toy-wand.webp is the feather tuft only, cropped from the wand image and rotated 45 degrees to hang from its tie (2026-12-13).",
   "added": "run (chase) and catch-wand / catch-ribbon poses for each coat after review: each from that coat's idle and catch images plus the toy image.",
   "inputs": [
     {
@@ -205,7 +206,7 @@
     },
     {
       "output": "art/toy-wand.webp",
-      "output_sha256": "f742e43b24ff17c64a59399c082caee075830a298d9834bf781e20d65da1ce4a",
+      "output_sha256": "7f608e1d353e6219d9f79edf3c2096f7be695094cfd805ee4e94db51cd099e0b",
       "source": "toy-wand.png",
       "sha256": "c704ceedfc1ab9d60f6c45052c28076e12cc4c6467d57f5f7ec2708dc3995229"
     },

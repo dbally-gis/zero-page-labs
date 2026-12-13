@@ -3,6 +3,18 @@ generated_by: "OpenAI Codex (exact model variant not exposed)"
 timestamp: "2026-11-07T17:04:06.403311-06:00"
 ---
 
+## 2026-12-13 Play Like Prey: motion and the wand tuft
+
+Goal: Daniel asked to revisit the cat page under the proactive-discovery rule; Horizon found the visible gap was the drawing (a flat sliding picture, a toy glued to the pointer on a dead-straight string, the wand drawn as a tiny stick). A local ?motion test (same seed and scripted path, frame sequences in .tmp/disposable/play-like-prey-motion) showed the leap arc and swing at negligible cost; Daniel: "keep motion, crop the wand, and ship it".
+Agent: Claude Code CLI
+Status: shipping.
+- play-like-prey.mjs: catMotion() (pounce arc and nose tilt, landing squash, wiggle hip shake, step bob scaled by speed, breathing) and a damped spring toy (w 16 rad/s, damping 0.32, 4 sub-steps) hanging from the hand. Model input is still the hand. ?seed and ?perf remain for QA.
+- Wand art: feather tuft cropped from the source (700,505)-(1160,885) and rotated 45 degrees to hang from its tie; toys drawn at set heights (wand 0.42 m, ribbon 0.34 m, mouse 0.16 m).
+- Playwright video needs an ffmpeg download; frame screenshots assembled by Pillow into animated WebP did the job without installing anything.
+- Next idea (not built): the interest timeline on the end card, and a fixed-step replay so comparisons are exact.
+- S.D.G.: serves visitors who came to watch a cat respond: it now leaps, crouches and breathes, and the toy reads as a feather on a string.
+- Feynman gap: feel judged from frames and Daniel's go-ahead, not from watching people play; swing at pounce start measured on one scripted path (max 0.22 m).
+
 ## 2026-12-11 Play Like Prey (cat toys)
 
 Goal: Daniel approved the side-on room design ("yes") and asked for tuxedo and ragdoll cats as well as the tabby.

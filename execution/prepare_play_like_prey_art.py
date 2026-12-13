@@ -28,6 +28,7 @@ COATS = {'tabby': '', 'tuxedo': 'tuxedo-', 'ragdoll': 'ragdoll-'}  # tabby sourc
 POSES = ['idle', 'alert', 'stalk', 'run', 'wiggle', 'pounce', 'catch', 'catch-wand', 'catch-ribbon', 'bored', 'frustrated']
 TOYS = ['wand', 'mouse', 'ribbon']
 CANVAS = (768, 512)
+WAND_TUFT = (700, 505, 1160, 885)  # source pixels: the feather tuft and its tie, below the stick
 
 
 def sha(path: Path) -> str:
@@ -58,7 +59,13 @@ def main() -> int:
                                                        round(bbox[2] / CANVAS[0], 4), round(bbox[3] / CANVAS[1], 4)]
             art = canvas
         else:
-            art = cutout(full)
+            if name == 'wand':  # on a string, only the feather tuft shows: cut it out and hang it straight down from its tie
+                tuft = full.convert('RGBA')
+                tuft.putalpha(paper_alpha(full))
+                tuft = tuft.crop(WAND_TUFT).rotate(45, resample=Image.BICUBIC, expand=True)
+                art = tuft.crop(tuft.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox())
+            else:
+                art = cutout(full)
             art.thumbnail((360, 240))
             meta['toys'][name] = list(art.size)
         target = OUT / out_name
@@ -72,6 +79,7 @@ def main() -> int:
         'style': 'Naturalist gouache and fine ink on warm paper (#f4efe4); tabby poses generated from the Bird Race peregrine as style reference, '
                  'tuxedo and ragdoll poses from the matching tabby pose plus that coat\'s idle image.',
         'rejected': 'First tabby "bored" (looked attentive) and "frustrated" (tail held high, which reads as a friendly greeting) were regenerated.',
+        'wand': 'toy-wand.webp is the feather tuft only, cropped from the wand image and rotated 45 degrees to hang from its tie (2026-12-13).',
         'added': 'run (chase) and catch-wand / catch-ribbon poses for each coat after review: each from that coat\'s idle and catch images plus the toy image.',
         'inputs': entries}, indent=2) + '\n')
     print(f'Wrote {RECORD.relative_to(ROOT)}')

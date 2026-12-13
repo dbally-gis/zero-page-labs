@@ -73,6 +73,15 @@ with sync_playwright() as p:
                 problems.append(f'{width}px: coat {coat} not shown ({src})')
         page.evaluate("""window.__poses = new Set(); new MutationObserver(() => window.__poses.add(document.getElementById('cat').src.split('/').pop()))
             .observe(document.getElementById('cat'), { attributes: true, attributeFilter: ['src'] });""")
+        page.evaluate("""window.__motion = { swing: 0, leap: 0 };
+            (function watch() {
+              const l = document.getElementById('string-line'), c = document.getElementById('cat');
+              window.__motion.swing = Math.max(window.__motion.swing, Math.abs(+l.getAttribute('x1') - +l.getAttribute('x2')));
+              const m = c.style.transform.match(/translate\\([-\\d.]+px, ([-\\d.]+)px\\)/);
+              if (c.src.includes('pounce') && m) window.__motion.leapY = Math.min(window.__motion.leapY ?? 1e9, +m[1]);
+              if (!c.src.includes('pounce') && m) window.__motion.groundY = Math.max(window.__motion.groundY ?? -1e9, +m[1]);
+              requestAnimationFrame(watch);
+            })();""")
         page.click('#start')
         poses = play(page, 6 if QUICK else 20)
         page.focus('#stage')
@@ -108,6 +117,10 @@ with sync_playwright() as p:
             if not page.is_visible('#end'):
                 problems.append(f'{width}px: end card not visible after 60 s')
         poses |= set(page.evaluate('[...window.__poses]'))
+        motion = page.evaluate('window.__motion')
+        print(width, 'motion', motion)
+        if motion['swing'] < 3:
+            problems.append(f'{width}px: the toy never swung on its string')
         print(width, 'poses seen', sorted(poses))
         for want in ('stalk', 'wiggle', 'pounce'):
             if not any(f'-{want}' in x for x in poses):

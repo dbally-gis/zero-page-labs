@@ -31,6 +31,21 @@ Surface: experiments/bird-race. Research: execution/bird_speed_research/claims.j
 - [x] The fresh-context verifier passes. (Run 1 FAIL, run 2 FAIL, run 3 FAIL on one medium sentence; all findings fixed; run 4 on the changed sentences PASS, its low findings fixed, 2026-12-11.)
 - [x] Daniel approves publishing. ("yes", 2026-12-11; live at /experiments/bird-race/, commit e8a9028, deploy run 48844068881; live page raced in both modes at 1440 and 390 with no errors.)
 
+## 2026-12-13 — Play Like Prey: motion and a visible wand
+
+Decision (Daniel, 2026-12-13, after the side-by-side test): "keep motion, crop the wand, and ship it". Drawing only; cat.mjs is unchanged.
+
+- [x] The pounce is drawn as a leap off the floor (QA: cat 40-80 px higher during pounces than on the ground).
+- [x] The toy hangs on a damped spring from the hand and swings (QA: string off vertical by up to 331 px at 1440, 128 px at 390).
+- [x] When a pounce starts, the drawn toy is within the 0.35 m landing distance of the hand (28 pounces: median 0.04 m, max 0.22 m).
+- [x] The wand is drawn as its feather tuft hanging from its tie, not the whole stick.
+- [x] The method text says the movement is drawn and the decisions come from the model.
+- [x] Drawing stays under 0.5 ms per frame at 1440 and 390 (p95 0.3 ms; 60 fps held).
+- [x] The model tests pass unchanged (61).
+- [x] Browser QA passes at 1440 and 390, including the new swing check.
+- [x] The deep site verifier passes.
+- [ ] Live page checked after deploy.
+
 ## 2026-12-11 — Cat toys (play like prey), queued after the bird race
 
 Decisions (Daniel, 2026-12-11): timed round (60 s) with a live interest meter and an end card explaining what worked; generated illustrations (cat poses as separate images); side-on floor scene, toy follows the mouse (approved "yes"); three coats: tabby, tuxedo, ragdoll. Research: execution/cat_play_research/claims.json (38 claims, all quotes re-found 2026-12-11; gaps in unverified.md). Model rules marked (ours) are labelled assumptions on the page.
