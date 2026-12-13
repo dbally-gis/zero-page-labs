@@ -1,3 +1,5 @@
+import {creature} from './animals.mjs'
+export {creature}
 import {animalsNear} from './days.mjs'
 import {clamp} from './drive.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
@@ -17,106 +19,6 @@ function part(parent,shape,x,y,z,w,h,d,color,lit=false){
 }
 const oval=(p,...args)=>part(p,sphere,...args),box=(p,...args)=>part(p,cube,...args)
 const dark=0x231e1b,cream=0xffedc9,amber=0xffb52a
-export function creature(parent,k,index){
- const root=group(parent),body=group(root),limbs=[],wings=[]
- const duck=k==='duck',deer=k==='deer',dog=k==='dog',possum=k==='opossum',coon=k==='raccoon',tiny=k==='squirrel',cow=k==='cow',armadillo=k==='armadillo'
- const coat=k==='cat'?0xd8974c:armadillo?0x847465:duck?(index?0xedbb46:0x865637):deer?0xb9723f:dog?[0xc57836,0x523529,0xf1cb84,0x9b5228][index%4]:coon?0x655b51:possum?0x908887:cow?0xece2ce:0x965437
- const y=deer?1.04:cow?1:.37
- if(!duck&&!cow&&!dog&&!deer)root.scale.setScalar(tiny?.44:.68)
- if(k==='turtle'||k==='frog'){
-  const frog=k==='frog'
-  oval(body,0,.136,0,.19,.135,.245,frog?0x77ad3a:0x453c21)
-  oval(body,0,.17,-.195,.133,.096,.122,0x748338)
-  for(const s of [-1,1]){
-   oval(body,s*.081,.22,-.262,.033,.036,.028,dark)
-   for(const j of [-1,1])oval(body,s*.156,.069,j*.128,.084,.061,.102,0x718438)
-  }
-  return (p,t)=>{root.position.set(p.x,elevation(p.x,p.z)+p.lift+(p.moving&&frog?.16*Math.abs(Math.sin(t*9)):0),p.z);root.rotation.y=-p.h;root.scale.setScalar(p.scale)}
- }else if(duck){
-  oval(body,0,.24,0,.142,.149,.272,coat)
-  for(const side of [-1,1])wings.push(oval(body,.11*side,.26,.025,.046,.108,.204,index?0xa17c3c:0x5d5752))
-  oval(body,0,.37,-.143,.093,.14,.089,cream)
-  oval(body,0,.458,-.174,.11,.114,.123,index?0xffda70:0x185945)
-  oval(body,0,.433,-.322,.074,.025,.109,0xffa125)
-  for(const side of [-1,1]){
-   oval(body,side*.09,.485,-.235,.018,.018,.018,dark)
-   const leg=group(body,side*.06,.142,0);limbs.push(leg)
-   box(leg,0,-.065,0,.022,.124,.025,amber);oval(leg,0,-.12,-.04,.04,.018,.076,amber)
-  }
- }else{
-  const length=cow?.995:deer?.74:dog?.51:.48
-  const height=cow?.498:deer?.318:.223
-  oval(body,0,y,0,height*.87,height,length,coat)
-  oval(body,0,y-height*.52,0,height*.64,height*.54,length*.78,cream)
-  if(armadillo)for(let i=-4;i<=4;i++){
-   const size=Math.sqrt(1-(i/5)**2)
-   oval(body,0,y+.07,i*.092,.242*size,.247*size,.079,i%2?0x473d37:0x65584c)
-  }
-  const neck=group(body,0,y+.05,-length*.68)
-  const reach=armadillo?-.08:deer?.49:cow?.22:.16
-  oval(neck,0,reach*.45,-.12,height*.58,height*.56+reach*.42,height*.55,coat).rotation.x=-.49
-  const head=group(neck,0,reach,-.255)
-  oval(head,0,0,0,cow?.266:.174,cow?.3:.175,cow?.28:.203,possum?cream:coat)
-  oval(head,0,-.06,-.169,cow?.25:.118,cow?.148:.098,deer?.205:.153,cow?0xc58773:cream)
-  oval(head,0,-.044,deer?-.352:-.308,.066,.046,.045,possum?0xec9787:dark)
-  if(k==='cat')for(const s of [-1,1]){
-   part(head,taper,.121*s,.166,0,.132,.23,.114,coat)
-   for(let i=0;i<3;i++)box(head,s*.149,-.067+i*.028,-.26,.177,.009,.009,cream)
-  }
-  if(dog&&index%3===0)for(let i=0;i<4;i++)oval(body,.119,.39,-.22+i*.13,.072,.139,.11,cream)
-  if(dog)oval(neck,0,.08,-.083,.184,.068,.182,0xce3928)
-  for(const side of [-1,1]){
-   if(coon)oval(head,side*.116,.012,-.129,.081,.079,.077,dark)
-   oval(head,side*(cow?.2:.117),.046,cow?-.182:-.145,.033,.035,.043,dark)
-   oval(head,side*(cow?.21:.12),.054,cow?-.214:-.181,.011,.012,.013,cream,true)
-   const ear=oval(head,side*(cow?.29:.146),dog?(index%2?.055:.18):.16,.04,.064,k==='rabbit'?.267:deer?.182:.104,.062,dog||cow?dark:coat)
-   ear.rotation.z=-side*(dog?(index%2?.22:.61):k==='rabbit'?.17:.88)
-   if(deer&&index)for(let i=0;i<7;i++)oval(body,side*.24,y+.111+.046*Math.sin(i*4),-.25+i*.084,.026,.032,.036,cream)
-   if(cow)for(let i=0;i<3;i++)oval(body,side*.333,y+.095*Math.sin(i*4),-.49+i*.43,.122,.31,.246,dark)
-   for(const axle of [-1,1]){
-    const leg=group(body,side*height*.5,y-.07,axle*length*.573);limbs.push(leg)
-    const H=y-.07
-    oval(leg,0,-H*.2,0,height*.33,H*.37,height*.4,coat)
-    box(leg,0,-H*.68,.025,height*.21,H*.56,height*.235,coat)
-    oval(leg,0,-H*.956,.004,.057,.057,.087,dark)
-   }
-  }
-  const tail=group(body,0,y,length*.78)
-  if(deer)oval(tail,0,.084,.099,.084,.18,.079,cream).rotation.x=.7
-  else for(let i=0;i<8;i++){
-   const r=armadillo?.068-i*.006:k==='rabbit'?(i<2?.104:.001):tiny?.148:possum?.035:cow?.029:dog?.064:.089
-   oval(tail,0,tiny?.102*i:k==='cat'?.092*i:dog?.043*i:cow?-.09*i:-.026*i,.08+i*(tiny?.038:.069),r,r*1.15,r+.025,
-    possum?0xcb9280:coon&&i%2?dark:coat)
-  }
-  root.userData={tail,neck}
- }
- const scale=root.scale.x
- return (p,t)=>{
-  root.scale.setScalar(p.scale*scale)
-  root.position.set(p.x,elevation(p.x,p.z)+.048+(p.lift||0),p.z);root.rotation.set(p.climb||0,-p.h,0,'YXZ')
-  wings.forEach((w,i)=>{
-   const f=p.flight||0
-   w.position.x=(i?1:-1)*(.11+.16*f)
-   w.scale.x=.046+.22*f
-   w.rotation.z=(i?1:-1)*f*Math.sin(t*19)
-  })
-  if(p.hop){
-   root.rotation.x+=p.hop*4*Math.PI
-   const stretch=1-.42*Math.cos(p.hop*6*Math.PI)*(1-p.hop)
-   root.scale.y*=stretch;root.scale.x/=Math.sqrt(stretch);root.scale.z/=Math.sqrt(stretch)
-  }
-  const wave=p.moving?Math.sin(p.phase):0
-  body.position.y=Math.abs(wave)*(deer?.126:.022)
-  body.rotation.x=p.state==='dive'?-.92:p.state==='sleep'?-.22:0
-  body.rotation.z=duck?wave*.15:0
-  limbs.forEach((leg,i)=>leg.rotation.x=wave*(i===0||i===3?.62:-.62))
-  if(!duck){
-   root.userData.tail.rotation.y=Math.sin(t*(dog?10:3))*.35
-   root.userData.neck.rotation.x=p.graze?-.98+.09*Math.sin(t*4):p.moving?.07*wave:cow?-.84+.2*Math.sin(t):.12*Math.sin(3*t)
-   root.userData.neck.rotation.y=p.moving?0:.48*Math.sin(2*t)
-  }
- }
-}
 function obstacle(root,k){
  const moving=[]
  if(animals[k]){

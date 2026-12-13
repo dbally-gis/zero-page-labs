@@ -159,7 +159,12 @@ export function cockpit(canvas){
    c.restore()
   }
   windscreenImpact(c,g,w,h,reduced.matches)
-  glassStains(c,g,w,h,reduced.matches,graphic)
+  if(graphic&&g.life?.impact){
+   c.save()
+   c.beginPath();c.rect(-w,0,w*3,edge-8*k);c.clip()
+   glassStains(c,g,w,h,reduced.matches,graphic)
+   c.restore()
+  }
   const hit=g.life?.impact
   if(hit)hardStrike(c,hit,g.elapsed-hit.at,w,h,reduced.matches,graphic)
   for(const i of [0,1]){

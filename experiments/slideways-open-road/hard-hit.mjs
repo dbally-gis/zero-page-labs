@@ -67,68 +67,131 @@ function helmet(c,t,graphic){
  c.restore()
 }
 
-// The rebound throws a second fan across the side of the glass.
-// Keep the seed separate from the first strike for frame-accurate replays.
-function rebound(c,fx,age,opacity){
- const dt=age-(fx.traffic?.184:.124)
- if(dt<=0)return
- const rand=noise(fx.at+531),spread=unit(dt*8),fall=Math.max(0,dt-.15)
- c.lineCap='round'
- for(let i=0;i<66;i++){
-  const angle=rand()*2.7-1.35,r=(65+rand()*390)*(fx.traffic?.7:1)
-  const x=-Math.cos(angle)*r*spread,y=Math.sin(angle)*r*spread-80
-  const width=1+rand()**3*20,drain=fall**1.52*(8+rand()*110)
-  const red=i%3?'#6a0012':'#a80d17'
-  c.globalAlpha=opacity*spread*.83
-  c.beginPath();c.moveTo(x*.44,y*.53);c.quadraticCurveTo(x*.71,y*.93-28,x,y)
-  c.strokeStyle=red;c.lineWidth=width*.4;c.stroke()
-  c.beginPath();c.moveTo(x,y)
-  c.bezierCurveTo(x+9,y+.34*drain,x-12,y+.59*drain,x,y+drain)
-  c.lineWidth=width*.6;c.stroke()
-  oval(c,x,y+drain,width*.69,width*1.26,angle*.15,red)
-  oval(c,x-width*.19,y+drain-width*.69,width*.34,width*.107,-.38,'#ffada19b')
+// Distances are thousandths of the glass height. Dots deposit at their landing
+// sites, so a later wave never moves marks that are already stuck to the glass.
+const stains=['#59070b','#370409','#770e11','#8e1614','#480409']
+function spray(c,fx,age,opacity){
+ const rand=noise(fx.at+531),adult=!fx.traffic
+ const count=fx.force>.43?(adult?64:48):(adult?46:32)
+ for(let i=0;i<count;i++){
+  const second=i%5===0
+  const a=second?Math.PI+rand()*2.6-1.3:(rand()+rand()-1)*1.94-.42
+  const length=(65+rand()**1.45*(adult?655:535))*(second?.65:1)
+  const dx=Math.cos(a),dy=Math.sin(a),width=8+rand()*65
+  const color=stains[i%stains.length]
+  const scatter=(.55+rand())*(fx.force>.43?1.26:1)
+  for(let j=0;j<32;j++){
+   const d=length*(.29+.84*rand()),across=(rand()+rand()-1)*width
+   const x=dx*d-dy*across,y=dy*d+dx*across+.00017*d*d
+   const radius=(.64+6.3*rand()**4)*scatter/(1+d*.0014)
+   const stretch=1+rand()**3*(1+d*.006)
+   const t=age-(second?.137:0)-d*.00017-rand()*.028
+   if(t<=0)continue
+   c.globalAlpha=opacity*unit(t*52)*(.45+.51*unit(radius))
+   oval(c,x,y,radius*stretch,radius,a,color)
+   if(radius>1.9)oval(c,x-.24*radius,y-.52*radius,radius*.42,.32,-.27,'#ffe8ce99')
+  }
  }
 }
+
+// Soft edges where thin fluid wets the laminate, dark centers where it pools.
+function pool(c,x,y,r,angle,rand){
+ c.save();c.translate(x,y);c.rotate(angle);c.scale(r,r*(.3+rand()*.58))
+ // A taper on the incoming edge, with smaller satellites trailing the deposit.
+ const tail=1.3+rand()*3.6
+ c.beginPath();c.moveTo(-tail,0)
+ c.quadraticCurveTo(-1.4,-.1,-.38,-.72)
+ c.lineTo(.36,.25);c.quadraticCurveTo(-.95,.12,-tail,0)
+ c.fillStyle='#720a0eb0';c.fill()
+ const film=c.createRadialGradient(-.13,-.21,.08,0,0,1.3)
+ film.addColorStop(0,'#230207f5');film.addColorStop(.61,'#4b0308e8')
+ film.addColorStop(.86,'#830e0fc7');film.addColorStop(1,'#a6281b44')
+ c.beginPath()
+ let radius=1
+ for(let i=0;i<56;i++){
+  radius=.68*radius+.32*(.35+1.25*rand())
+  const a=tau*i/56
+  c.lineTo(Math.cos(a)*radius,Math.sin(a)*radius)
+ }
+ c.closePath();c.fillStyle=film;c.fill()
+ for(let i=0;i<17;i++){
+  const a=rand()*tau,d=.72+rand()*.65,b=.023+rand()**3*.18
+  oval(c,Math.cos(a)*d,Math.sin(a)*d,b,b*.73,a,'#640409b3')
+ }
+ if(r>13){
+  line(c,'#ffd6b974',.048,-.42,-.67,-.08,-.76)
+  oval(c,.04,-.77,.048,.037,0,'#fff3d687')
+  line(c,'#c4442799',.058,.53,.55,.68,.33)
+ }
+ c.restore()
+}
+
+// Only the largest beads overcome surface tension. Trace a fixed path to
+// the current tip instead of stretching yesterday's trail as the drop falls.
+function rivulet(c,x,y,r,t,phase,rate){
+ const distance=Math.min(720,Math.max(0,t)**1.48*rate)
+ if(distance<.5)return
+ const offset=d=>r*(.34*Math.sin(d*.061+phase)+.63*Math.sin(d*.017))
+ c.lineCap='round'
+ for(let d=0;d<distance;d+=6){
+  const end=Math.min(d+6,distance)
+  const width=r*(.48+.12*Math.cos(phase+d*.09))
+  line(c,'#700809ac',width,x+offset(d),y+d,x+offset(end),y+end)
+  if(d%30===0)oval(c,x+offset(d),y+d,width*.59,width*.82,0,'#4e0509bb')
+ }
+ const tip=x+offset(distance),bottom=y+distance
+ oval(c,tip,bottom,r*.54,r*.96,0,'#380408f5')
+ oval(c,tip-r*.18,bottom-r*.32,r*.12,r*.38,.25,'#ffd8b794')
+}
+
+function deposits(c,fx,age,opacity){
+ const rand=noise(fx.at+911)
+ // Keep the original wet core. A second, wider band restores the reach of the first design.
+ const core=fx.traffic?59:79
+ const outerSize=fx.traffic?41:fx.species==='cyclist'?49:72
+ for(let i=0;i<core+(fx.traffic?60:87);i++){
+  const outer=i>=core
+  const rebound=i%4===3
+  const a=(rebound?Math.PI:0)+(rand()+rand()-1)*2.2-.5
+  const d=outer?(110+rand()*(rebound?345:550)):rand()**1.25*(rebound?390:620)
+  const x=Math.cos(a)*d,y=Math.sin(a)*d-18
+  const r=outer?(10+rand()**1.6*outerSize)/(1+d*.0011):(7+rand()**2.4*68)/(1+d*.0036)
+  const t=age-(rebound?.147:.025)-d*.00028
+  const phase=rand()*tau,rate=r*(1.2+rand()*3.4),hold=.09+rand()*.56
+  if(t<=0)continue
+  c.globalAlpha=opacity*unit(t*34)
+  pool(c,x,y,r*unit(.2+t*18),a,noise(fx.at+24+i))
+  if(r>10&&(!outer||i%3===0))rivulet(c,x,y,Math.min(11,r*.35),t-hold,phase,rate)
+ }
+}
+
+export function glassStains(c,g,w,h,reduced,graphic){
+ const fx=g.life?.impact
+ if(!graphic||!fx||fx.parkingTip||fx.speed<=1.5)return
+ const adult=fx.species==='pedestrian'||fx.species==='cyclist'
+ if(!adult&&!(fx.traffic&&!fx.species&&fx.force>.43))return
+ const t=g.elapsed-fx.at,end=adult?4.2:2.8
+ if(t<0||t>=end)return
+ const side=fx.side<0?1:-1,scale=Math.min(h,w*.61)*(.28+.72*fx.force)/1000
+ const age=reduced?.64:t,opacity=unit((end-t)*1.8)
+ c.save();c.translate(w*(.5-side*.213),h*.51);c.scale(scale*side,scale)
+ spray(c,fx,age,opacity)
+ if(fx.force>.43)deposits(c,fx,age,opacity)
+ c.restore()
+}
+
 // Units are thousandths of the windshield height, with +x toward the center.
 export function hardStrike(c,fx,t,w,h,reduced,graphic){
- if(!fx.traffic&&!['pedestrian','cyclist'].includes(fx.species))return
+ if(!['pedestrian','cyclist'].includes(fx.species))return
  if(fx.force<=.43||fx.parkingTip||t<0||t>=(fx.traffic?2.8:4.2))return
  if(!graphic&&fx.species!=='cyclist')return
  const side=fx.side<0?1:-1,scale=Math.min(h,w*.61)*(.58+.42*fx.force)/1000
  const rand=noise(fx.at),age=reduced?.53:t
  c.save();c.translate(w*(.5-side*.213),h*.51);c.scale(scale*side,scale);c.lineCap='round'
  const opacity=unit(((fx.traffic?2.8:4.2)-t)*2)
- if(graphic){
-  // A secondary sheet breaks into stringy clots, then drains under gravity.
-  for(let j=0;j<84;j++){
-   const a=tau*rand(),r=35+rand()**2*432,rad=3+rand()**4*26
-   const lag=.065+rand()*.135,run=rand(),phase=rand()*6
-   const u=unit((age-lag)*9)
-   if(!u)continue
-   const x=(Math.cos(a)*r*1.2+55)*u,y=(Math.sin(a)*r-85)*u
-   const drip=rad*run*Math.max(0,age-lag-.17)**1.4*2.8
-   c.globalAlpha=opacity*u*.88
-   const color=['#420010','#73000e','#a30713','#570111'][j%4]
-   line(c,color,rad*.39,x*.51,y*.51,x,y)
-   c.beginPath();c.moveTo(x,y)
-   c.bezierCurveTo(x-9,y+drip*.35,x+4,y+drip*.65,x-4,y+drip)
-   c.strokeStyle=color;c.lineWidth=rad*.44;c.stroke()
-   c.beginPath()
-   for(let k=0;k<24;k++){
-    const b=k*tau/24,d=rad*(1+.32*Math.sin(5*b+phase)+.21*Math.cos(9*b-phase))
-    c.lineTo(x-4+d*Math.cos(b),y+drip+d*1.27*Math.sin(b))
-   }
-   c.closePath();c.fillStyle=color;c.fill()
-   if(rad>10){
-    oval(c,x-8,y+drip+rad*.47,rad*.57,rad*.66,phase,'#310009be')
-    oval(c,x-4,y+drip-rad*.36,rad*.68,rad*.28,phase,'#d23a35b0')
-    oval(c,x-4-rad*.32,y+drip-rad*.52,rad*.27,rad*.082,-.44,'#ffd8b8d0')
-   }
-  }
-  rebound(c,fx,age,opacity)
-  if(fx.species==='pedestrian'&&age>.105){
-   c.globalAlpha=opacity*unit((age-.105)*21);palm(c,age,rand)
-  }
+ if(graphic&&fx.species==='pedestrian'&&age>.105){
+  c.globalAlpha=opacity*unit((age-.105)*21)*.73
+  palm(c,age,rand)
  }
  c.globalAlpha=opacity
  if(fx.species==='cyclist')helmet(c,reduced?.32:t,graphic)
@@ -137,7 +200,7 @@ export function hardStrike(c,fx,t,w,h,reduced,graphic){
 
 // A brief fabric expansion in the driver's view. Its seams buckle as it deflates.
 export function airbag(c,fx,t,w,h,reduced,graphic){
- if(!fx.traffic||fx.force<=.59||fx.parkingTip||t<0||t>=1.55)return
+ if(fx.species||!fx.traffic||fx.force<=.59||fx.parkingTip||t<0||t>=1.55)return
  const age=reduced?.83:t,inflate=unit((age-.018)*16)
  if(!inflate)return
  const fall=unit((age-.18)/1.22),rand=noise(fx.at)
@@ -162,11 +225,16 @@ export function airbag(c,fx,t,w,h,reduced,graphic){
  c.beginPath();c.ellipse(0,0,.35,.306,0,0,tau);c.stroke();c.setLineDash([])
  if(graphic&&age>.09){
   c.globalAlpha*=unit((age-.09)*19)
-  for(let i=0;i<170;i++){
-   const a=tau*rand(),r=rand()**2*.27,x=Math.cos(a)*r-.028,y=Math.sin(a)*r-.08
-   const b=(.002+rand()**5*.048)/(1+r*17)
-   oval(c,x,y,b,b*(1+rand()*2),a+1.5,i%3?'#820519cd':'#450010dc')
-   if(i%7===0)line(c,'#850414a8',b*.41,x,y,x+.013,y+b*4)
+  // Absorbent fabric takes a diffuse, stippled stain without glass highlights.
+  for(let i=0;i<52;i++){
+   const a=tau*rand(),r=rand()**2*.25,x=Math.cos(a)*r-.028,y=Math.sin(a)*r-.08
+   const width=(.005+rand()**3*.078)/(1+r*14)
+   const ink=i%3?'#820519cd':'#450010dc'
+   for(let j=0;j<25;j++){
+    const b=tau*rand(),d=width*rand()**.68
+    const size=width*(.04+.33*rand()**2)*(1-.62*d/width)
+    oval(c,x+Math.cos(b)*d,y+Math.sin(b)*d*1.3,size,size*.76,b,ink)
+   }
   }
  }
  c.restore()

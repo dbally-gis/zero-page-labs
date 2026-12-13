@@ -96,7 +96,7 @@ export function trainingView(scene,block,car,residents){
    const lamp=box(side*.24,2,2,.35,.47,.35,0xffc86a,true)
    animate=p=>lamp.material.color.set(p.night?0xffdb86:0xb19b76)
   }else if(type==='cat'||Object.hasOwn(cast,type)){
-   const move=creature(root,type,0)
+   const move=creature(root,type,b.small?1:0)
    const leash=box(0,.62,0,.035,.035,1,0xd32e12)
    animate=(p,t)=>{
     move({x:0,z:0,h:0,scale:p.small?.65:1,moving:true,phase:p.phase,hop:p.hop,flight:p.hop?1:0},t)
@@ -193,7 +193,7 @@ export function trainingView(scene,block,car,residents){
     if(b.type==='bike'?rider<14:resident<24)folks.push({...b,reflective:b.reflective&&(!g.life?.dark||Math.hypot(b.x-g.x,b.z-g.z)<(g.life.high?162:80)),activity:b.type,model:b.type==='bike'?rider++:resident++ + 14})
     if(!['worker','guard'].includes(b.type))continue
    }
-   const key=b.type+(b.paint||b.speed||'')+(b.rescue?'rescue':'')+(b.variant??'')+(b.bus?'bus':b.tall?'van':'')
+   const key=b.type+(b.small?'_young':'')+(b.paint||b.speed||'')+(b.rescue?'rescue':'')+(b.variant??'')+(b.bus?'bus':b.tall?'van':'')
    if(!pools.has(key))pools.set(key,[])
    const pool=pools.get(key)
    let entry=pool.find(x=>!x.root.visible)

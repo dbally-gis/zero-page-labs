@@ -311,3 +311,32 @@ test('hard contact mixes stay bounded with separate transients',()=>{
   assert.deepEqual(crunch(24000,.2,adult,profile),crunch(24000,.2,adult))
  }
 })
+
+function glassTrace(age,reduced=false,options={}){
+ const fx={at:7,force:.9,traffic:true,side:-1,species:'',speed:21,...options}
+ const beads=[],trails=[]
+ const c=new Proxy({ellipse:(...args)=>beads.push(args),lineTo:(...args)=>trails.push(args),
+  createRadialGradient:()=>({addColorStop(){}})},{get:(o,k)=>o[k]??(()=>{})})
+ glassStains(c,{life:{impact:fx},elapsed:fx.at+age},1280,720,reduced,true)
+ return {beads,trails}
+}
+test('deposits stay attached as heavier beads drain, including after seeking back',()=>{
+ const early=glassTrace(.35),late=glassTrace(1.6)
+ assert.ok(early.beads.length>900)
+ assert.deepEqual(early.beads.slice(0,900),late.beads.slice(0,900))
+ assert.ok(late.trails.length>early.trails.length)
+ assert.deepEqual(glassTrace(.35),early)
+ assert.deepEqual(glassTrace(.35,true),glassTrace(1.6,true))
+ assert.deepEqual(glassTrace(2.81),{beads:[],trails:[]})
+ assert.deepEqual(glassTrace(.6,false,{parkingTip:'Stop'}),{beads:[],trails:[]})
+})
+test('animal contacts remain free of glass and airbag effects even with a stale traffic flag',()=>{
+ for(const species of Object.keys(cast)){
+  assert.deepEqual(glassTrace(.6,false,{species}),{beads:[],trails:[]})
+  assert.deepEqual(severeMarks(species,true,.35,{traffic:true}),[])
+  const g=newDrive(.1)
+  impact(g,21,-1,species)
+  g.life.impact.traffic=true;g.elapsed+=.35
+  assert.deepEqual(renderHit(g).words,[cast[species][2]])
+ }
+})
