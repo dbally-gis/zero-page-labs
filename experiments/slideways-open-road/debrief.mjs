@@ -74,6 +74,10 @@ export function debrief(){
    })
    return
   }
+  if(s.surprise){
+   const forks={ball:['The child followed the ball.','The child stayed back.'],hidden:['The pedestrian crossed.','The pedestrian stepped back.'],fawn:['A second deer followed.','The smaller deer stayed put.'],weave:['The drifting car crossed the line.','The driver recovered in time.']}
+   line('How it unfolded',forks[e.id][Number(e.quiet)]+(e.overlap?' Oncoming traffic also competed for attention.':'')+' Compare your first response with the first clue in replay.')
+  }
   if(!s.yard)practiceRows(s,line)
   if(s.yard){
    pathChart($('journey'),s,fleet[s.frames[0].vehicle].wheelbase)
@@ -166,7 +170,7 @@ export function debrief(){
   $('compare').disabled=!s.frames.some(f=>f.time>=(e.cue??e.start)&&f.time<=e.end)
   $('compare').onclick=()=>reconstruction(s,e)
   $('retryLesson').textContent=exam?'Retry drive':'Retry'
-  $('varyLesson').textContent=s.pressure?(s.complete&&!s.baseline?'Repeat under pressure':'New relaxed drive'):exam?'New drive':'New variation'
+  $('varyLesson').textContent=s.surprise?'Next surprise':s.pressure?(s.complete&&!s.baseline?'Repeat under pressure':'New relaxed drive'):exam?'New drive':'New variation'
   $('watch').disabled=!s.frames.some(f=>f.time>=e.start&&f.time<=e.end)
  }
  function seek(t){

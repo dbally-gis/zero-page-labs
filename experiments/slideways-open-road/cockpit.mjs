@@ -84,6 +84,7 @@ export function cockpit(canvas){
    text(r.high?'FREEWAY':r.back?'U-TURN':r.right?'RIGHT  →':'←  LEFT',0,78,14,ivory)
    return
   }
+  if(g.yard?.station){text('PRACTICE YARD',0,0,14,amber);return}
   if(g.yard){
    const {boxes,goal}=g.yard
    const x=(g.x+goal.x)/2,z=(g.z+goal.z)/2

@@ -1,7 +1,7 @@
 import {lettering} from './driving-side.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {locations} from './parking-trip.mjs'
-export function yardView(scene,block,roadMat){
+export function yardView(scene,block,roadMat,depotFace){
  let last,root,roof
  return (y,overhead=false)=>{
   if(roof)roof.visible=!overhead
@@ -26,6 +26,17 @@ export function yardView(scene,block,roadMat){
     box(x,z,b.w,b.l,.15,0xd2d5c9)
     box(x,z,b.w,b.l,.015,gold,.15)
    }
+  }
+  if(y.station?.startsWith('surround-')){
+   for(const x of [-5.25,-1.8,1.8,5.25])for(const z of [-5.8,5.8]){
+    if(y.station==='surround-parking'&&z>0&&Math.abs(x)<2)continue
+    box(x,z,.09,6.4,.012,0xf4f0d3,.01)
+   }
+   for(let i=-6;i<=6;i++)box(2*i,0,1,.11,.012,0xfff2ce,.01)
+  }
+  if(y.line!=null){
+   box(0,y.line,4.9,.21,.018,0xfaf6dd,.012,true)
+   for(const sign of [-1,1])for(let z=2;z>y.line;z-=3)box(sign*2.45,z,.1,1.7,.012,0xd9d7c3,.01)
   }
   for(const goal of y.bays||[y.goal]){
   const bay=new T.Group();root.add(bay)
@@ -159,9 +170,23 @@ export function yardView(scene,block,roadMat){
   for(let i=-3;i<=3;i++)for(const sign of [-1,1]){
    const x=i*10,z=sign*35
    if(trip&&sign===1&&(i===0||i>1))continue
-   box(x,z,9,6,6+i*.6,sign===1?0x9f7560:0x718890)
-   box(x,z-sign*3,7,.1,1.6,0x34485a,2)
-   box(x,z,9.4,6.5,.38,0x354956,6+i*.6)
+   const height=[5.3,6.6,5.65,5.65,6.6,5.3,6][i+3]
+   const front=z-sign*3.04
+   box(x,z,9.95,6,height,0x839195)
+   const face=box(x,front,9.94,.06,height,0xffffff)
+   if(depotFace)face.material.map=depotFace(i+3,sign>0)
+   face.receiveShadow=true
+   box(x,z,10,6.68,.24,0x30414a,height)
+   if((i+3)%3!==1){
+    box(x-1.3,front-sign*.47,6.7,1.05,.12,0x374a50,height*.78)
+    for(const dx of [-4.55,2.15]){
+     box(x+dx,front-sign*.75,.18,.18,1.05,gold)
+     box(x+dx,front-sign*.75,.19,.19,.15,0x36332e,.7)
+    }
+   }else{
+    box(x+2,z,2.3,1.94,.75,0x697779,height+.08)
+    box(x+2,z,2.39,2,.11,0xa6b4ac,height+.83)
+   }
   }
  }
 }

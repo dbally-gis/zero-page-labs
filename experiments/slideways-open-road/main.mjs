@@ -1,3 +1,7 @@
+import {surroundSchool} from './surround-ui.mjs'
+import {fieldSchool} from './field-ui.mjs'
+import {openLog} from './practice-log.mjs'
+import {surprise} from './instructor.mjs'
 import {axis,uk,configureSide,direction} from './driving-side.mjs'
 import {front} from './front.mjs'
 import {arcade} from './arcade.mjs'
@@ -217,10 +221,11 @@ function matches(){
  const s=g.school
  return s&&!s.done&&(!s.lot||s.lot.equipped===lotOptions().equipped&&(lotOptions().site==null||s.lot.site===lotOptions().site))&&s.mode===$('session').value&&(!s.pressure||s.pressure===$('challenge').value)&&(!s.book||s.book.minutes===Number($('examMinutes').value))&&(s.exam||s.mode==='freeway'||s.ids[0]===$(s.road?'turnCase':s.yard?'maneuver':'lesson').value)&&g.assist===Number($('support').value)&&g.vehicle===$('trainingCar').value&&g.life.setup===$('tires').value
 }
-function startLesson(seed=Math.random(),baseline,book){
+function startLesson(seed=Math.random(),baseline,book,mixed=false){
  if(!town){save();town={g,weather,wipers}}
  const session=$('session').value,final=session==='final'
- if(session==='mock')g=nextTask(book||mock(seed,$('trainingCar').value,Number($('examMinutes').value)))
+ if(mixed){g=surprise(seed,$('trainingCar').value);$('lesson').value=g.school.event.id}
+ else if(session==='mock')g=nextTask(book||mock(seed,$('trainingCar').value,Number($('examMinutes').value)))
  else if(session==='turns'||session==='freeway')g=courseDrive(session==='turns'?$('turnCase').value:'freeway',seed,$('trainingCar').value)
  else if(session==='yard')g=yard($('maneuver').value,seed,$('trainingCar').value,lotOptions())
  else if(session==='pressure')g=countyExam(seed,$('trainingCar').value,true,session,{kind:$('challenge').value,baseline})
@@ -242,10 +247,11 @@ $('backReport').onclick=()=>{screen('report');review.show(g.school,false)}
 $('nextTask').onclick=()=>startLesson(g.school.book.seed,null,g.school.book)
 $('printDrive').onclick=()=>window.print()
 $('targetPractice').onclick=()=>{$('session').value='focus';$('support').value='0';startLesson()}
-$('retryLesson').onclick=()=>startLesson(g.school.book?.seed??g.school.seed,g.school.baseline)
+$('retryLesson').onclick=()=>startLesson(g.school.book?.seed??g.school.seed,g.school.baseline,null,g.school.surprise)
 $('varyLesson').onclick=()=>{
  const s=g.school
- if(s.lot)startLesson()
+ if(s.surprise)startLesson(Math.random(),null,null,true)
+ else if(s.lot)startLesson()
  else if(s.market)startLesson((s.seed+(1+Math.floor(Math.random()*6))/7)%1)
  else if(s.pressure&&s.complete&&!s.baseline)startLesson(s.seed,measurements(s))
  else startLesson()
@@ -621,7 +627,7 @@ function indicate(label){
  message(g,choose(g,label))
 }
 addEventListener('keydown',e=>{
- if(studio.open||roomSetup.open||guide.open)return
+ if(surroundView.active||field.active||document.querySelector('#progressLab[open]')||studio.open||roomSetup.open||guide.open)return
  if(mode==='arcade'){
   if(e.key.toLowerCase()==='m'&&!e.repeat&&!e.metaKey)mute()
   else{if(sound&&audio?.state==='suspended')audio.resume();race.key(e)}
@@ -653,7 +659,7 @@ addEventListener('keydown',e=>{
    const reverse=Object.values(edges).find(n=>n.road===e.road&&n!==e)
    put(g,reverse,Math.max(5,e.len-g.u));g.life.turnBack=false;return
   }
-  if(k==='r'){startLesson(g.school.book?.seed??g.school.seed,g.school.baseline);return}
+  if(k==='r'){startLesson(g.school.book?.seed??g.school.seed,g.school.baseline,null,g.school.surprise);return}
   if(k==='f')recognize(g)
   if(k==='g'){g.life.horn=.5;g.life.sound='horn';g.life.soundAt=g.elapsed}
   if(k==='1'||k==='2')g.life.seat=clamp((g.life.seat||0)+(k==='1'?-.07:.07),-.28,.35)
@@ -845,6 +851,8 @@ function frame(now){
  }
 }
 function driveFrame(now){
+ if(surroundView.active){surroundView.frame(now);last=now;requestAnimationFrame(frame);return}
+ if(field.active){field.frame(now);last=now;requestAnimationFrame(frame);return}
  if($('riderReplay').open){
   const replay=loop.replay(now)
   draw(replay,conditions[weather],replay.life.look||0,false,0,graphic)
@@ -989,6 +997,17 @@ function launchActivity(item){
  if(item.variant)$({yard:'maneuver',turns:'turnCase',pressure:'challenge'}[item.session]).value=item.variant
  $('support').value='0'
  tabs(false,true);startLesson()
+}
+const surroundView=surroundSchool(draw,render,()=>{previousFrame=null;scenery.refresh()})
+$('surroundLab').onclick=()=>surroundView.open()
+const field=fieldSchool(draw,render,()=>{previousFrame=null;scenery.refresh()})
+$('spaceLab').onclick=()=>field.open('bumper')
+$('visibilityLab').onclick=()=>field.open('blind')
+$('instructorLab').onclick=()=>openLog(launchActivity)
+$('viewLog').onclick=()=>{$('profile').close();openLog(launchActivity)}
+$('uncertainLab').onclick=()=>{
+ $('session').value='practice';$('support').value='0'
+ tabs(false,true);startLesson(Math.random(),null,null,true)
 }
 const guide=mountGuide(launchActivity)
 screen('intro')

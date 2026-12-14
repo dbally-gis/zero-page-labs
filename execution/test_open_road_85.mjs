@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {pedals,wheelInput,suspension,cabins,handPose} from '../experiments/slideways-open-road/ride.mjs'
+import {pedals,wheelInput,suspension,cabins} from '../experiments/slideways-open-road/ride.mjs'
 import {displacement} from '../experiments/slideways-open-road/driving-room.mjs'
 import {voices} from '../experiments/slideways-open-road/powertrain.mjs'
 import {planLane,intentions} from '../experiments/slideways-open-road/intentions.mjs'
@@ -42,7 +42,6 @@ test('traffic uses its own clock away from the player',()=>{
 })
 test('each selectable car has a unique harmonic spectrum and trim',()=>{
  for(const bank of [voices,cabins])assert.equal(new Set(Object.keys(fleet).map(k=>bank[k][0].toString())).size,6)
- assert.ok(handPose(.18,1).z>0)
 })
 test('fast closing driver causes a planned pass to be abandoned',()=>{
  const g=mergeDrive('on'),a={edge:g.edge,u:450,lateral:2.15,passUntil:600,v:18}

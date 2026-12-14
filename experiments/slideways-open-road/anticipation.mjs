@@ -4,9 +4,10 @@ import {members,animals} from './living.mjs'
 
 // Time from a change in the scene to the next movement, in scenario seconds.
 const intervals={delivery:1.35,trailing:1.94,undercar:2.94,glance:1.4,ball:1.55,wheels:1.35,leash:1.3,hidden:1.12,ripple:1.62,freight:1.65,fawn:2,weave:2,loading:1.93,escape:1.35}
+const secondMovement=e=>e.id==='fawn'&&e.followDelay!=null?e.followDelay:intervals[e.id]
 export function anticipated(e){
  if(e.closing&&e.assessed)return e.early
- const span=intervals[e.id]
+ const span=secondMovement(e)
  if(!span||e.cue==null||e.quiet||e.reason||e.assist||e.auto||e.assisted||e.entry<3)return
  if(e.held)return true
  const change=e.action==='Lifted off'?e.response:null
@@ -17,9 +18,9 @@ export function readiness(e){
  const early=anticipated(e)
  if(early==null)return ''
  if(e.closing)return early?'Lifted or braked while the lead vehicle was still more than two seconds away at the closing speed.':'The gap closed to a projected two seconds before a lift or brake.'
- return (early?'Lifted off or braked before':'No lift or braking recorded before')+' the second movement at +'+intervals[e.id].toFixed(2)+' s.'
+ return (early?'Lifted off or braked before':'No lift or braking recorded before')+' the second movement at +'+secondMovement(e).toFixed(2)+' s.'
 }
-const sets={
+export const sets={
  'Anticipation':['delivery','leash','trailing','undercar','glance'],
  'Shoulder checks':['shoulder','zipper','merge'],
  'Observation':['hidden','loading','glance','delivery'],
@@ -31,14 +32,16 @@ const sets={
  'Passenger comfort':['leash','delivery','ball'],
  'Recovery':['escape','missing','trailing']
 }
+export function reviewAt(last,ok,total){
+ return last==null?null:last+(total&&ok===total?7:2)*86400000
+}
 export function planPractice(history,now=Date.now()){
  let chosen,priority=-1
  for(const [skill,pool] of Object.entries(sets)){
   const recent=history.filter(h=>h[skill]?.[1]).slice(-5)
   const [ok,total]=recent.reduce(([a,b],h)=>[a+h[skill][0],b+h[skill][1]],[0,0])
   const last=recent.at(-1)?.date
-  const interval=total&&ok===total?7:2
-  const due=last!=null&&now-last>=interval*86400000
+  const due=last!=null&&now>=reviewAt(last,ok,total)
   const score=total?(total-ok)/total+(due ? .48 : 0)+(total>ok ? .35 : 0):.22
   if(score>priority){
    priority=score

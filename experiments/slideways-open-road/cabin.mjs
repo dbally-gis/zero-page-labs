@@ -1,6 +1,5 @@
 import {driverAxis} from './driver-seat.mjs'
-import {cabins,handPose} from './ride.mjs'
-import {drivingGlove} from './close-detail.mjs'
+import {cabins} from './ride.mjs'
 import {lettering} from './driving-side.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {RoundedBoxGeometry} from './trim.mjs'
@@ -12,7 +11,6 @@ import {motion} from './climate.mjs'
 export function cabin(renderer,display){
  const scene=new T.Scene(),cam=new T.OrthographicCamera(-670,670,735,0,.1,1400)
  cam.position.z=750
- const hands=[]
  const root=new T.Group(),wheel=new T.Group()
  scene.add(root);root.add(wheel)
  const ambient=new T.HemisphereLight(0xf1f8ff,0x979591,1.6),key=new T.DirectionalLight(0xffdfa7,2.1)
@@ -57,8 +55,6 @@ export function cabin(renderer,display){
  block(wheel,0,0,10,176,159,42,leather,19)
  for(const side of [-1,1]){
   block(wheel,side*167,16,-8,211,43,16,trim,7).rotation.z=side*.14
-  const hand=new T.Group();hand.position.set(side*266,78,0);hand.rotation.z=-side*.28;wheel.add(hand);hands.push({hand,side})
-  drivingGlove(hand,side,grain)
  }
  const lever=new T.Group();root.add(lever)
  lever.position.set(313,46,87)
@@ -102,10 +98,6 @@ export function cabin(renderer,display){
   rings.visible=!['van','coupe'].includes(g.vehicle)
   vent.scale.x=weight
   vent.position.y=139-rise*.5
-  for(const {hand,side} of hands){
-   const {x,y,z,roll}=handPose(g.steer,side)
-   hand.position.set(x,y,z);hand.rotation.z=roll
-  }
   lever.rotation.z=g.v<0?.29:g.v===0?0:-.12-g.gear*.047
   wheel.scale.setScalar(g.vehicle==='coupe'?.91:g.vehicle==='truck'?1.045:1)
   wheel.rotation.z=g.road?-1.19*Math.tanh(g.steer*4.8):clamp(-g.steer*5.2,-.95,.95)

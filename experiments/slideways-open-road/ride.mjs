@@ -68,10 +68,3 @@ export const cabins={
  truck:['UTILITY','#ffcd77',0x493526,0xc29b6c,19,1.2],
  van:['CARGO','#d2deeb',0x363a3b,0x75787c,25,1.25]
 }
-export function handPose(steer,side){
- const turn=clamp(steer*5.2,-1.8,1.8)
- const release=clamp((side*turn-.37)/1.12,0,1)
- const grip=release*release*(3-2*release)
- const a=.285+grip*1.32
- return {x:side*277*Math.cos(a),y:277*Math.sin(a),z:Math.sin(grip*Math.PI)*34,roll:-side*a}
-}

@@ -60,6 +60,7 @@ export function stage(e,t){
  const car=(u,d,extras={})=>add('car',u,d,.96,2.2,extras)
  const person=(u,d,type='person')=>add(type,u,d,.27,.31,{phase:t*8,turn:-Math.PI/2})
  const walk=(start,distance,duration)=>quiet?0:distance*clamp((a-start)/duration,0,1)
+ if(e.overlap)car(s+38-x*12,-2.15,{v:12,turn:Math.PI,secondary:true})
  switch(id){
  case 'delivery':
   car(s-3.2,5.1,{tall:true})
@@ -169,7 +170,7 @@ export function stage(e,t){
  }
  case 'dusk':case 'fawn':
   add('deer',s,6.8-5.2*a,.56,.52,{phase:t*13,turn:-1.57})
-  add('deer',s+4,7-walk(2,14,3.7),.36,.41,{phase:t*14,turn:-1.57,small:true});break
+  add('deer',s+4,7-walk(e.followDelay??2,14,3.7),.36,.41,{phase:t*14,turn:-1.57,small:true});break
  case 'weave':
   car(s+42-x*13,-2.15+1.23*Math.sin(Math.min(2,a)*Math.PI)**2+(quiet?0:3.86*smooth((a-2)/.91)*(1-smooth((a-4)/.8))),{turn:Math.PI,v:13});break
  case 'dismissal':

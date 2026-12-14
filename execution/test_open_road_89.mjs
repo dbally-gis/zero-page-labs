@@ -37,7 +37,7 @@ test('first result addresses the driver’s request',()=>{
   'dog walkers':'lesson-leash','practice turns':'turns-leftGap','stop signs':'lesson-stop',
   'night driving':'hazard-tire',rain:'lesson-wet','free drive':'exploreRoad','parallel parking':'yard-parallel'
  }))assert.equal(matches(query)[0]?.id,id,query)
- assert.deepEqual(matches('bike').map(a=>a.id),['turns-cycleRight'])
+ assert.deepEqual(matches('bike').map(a=>a.id),['turns-cycleRight','surroundLab'])
  assert.deepEqual(matches('emergency vehicles').map(a=>a.id),['lesson-sirens','lesson-rescue'])
  assert.equal(matches('backing out').some(a=>a.lesson==='returner'),false)
 })

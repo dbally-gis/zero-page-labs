@@ -3,16 +3,16 @@ import {direction} from './driving-side.mjs'
 // Each row describes a skill, the lesson keys and the other activities where it occurs.
 // Keep cross-listing independent of the mode that owns the launch.
 export const topics=[
- ['Parking & reversing','Mirrors · Clearance · Low-speed control','lot loading hidden wheels','lotRoad parkRoad yard-parallel yard-blind yard-garage hazard-parking hazard-exit challengesRoad'],
+ ['Parking & reversing','Mirrors · Clearance · Low-speed control','lot loading hidden wheels','lotRoad parkRoad yard-parallel yard-blind yard-garage spaceLab surroundLab visibilityLab hazard-parking hazard-exit challengesRoad'],
  ['Intersections & turns','Right of way · Gap selection · Scanning','peek stop circle arrow train invitation courtesy sirens red blocked yield works','turns-leftGap turns-cycleRight turns-crossingRight turns-screened turns-flashLeft turns-returnTurn yard-three hazard-rail hazard-parked hazard-glare'],
  ['Highway driving','Merging · Shoulder checks · Following distance','shoulder zipper merge blind passing rage tail ripple double freight gps fatigue','freeway mergePair aidDemo mock20 mock30 hazard-tire hazard-brake'],
- ['Animals & wildlife','Roadside scanning · Controlled braking','trailing undercar leash fawn dusk returner escape','hazard-deer hazard-duck hazard-squirrel hazard-raccoon hazard-opossum hazard-armadillo hazard-dog flockDemo'],
- ['Pedestrians & cyclists','Hidden crossings · Sidewalks · Blind spots','delivery ball leash hidden dismissal door missing invitation tailstop loading','turns-cycleRight turns-crossingRight hazard-crosswalk hazard-parked lotRoad parkRoad traceDemo'],
+ ['Animals & wildlife','Roadside scanning · Controlled braking','trailing undercar leash fawn dusk returner escape','hazard-deer hazard-duck uncertainLab hazard-squirrel hazard-raccoon hazard-opossum hazard-armadillo hazard-dog flockDemo'],
+ ['Pedestrians & cyclists','Hidden crossings · Sidewalks · Blind spots','delivery ball leash hidden dismissal door missing invitation tailstop loading','turns-cycleRight turns-crossingRight hazard-crosswalk hazard-parked lotRoad parkRoad traceDemo surroundLab visibilityLab uncertainLab'],
  ['Weather & visibility','Speed choice · Visibility · Grip','spray crest mist snow dusk wet','hazard-flood hazard-ice hazard-water hazard-fog hazard-glare hazard-beam hazard-tire hazard-raccoon hazard-opossum pressure-night'],
- ['Distracted drivers','Lane position · Speed changes · Space','glance weave text gps eating passenger rubberneck reach fatigue rage','pressure-late pressure-passenger pressure-angry pressure-missed pressure-night'],
+ ['Distracted drivers','Lane position · Speed changes · Space','glance weave text gps eating passenger rubberneck reach fatigue rage','uncertainLab pressure-late pressure-passenger pressure-angry pressure-missed pressure-night'],
  ['Road hazards','Obstructions · Safe stopping · Work zones','freight works tractor crest descent train door','hazard-tree hazard-branch hazard-ladder hazard-tire hazard-pot hazard-works hazard-rail hazard-flood hazard-water hazard-parked'],
  ['Emergencies','Hazard recognition · Controlled stops','tire engine wet sirens rescue double ripple tailstop','hazard-brake hazard-tree hazard-flood traceDemo'],
- ['Vehicle handling','Steering · Braking · Speed control','wheels descent snow tire wet engine','yard-hill yard-three yard-parallel yard-garage yard-blind hazard-parking hazard-exit hazard-ice hazard-queue hazard-water aidDemo']
+ ['Vehicle handling','Steering · Braking · Speed control','wheels descent snow tire wet engine','yard-hill yard-three yard-parallel yard-garage yard-blind hazard-parking hazard-exit hazard-ice hazard-queue hazard-water aidDemo spaceLab']
 ].map(([name,skills,lessons,other])=>({name,skills,ids:[...lessons.split(' ').map(k=>'lesson-'+k),...other.split(' ')]}))
 
 const names={
@@ -43,7 +43,7 @@ const aliases={
 }
 const easy=new Set('lesson-ball lesson-trailing lesson-stop lesson-undercar lesson-leash hazard-queue hazard-duck hazard-crosswalk hazard-brake predictRoad'.split(' '))
 const difficult=new Set('lesson-double lesson-tailstop lesson-invitation lesson-zipper lesson-snow lesson-tire lesson-wet hazard-ice hazard-flood freeway yard-parallel'.split(' '))
-const duration={roll:'Open-ended',exploreRoad:'Open-ended',mayhemRoad:'90 sec',newRoad:'10 sec per run',focus:'5 min',county:'20 min',final:'30 min',saturday:'4 stops',predictRoad:'One scene at a time',mergePair:'Two runs',challengesRoad:'Setup'}
+const duration={surroundLab:"2 exercises",spaceLab:'4 exercises',visibilityLab:'3 scenes',instructorLab:'Self-paced',uncertainLab:'Under 1 min',roll:'Open-ended',exploreRoad:'Open-ended',mayhemRoad:'90 sec',newRoad:'10 sec per run',focus:'5 min',county:'20 min',final:'30 min',saturday:'4 stops',predictRoad:'One scene at a time',mergePair:'Two runs',challengesRoad:'Setup'}
 export function describe(item){
  const {id,group,lesson,session}=item
  const areas=topics.filter(t=>t.ids.includes(id))

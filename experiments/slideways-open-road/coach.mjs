@@ -86,6 +86,8 @@ export function record(s){
  const item=evidence(s)
  s.observed={...item};s.previous=readProfile().slice(-5)
  if(!Object.keys(item).length)return
+ item.support=s.mode==='instruction'||s.results.some(e=>e.assisted||e.auto||e.assist)?'coached':'independent'
+ item.daily=!!(s.focus&&s.complete)
  item.date=Date.now()
  try{localStorage.setItem(key,JSON.stringify([...readProfile(),item].slice(-60)))}catch{s.unsaved=true}
 }

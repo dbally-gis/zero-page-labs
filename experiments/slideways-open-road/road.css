@@ -191,7 +191,7 @@ nav{z-index:5}
 #report #nextTask{width:100%;font-size:16px}
 @media print{
  body{height:auto;overflow:visible;background:white}
- body>*:not(#report),#report .buttons,#report .reportHead button,#printDrive,#nextTask,#reviewList{display:none!important}
+ body>*:not(#report):not(#progressLab),#report .buttons,#report .reportHead button,#printDrive,#nextTask,#reviewList{display:none!important}
  #report{position:static;transform:none;width:100%;max-height:none;overflow:visible;border:none;box-shadow:none}
  #report,#report *{background:white!important;color:black!important;text-shadow:none}
  #report button{border:0;padding:0}
@@ -266,3 +266,54 @@ body.market nav button{font-size:12px;padding:9px}
 #loopContent .branchControls small{flex:1 1 230px;font-size:12px}
 #loopContent .runs>div:only-child{width:100%}
 #practiceLoop{max-height:94vh;overflow-y:auto}
+
+body.fieldActive :is(.front,#menu,header,nav,#homeButton,#keys,#mission,#board,#homeTools,#toast,#driverAids){display:none!important}
+#field93{position:fixed;inset:0;z-index:40;pointer-events:none;color:#fff4da;font:15px/1.35 system-ui}
+#field93>*{position:absolute;pointer-events:auto;box-shadow:0 5px 20px #07161a44;background:#0c2229f2;border:1px solid #74918d77;border-radius:14px;padding:10px}
+#field93 :is(button,select,input),#progressLab button{background:#243e44;color:white;font:600 14px system-ui;border:1px solid #74918d;border-radius:8px;margin:0 3px;padding:8px 11px}
+#field93 button:hover,#progressLab button:hover,#field93 #show93,#progressLab button:first-child{background:#ffca62;color:#10262e}
+#field93 input{vertical-align:middle;width:108px;accent-color:#ffc056}
+#field93 .fieldTop{top:12px;left:12px;display:flex;align-items:center}
+#field93 .fieldPrompt{right:12px;top:12px;width:min(35vw,420px)}
+#field93 strong,#field93 output{color:#ffcd70}
+#field93 .fieldBottom{bottom:12px;left:50%;transform:translateX(-50%);text-align:center;width:max-content;max-width:96vw}
+#field93 output:not(:empty){display:block;margin-bottom:6px}
+#map93{right:13vw;top:17%;width:min(22vw,32vh);font-size:14px}
+.uk #map93{right:auto;left:13vw}
+#field93 select{width:auto}
+@media(max-height:740px){#map93 svg{max-height:34vh!important}#map93{font-size:12px}}
+#map93 svg{display:block;width:100%;max-height:41vh}
+#map93 p{margin:.4em 0}
+.uk #map93 svg{transform:scaleX(-1)}
+#progressLab{width:min(840px,92vw);padding:30px;background:#11292e;color:#fff6dd;border-radius:16px;max-height:90vh;overflow:auto}
+#progressLab table{width:100%;font-size:14px;margin:18px 0;text-align:left;border-collapse:collapse}
+#progressLab :is(td,th){padding:8px;border-bottom:1px solid #77929166}
+#progressLab strong,#progressLab th{color:#ffc665}
+@media print{
+ body:has(#progressLab[open])>*:not(#progressLab),#progressLab button{display:none!important}
+ #progressLab[open]{position:static;width:100%;max-height:none;overflow:visible;border:0;padding:0}
+ #progressLab,#progressLab *,#progressLab::backdrop{color:black!important;background:white!important;box-shadow:none}
+}
+
+#surround{position:fixed;inset:0;z-index:40;pointer-events:none;font:15px/1.4 system-ui;color:#fff6df}
+#surround :is(.surTools,.surFoot){position:absolute;background:#0a2028f5;border:1px solid #73918e88;box-shadow:0 5px 18px #07161a44;pointer-events:auto;padding:9px;border-radius:14px}
+#surround :is(button,select){display:inline-block;background:#253f47;color:white;font:600 14px system-ui;border:1px solid #799693;border-radius:8px;margin:0 2px;padding:8px 10px;width:auto}
+#surround button:hover,#surround [aria-pressed=true],#surround [data-pause]{background:#ffcf77;color:#10262e}
+.surTools{left:12px;top:12px}
+.uk .surTools{left:auto;right:12px}
+.surTools strong{margin:0 8px;color:#ffd17b}
+@media(max-width:1180px){.surTools strong{display:none}#surround .surTools :is(button,select){font-size:13px;padding:7px}}
+.surFoot{bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:97vw;text-align:center}
+.surFoot output{display:block;margin:0 0 7px;font-size:16px;font-weight:600}
+.surFoot span{margin:0 8px;font-size:14px}
+@media(max-width:1190px){.surFoot span{display:block;margin-bottom:5px}}
+#field93 .fieldBottom small{display:inline-block;margin-bottom:5px;font-size:14px}
+.surFeed{position:absolute;box-shadow:0 0 0 4px #0a2028,0 8px 32px #07161a88}
+.surFeed canvas{position:static;display:block;width:100%;height:100%}
+.surFeed strong,.surFeed div{background:#0a2028f5;text-align:center;position:absolute;left:-4px;right:-4px;font-weight:700;font-size:13px;padding:6px 2px}
+.surFeed strong{bottom:100%;border-radius:12px 12px 0 0;letter-spacing:1.4px}
+.surFeed div{top:100%;border-radius:0 0 12px 12px}
+.surFeed span:first-child{color:#93ffe7}
+.surFeed span:last-of-type{color:#9ccfff}
+.surFeed small{display:block;color:#d1dbde;font-weight:400}
+@media(max-height:710px){.surFeed small{display:none}.surFoot{bottom:4px}}

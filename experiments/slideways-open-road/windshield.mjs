@@ -59,7 +59,15 @@ export function windshield(c){
     const id=Math.floor(d.y/6)*10000+Math.floor(d.x/6),other=cells.get(id)
     if(other){other.r=Math.min(5.2,Math.hypot(d.r,other.r));return false}
     cells.set(id,d)
-    c.fillStyle='#11263365';c.beginPath();c.ellipse(d.x,d.y,d.r,d.r*1.35,0,0,tau);c.fill()
+    if(d.r>2.3){
+     // Clear center, dark refracted rim and a short wet trail on running drops.
+     c.fillStyle='#c3edff20';c.fillRect(d.x-d.r*.4,d.y-d.r*3.3,d.r*.8,d.r*3)
+     c.strokeStyle='#13242c87';c.lineWidth=.75
+     c.beginPath();c.ellipse(d.x,d.y,d.r,d.r*1.37,0,0,tau);c.stroke()
+     c.strokeStyle=sky.night?'#ffe3ad9c':'#e0f5ffaf'
+     c.beginPath();c.arc(d.x,d.y+d.r*.29,d.r*.84,.46,2.16);c.stroke()
+    }
+    c.fillStyle=d.r>2.3?'#26425333':'#11263365';c.beginPath();c.ellipse(d.x,d.y,d.r,d.r*1.35,0,0,tau);c.fill()
     c.fillStyle='#f0faffba';c.fillRect(d.x-d.r*.58,d.y-d.r*.85,d.r,.82)
     return true
    })

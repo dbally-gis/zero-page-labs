@@ -36,7 +36,12 @@ export const activities=[
  shortcut('drive','roll','Just Drive',modes.drive[2],'animals rain wildlife random traffic'),
  shortcut('predict','predictRoad','What happens next?',modes.predict[2],'quiz clues'),
  course('school','focus','My practice · 5 min','Practice skills picked from your recent drives.'),
+ shortcut('school','uncertainLab','Expect the Unexpected','React to a surprise scene. A clue may lead to danger or pass harmlessly.','uncertainty mixed hazards'),
+ shortcut('school','instructorLab','Personal driving instructor','See your progress, print a report or start today’s five minutes.','daily history'),
  ...lessonList(),
+ shortcut('challenges','surroundLab','360° View','Drive with a live overhead camera. Back into a bay or watch a passing cyclist disappear from your mirrors.','top down birds eye backup camera blind spots kids parking surround'),
+ shortcut('challenges','spaceLab','Know Your Car','Estimate bumper and side clearance. Stop at a line and thread narrow gates.','space width'),
+ shortcut('challenges','visibilityLab','The Invisible World','Drive, lean and adjust the mirrors. Reveal blind spots from above.','visibility shoulder check'),
  shortcut('challenges','lotRoad','Parking Lot Free Drive','Back out, watch for pedestrians and carts, then find a space.','children cars reverse'),
  shortcut('challenges','parkRoad','Quick backing drill','Reverse out of a market parking space with crossing traffic.','parking lot carts children'),
  shortcut('challenges','mergePair','Blind spot comparison','Try the same merge with warnings on and off.','shoulder mirrors'),
@@ -70,8 +75,8 @@ export function activityURL(item,after=false){
  if(item.lesson&&after)params.set('feedback','after')
  return './drive.html?'+params
 }
-const actions={extras:'Open controls',openRoom:'Open settings',myProgress:'See progress',challengesRoad:'Open challenge settings',newRoad:'Choose a skill',aidDemo:'Preview warnings',traceDemo:'Open replay',compareGraphics:'Compare graphics',flockDemo:'Watch demo',predictRoad:'Start quiz',mayhemRoad:'Start arcade'}
-const firstSteps=['hazard-queue','lesson-ball','lesson-stop','predictRoad','extras']
+const actions={surroundLab:'Start 360° View',instructorLab:'View practice log',visibilityLab:'Explore sight lines',spaceLab:'Enter practice yard',uncertainLab:'Start surprise',extras:'Open controls',openRoom:'Open settings',myProgress:'See progress',challengesRoad:'Open challenge settings',newRoad:'Choose a skill',aidDemo:'Preview warnings',traceDemo:'Open replay',compareGraphics:'Compare graphics',flockDemo:'Watch demo',predictRoad:'Start quiz',mayhemRoad:'Start arcade'}
+const firstSteps=['hazard-queue','surroundLab','lesson-ball','lesson-stop','predictRoad','extras']
 export function mountGuide(launch){
  const home=document.getElementById('driveHome')
  const preview=document.createElement('aside')
@@ -144,12 +149,12 @@ export function mountGuide(launch){
  function display(){
   for(const [i,b] of [...nav].entries())b.setAttribute('aria-pressed',String(i===page))
   for(const b of filters.querySelectorAll('[data-key]'))b.setAttribute('aria-pressed',String(b.dataset.key===(topic?.name||group)))
-  const starters=history.length?['lesson-'+recommendation(history),'focus','myProgress',...firstSteps]:firstSteps
+  const starters=history.length?['lesson-'+recommendation(history),'focus','instructorLab','myProgress',...firstSteps]:firstSteps
   const list=page===0?[...new Set(starters)].map(lookup).filter(Boolean):matches(input.value,group,topic)
-  // Put the coached lesson list ahead of personalized practice for a first visit.
-  if(group==='school'&&!history.length&&list[0]?.id==='focus')list.push(list.shift())
+  // Lead with a coached scene for first-time drivers.
+  if(group==='school'&&!history.length&&list[0]?.id==='focus')list.unshift(...list.splice(3,1))
   results.replaceChildren();detail.replaceChildren();current=null
-  el('[role=status]').textContent=page===0?(history.length?'Suggested from your progress':'Your first drive'):group==='school'?'58 lessons + My practice':(topic?.name||modes[group]?.[0]||'Results')+' · '+list.length
+  el('[role=status]').textContent=page===0?(history.length?'Suggested from your progress':'Your first drive'):group==='school'?Object.keys(lessons).length+' lessons · Practice & progress':(topic?.name||modes[group]?.[0]||'Results')+' · '+list.length
   if(!list.length){
    add(results,'p','No match. Try “parking”, “animals” or “weather”.')
    add(results,'button','Browse by topic').onclick=()=>change(1)

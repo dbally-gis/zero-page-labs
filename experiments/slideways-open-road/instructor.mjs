@@ -56,6 +56,17 @@ export function lesson(mode,id,seed=Math.random(),assist=0,vehicle='sedan'){
  begin(g)
  return g
 }
+export function surprise(seed,vehicle){
+ // Split the random draw into independent scene, branch, traffic and timing choices.
+ const n=Math.floor(seed*16),r=seed*16-n
+ const id=['ball','hidden','fawn','weave'][n%4]
+ const g=lesson('practice',id,r,0,vehicle)
+ g.sessionLabel='EXPECT THE UNEXPECTED'
+ g.school.surprise=true;g.school.seed=seed
+ Object.assign(g.school.event,{quiet:!!(n&4),overlap:id!=='weave'&&!!(n&8),followDelay:1.64+r*.93})
+ prepare(g,g.school.event,0)
+ return g
+}
 function begin(g){
  const s=g.school,index=s.results.length,id=s.ids[index],r=(s.seed+index*.413)%1
  const delay=(s.exam?5:2.6)+r*1.3

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from '../experiments/maritime/vendor/three-0.160.1.module.min.js'
 import {preference,direction} from '../experiments/slideways-open-road/driving-side.mjs'
-import {drivingGlove,rearDetail} from '../experiments/slideways-open-road/close-detail.mjs'
+import {rearDetail} from '../experiments/slideways-open-road/close-detail.mjs'
 import {curbResponse,followLeader,chains} from '../experiments/slideways-open-road/reactions.mjs'
 import {edges} from '../experiments/slideways-open-road/network.mjs'
 import {attempt,transferDrive,transferResult,retry} from '../experiments/slideways-open-road/second-chance.mjs'
@@ -33,11 +33,8 @@ test('UK instrument lettering counter-reflects at its anchor',async()=>{
   assert.equal(c.textAlign,'right')
  }finally{delete globalThis.location}
 })
-test('cockpit and tailgate meshes have finite vertices and shared glove geometry',()=>{
- const a=new T.Group(),b=new T.Group()
- drivingGlove(a,-1,null);drivingGlove(b,1,null)
- assert.equal(a.children[0].geometry,b.children[0].geometry)
- assert.equal(a.children[0].scale.x,-1)
+test('tailgate meshes have finite vertices',()=>{
+ const a=new T.Group()
  for(const [van,wagon] of [[false,false],[true,false],[false,true]])rearDetail(a,van,wagon)
  for(const m of a.children)for(const attr of Object.values(m.geometry.attributes))
   assert.ok(attr.array.every(Number.isFinite))

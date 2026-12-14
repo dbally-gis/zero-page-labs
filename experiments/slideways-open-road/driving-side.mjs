@@ -41,7 +41,7 @@ export function configureSide(select){
  const seen=new WeakMap()
  function localize(node){
   if(node.nodeType===3){
-   if(seen.get(node)===node.data||!node.parentElement||node.parentElement.closest('script,style,nav,header,#driveHome,#homeTools,[data-scene]'))return
+   if(seen.get(node)===node.data||!node.parentElement||node.parentElement.closest('script,style,nav,header,#driveHome,#homeTools,#surround,[data-scene]'))return
    if(node.parentElement.closest('button')&&!/\b(left|right)\b/i.test(node.data))return
    const result=direction(node.data).replace(/\bZ Right\b/g,'X Right').replace(/\bX Left\b/g,'Z Left')
    if(result!==node.data){seen.set(node,result);node.data=result}

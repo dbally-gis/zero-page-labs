@@ -95,6 +95,7 @@ export function yardStep(g,i,dt){
  }
 
  const obstacles=boxes.slice()
+ const subject=g.yard.subject
  if(id==='blind')obstacles.push({...shift(origin,((s.time+2+s.seed)*5)%54-27,-8),h:Math.PI/2,type:'car',w:1.94,l:4.4})
  if(lot){
   g.yard.parked??=boxes.filter(b=>b.type!=='curb').map((b,j)=>({...b,id:'parked-'+j,type:'car',tall:b.type==='van',parked:true,loading:!!s.lot&&Math.abs(b.x-origin.x)>15&&b.h===0,paint:[0x547589,0x334451,0xefe0b9,0x8e433e,0xb1b7b3][j%5]}))
@@ -103,7 +104,11 @@ export function yardStep(g,i,dt){
   const parked=door?g.yard.parked.map(b=>b.x===door.x&&b.z===door.z?door:b):g.yard.parked
   g.actors=[...parked,...moving]
   obstacles.push(...moving)
- }else g.actors=obstacles.filter(b=>['car','van'].includes(b.type)).map((b,j)=>({...b,tall:b.type==='van',paint:[0x517d92,0xf2e1be,0xbf4638][j]}))
+ }else g.actors=obstacles.filter(b=>['car','van'].includes(b.type)).map((b,j)=>({...b,...(g.yard.station?{type:'car',parked:true,width:b.w/2,length:b.l/2}:{}),tall:b.type==='van',paint:[0x517d92,0xf2e1be,0xbf4638][j]}))
+ if(subject){
+  g.actors.push(subject)
+  obstacles.push({...subject,w:2*subject.width,l:2*subject.length})
+ }
  const body={x:g.x,z:g.z,h:g.h,w:1.92,l:wb+1.47}
  g.bodyLength=body.l
  let gap=Infinity,hit
@@ -138,8 +143,14 @@ export function yardStep(g,i,dt){
  }
  const {side,ahead}=relative(goal,g),yaw=Math.abs(angle(goal.h-g.h))
  const aligned=Math.abs(side)+(body.w+body.l*Math.sin(yaw))/2<=goal.w/2&&Math.abs(ahead)+(body.l+body.w*Math.sin(yaw))/2<=goal.l/2&&yaw<.15
- const ready=aligned&&(id!=='three'||s.changes>=2)
+ const ready=aligned&&(id!=='three'||!!g.surround||s.changes>=2)
  s.hold=ready&&Math.abs(g.v)<.08?s.hold+dt:0
+ // These yards are open practice. A successful park or elapsed time never ends the drive.
+ if(g.yard.station){
+  if(g.surround?.mode==='parking')g.surround.parked=s.hold>=1
+  if(e.hit){s.done=true;e.result='Review'}
+  return
+ }
  const prompt=hill&&s.time<3?'Hold ↓ · '+Math.ceil(3-s.time):ready?'Stop and hold':aligned?'Use reverse during the turn':drillsLow[id][1]
  s.direction=(aligned||hill&&s.time<3?prompt:({parallel:'Reverse right into gold',three:'Turn around · return in gold',blind:'Back out · watch for traffic',garage:'Turn right · park in gold',hill:'Stop uphill in gold'})[id])+' · '+(gap<2?'Clearance '+Math.max(0,Math.round(gap*100))+' cm':Math.hypot(side,ahead).toFixed(1)+' m to bay')
  if(lot){

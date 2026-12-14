@@ -1,3 +1,5 @@
+import {depotFace,lotSurface} from './yard-materials.mjs'
+import {mirrorSpec,backupSpec} from './mirror-field.mjs'
 import {closeModels} from './county-models.mjs'
 import {lettering} from './driving-side.mjs'
 import {cladding} from './showcase.mjs'
@@ -102,11 +104,18 @@ export function world(canvas,display,extension,cinematic=false){
  roadMat.onBeforeCompile=shader=>{
   Object.assign(shader.uniforms,{damp,horizon,cover})
   shader.fragmentShader='uniform float cover;uniform float damp;uniform vec3 horizon;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+   // Break up recurring tire bands at a second scale. Fade fine grain before it shimmers.
    vec2 p=vMapUv*vec2(14.,3.);
+   float detail=1.-smoothstep(8.,36.,length(vViewPosition));
+   float aggregate=texture2D(map,mat2(.79,.61,-.61,.79)*vMapUv*3.71).r;
+   outgoingLight*=1.+detail*clamp((aggregate-.095)*1.15,-.12,.13);
    float sheenNoise=sin(p.x+sin(p.y*.43)*2.)*.14+sin(p.y*2.13+p.x*.5)*.11;
    float water=smoothstep(.41,.74,.43+sheenNoise+.08*sin(p.x*3.21+p.y*4.77)+.1*sin(p.y*.82));
    outgoingLight=mix(outgoingLight,vec3(.82,.86,.88)*(.13+length(outgoingLight)),cover*(.78+.2*water));
-   outgoingLight=mix(outgoingLight,horizon,damp*(.12+.22*water)*pow(1.-abs(dot(normal,normalize(vViewPosition))),3.));
+   float grazing=clamp(1.-abs(dot(normal,normalize(vViewPosition))),0.,1.);
+   float film=damp*water*(1.-cover);
+   outgoingLight*=1.-film*.19;
+   outgoingLight=mix(outgoingLight,horizon,damp*.085*grazing+film*.36*pow(grazing,3.)*(.91+aggregate));
    #include <opaque_fragment>`)
  }
  const ground=new T.Mesh(new T.PlaneGeometry(6600,6600),groundMat)
@@ -430,6 +439,26 @@ export function world(canvas,display,extension,cinematic=false){
   scene.add(a);return a
  }
  const nearModels=cinematic?closeModels(scene):null
+ const bird=new T.OrthographicCamera(-6,6,9,-9,.1,32)
+ function overhead(g){
+  const {x,y,width,height,half}=g.surround.frame
+  bird.top=half*height/width;bird.bottom=-bird.top
+  bird.updateProjectionMatrix()
+  bird.position.set(g.x,14+elevation(g.x,g.z),g.z)
+  bird.up.set(Math.sin(g.h),0,-Math.cos(g.h))
+  bird.lookAt(g.x,bird.position.y-1,g.z)
+  const shadows=renderer.shadowMap.autoUpdate
+  try{
+   renderer.shadowMap.autoUpdate=false
+   outsideCar(g,true,0,false)
+   renderer.setViewport(x,y,width,height)
+   renderer.setScissor(x,y,width,height);renderer.setScissorTest(true)
+   renderer.render(scene,bird)
+  }finally{
+   renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight)
+   renderer.shadowMap.autoUpdate=shadows;outsideCar(g,false,0,false)
+  }
+ }
  const outsideCar=playerCar(scene),air=atmosphere(scene),room=interior(renderer)
  const special=[car(null,22),car(null,7)]
  special.forEach(a=>a.visible=false)
@@ -437,7 +466,8 @@ export function world(canvas,display,extension,cinematic=false){
  const cars=Array.from(services,car),updatePeople=makeResidents(scene,block)
  cars.forEach(a=>a.visible=false)
  const drawRoad=roadView(scene,cinematic?roadMat:null)
- const drawYard=yardView(scene,block,cinematic?roadMat:null)
+ const drawYard=yardView(scene,block,cinematic?roadMat:null,depotFace)
+ const surfaceFor=lotSurface(roadMat)
  const highlight=new T.Mesh(new T.RingGeometry(.89,1,40),new T.MeshBasicMaterial({color:0xff7849,depthTest:false,transparent:true}))
  highlight.rotation.x=-Math.PI/2;highlight.renderOrder=100;scene.add(highlight)
  const drawTraining=trainingView(scene,block,car,makeResidents)
@@ -456,7 +486,8 @@ export function world(canvas,display,extension,cinematic=false){
   const l=new T.PointLight(0xffb45c,65,25,1.7);scene.add(l);lamps.push(l)
  }
  // Render a narrow, horizontally reversed rear camera into the overhead mirror.
- const rear=new T.PerspectiveCamera(22,4,.3,650)
+ const centerSpec=mirrorSpec(0),sideSpec=mirrorSpec(1)
+ const rear=new T.PerspectiveCamera(centerSpec.fov,centerSpec.aspect,.3,650)
  const glass=new T.WebGLRenderTarget(512,128)
  const overlay=new T.Scene(),flat=new T.OrthographicCamera(-1,1,1,-1,0,2)
  const reflection=new T.Mesh(new T.PlaneGeometry(2,2),new T.MeshBasicMaterial({map:glass.texture,depthTest:false}))
@@ -469,8 +500,8 @@ export function world(canvas,display,extension,cinematic=false){
  const obstruction=new T.Mesh(new T.PlaneGeometry(2,2),new T.MeshBasicMaterial({map:rearTexture,transparent:true,depthTest:false}))
  overlay.add(obstruction)
  let previousMask=''
- const flanks=[-1,1].map(side=>({side,camera:new T.PerspectiveCamera(31,1.85,.25,650),glass:new T.WebGLRenderTarget(256,138)}))
- let weather,mirrorTime=-1
+ const flanks=[-1,1].map(side=>({side,camera:new T.PerspectiveCamera(sideSpec.fov,sideSpec.aspect,.25,650),glass:new T.WebGLRenderTarget(256,138)}))
+ let weather,fieldKey,mirrorTime=-1
  addEventListener('roadtexture',()=>{mirrorTime=-1})
  let ratio=1.25
  function resize(){
@@ -616,6 +647,7 @@ export function world(canvas,display,extension,cinematic=false){
   })
   signals.forEach(([m,e,j])=>m.material.color.set((g.controlLight&&g.controlEdge===e.id?g.controlLight:g.life.days?countyLight(e,g.elapsed):lightAt(e,g.elapsed))===['red','amber','green'][j]?[0xff3015,0xffb51a,0x24ff91][j]:0x161919))
   const rendered=contactScene(g)
+  if(cinematic)surfaceFor(g.yard)
   updatePeople(rendered);drawYard(g.yard,view===5);drawRoad(g)
   const marked=view===5&&g.focusActor&&g.actors.find(b=>b.id===g.focusActor)
   highlight.visible=!!marked
@@ -670,17 +702,19 @@ export function world(canvas,display,extension,cinematic=false){
    glass.setSize(lot?1024:512,lot?512:128)
    mirrorTime=-1
   }
+  const key=g.yard?.station&&[g.yard.station,g.vehicle,g.life.lean,g.life.mirror,backing].join('/')
+  if(key!==fieldKey){mirrorTime=-1;fieldKey=key}
   if(Math.abs(g.elapsed-mirrorTime)>(lot?.03:g.life.check?.045:.068)||mirrorTime<0){
-   rear.fov=lot?72:backing?68:22;rear.aspect=backing?2:4;rear.updateProjectionMatrix()
+   rear.fov=lot?72:backing?backupSpec.fov:centerSpec.fov;rear.aspect=backing?backupSpec.aspect:centerSpec.aspect;rear.updateProjectionMatrix()
    rear.position.copy(cam.position)
-   if(backing){const tail=shift(g,0,lot?-g.bodyLength/2:-2.1);rear.position.set(tail.x,elevation(tail.x,tail.z)+1.04,tail.z)}
+   if(backing){const tail=shift(g,0,lot?-g.bodyLength/2:backupSpec.offset);rear.position.set(tail.x,elevation(tail.x,tail.z)+1.04,tail.z)}
    rear.rotation.set((backing?-.36:-.052)-grade(g),Math.PI-h,0,'YXZ')
    renderer.shadowMap.autoUpdate=false
    renderer.setRenderTarget(glass);renderer.render(scene,rear);renderer.setRenderTarget(null)
    for(const view of flanks){
-    const a=shift(g,view.side*1.08)
+    const a=shift(g,view.side*sideSpec.arm)
     view.camera.position.set(a.x,1.29+elevation(a.x,a.z),a.z)
-    view.camera.rotation.set(-.095,PI-h+view.side*(.27+g.life.mirror),0,'YXZ')
+    view.camera.rotation.set(-.095,PI-h+view.side*mirrorSpec(view.side,g.life.mirror).angle,0,'YXZ')
     renderer.setRenderTarget(view.glass);renderer.render(scene,view.camera)
    }
    renderer.setRenderTarget(null)
@@ -751,6 +785,7 @@ export function world(canvas,display,extension,cinematic=false){
   renderer.autoClear=true
   renderer.setViewport(0,0,innerWidth,innerHeight)
   cabinView(g,climate(mode,g.elapsed,g.life),look)
+  if(g.surround?.frame)overhead(g)
   return subject
  }
 }
