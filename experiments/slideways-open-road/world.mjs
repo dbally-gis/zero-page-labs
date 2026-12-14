@@ -1,3 +1,4 @@
+import {closeModels} from './county-models.mjs'
 import {lettering} from './driving-side.mjs'
 import {cladding} from './showcase.mjs'
 import {chassis,panelGeometry,finish as lacquer} from './coachwork.mjs'
@@ -426,6 +427,7 @@ export function world(canvas,display,extension,cinematic=false){
   }
   scene.add(a);return a
  }
+ const nearModels=cinematic?closeModels(scene):null
  const outsideCar=playerCar(scene),air=atmosphere(scene),room=interior(renderer)
  const special=[car(null,22),car(null,7)]
  special.forEach(a=>a.visible=false)
@@ -556,11 +558,11 @@ export function world(canvas,display,extension,cinematic=false){
    }else cam.lookAt(aim.x,elevation(aim.x,aim.z)+1,aim.z)
   }
   if(g.preview){
-   const a=shift(g,g.preview.side,-g.preview.distance),aim=shift(g,0,2)
+   const a=shift(g,g.preview.side,-g.preview.distance),aim=shift(g,g.preview.offset??0,g.preview.aim??2)
    cam.fov=42;cam.updateProjectionMatrix()
    cam.position.set(a.x,elevation(a.x,a.z)+g.preview.height,a.z)
-   cam.lookAt(aim.x,elevation(aim.x,aim.z)+1.02,aim.z)
-   cam.rotateY(.19)
+   cam.lookAt(aim.x,elevation(aim.x,aim.z)+(g.preview.targetHeight??1.02),aim.z)
+   cam.rotateY(g.preview.pan??.19)
   }
   if(g.roadsideImpact){
    const fx=g.life.impact
@@ -612,11 +614,13 @@ export function world(canvas,display,extension,cinematic=false){
   drawTraining(alternate??(view===6&&g.focusActor?{...rendered,actors:rendered.actors.filter(b=>b.id!==g.focusActor)}:rendered))
   for(const m of cars)m.visible=false
   for(const m of special)m.visible=false
+  nearModels?.begin(g)
   g.cars.forEach((c,i)=>{
    if(c.motorcycle)return
    const a=c.service==='rescue'?special[0]:c.van?special[1]:cars[i];a.visible=dist(p,c)<fog
    if(!a.visible)return
    a.position.set(c.x,elevation(c.x,c.z)+.04,c.z);a.rotation.set(grade(c),-c.h,0,'YXZ')
+   nearModels?.replace(g,c,a,p,night||rain)
    for(const lamp of a.userData.halos||[])lamp.visible=c.lit!==false&&(night||rain||!!c.flash)
    a.userData.occupants?.({...c,dip:Math.min(1,Math.abs(c.drift||0))},g.elapsed)
    for(const wheel of a.userData.wheels||[])wheel.rotation.x=-(c.u??0)/.368
@@ -653,7 +657,7 @@ export function world(canvas,display,extension,cinematic=false){
    glass.setSize(lot?1024:512,lot?512:128)
    mirrorTime=-1
   }
-  if(Math.abs(g.elapsed-mirrorTime)>(lot?.03:.09)||mirrorTime<0){
+  if(Math.abs(g.elapsed-mirrorTime)>(lot?.03:g.life.check?.045:.068)||mirrorTime<0){
    rear.fov=lot?72:backing?68:22;rear.aspect=backing?2:4;rear.updateProjectionMatrix()
    rear.position.copy(cam.position)
    if(backing){const tail=shift(g,0,lot?-g.bodyLength/2:-2.1);rear.position.set(tail.x,elevation(tail.x,tail.z)+1.04,tail.z)}

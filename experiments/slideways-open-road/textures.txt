@@ -10,3 +10,9 @@ Ground cover, road shoulders and bark use locally bundled WebP conversions of [C
 Habitat study. Timberfall_Dec13.html supplied four additional 1024px CC0 WebP maps.
 - [Bark Brown 02](https://polyhaven.com/a/bark_brown_02) by Rob Tuytel (hardwood and hardwood-relief)
 - Pine Bark and Forest Ground 04 relief maps, credits above.
+
+Open Road 78–81 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+CarConcept, model by Eric Chadwick © 2024 Darmstadt Graphics Group GmbH. Exterior panels only, quantised, welded, rescaled, original textures and logos removed, new paint and lighting.
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+Fox by PixelMannen (CC0, 2014), animation and rig © 2014 tomkranis, conversion © 2017 AsoboStudio and scurest. Embedded GLB scaled for the verge.
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox

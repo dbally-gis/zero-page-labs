@@ -21,9 +21,9 @@ function behind(eye,end,b,y0,y1){
  }
  return hi>0&&lo<1&&Math.min(y0+lo*(y1-y0),y0+hi*(y1-y0))<=elevation(b.x,b.z)+roof(b)
 }
-export function sight(frame,serial){
+export function sight(frame,serial,focus){
  const actors=frame.actors||[],life=frame.life||{}
- const target=(serial==null?null:frame.cars.find(a=>a.serial===serial))||actors.find(a=>a.secondary)||actors.find(a=>a.observe)||actors.find(a=>heights[a.type])||actors.find(a=>a.type==='car'&&a.v!=null)
+ const target=focus||(serial==null?null:frame.cars.find(a=>a.serial===serial))||actors.find(a=>a.secondary)||actors.find(a=>a.observe)||actors.find(a=>heights[a.type])||actors.find(a=>a.type==='car'&&a.v!=null)
  if(!target)return
  const eye=shift(frame,(life.lean||0)-.32)
  const r=relative(eye,target),distance=Math.hypot(r.ahead,r.side)

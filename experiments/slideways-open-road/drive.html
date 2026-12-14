@@ -9,6 +9,10 @@
 </head>
 <body>
 <canvas id="world" aria-label="First-person drive around Cedar County"></canvas>
+<div id="driverAids" hidden aria-hidden="true">
+<i class="spot" id="leftSpot" hidden></i><i class="spot" id="rightSpot" hidden></i>
+<i class="edgeLight" id="leftLine" hidden></i><i class="edgeLight" id="rightLine" hidden></i>
+</div>
 <canvas id="dash" aria-hidden="true"></canvas>
 <canvas id="aftermath" aria-hidden="true" hidden></canvas>
 <section id="consequence" hidden role="alert"><span>COLLISION  /  DRIVE STOPPED</span><strong></strong><b></b><p></p><em hidden></em></section>
@@ -40,7 +44,17 @@
 <div class="postcard"><small id="roadType">CEDAR COUNTY　 /　 01</small><strong id="roadName">Spring Hollow Dr</strong><span id="roadTime">Sunrise</span></div>
 <button id="still" type="button" aria-pressed="false">Ⅱ　Pause scenery</button>
 </div>
-<div id="homeTools"><button id="myProgress">My progress</button><button id="extras">Controls &amp; demos</button></div>
+<dialog id="studio" aria-label="Compare graphics">
+<div><strong>CEDAR COUNTY</strong><select id="siteChoice" aria-label="Location"><option value="IJ">Driver warnings</option><option selected value="BC">Forest</option><option value="WA">Town</option><option value="AB">Lakeside</option></select>
+<select id="skyChoice" aria-label="Conditions"><option>Noon</option><option value="Rain">Rainy dusk</option><option>Night</option></select>
+<select id="viewChoice" aria-label="Camera"><option value="seat">Driver</option><option value="side">Track coupe</option><option value="wild">Verge</option></select>
+<button id="playScene">Play</button><input type="range" aria-label="Scene time" id="sceneTime" min="0" max="8" step=".001" value="1.5"><output id="sceneRate"></output>
+<button id="closeStudio">Close ×</button></div>
+<output id="aidLabel" hidden></output>
+<div><button data-tier="0">A · Standard</button><button data-tier="1">B · Cinematic</button><button data-tier="2">C · Ultra</button><button id="useQuality">Use for driving</button>
+<details><summary>Credits</summary>CarConcept · Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH. Geometry reduced, materials replaced. Fox · PixelMannen (CC0), rig and animation © 2014 tomkranis, conversion © 2017 AsoboStudio and scurest. Both via <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models">Khronos sample assets</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</details></div>
+</dialog>
+<div id="homeTools"><button id="compareGraphics">Compare graphics</button><select id="quality" aria-label="Driving graphics quality"><option value="auto">Graphics · Auto</option><option value="0">Standard</option><option value="1">Cinematic</option><option value="2">Ultra</option></select><button id="myProgress">My progress</button><button id="extras">Controls &amp; demos</button></div>
 <dialog id="choice" class="lab" aria-labelledby="choiceTitle">
 <form method="dialog"><button>Close ×</button></form><h2 id="choiceTitle">Driving Challenges</h2>
 <div id="challenges">
@@ -54,7 +68,11 @@
 <div class="schoolPair"><label>Destination<select id="lotSite"><option value="">Surprise me</option></select></label><label>Equipment<select id="lotGear"><option value="aids">Camera + alerts</option><option value="classic">Mirrors only</option></select></label></div>
 </div>
 </div>
-<div id="demonstrations"><p>↑ Gas　 ↓ Brake　 ← → Steer　 Space Pause<br>Q / E Look　 H Beams　 W Wipers　 M Sound</p><button id="flockDemo">Blackbird swarm · Watch from the driver’s seat ↗</button><details id="impactSamples">
+<div id="demonstrations"><p>↑ Gas　 ↓ Brake　 ← → Steer　 Space Pause<br>Q / E Look　 H Beams　 W Wipers　 M Sound</p><label for="aidMode">Lane departure &amp; blind spots</label>
+<select id="aidMode"><option value="on">Lights, sound &amp; controller rumble</option><option value="visual">Lights only</option><option value="off">Off</option></select>
+<p>Amber mirror lights show traffic alongside. Red warns of a conflict. A striped light marks lane drift. Keep checking your shoulders. Warnings are off during exams.</p>
+<button id="aidDemo">Preview driver warnings ↗</button>
+<button id="traceDemo">What if I braked earlier? · Interactive replay ↗</button> <button id="flockDemo">Blackbird swarm · Watch from the driver’s seat ↗</button><details id="impactSamples">
 <summary>Preview collision effects</summary>
 <small>Graphic simulated blood, gore and screams. Use the controls above to turn off blood or sound.</small>
 <label><input type="checkbox" id="impactAngle" checked> Roadside view on contact with people or animals</label>
@@ -122,7 +140,7 @@
 <canvas id="memoryMap" width="640" height="230" hidden aria-label="Recorded positions relative to your vehicle"></canvas>
 <button id="resumeQuiz" hidden>Continue driving ↗</button>
 </dialog>
-<dialog id="practiceLoop" class="lab" aria-labelledby="loopTitle">
+<dialog id="practiceLoop" class="lab" aria-label="Driving practice">
 <div class="reportHead"><b id="loopLabel"></b><button id="loopExit">Close</button></div>
 <h2 id="loopTitle" tabindex="-1"></h2>
 <p id="loopCopy"></p>

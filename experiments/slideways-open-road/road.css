@@ -260,3 +260,9 @@ body.market nav button{font-size:12px;padding:9px}
 #setup[open]>summary::before{content:'▾ '}
 #setup>summary:hover{color:#ffdf96}
 #setup .buttons{margin-top:8px}
+#loopContent .moments,.branchControls{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:7px 0}
+#loopContent .moments button{font-size:12px;padding:6px 9px}
+#loopContent .branchControls select{width:auto;max-width:100%;margin:0;padding:7px;font-size:13px}
+#loopContent .branchControls small{flex:1 1 230px;font-size:12px}
+#loopContent .runs>div:only-child{width:100%}
+#practiceLoop{max-height:94vh;overflow-y:auto}

@@ -1,3 +1,4 @@
+import {detail} from './detail-level.mjs'
 import {lettering} from './driving-side.mjs'
 import {rearDetail} from './close-detail.mjs'
 import {finish,panelGeometry,chassis,detailing,alloy,roadContact,beams} from './coachwork.mjs'
@@ -40,7 +41,17 @@ function person(root,id,clothes,tone){
   body.rotation.y=walking&&!fall&&!riding?.087*Math.sin(q):0
   body.rotation.z=walking&&!fall&&!riding?.026*Math.cos(q):0
   head.rotation.y=id==='coat'&&t<59?-1.08+.28*Math.sin(t*3):.15*Math.sin(t*2)
+  // Counter-rotate shoulders and hips on foot plant. Preserve contact poses.
+  const stride=walking&&!fall&&!riding?detail*.5:0
+  body.rotation.y+=stride*.043*Math.sin(q)
+  head.rotation.y-=body.rotation.y*.76
+  if(stride){
+   body.position.y+=stride*.014*Math.cos(q*2)
+   body.rotation.x-=stride*(id==='jogger'?.112:.044)
+  }
   for(let j=0;j<2;j++){
+   legs[j][0].rotation.y=-body.rotation.y
+   arms[j].rotation.z=(j?1:-1)*stride*(.09+.04*Math.cos(q))
    const swing=walking?Math.sin(q+j*Math.PI):0
    legs[j][0].rotation.x=.48*swing+.085
    legs[j][1].rotation.x=walking?-.12-.61*Math.max(0,Math.cos(q+j*Math.PI)):-.08

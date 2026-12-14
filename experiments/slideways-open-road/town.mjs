@@ -1,3 +1,4 @@
+import {verge,deliveries,caution} from './county-routines.mjs'
 import {followLeader} from './reactions.mjs'
 import {behavior,countyLight,roadRules,junctionSpace,neighborhood} from './community.mjs'
 import {traction} from './dynamics.mjs'
@@ -142,7 +143,11 @@ function advanceTraffic(g,dt){
  populate(g)
  const closed=worksDay(g)===2
  const live=g.life?.days
- if(live)g.community=neighborhood(g,dt)
+ if(live){
+  g.community=neighborhood(g,dt)
+  verge(g)
+  if(!g.school)deliveries(g,g.community)
+ }
  const obstacles=g.life?roadUsers(g):[]
  for(const a of g.cars){
   const e=edges[a.edge],gap=e.len-a.u,light=live?countyLight(e,g.elapsed):signalAhead({...a,elapsed:g.elapsed}).color
@@ -215,6 +220,8 @@ function advanceTraffic(g,dt){
    }
   }
   if(live&&!g.school){
+   speed=caution(g,a,leader,distance,speed)
+   if(a.parcel){speed=0;a.indicator=1;a.bias=1.8;a.curb=1.8}
    if(leader)speed=Math.min(speed,followLeader(a,leader,distance,dt))
    else a.notice=0
   }

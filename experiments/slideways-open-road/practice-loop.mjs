@@ -1,6 +1,6 @@
 import {uk} from './driving-side.mjs'
 import {chains} from './reactions.mjs'
-import {transferDrive,transferResult,alternatives,attempt,prediction,questions,recorder,retry,summarize} from './second-chance.mjs'
+import {sampleRun,findings,whatIf,transferDrive,transferResult,alternatives,attempt,prediction,questions,recorder,retry,summarize} from './second-chance.mjs'
 import {skillFor,profileKey,skills,lessonOutcome,priority,historyOf} from './habits.mjs'
 import {relative} from './network.mjs'
 import {mph} from './drive.mjs'
@@ -12,7 +12,32 @@ function element(parent,tag,text){
  parent.append(node)
  return node
 }
-function compare(content,runs){
+function compare(parent,runs){
+ const base=runs[0],analysis=findings(base)
+ const controls=element(parent,'div');controls.className='branchControls'
+ const selector=element(controls,'select')
+ selector.setAttribute('aria-label','Compare a simulated alternative')
+ selector.add(new Option(runs.length>1?'Actual retry':'Recorded drive','actual'))
+ const hit=base.track.find(f=>f.bumps>base.state.bumps)
+ const brake=base.track.find(f=>f.brake&&(!hit||f.time<hit.time))
+ if(base.inputs?.length){
+  if((brake??hit)?.time-base.state.elapsed>=.5)
+   selector.add(new Option(brake?'What if I braked 0.5 s earlier?':'What if I braked 0.5 s before contact?','brake'))
+  if(base.state.v>=2.2352)selector.add(new Option('What if I started 5 mph slower?','speed'))
+ }
+ selector.hidden=selector.length<2
+ const note=element(controls,'small',analysis.tip+'Sightlines are estimates. Keys record controls, never gaze.')
+ const content=element(parent,'div')
+ let play=trace(content,runs,analysis)
+ selector.onchange=()=>{
+  const copy=selector.value==='actual'?null:whatIf(base,selector.value)
+  content.replaceChildren()
+  note.textContent=copy?'Simulated from the first run with the same steering and weather. Traffic may react differently. No score change.':analysis.tip+'Sightlines are estimates. Keys record controls, never gaze.'
+  play=trace(content,copy?[base,copy]:runs,analysis)
+ }
+ return ()=>play()
+}
+function trace(content,runs,analysis){
  const metrics=element(content,'div');metrics.className='runs'
  const canvas=element(content,'canvas');canvas.width=1440;canvas.height=448
  canvas.setAttribute('aria-label','Recorded positions seen from above. The colored vehicle is yours. Red lights show braking.')
@@ -24,11 +49,16 @@ function compare(content,runs){
  const origin=runs[0].state
  const hit=runs[0].track.find(p=>p.bumps>origin.bumps)
  const cue=runs[0].track.find(p=>p.cue!=null)?.cue
- slider.max=duration;slider.value=cue??(hit?hit.time-origin.elapsed:duration)
+ slider.max=duration;slider.value=cue!=null?Math.max(0,cue-origin.elapsed):(hit?hit.time-origin.elapsed:duration)
+ const events=element(content,'div');events.className='moments'
+ for(const event of analysis.events){
+  const jump=element(events,'button',event.name+' '+event.time.toFixed(1)+'s')
+  jump.onclick=()=>{slider.value=event.time;slider.oninput()}
+ }
  const colors=['#ffcb63','#66e3c3']
  const fields=runs.map(({track},i)=>{
   const panel=element(metrics,'div'),s=summarize(track)
-  element(panel,'strong',(i?'Second Chance':'First attempt')+' · '+(s.contact?'Contact at ~'+mph(s.speed)+' mph':'No contact'))
+  element(panel,'strong',(runs[i].label||(i?'Second Chance':'First attempt'))+' · '+(s.contact?'Contact at ~'+mph(s.speed)+' mph':'No contact'))
   element(panel,'div',(s.brake==null?'No braking':'Brake at '+s.brake.toFixed(2)+' s')+' · '+(isFinite(s.gap)?s.gap.toFixed(1)+' m min gap':'No gap sample'))
   return element(panel,'div')
  })
@@ -37,7 +67,7 @@ function compare(content,runs){
   output.textContent=time.toFixed(2)+' s'
   runs.forEach(({track,state},i)=>{
    const f=track.findLast(p=>p.time<=state.elapsed+time+.0051)||track[0]
-   fields[i].textContent='At cursor · '+mph(f.v)+' mph'+(f.bumps>state.bumps?' after contact':'')+(f.brake?' · Braking':'')+(f===track.at(-1)?' · End':'')
+   fields[i].textContent='At cursor · '+mph(f.v)+' mph'+(f.bumps>state.bumps?' after contact':'')+(f.brake?' · Braking':'')+(f===track.at(-1)?' · End':'')+(f.sight?' · '+f.sight:'')
    ctx.save();ctx.translate(i*366,0)
    const w=runs.length===1?720:354
    ctx.beginPath();ctx.rect(0,0,w,224);ctx.clip()
@@ -67,14 +97,22 @@ function compare(content,runs){
     ctx.fillRect(-a,-b,a*2,b*2)
     if(b>10){
      ctx.fillStyle='#162f39';ctx.fillRect(-a+2,-b*.56,a*2-4,b*.46)
-     if(mine&&p.brake){ctx.fillStyle='#ff473d';ctx.fillRect(-a,b-3,2*a,4)}
+     if(mine?p.brake:p.braking){ctx.fillStyle='#ff473d';ctx.fillRect(-a,b-3,2*a,4)}
     }
     ctx.restore()
    }
-   for(const b of f.objects)shape(b)
+   for(const b of f.objects){
+    shape(b)
+    const [u,v]=xy(b)
+    if(b.focus){
+     ctx.beginPath();ctx.setLineDash([4,4]);ctx.moveTo(x,183);ctx.lineTo(u,v)
+     ctx.strokeStyle=f.sight?'#ff9b64':'#86e9bc';ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([])
+     ctx.beginPath();ctx.arc(u,v,13,0,Math.PI*2);ctx.stroke()
+    }
+   }
    shape(f,true)
    ctx.fillStyle=colors[i];ctx.font='bold 12px system-ui'
-   ctx.restore();ctx.fillText(i?'RETRY':'FIRST',13,22)
+   ctx.restore();ctx.fillText(i?runs[i].label?'WHAT IF':'RETRY':'FIRST',13,22)
    ctx.restore()
   })
  }
@@ -110,6 +148,7 @@ export function practiceLoop({current,enter,leave}){
  function panel(label,title,copy,back,layout='report'){
   body.replaceChildren();actions.replaceChildren()
   dialog.dataset.layout=layout
+  dialog.setAttribute('aria-label',title)
   $('loopLabel').textContent=label;$('loopTitle').textContent=title;$('loopCopy').textContent=copy
   exit=back
   if(!dialog.open)dialog.showModal()
@@ -212,6 +251,16 @@ export function practiceLoop({current,enter,leave}){
   panel('PRACTICE PAUSED','Ready when you are','Your original drive is saved in this session.',done,'question')
   button('Resume',close);button('Leave practice',done)
  }
+ $('traceDemo').onclick=()=>{
+  const run=sampleRun()
+  panel('REPLAY DEMO　 /　 CROSSING','What if I braked earlier?',
+   'A car slows for two pedestrians. The driver behind brakes late. Choose another approach to see what changes.',close)
+  const play=compare(body,[run])
+  const select=body.querySelector('select')
+  select.value='brake';select.onchange()
+  element(body,'small','The line to the pedestrian turns green when the view clears. This example leaves your coach record unchanged.')
+  button('Play both',play);button('Finish',close)
+ }
  $('newRoad').onclick=()=>{
   panel('NEW ROAD　 /　 NO PROMPTS','Choose a skill','A ten-second drive with no hints. Watch the traffic ahead and decide when to react.',close,'question')
   const choices=element(body,'div');choices.className='answers'
@@ -228,6 +277,11 @@ export function practiceLoop({current,enter,leave}){
    const row=element(body,'div');row.className='record'
    element(row,'b',name);element(row,'span',items.length?items.filter(x=>x.result!=='clear').length+' to review / '+items.length:'No observations')
   }
+  const strength=Object.keys(skills).find(k=>{
+   const last=log.filter(x=>x.skill===k).slice(-3)
+   return last.length===3&&last.every(x=>x.result==='clear')
+  })
+  if(strength)element(body,'p','Recent strength · '+skills[strength][0]+' — three clear encounters in a row.')
   element(body,'small','Counts contacts, close calls and missed predictions. '+(saved?'Last 24 outcomes on this device only.':'Device storage unavailable. This session only.'))
   button('Try a new road',()=>tryTransfer(focus?.skill||log.at(-1)?.skill||'space'))
   button('Back to pause',close)

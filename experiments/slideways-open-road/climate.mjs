@@ -36,10 +36,10 @@ export function climate(mode,t,l){
 }
 export function motion(g){
  const lat=clamp(g.v*g.v*Math.tan(g.steer)/2.7,-8,8)
- const bump=(Math.sin(g.s*1.86)+.34*Math.sin(g.s*4.63))*.0006*Math.abs(g.v)
+ const bump=(Math.sin(g.s*1.86)+.34*Math.sin(g.s*4.63))*.00023*Math.abs(g.v)
  if(g.life){
   const [a,b,c,d]=g.life.springs
-  return {lat,bump:bump+(a+b+c+d)/4,roll:(a+c-b-d)/4,pitch:(a+b-c-d)/5}
+  return {lat,bump:bump+(a+b+c+d)*.16,roll:(a+c-b-d)*.145,pitch:(a+b-c-d)*.124}
  }
  return {lat,bump,roll:lat*.004,pitch:clamp((g.acceleration||0)*.0035,-.03,.018)}
 }

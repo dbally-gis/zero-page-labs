@@ -1,3 +1,4 @@
+import {detail} from './detail-level.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {wrap} from './drive.mjs'
 import {suburban} from './landscape.mjs'
@@ -96,6 +97,17 @@ function tree(kit,h,species,rand,level,fall){
   const x=Math.cos(a)*r,z=Math.sin(a)*r
   if(!level)beam('branch',0,.42,0,x*.48,-.12,z*.48,h*.021,trunk)
   beam('branch',lean*.45,h*(conifer?.25+j*.057:.32),0,x+lean,h*(conifer?.31+j*.061:.57+j*.024),z,h*.018,trunk)
+  // Fork the nearest boughs in depth, with wind-flexing leaf clusters.
+  if(!level&&detail){
+   const y=h*(.57+j*.024)
+   for(const s of [-1,1]){
+    const f=a+s*.75,reach=h*(conifer?.098:.105)
+    const dx=Math.cos(f)*reach,dz=Math.sin(f)*reach
+    const top=y+h*(conifer?-.046:.056)
+    beam('branch',x+lean,y,z,x+lean+dx,top,z+dz,.028,trunk)
+    spray(conifer?1:3,x+lean+dx,top-h*.073,z+dz,h*.22,h*.19,tone,f,detail,.11)
+   }
+  }
   if(!conifer){
    spray(2+(species%2),x+lean,h*(.28+j*.036),z,w*.75,h*.59,tone,a,2,.085)
    if(willow)spray(11,x*1.35,1.24,z*1.35,w*.53,h*.58,0xacc479,a,2,.13)

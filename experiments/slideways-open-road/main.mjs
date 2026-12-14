@@ -37,6 +37,8 @@ import {atlas,mapHit} from './map.mjs'
 import {climate,conditions} from './climate.mjs'
 import {world} from './world.mjs'
 import {cockpit} from './cockpit.mjs'
+import {driverAids} from './driver-aids.mjs'
+import {graphics} from './graphics.mjs'
 const $=id=>document.getElementById(id)
 configureSide($('drivingSide'))
 const {draw,display}=cockpit($('dash')),held=new Set()
@@ -73,6 +75,8 @@ if(!saved)put(g,edges.WA,216)
 for(const p of [places.home,...stops,places.market,places.farm,places.books,places.fuel,places.lake,places.school])$('departure').add(new Option(p.name,p.id))
 $('departure').onchange=()=>{$('parkingChoice').hidden=!$('departure').value;if($('departure').value)$('job').value='free';menu()}
 const scenery=front(render)
+const signals=driverAids($)
+const studio=graphics(render,()=>{signals(null);scenery.refresh()},draw,signals)
 const race=arcade(render,()=>sound?audio:null)
 function frontState(){
  const show=homeMenu&&mode==='intro'
@@ -503,6 +507,7 @@ function screen(next){
  $('blood').hidden=next==='drive'||next==='replay'
  document.title=g.school?.lot?'Slideways Open Road — Parking Lot Free Drive':g.school?.market?'Slideways Open Road — Market parking lot':'Slideways Open Road — Cedar County'
  document.body.classList.toggle('market',!!g.school?.market&&next==='drive')
+ signals(null)
  mode=next;frontState();held.clear();look=mouse=0
  previousFrame=null
  $('report').hidden=next!=='report';$('strip').hidden=next!=='watch'
@@ -609,6 +614,7 @@ function indicate(label){
  message(g,choose(g,label))
 }
 addEventListener('keydown',e=>{
+ if(studio.open)return
  if(mode==='arcade'){
   if(e.key.toLowerCase()==='m'&&!e.repeat&&!e.metaKey)mute()
   else{if(sound&&audio?.state==='suspended')audio.resume();race.key(e)}
@@ -835,6 +841,8 @@ function frame(now){
  }
 }
 function driveFrame(now){
+ if(studio.open){studio.frame(now);last=now;requestAnimationFrame(frame);return}
+ if(mode==='drive')studio.measure(now-last)
  if(mode==='arcade'||homeMenu&&mode==='intro'){
   if(audio)for(const gain of [volume,harmGain,rainGain,roadNoise,thunder,passTone])gain.gain.setTargetAtTime(0,audio.currentTime,.04)
   if(mode==='arcade')race.draw(now)
@@ -857,7 +865,7 @@ function driveFrame(now){
   if(g.life.days)g.life.days.raining=!!sky.rain
   const glance=axis*(Number(down('e'))-Number(down('q')))
   look+=((mouse+glance*(g.school?1.98:1))-look)*(1-Math.exp(-dt*10))
-  g.life.lean=glance*.23
+  g.life.lean+=((glance*.23)-(g.life.lean||0))*(1-Math.exp(-dt*13))
   g.life.aspect=innerWidth/innerHeight
   g.life.visibilityRange=sky.fog;g.life.dark=sky.night
   g.life.spray=Math.max(spray(g,sky.wet),(g.life.spray||0)-dt*(wipers?1.8:.9))
@@ -932,6 +940,7 @@ function driveFrame(now){
   set(roadTone.frequency,(gravel?460:sky.wet?2100:940)*(1-.35*seam))
   set(roadNoise.gain,active?duck*(g.life.window?1.85:1)*Math.abs(view.v)*(1+.38*seam)*(gravel?.019:sky.wet?.008:.004):0)
  }
+ signals(mode==='drive'&&!reading&&!board&&!seriousStop(g)?g:null,sound?audio:null)
  const onRoad=mode==='drive'||mode==='replay'
  consequenceView(onRoad||mode==='watch'?view:null,graphic)
  if(onRoad&&!$('recall').open)updateHUD()

@@ -1,3 +1,4 @@
+import {detail} from './detail-level.mjs'
 import {edges,exits,point} from './network.mjs'
 import {elevation} from './living.mjs'
 import {cedarLight} from './cedar-light.mjs'
@@ -44,7 +45,7 @@ export function stream(scene,res){
   }
   for(const {edge,i,level} of parts){
    const id=edge+'/'+i,road={edge,county:true}
-   retain(id+'/plants/'+level+'/'+fall,()=>tile(road,i,level,fall,res))
+   retain(id+'/plants/'+detail+'/'+level+'/'+fall,()=>tile(road,i,level,fall,res))
    retain(id+'/street',()=>district(road,i,level,res))
   }
   for(const [key,group] of cache){
@@ -66,7 +67,7 @@ export function countyHabitat(ctx){
  return {...light,prepare(g,weather,...args){
   const e=edges[g.edge],active=e&&!g.yard&&!g.road&&Number.isFinite(g.u)
   const fall=g.life.season===1
-  const key=active?e.id+'/'+Math.floor(g.u/4)+'/'+fall:''
+  const key=active?e.id+'/'+Math.floor(g.u/4)+'/'+fall+'/'+detail:''
   if(previous!==key){
    update(active?sections(e.id,g.u):[],fall)
    previous=key

@@ -1,3 +1,4 @@
+import {detail} from './detail-level.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {driver,sightline} from './sightline.mjs'
 import {elevation} from './living.mjs'
@@ -8,6 +9,8 @@ const fragmentShader=`
 varying vec2 st;
 uniform sampler2D viewMap,depthMap;
 uniform vec2 size,sunPoint;
+uniform mat4 toWorld;
+uniform float tier,wetAir;
 uniform float time,blade,exposure,seat,shine,mist,beams,daylight,gaze;
 float distanceAt(vec2 p){
  float z=texture2D(depthMap,p).x;
@@ -95,6 +98,30 @@ void main(){
  color+=daylight*drop.z*vec3(.84,.91,1.)*(.025+max(0.,drop.y)*1.64);
  color*=1.-.16*exposure*mix(.34,1.,visible);
  color*=1.055-.24*dot(st-.5,st-.5);
+ if(tier>.5){
+  // Reconstruct the surface in county coordinates so passing cloud shade
+  // stays on the ground during a head turn, including UK mode.
+  vec4 hit=toWorld*vec4(uv*2.-1.,texture2D(depthMap,uv).r*2.-1.,1.);
+  vec3 p=hit.xyz/max(.00001,hit.w);
+  vec2 q=p.xz*.065+vec2(time*.105,time*.037);
+  float cloud=smoothstep(-.35,1.35,sin(q.x+sin(q.y))+cos(q.y*.71+q.x*.42));
+  float ground=1.-smoothstep(115.,340.,d);
+  color*=1.-daylight*ground*cloud*(.10+.045*tier);
+  color+=vec3(.042,.032,.018)*shine*shaft*exp(-radius*3.)*tier;
+  if(tier>1.5){
+   // Anisotropic halation from bright sources seen through wet glass.
+   vec3 halo=vec3(0.);
+   for(int j=1;j<=4;j++){
+    vec2 spread=vec2(float(j*j)*1.45,.4)/size;
+    halo+=max(vec3(0.),texture2D(viewMap,uv+spread).rgb-.69);
+    halo+=max(vec3(0.),texture2D(viewMap,uv-spread).rgb-.69);
+   }
+   color+=halo*(.016+.047*wetAir)*(1.-.9*daylight);
+   float air=ground*smoothstep(6.,48.,d);
+   color=mix(color,vec3(.34,.43,.54)*(.11+.74*daylight),air*wetAir*.105);
+   color+=vec3(.056,.048,.027)*cone*beams*wetAir*smoothstep(2.,14.,d);
+  }
+ }
  gl_FragColor=vec4(max(vec3(0.),color),1.);
  #include <colorspace_fragment>
 }`
@@ -126,7 +153,7 @@ export function atmosphere(ctx){
  const {renderer,scene,cam,sky}=ctx
  const target=new T.WebGLRenderTarget(1,1,{depthTexture:new T.DepthTexture(1,1)})
  const size=new T.Vector2(),sunPoint=new T.Vector2(),source=new T.Vector3()
- const uniforms={viewMap:{value:target.texture},depthMap:{value:target.depthTexture},size:{value:size},sunPoint:{value:sunPoint}}
+ const uniforms={toWorld:{value:new T.Matrix4()},tier:{value:0},wetAir:{value:0},viewMap:{value:target.texture},depthMap:{value:target.depthTexture},size:{value:size},sunPoint:{value:sunPoint}}
  for(const key of ['time','blade','seat','exposure','shine','mist','beams','daylight','gaze'])uniforms[key]={value:0}
  const pass=new T.Scene(),flat=new T.OrthographicCamera(-1,1,1,-1,0,2)
  const material=new T.ShaderMaterial({uniforms,depthTest:false,depthWrite:false,fragmentShader,
@@ -149,6 +176,9 @@ export function atmosphere(ctx){
   uniforms.beams.value=view.beams
   uniforms.gaze.value=look
   cam.updateMatrixWorld()
+  uniforms.tier.value=study?0:detail
+  uniforms.wetAir.value=weather?.rain?1:weather?.wet?.45:0
+  uniforms.toWorld.value.multiplyMatrices(cam.matrixWorld,cam.projectionMatrixInverse)
   source.copy(sky.material.uniforms.sunDir.value).multiplyScalar(200).add(cam.position).applyMatrix4(cam.matrixWorldInverse)
   const facing=source.z< -1
   if(facing)source.applyMatrix4(cam.projectionMatrix)
@@ -158,8 +188,8 @@ export function atmosphere(ctx){
   const strength=Number(sun)*glow*Math.max(0,1-Math.abs(source.x)*.93)*(1-.4*Math.min(1,Math.abs(g.peek||0)))
   const head=motion(g,strength)
   if(seat&&!reduced.matches){
-   cam.translateX(-head.lean+(g.peek||0)*.21);cam.translateY(head.heave);cam.translateZ(-head.nod*3)
-   cam.rotateX(-head.nod);cam.rotateZ(head.lean*.16)
+   cam.translateX(-head.lean*.67+(g.peek||0)*.21);cam.translateY(head.heave*.4);cam.translateZ(-head.nod*1.8)
+   cam.rotateX(-head.nod*.6);cam.rotateZ(head.lean*.095)
   }
   uniforms.time.value=g.elapsed;uniforms.blade.value=view.blade
   uniforms.seat.value=Number(seat&&view.glass);uniforms.exposure.value=seat?head.adapt:0
