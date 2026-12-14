@@ -6,3 +6,7 @@ Ground cover, road shoulders and bark use locally bundled WebP conversions of [C
 - [Pine Bark](https://polyhaven.com/a/pine_bark) by Dimitrios Savva
 - [Forest Ground 04](https://polyhaven.com/a/forest_ground_04) by Rob Tuytel and Rico Cilliers
 - [Grass Ground](https://polyhaven.com/a/grass_ground) by Charlotte Baglioni
+
+Habitat study. Timberfall_Dec13.html supplied four additional 1024px CC0 WebP maps.
+- [Bark Brown 02](https://polyhaven.com/a/bark_brown_02) by Rob Tuytel (hardwood and hardwood-relief)
+- Pine Bark and Forest Ground 04 relief maps, credits above.

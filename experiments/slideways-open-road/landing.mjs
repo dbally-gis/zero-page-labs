@@ -1,8 +1,8 @@
 // Keep ordinary direct links and the still image available while WebGL starts.
 async function livingPreview(){
- const [{world},{cedarLight},{front}]=await Promise.all([import('./world.mjs'),import('./cedar-light.mjs'),import('./front.mjs')])
+ const [{world},{countyHabitat},{front}]=await Promise.all([import('./world.mjs'),import('./county-habitat.mjs'),import('./front.mjs')])
  const display=document.createElement('canvas')
- const preview=front(world(document.getElementById('world'),display,cedarLight,true))
+ const preview=front(world(document.getElementById('world'),display,countyHabitat,true))
  function frame(now){
   try{preview.draw(now);requestAnimationFrame(frame)}
   catch(error){fallback(error)}

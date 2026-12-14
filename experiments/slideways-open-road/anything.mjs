@@ -14,7 +14,7 @@ export const intensity=['Sunday Drive','Everyday','Anything Can Happen','Mayhem'
 // Seconds moving between encounters and chance of a second road user.
 const rates=[[90,115,.07],[40,53,.2],[16,26,.45],[5,11,.77]]
 const starts=['WA','PM','ML','WP','EW','AB','BC','GI','IJ','WE','DG','LF']
-const titles={duck:'Duck parade',squirrel:'Squirrel dash',deer:'Doe and fawn',dog:'Loose dog',raccoon:'Raccoon',opossum:'Opossum',armadillo:'Armadillo',tree:'Downed tree',ladder:'Lost ladder',tire:'Tire tread',pot:'Pothole',branch:'Fallen branch',beam:'High beams',cart:'Loose cart',reverse:'Reversing car',water:'Standing water',ice:'Ice patch',nails:'Road debris',cargo:'Lost load',brake:'Sudden stop',cow:'Loose cattle',ambulance:'Emergency vehicle',runner:'Red-light runner',breakdown:'Stranded driver'}
+const titles={blackbirds:'Blackbird eruption',duck:'Duck parade',squirrel:'Squirrel dash',deer:'Doe and fawn',dog:'Loose dog',raccoon:'Raccoon',opossum:'Opossum',armadillo:'Armadillo',tree:'Downed tree',ladder:'Lost ladder',tire:'Tire tread',pot:'Pothole',branch:'Fallen branch',beam:'High beams',cart:'Loose cart',reverse:'Reversing car',water:'Standing water',ice:'Ice patch',nails:'Road debris',cargo:'Lost load',brake:'Sudden stop',cow:'Loose cattle',ambulance:'Emergency vehicle',runner:'Red-light runner',breakdown:'Stranded driver'}
 const roadProps=new Set(['duck','squirrel','deer','dog','raccoon','opossum','armadillo','tree','branch','ladder','tire','pot','beam','cart','reverse','water','ice','nails','cargo','brake'])
 function random(r){
  r.state=(Math.imul(r.state,1664525)+1013904223)>>>0
@@ -60,6 +60,10 @@ export function pool(g,input){
  const ids=high?['ripple','freight','tire','cargo','breakdown','nails','ladder']:
   country?['deer','squirrel','tractor','branch','glance','pot','tree','breakdown','armadillo','weave']:
   ['squirrel','duck','dog','cart','reverse','leash','wheels','hidden','ball','glance','door','tailstop','delivery','undercar','trailing']
+ if(!high&&!night&&!input.storm&&!input.fog){
+  ids.push('blackbirds')
+  if(country||z==='lake')ids.push('blackbirds')
+ }
  if(z==='lake')ids.push('duck','trailing','squirrel')
  if(z==='ranch')ids.push('cow','cow')
  if(high&&g.edge==='IJ'&&g.u>1150&&g.u<1360)ids.push('merge')
@@ -106,6 +110,7 @@ function compose(g,i){
 function staged(e,t){
  const road=edges[e.edge],a=Math.max(0,t-e.delay)
  const obj=(type,u,d,w,l,props)=>({...point(road,u,d),type,u,d,width:w,length:l,...props})
+ if(e.id==='blackbirds')return []
  if(e.cartoon)return [obj(e.cartoon,e.site,8.2-3.15*a,.43,.56,{h:point(road,e.site).h-Math.PI/2,phase:15*t})]
  if(e.id==='rider')return [obj('bike',e.site,9.4-3.1*a,.39,.96,{h:point(road,e.site).h-Math.PI/2,v:3.1,phase:t*9})]
  if(e.id==='cow')return [obj('cow',e.site,7-1.8*a,.55,1.16,{h:point(road,e.site).h-Math.PI/2,phase:t*4})]
@@ -155,6 +160,12 @@ export function driveStep(g,i,dt,onCompose){
  }
  const e=r.active
  if(!e&&g.elapsed>=r.retire){g.actors=[];g.life.encounters=[];delete r.retire}
+ // Record a fixed launch point and time in the replay, independent of render rate.
+ if(g.flock&&(g.edge!==g.flock.edge||g.elapsed-g.flock.start>5.2))delete g.flock
+ if(e?.id==='blackbirds'&&!e.launched&&g.edge===e.edge&&e.site-g.u<=Math.max(14,g.v*1.55+4)){
+  e.launched=true
+  g.flock={edge:e.edge,site:e.site,start:g.elapsed,seed:e.r,side:e.r<.5?-1:1}
+ }
  if(e&&!roadProps.has(e.id))g.actors=staged(e,g.elapsed-e.start)
  if(e&&e.id==='ambulance'&&g.elapsed-e.start<dt){g.life.sound='horn';g.life.soundAt=g.elapsed}
  simulate(g,i,dt)
@@ -199,6 +210,16 @@ export function service(g,vehicle){
 
 // Reproduce encounters with the normal physics, recorder and reaction code.
 // No player state, random county traffic or saved progress participates.
+export function blackbirdPreview(){
+ const g=newDrive(.2)
+ put(g,edges.GI,609)
+ g.v=15;g.assist=1;g.cars=[];g.life.season=0
+ Object.assign(g.life.days,{offset:0,weatherSeed:0,auto:false})
+ g.roam.active={id:'blackbirds',edge:g.edge,site:g.u+65,start:0,r:.71,min:Infinity,delay:0}
+ for(let i=0;i<765;i++)driveStep(g,{gas:g.v<15,hour:17},1/90)
+ for(const f of g.history)f.clipWeather=4
+ return g.history
+}
 export function impactPreview(id){
  const cartoon=Object.hasOwn(cast,id)?id:null
  const [v,distance,delay]=cartoon?[14,48,1.29]:{wheels:[21,68,.1],tailstop:[15,53,.6],rider:[17,59,.9],returner:[14,55,2.8]}[id]

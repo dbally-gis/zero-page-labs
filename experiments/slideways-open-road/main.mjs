@@ -2,10 +2,11 @@ import {front} from './front.mjs'
 import {arcade} from './arcade.mjs'
 import {turns,courseDrive,courseStep} from './roadcraft.mjs'
 import {mock,nextTask,gradePart,teach} from './examiner.mjs'
-import {cedarLight} from './cedar-light.mjs'
+import {countyHabitat} from './county-habitat.mjs'
 import {cast} from './cartoon.mjs'
 import {practiceLoop} from './practice-loop.mjs'
-import {impactPreview,intensity,newDrive,service,tune} from './anything.mjs'
+import {wingSound} from './blackbirds.mjs'
+import {blackbirdPreview,impactPreview,intensity,newDrive,service,tune} from './anything.mjs'
 import {spray} from './sight.mjs'
 import {countyLight} from './community.mjs'
 import {academy,freeze} from './study.mjs'
@@ -45,7 +46,7 @@ $('blood').onclick=()=>{
  $('blood').setAttribute('aria-pressed',String(graphic))
 }
 let render
-try{render=world($('world'),display,cedarLight,true)}catch(error){
+try{render=world($('world'),display,countyHabitat,true)}catch(error){
  $('driveHome').hidden=$('homeTools').hidden=true
  $('title').textContent='WebGL unavailable'
  $('description').textContent='Open this drive in a desktop browser with graphics acceleration enabled.'
@@ -285,6 +286,7 @@ function instant(clip,preview=false){
 }
 $('quickRoad').onclick=$('roll').onclick=$('anotherRoad').onclick=roll
 for(const kind of Object.keys(cast))$('critter').add(new Option(kind[0].toUpperCase()+kind.slice(1),kind))
+$('flockDemo').onclick=()=>{audioStart();instant(blackbirdPreview())}
 $('animalGag').onclick=()=>{audioStart();instant(impactPreview($('critter').value),true)}
 for(const button of document.querySelectorAll('[data-crash]'))button.onclick=()=>{
  audioStart()
@@ -883,6 +885,7 @@ function driveFrame(now){
   replayTime+=dt*(fx?.target&&age>=0&&age<1.55?.56:1)
   const clock=start+replayTime
   view=replayClip.find(item=>item.elapsed>=clock)
+  if(view?.flock)view={...view,elapsed:clock}
   if(view&&fx?.target&&clock>=fx.at&&(!fx.launch||clock-fx.at<fx.launch.duration+.45)){
    view={...view,elapsed:clock,roadsideImpact:true,life:{...view.life,camera:3}}
   }
@@ -893,6 +896,7 @@ function driveFrame(now){
   const set=(param,val)=>param.setTargetAtTime(val,t,.07)
   if(mode==='replay')playSounds(view,sound,false,replayClip)
   else playSounds(g,active,mode==='drive'&&sound&&!!g.walk&&!g.inside&&!reading)
+  wingSound(audio,view,active||mode==='replay'&&sound)
   if(active&&g.alert&&t>=(g.nextBeep||0)){
    const a=g.alert,tone=audio.createOscillator(),pan=audio.createStereoPanner(),gain=audio.createGain()
    tone.frequency.value=a.cross?1240:840;pan.pan.value=a.side*.86
