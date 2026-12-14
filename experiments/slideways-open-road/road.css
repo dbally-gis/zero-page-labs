@@ -137,7 +137,6 @@ nav{z-index:5}
 #schoolOptions select{margin:2px 0 3px}
 #schoolOptions .schoolPair label{min-width:0}
 #menu:has(#schoolOptions:not([hidden])){width:min(480px,46vw)}
-#menu:has(#schoolOptions:not([hidden])) .buttons:has(#assist[hidden] + #restart[hidden]){display:none}
 @media(max-height:800px){
  #menu:has(#schoolOptions:not([hidden])){padding:10px 18px;max-height:calc(100vh - 82px)}
  #schoolOptions label{margin-top:3px}
@@ -199,7 +198,7 @@ nav{z-index:5}
  #report:before{content:"Slideways Open Road   /   Cedar County   /   Practice report";display:block;margin-bottom:16px}
 }
 
-#driveHome[hidden],#roamPanel[hidden],#tabs[hidden],#menu.simple>.buttons,#menu.simple>#stats,#menu.simple>#resumeNote{display:none}
+#driveHome[hidden],#roamPanel[hidden],#setup[hidden],#setupLinks[hidden],#menu .buttons>[hidden],#menu.simple>.buttons,#menu.simple>#stats,#menu.simple>#resumeNote{display:none}
 #menu.simple{width:min(465px,46vw);padding:clamp(17px,2.4vh,26px)}
 #backWheel{background:var(--gold);color:#122526}
 #roamPanel select{padding:9px;margin:5px 0}
@@ -253,3 +252,11 @@ body.market nav button{font-size:12px;padding:9px}
 #loopContent output{min-width:66px;text-align:right}
 #loopContent .record{border-top:1px solid #ffffff26;padding:10px 0;display:flex;justify-content:space-between}
 @media(max-height:760px){#practiceLoop h2{font-size:25px;margin:6px 0}#practiceLoop #loopContent canvas{max-height:27vh}#practiceLoop p{font-size:14px}}
+
+/* Paused-session panel: settings stay one click away but out of the way */
+#setup{margin:10px 0 4px;border-top:1px solid #fff2;padding-top:8px}
+#setup>summary{cursor:pointer;color:#b2cfc4;font:700 13px system-ui;list-style:none}
+#setup>summary::before{content:'▸ ';color:#ffca67}
+#setup[open]>summary::before{content:'▾ '}
+#setup>summary:hover{color:#ffdf96}
+#setup .buttons{margin-top:8px}
