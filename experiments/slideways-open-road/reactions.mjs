@@ -20,6 +20,8 @@ export function curbResponse(g,id,curb,dt){
  }
  if(g.life.horn&&Math.hypot(g.x-curb.x,g.z-curb.z)<42)alarm=check=1
  const smooth=(v,target)=>v+(target-v)*(1-Math.exp(-dt*(target>v?6:1.3)))
+ state.rethink=alarm>.49?1.4:Math.max(0,(state.rethink||0)-dt)
+ if(state.rethink>0)check=1
  state.check=smooth(state.check,check);state.alarm=smooth(state.alarm,alarm)
  return state
 }

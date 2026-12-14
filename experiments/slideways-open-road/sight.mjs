@@ -25,14 +25,14 @@ export function sight(frame,serial,focus){
  const actors=frame.actors||[],life=frame.life||{}
  const target=focus||(serial==null?null:frame.cars.find(a=>a.serial===serial))||actors.find(a=>a.secondary)||actors.find(a=>a.observe)||actors.find(a=>heights[a.type])||actors.find(a=>a.type==='car'&&a.v!=null)
  if(!target)return
- const eye=shift(frame,(life.lean||0)-.32)
+ const eye=shift(frame,(life.lean||0)-.32,-(life.back||0))
  const r=relative(eye,target),distance=Math.hypot(r.ahead,r.side)
  if(distance<.01)return
  const look=life.look||0,angle=Math.atan2(r.side,r.ahead)-look
  const aspect=life.aspect||16/9,span=Math.tan(verticalFov(aspect,life.days?.zoom)*Math.PI/360)*aspect
  const x=.5+Math.tan(angle)/(2*span)
  const front=Math.cos(angle)>0&&x>0&&x<1
- const height=eyeHeight(frame),y0=elevation(eye.x,eye.z)+height
+ const height=eyeHeight(frame)+(life.headLift||0),y0=elevation(eye.x,eye.z)+height
  const y1=elevation(target.x,target.z)+(heights[target.type]??roof(target))*(target.small?.65:1)+(target.lift||0)
  let blocker,reason=''
  for(const b of [...actors,...(frame.cars||[])]){

@@ -39,7 +39,8 @@ export function motion(g){
  const bump=(Math.sin(g.s*1.86)+.34*Math.sin(g.s*4.63))*.00023*Math.abs(g.v)
  if(g.life){
   const [a,b,c,d]=g.life.springs
-  return {lat,bump:bump+(a+b+c+d)*.16,roll:(a+c-b-d)*.145,pitch:(a+b-c-d)*.124}
+  const scale=g.life.comfort??1
+  return {lat,bump:(bump+(a+b+c+d)*.16)*scale,roll:(a+c-b-d)*.145*scale,pitch:(a+b-c-d)*.124*scale}
  }
  return {lat,bump,roll:lat*.004,pitch:clamp((g.acceleration||0)*.0035,-.03,.018)}
 }

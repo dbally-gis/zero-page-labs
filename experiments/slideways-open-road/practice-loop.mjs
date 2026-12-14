@@ -130,7 +130,97 @@ function trace(content,runs,analysis){
  }
 }
 
-export function practiceLoop({current,enter,leave}){
+import {mergeDrive,mergeCheck,tutor,drawRoute} from './road-tutor.mjs'
+export function practiceLoop({current,enter,leave,assistance,speak}){
+ let pair,coach,film,order=false
+ const viewer=$('riderReplay'),seek=$('riderSeek'),play=$('riderPlay')
+ $('riderBack').onclick=()=>viewer.close()
+ viewer.onclose=()=>{film=null}
+ function playing(on){film.play=on;play.textContent=on?'Pause':'Play'}
+ play.onclick=()=>{if(+seek.value>=+seek.max)seek.value=0;playing(!film.play)}
+ seek.oninput=()=>playing(false)
+ function watch(frames){
+  film={frames,last:performance.now()}
+  seek.max=frames.at(-1).elapsed;seek.value=0
+  $('riderAngle').value='bike';playing(true);viewer.showModal()
+ }
+ function replay(now){
+  if(film.play)seek.value=+seek.value+Math.min(.1,(now-film.last)/1000)
+  film.last=now
+  if(+seek.value>=+seek.max)playing(false)
+  const index=film.frames.findIndex(x=>x.elapsed>=+seek.value)
+  const bFrame=film.frames[index]||film.frames.at(-1),aFrame=film.frames[index-1]
+  let f=bFrame
+  if(aFrame&&aFrame.bumps===bFrame.bumps){
+   const fraction=(+seek.value-aFrame.elapsed)/(bFrame.elapsed-aFrame.elapsed)
+   function blend(a,b){
+    const p={...b}
+    for(const key of ['x','z','u','d','h','v','steer','elapsed','look','lean']){
+     if(Number.isFinite(a[key]+b[key]))p[key]=a[key]+fraction*(b[key]-a[key])
+    }
+    return p
+   }
+   f=blend(aFrame,bFrame)
+   f.life=blend(aFrame.life,bFrame.life)
+   f.actors=bFrame.actors.map((v,i)=>aFrame.actors[i]?.type===v.type?blend(aFrame.actors[i],v):v)
+  }
+  $('riderClock').textContent=f.elapsed.toFixed(1)+' s'
+  const angle=$('riderAngle').value,b=f.actors.find(x=>x.type==='motorcycle')
+  const bike=angle==='bike'&&b
+  return {...f,observer:bike,actors:bike?f.actors.filter(x=>x!==b):f.actors,
+   preview:!bike&&angle!=='seat'?{height:13,distance:7,side:3,pan:0,aim:1}:null,
+   life:{...f.life,camera:angle==='seat'?0:2,look:angle==='seat'?f.life.look:0}}
+ }
+ function startPair(){
+  order=!order;pair={runs:[],modes:order?['on','off']:['off','on']}
+  runPair()
+ }
+ function runPair(){
+  const mode=pair.modes[pair.runs.length]
+  pair.check=mergeCheck();pair.frames=[]
+  begin(mergeDrive(mode),1,false)
+  panel('BLIND SPOT　 /　 '+(pair.runs.length+1)+' OF 2　 /　 WARNINGS '+mode.toUpperCase(),
+   'Move one lane right when clear','Cruise is set to 34 mph. Check mirrors (C), signal ('+(uk?'Z':'X')+'), check your shoulder ('+(uk?'Q':'E')+') and steer with the arrows. Settle in the lane for one second. You have 12 seconds. '+(mode==='on'?'Warning lights enabled for this run. Sound and rumble follow your settings.':''),done,'question')
+  button('Start drive',close)
+ }
+ function pairReport(g){
+  const result=pair.check.result(g)
+  pair.runs.push({...result,frames:pair.frames})
+  if(pair.runs.length<2){
+   panel('BLIND SPOT　 /　 HALF WAY','Repeat the same approach','The traffic and starting speed are identical. Only the warnings change.',done,'question')
+   button('Second drive',runPair)
+   return
+  }
+  panel('BLIND SPOT　 /　 RECALL','Who was alongside at the start?','Choose what you remember.',done,'question')
+  for(const name of ['A van','A motorcycle','Nobody'])button(name,()=>pairReview(name==='A motorcycle'))
+ }
+ function pairReview(correct){
+  panel('BLIND SPOT　 /　 BOTH DRIVES',correct?'You spotted the motorcycle.':'A motorcycle was alongside.',
+   'Check again just before moving. This exercise counts a mirror view within 5 seconds and a shoulder check within 3. Familiarity can help on the second run.',done)
+  for(const r of pair.runs){
+   const row=element(body,'div');row.className='record'
+   const col=element(row,'div')
+   element(col,'b','Warnings '+r.mode+' · '+r.reason)
+   element(col,'p',r.time?'Moved at '+r.time.toFixed(1)+' s · '+['mirror','signal','check'].map(k=>(k==='check'?'shoulder':k)+(r[k]?' ✓':' —')).join(' · '):'No lane change started')
+   if(!r.complete&&!r.unsafe&&r.time)element(col,'small','Use a short steering input, then ease back to straighten up.')
+   button('Watch from bike',()=>watch(r.frames),row)
+  }
+  element(body,'small','Checks reflect control inputs, not eye tracking. Practice only. Your coach history is unchanged.')
+  button('Reverse order',startPair);button('Finish',done)
+ }
+ $('mergePair').onclick=startPair
+ function route(){
+  if(!coach?.path.length)return
+  const s=coach.stats,next=coach.advice()
+  const c=element(body,'canvas');c.width=640;c.height=130;c.setAttribute('aria-label','Route with recent observations and speed over time')
+  drawRoute(c.getContext('2d'),coach,uk)
+  element(body,'p',coach.events.slice(-4).map((p,j)=>(j+1)+' · '+Math.floor(p.t)+'s '+p.name).join('　')||'This drive · Route and speed')
+  element(body,'p','Lane warnings '+s.departures+' · Strong brake inputs '+s.brakes+' · Mirror views '+s.mirrors+' · Side looks '+s.looks)
+  element(body,'p','Contacts '+current().bumps+' · Close calls '+current().roam.near+' · Clear encounters '+s.clean+' · '+(s.following?'Under 1.5 s for '+Math.round(s.tight/s.following*100)+'% of tracked following time':'No following sample yet'))
+  element(body,'small','Simulation estimates while moving. Y expands mirrors. View commands do not establish where you looked.')
+  if(next==='merge')button('Practise lane changes',startPair)
+  if(next==='space')button('Practise spacing',()=>tryTransfer('space'))
+ }
  const dialog=$('practiceLoop'),body=$('loopContent'),actions=$('loopActions')
  let transfer,serial=0
  let log=[],saved=true,record,drill,first,quiz,exit,session,trialEnd
@@ -152,7 +242,8 @@ export function practiceLoop({current,enter,leave}){
   $('loopLabel').textContent=label;$('loopTitle').textContent=title;$('loopCopy').textContent=copy
   exit=back
   if(!dialog.open)dialog.showModal()
-  $('loopTitle').focus()
+  dialog.scrollTop=0
+  queueMicrotask(()=>{if(dialog.open)(actions.querySelector('button')||body.querySelector('button')||$('loopTitle')).focus({preventScroll:true})})
  }
  function button(text,click,parent=actions){
   const b=element(parent,'button',text);b.onclick=click
@@ -161,7 +252,7 @@ export function practiceLoop({current,enter,leave}){
  dialog.oncancel=e=>{e.preventDefault();exit()}
  function done(){
   close()
-  transfer=drill=quiz=first=null
+  pair=transfer=drill=quiz=first=null
   if(session?.g.roam)session.g.roam.focus=priority(log)?.skill
   const restore=session;session=null
   leave(restore)
@@ -272,6 +363,7 @@ export function practiceLoop({current,enter,leave}){
  $('coachRoad').onclick=()=>{
   const focus=priority(log)
   panel('PERSONAL COACH　 /　 JUST DRIVE',focus?skills[focus.skill][0]:'Building your driving history',focus?skills[focus.skill][1]+' Similar encounters will appear more often where conditions allow.':'Two recent misses in the same skill can change what you encounter. Predict the hazard also contributes.',close)
+  route()
   for(const [key,[name]] of Object.entries(skills)){
    const items=log.filter(x=>x.skill===key).slice(-6)
    const row=element(body,'div');row.className='record'
@@ -289,27 +381,39 @@ export function practiceLoop({current,enter,leave}){
  }
  return {
   get active(){return !!drill},get open(){return dialog.open},pause,
-  start(g){record=recorder(g);g.roam.focus=priority(log)?.skill},
+  replay,start(g){coach=tutor();record=recorder(g);g.roam.focus=priority(log)?.skill},
   menu(){
    $('chanceRoad').disabled=!record?.latest
    $('chanceRoad').textContent=record?.latest?'Second Chance ↗':'Retry after a close call'
   },
   hud(g){
-   if(drill){
+   if(pair){
+    $('destination').textContent='Warnings '+g.pair+' · '+Math.ceil(Math.max(0,12-g.elapsed-1e-7))+' s'
+    $('cue').textContent='Move one lane right when clear'
+   }else if(drill){
     $('destination').textContent=transfer?transfer.road:first?'Second Chance':'Predict the hazard'
     $('cue').textContent=transfer?'No prompts · Drive independently':first?'Drive the same approach again':quiz.asked?'Take the wheel · ↓ Brake':'Scan ahead · The scene will pause'
-   }else if(record?.latest&&g.elapsed-record.latest.end<9)$('cue').textContent='Space → Second Chance · Retry this approach'
+   }else if(assistance()!=='off'&&coach?.tip(g.elapsed))$('cue').textContent=coach.tip(g.elapsed)
+   else if(record?.latest&&g.elapsed-record.latest.end<9)$('cue').textContent='Space → Second Chance · Retry this approach'
   },
   step(g,input,dt,weather,wipers){
    if(!drill){
     const previous=record.latest
     const result=record.tick(input,dt)
+    coach.tick(g,input,result,speak)
     learn(result)
     if(previous!==record.latest)Object.assign(record.latest,{weather,wipers,skill:result?.skill})
     return false
    }
    if(quiz&&!first&&!quiz.asked)input={...input,gas:g.v<13,brake:false,reverse:false,turn:0}
    drill.tick(input,dt)
+   if(pair){
+    pair.check.tick(g,input,dt)
+    const f=g.history.at(-1)
+    if(f&&pair.frames.at(-1)!==f)pair.frames.push(f)
+    if(g.elapsed>=12-1e-8&&(!drill.hitAt||g.elapsed-drill.hitAt>4.3)){pairReport(g);return true}
+    return false
+   }
    if(quiz&&!first&&!quiz.asked&&g.elapsed>=quiz.freeze){quiz.asked=true;drill=attempt(g);ask();return true}
    const end=transfer?10:first?trialEnd+(quiz?0:1.6):8.5
    if(g.elapsed+1e-8>=end&&(!drill.hitAt||g.elapsed-drill.hitAt>=(g.life.impact?.serious?4.3:1.7))){

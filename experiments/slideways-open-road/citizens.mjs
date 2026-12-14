@@ -102,12 +102,24 @@ export function occupants(root){
  const other=new T.Group();passenger.add(other);other.position.y=.58
  dress(passenger,other,0x8b4934,0xc29068,1,false)
  passenger.visible=false
- part(group,'hands',b=>{
+ const arms=new T.Group();group.add(arms)
+ part(arms,'hands',b=>{
   for(const side of [-1,1]){
    b.taper(0x435d70,[side*.19,.34,0],[side*.232,.237,-.256],.084,.052)
+   if(side===1)continue
    b.taper(0x435d70,[side*.232,.237,-.256],[side*.172,.31,-.471],.058,.038)
    b.oval(skin,side*.17,.306,-.474,.048,.054,.045)
   }
+ })
+ const forearm=new T.Group();group.add(forearm)
+ part(forearm,'driverGrip',b=>{
+  b.taper(0x435d70,[.232,.237,-.256],[.172,.31,-.471],.058,.038)
+  b.oval(skin,.17,.306,-.474,.048,.054,.045)
+ })
+ const gesture=new T.Group();group.add(gesture);gesture.position.set(.232,.237,-.256)
+ part(gesture,'wave',b=>{
+  b.taper(0x435d70,[0,0,0],[0,.26,-.085],.058,.04)
+  b.oval(skin,0,.33,-.09,.056,.095,.039)
  })
  const wheel=new T.Mesh(new T.TorusGeometry(.192,.018,6,24),new T.MeshLambertMaterial({color:0x17191b}))
  wheel.position.set(0,.248,-.485);wheel.rotation.x=.43;group.add(wheel)
@@ -118,7 +130,8 @@ export function occupants(root){
   const dip=p.dip||0
   head.position.set(0,.59-.122*dip,-.019-.103*dip)
   head.rotation.set(-.71*dip,p.indicator?-.55*p.indicator:.14*Math.sin(t*1.5)-.32*dip,0)
-  passenger.visible=!!p.w&&p.paint===0xe6c87f
+  forearm.visible=!p.invite;gesture.visible=!!p.invite;gesture.rotation.z=Math.sin(t*8)*.55
+  passenger.visible=p.drop?p.drop.time<=.95:!!p.w&&p.paint===0xe6c87f
   phone.visible=dip>.15
  }
  update({},0)

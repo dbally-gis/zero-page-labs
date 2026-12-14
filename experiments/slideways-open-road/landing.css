@@ -108,3 +108,22 @@ body.comparing :is(.front,nav,#homeTools){visibility:hidden}
 #rightLine{right:38vw;transform:skewX(19deg)}
 @keyframes aidPulse{to{filter:brightness(1.42);opacity:.71}}
 @media(prefers-reduced-motion:reduce){#driverAids i{animation:none!important}}
+#loopContent canvas[height="130"]{max-height:19vh}
+#mergePair{width:100%;text-align:center;border:1px solid #75ccc0;color:#a9f0dc}
+#riderReplay{position:fixed;inset:auto 0 3vh;width:min(820px,94vw);padding:12px}
+#riderReplay[open]{display:flex;gap:12px;align-items:center}
+#riderReplay input{flex:1}
+#riderReplay select{width:auto;margin:0}
+#riderReplay::backdrop,body:has(#riderReplay[open]) #practiceLoop::backdrop{background:transparent}
+body:has(#riderReplay[open])>:not(#riderReplay,#world,#dash){visibility:hidden}
+#drivingRoom form{float:right}
+#drivingRoom h2{margin:6px 0}
+#drivingRoom h3{margin:12px 0 7px;color:#ffce79;font-size:17px}
+.roomGrid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:16px}
+.roomGrid label,.roomGrid small{display:block;line-height:1.5;font-size:14px;color:#d2e4de}
+.roomGrid output{float:right;font-variant-numeric:tabular-nums;color:white}
+.roomGrid input[type=range]{width:100%;accent-color:#88dfc2;display:block;margin:6px 0 13px}
+.roomGrid select{margin:4px 0 8px;padding:7px}
+.roomGrid button{font-size:13px;padding:8px;margin-top:7px}
+#trackingView{width:145px;transform:scaleX(-1)}
+#headOff{position:fixed;bottom:1vh;right:1vw;z-index:10;color:#92f6bc}

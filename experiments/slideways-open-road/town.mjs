@@ -1,5 +1,6 @@
 import {verge,deliveries,caution} from './county-routines.mjs'
 import {followLeader} from './reactions.mjs'
+import {planLane,intentions} from './intentions.mjs'
 import {behavior,countyLight,roadRules,junctionSpace,neighborhood} from './community.mjs'
 import {traction} from './dynamics.mjs'
 import {neighbors,schedule} from './days.mjs'
@@ -164,7 +165,7 @@ function advanceTraffic(g,dt){
    if(gap>36)speed=a.service==='rescue'?21:a.service==='refuse'?7:passing?heavy?16:23+a.serial%5:e.road.dirt?9:13
    if(passing&&!heavy&&g.cars.some(b=>b!==a&&b.edge===a.edge&&b.u>a.u&&b.u-a.u<65&&b.v<speed-1))a.passUntil=a.u+135
    const occupied=g.cars.concat(g).some(b=>b!==a&&b.edge===a.edge&&Math.abs(b.u-a.u)<11&&(b.lateral??b.d??2.15)>4)
-   const pass=passing&&a.passUntil>a.u&&(a.lateral>4||!occupied)
+   const pass=live&&!g.school?planLane(g,a,passing,dt):passing&&a.passUntil>a.u&&(a.lateral>4||!occupied)
    a.lateral=(a.lateral||2.15)+clamp((pass?6.17:2.15)-(a.lateral||2.15),-dt*2,dt*2)
    a.indicator=a.serial%4===1?0:pass&&a.lateral<6?1:!pass&&a.lateral>2.3?-1:gap<32?Math.sign(bend(e,next)):0
    if(a.service==='refuse'&&a.edge==='WA'&&a.u>320&&a.u<640&&Math.floor(a.u/60)!==a.collected){
@@ -192,6 +193,7 @@ function advanceTraffic(g,dt){
    if(a.service==='refuse'&&g.life.days.depth>.2)speed=9
   }
   if(live)speed=behavior(g,a,speed,gap,next,dt)
+  if(live&&!g.school)speed=intentions(g,a,e,next,gap,speed,dt)
   let space=live?junctionSpace(g,a,e,gap,dt):Infinity
   const stop=a.service==='bus'?places.school:places.market
   const shift=a.service==='bus'?!g.life?.weekend&&(g.hour<9||g.hour>=14&&g.hour<17):g.hour<18
@@ -213,7 +215,7 @@ function advanceTraffic(g,dt){
    if(b.type&&!b.width||b.away||a===b||Math.abs(a.x-b.x)>40||Math.abs(a.z-b.z)>40)continue
    const {ahead,side}=relative(a,b)
    if(a.service==='rescue'&&b.pull>1.7)continue
-   if(ahead>0&&Math.abs(side)<(b.activity?1.46:2.04)){
+   if(ahead>0&&Math.abs(side)<(b.activity?1.46:a.filtering&&b.edge===a.edge?1.57:2.04)){
     const crossing=Math.cos(a.h-b.h)<.48
     if(!crossing&&ahead<distance&&Number.isFinite(b.v)&&!b.activity&&b.edge===a.edge){leader=b;distance=ahead}
     if(!crossing||b.activity||b===g||ahead<9)space=Math.min(space,ahead-(b.activity?4:live?5+Math.min(15,a.v*a.follow*.49):6))

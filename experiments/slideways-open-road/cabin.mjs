@@ -1,3 +1,4 @@
+import {cabins,handPose} from './ride.mjs'
 import {drivingGlove} from './close-detail.mjs'
 import {lettering} from './driving-side.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
@@ -33,8 +34,9 @@ export function cabin(renderer,display){
  block(root,0,118,7,4450,12,10,trim,3)
  block(root,0,73,-15,493,253,74,rubber,34)
  block(root,501,91,4,270,202,39,rubber,16)
+ const rings=new T.Group();root.add(rings)
  for(const x of [-117,117]){
-  add(root,new T.TorusGeometry(76,3,10,76),trim,x,101,28)
+  add(rings,new T.TorusGeometry(76,3,10,76),trim,x,101,28)
  }
  wheel.position.set(0,-41,132)
  add(wheel,new T.TorusGeometry(277,18,18,116),leather,0,0,0)
@@ -58,6 +60,16 @@ export function cabin(renderer,display){
  block(lever,0,0,0,11,89,15,trim,4)
  block(lever,0,46,0,32,41,24,leather,9)
  block(lever,0,51,13,22,4,3,trim,1)
+ const vent=new T.Group();root.add(vent);vent.position.set(-468,139,25)
+ block(vent,0,0,0,204,54,16,trim,7)
+ block(vent,0,0,7,196,47,7,rubber,5)
+ for(let i=-2;i<=2;i++)block(vent,0,i*8,12,185,3,6,leather,1)
+ block(vent,24,0,18,31,8,9,trim,2)
+ for(const x of [-62,63]){
+  add(vent,new T.TorusGeometry(18,3,6,34),trim,x,-64,6)
+  add(vent,new T.CylinderGeometry(16,16,12,28),rubber,x,-64,9).rotation.x=Math.PI/2
+  block(vent,x+4,-55,17,3,7,2,thread,1)
+ }
  const breakfast=new T.Group();root.add(breakfast)
  breakfast.position.set(-455,26,61)
  const paper=material(0xc49157)
@@ -77,14 +89,15 @@ export function cabin(renderer,display){
   const k=Math.min(innerWidth/1340,innerHeight/735)
   cam.left=-innerWidth/(2*k);cam.right=-cam.left;cam.top=innerHeight/k;cam.updateProjectionMatrix()
   const {lat,pitch,bump}=motion(g)
-  root.position.set(-46-look*innerWidth*.61/k,-bump*152-pitch*90,0)
-  leather.color.set(({truck:0x493526,coupe:0x221b24,wagon:0x2e3934})[g.vehicle]||0x202426)
-  trim.color.set(({truck:0xb99d77,coupe:0xe14927,wagon:0xba9157})[g.vehicle]||0x989994)
+  const [,accent,hide,metal,rise,weight]=cabins[g.vehicle]||cabins.sedan
+  root.position.set(-46-look*innerWidth*.61/k,rise-bump*152-pitch*90,0)
+  leather.color.set(hide);trim.color.set(metal);thread.color.set(accent)
+  rings.visible=!['van','coupe'].includes(g.vehicle)
+  vent.scale.x=weight
+  vent.position.y=139-rise*.5
   for(const {hand,side} of hands){
-   const grip=Math.max(0,side*g.steer)
-   const theta=.285+grip*.66+(g.road?.high?.012*Math.sin(g.trip*.63):0)
-   hand.position.set(side*277*Math.cos(theta),277*Math.sin(theta),0)
-   hand.rotation.z=-side*theta
+   const {x,y,z,roll}=handPose(g.steer,side)
+   hand.position.set(x,y,z);hand.rotation.z=roll
   }
   lever.rotation.z=g.v<0?.29:g.v===0?0:-.12-g.gear*.047
   wheel.scale.setScalar(g.vehicle==='coupe'?.91:g.vehicle==='truck'?1.045:1)

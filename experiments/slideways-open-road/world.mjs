@@ -51,6 +51,7 @@ function texture(grass){
 import {contactScene,reviewShot} from './contact-motion.mjs'
 import {recoil} from './impact.mjs'
 import {breakers} from './breaker-view.mjs'
+import {detail as roadDetail} from './detail-level.mjs'
 export function world(canvas,display,extension,cinematic=false){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
@@ -470,8 +471,9 @@ export function world(canvas,display,extension,cinematic=false){
  const flanks=[-1,1].map(side=>({side,camera:new T.PerspectiveCamera(31,1.85,.25,650),glass:new T.WebGLRenderTarget(256,138)}))
  let weather,mirrorTime=-1
  addEventListener('roadtexture',()=>{mirrorTime=-1})
+ let ratio=1.25
  function resize(){
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.setSize(innerWidth,innerHeight,false)
+  renderer.setPixelRatio(Math.min(devicePixelRatio,ratio));renderer.setSize(innerWidth,innerHeight,false)
   cam.aspect=innerWidth/innerHeight;cam.fov=clamp(72*1.58/cam.aspect,56,77)
   cam.updateProjectionMatrix()
  }
@@ -479,6 +481,8 @@ export function world(canvas,display,extension,cinematic=false){
  const study=extension?.({scene,renderer,roadMat,land,cam,ambient,sun,sky,beam,mat},cinematic)
  let treatment,arena
  return function render(g,mode,look,wipers=false){
+  const targetRatio=g.treatment==null&&document.getElementById('quality')?.value==='auto'?[.85,1,1.25][roadDetail]:1.25
+  if(targetRatio!==ratio){ratio=targetRatio;resize()}
   if(g.arcade){arena??=breakers(renderer);arena(g);return}
   if(treatment!==g.treatment){mirrorTime=-1;treatment=g.treatment}
   if(g.inside){room(g);return}
@@ -518,7 +522,9 @@ export function world(canvas,display,extension,cinematic=false){
   cam.position.set(p.x,elevation(p.x,p.z)+(g.walk?1.67:eyeHeight(g))+bump,p.z)
   if(!g.walk&&!g.life.camera){
    const lean=(g.life.lean||0)-.32
-   cam.position.x+=Math.cos(h)*lean;cam.position.z+=Math.sin(h)*lean
+   const back=g.life.back||0
+   cam.position.x+=Math.cos(h)*lean-Math.sin(h)*back;cam.position.z+=Math.sin(h)*lean+Math.cos(h)*back
+   cam.position.y+=g.life.headLift||0
   }
   const fov=verticalFov(cam.aspect,g.life.days?.zoom)
   if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix()}
@@ -556,6 +562,11 @@ export function world(canvas,display,extension,cinematic=false){
     if(other)cam.position.set(other.x,elevation(other.x,other.z)+(other.type==='child'?1.05:other.type==='dog'?.55:1.63),other.z)
     cam.lookAt(g.x,elevation(g.x,g.z)+1,g.z)
    }else cam.lookAt(aim.x,elevation(aim.x,aim.z)+1,aim.z)
+  }
+  if(g.observer){
+   const b=g.observer
+   cam.position.set(b.x,elevation(b.x,b.z)+1.53,b.z)
+   cam.lookAt(g.x,elevation(g.x,g.z)+1,g.z)
   }
   if(g.preview){
    const a=shift(g,g.preview.side,-g.preview.distance),aim=shift(g,g.preview.offset??0,g.preview.aim??2)

@@ -1,3 +1,4 @@
+import {cabins} from './ride.mjs'
 import {uk,lettering} from './driving-side.mjs'
 import {X,spur,towns} from './roadcraft.mjs'
 import {windscreenImpact,crushShape} from './impact.mjs'
@@ -182,10 +183,29 @@ export function cockpit(canvas){
   }
   c.restore()
   c=instruments;c.setTransform(1.5,0,0,1.5,1005,330);c.clearRect(-670,-220,1340,220)
+  const [series,accent]=cabins[g.vehicle]||cabins.sedan
+  if(g.vehicle==='van'||g.vehicle==='coupe'){
+   for(const side of [-1,1]){
+    const x=side*117,rpm=side<0,scale=rpm?g.rpm/8000:mph(Math.abs(g.v))/100
+    box(x-72,-166,144,130,13,'#0b171c')
+    text(rpm?'ENGINE RPM':'MPH',x,-145,11,accent)
+    text(rpm?Math.round(g.rpm/50)*50:mph(Math.abs(g.v)),x,-107,29)
+    for(let j=0;j<16;j++){
+     const h=g.vehicle==='coupe'?9+j*1.4:20
+     box(x-63+j*8,-54-h,6,h,1,j/16<scale?(rpm&&j>12?amber:accent):'#263638')
+    }
+   }
+  }else{
   dial(-117,-101,Math.min(.98,g.rpm/8000),'RPM × 1K',1)
   dial(117,-101,mph(Math.abs(g.v))/80,'MPH',10)
+   for(const x of [-117,117]){
+    circle(x,-101,68,accent,1.5)
+    circle(x,-101,66,gradient(-168,-70,'#deffff21','#b2eeff00'))
+   }
+  }
+  text(series,0,-68,9,accent)
   text(String(mph(Math.abs(g.v))),0,-122,50);text((g.v<-.05?'R':'D'+g.gear)+'   MPH',0,-87,14,amber)
-  text(g.cruise?'CRUISE '+mph(g.cruise):['MANUAL','LIGHT','GUIDED'][assist],0,-161,10,'#74dcc2')
+  text(g.cruise?'CRUISE '+mph(g.cruise):['MANUAL','LIGHT','GUIDED'][assist],0,-161,10,accent)
   for(const x of [-313,303]){
    box(x-44,-143,88,94,13,'#737f7c');box(x-41,-140,82,88,12,'#080e11')
    for(let i=0;i<7;i++)box(x-35,-132+i*11,70,4,2,'#354043')

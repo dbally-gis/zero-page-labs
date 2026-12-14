@@ -148,7 +148,7 @@ export function neighborhood(g,dt=1/90){
    add('bike',Math.sin(t*.21)*18,-side*(5.63-.86*pass*(1-alarm)),{turn:Math.cos(t*.21)>0?0:Math.PI,glance:side*Math.max(attention,glance)})
    if(g.hour<12)add('person',12+wave*2,side*7,{bag:true})
    const check=clamp((Math.sin(t*.61+i)-.53)*3,0,1)
-   const approach=check*(1-alarm)
+   const approach=check*(1-alarm)*(1-Math.min(1,response?.rethink||0))
    add('person',wave*6,side*(6.3-1.32*approach),{phone:Math.max(check,attention)<.3,glance:side*Math.max(check,attention),phase:check>.4?0:7*t,turn:Math.cos(t*.61+i)>0?0:Math.PI})
    add('person',-10+wave*4,-side*6.4,{jog:true,phase:t*12,turn:Math.cos(t*.61+i)>0?0:Math.PI})
   }else{

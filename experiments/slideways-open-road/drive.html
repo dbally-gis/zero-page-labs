@@ -36,7 +36,7 @@
 <button id="roll" data-scene="drive"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19 9 5h6l6 14M12 5v3m0 4v2m0 3v3"/></svg><span><b>Just Drive</b><small>Traffic, weather and unexpected encounters</small></span><i aria-hidden="true">↗</i></button>
 <button id="predictRoad" data-scene="predict"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12ZM15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg><span><b>Predict the Hazard</b><small>Read the scene before it unfolds</small></span><i aria-hidden="true">↗</i></button>
 <button id="studyRoad" data-scene="school"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5ZM6 11v5q6 5 12 0v-5m4-3v8"/></svg><span><b>Driver School</b><small>58 lessons with live coaching or feedback</small></span><i aria-hidden="true">↗</i></button>
-<button id="challengesRoad" data-scene="challenges"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20h18M6 20l4-16h4l4 16M9 9h6m-8 6h10"/></svg><span><b>Driving Challenges</b><small>Parking, turns, freeway merges and pressure</small></span><i aria-hidden="true">↗</i></button>
+<button id="challengesRoad" data-scene="challenges"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20h18M6 20l4-16h4l4 16M9 9h6m-8 6h10"/></svg><span><b>Driving Challenges</b><small>Blind spots, parking, turns and freeway merges</small></span><i aria-hidden="true">↗</i></button>
 <button id="examRoad" data-scene="exam"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9ZM8 14l3 3 5-6"/></svg><span><b>Driving Exam</b><small>Timed routes and a printable review</small></span><i aria-hidden="true">↗</i></button>
 <button id="exploreRoad" data-scene="free"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2ZM9 3v15m6-12v15"/></svg><span><b>Explore Cedar County</b><small>Choose a car, a destination and the weather</small></span><i aria-hidden="true">↗</i></button>
 <button id="mayhemRoad" data-scene="mayhem"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7Z"/></svg><span><b>Mayhem</b><small>Scrapyard demolition · 90 seconds</small></span><i aria-hidden="true">↗</i></button>
@@ -55,9 +55,32 @@
 <details><summary>Credits</summary>CarConcept · Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH. Geometry reduced, materials replaced. Fox · PixelMannen (CC0), rig and animation © 2014 tomkranis, conversion © 2017 AsoboStudio and scurest. Both via <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models">Khronos sample assets</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</details></div>
 </dialog>
 <div id="homeTools"><button id="compareGraphics">Compare graphics</button><select id="quality" aria-label="Driving graphics quality"><option value="auto">Graphics · Auto</option><option value="0">Standard</option><option value="1">Cinematic</option><option value="2">Ultra</option></select><button id="myProgress">My progress</button><button id="extras">Controls &amp; demos</button></div>
+<button id="headOff" hidden>Camera on · Stop</button>
+<dialog id="drivingRoom" class="lab" aria-label="Cockpit settings">
+<form method="dialog"><button>Done</button></form><small>OPEN ROAD　 /　 DRIVER SETUP</small><h2>Cockpit settings</h2>
+<div class="roomGrid"><section>
+<h3>View &amp; motion</h3><small id="rideStats"></small>
+<label>Ride<select id="comfort"><option value=".68">Comfort</option><option value="1">Road feel</option><option value="0">Steady horizon</option></select></label>
+<label>Seat height <output id="seatRiseValue"></output><input type="range" id="seatRise" min="-24" max="30" value="0"></label><label>Seat travel · back <output id="seatBackValue"></output><input type="range" id="seatBack" min="-15" max="32" value="0"></label><label>Field of view offset <output id="lensValue"></output><input type="range" id="lens" min="-16" max="16" value="0"></label>
+<h3>Sound</h3>
+<label>Engine & road volume <output id="ambienceValue"></output><input type="range" id="ambience" min="0" max="115" value="90"></label>
+<label>Just Drive coach<select id="tutor"><option value="auto">Adaptive · voice & captions</option><option value="text">Captions only</option><option value="off">Off</option></select></label>
+</section><section><h3>Wheel &amp; pedals</h3>
+<label><input type="checkbox" id="wheel"> Use wheel on county roads and courses</label>
+<label>Pedals<select id="order"><option value="12">Axis 1 gas · 2 brake</option><option value="21">Axis 2 gas · 1 brake</option></select></label>
+<label>Released position<select id="polarity"><option value="1">+1 released</option><option value="-1">−1 released</option></select></label>
+<label>Steering sensitivity <output id="gainWheelValue"></output><input type="range" id="gainWheel" min="40" max="180" value="100"></label>
+<small id="wheelStatus"></small>
+<h3>Head tracking · experimental</h3>
+<small id="trackingNote">Camera off. Optional local tracking uses no recording or upload.</small>
+<video id="trackingView" autoplay muted playsinline hidden></video>
+<div><button id="startHead">Enable camera</button> <button id="centerHead" disabled>Calibrate</button> <button id="stopHead" hidden>Stop</button></div>
+</section></div><button id="resetRoom">Restore defaults</button>
+</dialog>
 <dialog id="choice" class="lab" aria-labelledby="choiceTitle">
 <form method="dialog"><button>Close ×</button></form><h2 id="choiceTitle">Driving Challenges</h2>
 <div id="challenges">
+<button id="mergePair">Blind spot · Compare warnings on and off ↗</button>
 <button id="newRoad">New road · React to a chain of events ↗</button>
 <div class="challengeList">
 <button data-course="turns">Turning &amp; intersections</button><button data-course="freeway">Freeway merges</button>
@@ -68,7 +91,7 @@
 <div class="schoolPair"><label>Destination<select id="lotSite"><option value="">Surprise me</option></select></label><label>Equipment<select id="lotGear"><option value="aids">Camera + alerts</option><option value="classic">Mirrors only</option></select></label></div>
 </div>
 </div>
-<div id="demonstrations"><p>↑ Gas　 ↓ Brake　 ← → Steer　 Space Pause<br>Q / E Look　 H Beams　 W Wipers　 M Sound</p><label for="aidMode">Lane departure &amp; blind spots</label>
+<div id="demonstrations"><p>↑ Gas　 ↓ Brake　 ← → Steer　 Space Pause<br>Q / E Look　 H Beams　 W Wipers　 M Sound</p><button id="openRoom">Cockpit settings · View, wheel, sound &amp; camera</button><label for="aidMode">Lane departure &amp; blind spots</label>
 <select id="aidMode"><option value="on">Lights, sound &amp; controller rumble</option><option value="visual">Lights only</option><option value="off">Off</option></select>
 <p>Amber mirror lights show traffic alongside. Red warns of a conflict. A striped light marks lane drift. Keep checking your shoulders. Warnings are off during exams.</p>
 <button id="aidDemo">Preview driver warnings ↗</button>
@@ -92,7 +115,7 @@
 <h1 id="title">Open Road</h1>
 <div id="roamPanel" hidden>
 <label>Intensity<select id="intensity"></select></label>
-<div class="buttons"><button id="chanceRoad">Second Chance</button><button id="coachRoad">Personal coach</button></div>
+<div class="buttons"><button id="chanceRoad">Second Chance</button><button id="coachRoad">Personal coach</button><button id="pauseRoom">Cockpit</button></div>
 <div id="runStats"></div><div id="moments"></div>
 <div class="buttons"><button id="backWheel">Resume ↗</button><button id="lastClip">Replay incident</button><button id="rewind">Last 10 s</button></div>
 <div class="buttons"><select id="swapCar" aria-label="Vehicle for roadside service"></select><button id="pitStop">Repair &amp; refuel</button></div>
@@ -111,7 +134,7 @@
 <label id="pressureRow" hidden>Second drive<select id="challenge"></select></label>
 <label id="lessonRow">Encounter<select id="lesson"></select></label>
 <div class="schoolPair"><label>Vehicle<select id="trainingCar"></select></label><label>Assistance<select id="support"><option value="0">Manual</option><option value="1">Steering</option><option value="2">Steer + brake</option></select></label></div>
-<label id="wheelRow" hidden><input type="checkbox" id="wheel"> Wheel axes 0 / 1 / 2 · steer / gas / brake (+1 released)</label>
+<span id="wheelRow" hidden>Wheel setup is in Controls &amp; demos.</span>
 <div class="schoolPair"><label>Tires<select id="tires"></select></label><label>Instructor<select id="voice"><option value="off">Text only</option><option value="on">Voice + text</option></select></label></div>
 </div>
 <label id="scenarioRow" hidden>Encounter<select id="scenario"></select></label>
@@ -140,6 +163,7 @@
 <canvas id="memoryMap" width="640" height="230" hidden aria-label="Recorded positions relative to your vehicle"></canvas>
 <button id="resumeQuiz" hidden>Continue driving ↗</button>
 </dialog>
+<dialog id="riderReplay" class="lab" aria-label="Merge replay"><button id="riderPlay">Pause</button><select id="riderAngle" aria-label="Replay viewpoint"><option value="bike">From the motorcycle</option><option value="above">From above</option><option value="seat">Driver seat</option></select><input aria-label="Replay time" type="range" min="0" step=".001" id="riderSeek"><output id="riderClock"></output><button id="riderBack">Back to review</button></dialog>
 <dialog id="practiceLoop" class="lab" aria-label="Driving practice">
 <div class="reportHead"><b id="loopLabel"></b><button id="loopExit">Close</button></div>
 <h2 id="loopTitle" tabindex="-1"></h2>

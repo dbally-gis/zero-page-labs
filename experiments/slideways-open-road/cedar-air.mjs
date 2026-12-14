@@ -11,7 +11,7 @@ uniform sampler2D viewMap,depthMap;
 uniform vec2 size,sunPoint;
 uniform mat4 toWorld;
 uniform float tier,wetAir;
-uniform float time,blade,exposure,seat,shine,mist,beams,daylight,gaze;
+uniform float dust,time,blade,exposure,seat,shine,mist,beams,daylight,gaze;
 float distanceAt(vec2 p){
  float z=texture2D(depthMap,p).x;
  return .06*650./(650.-z*649.94);
@@ -94,6 +94,14 @@ void main(){
  vec2 aim=vec2((uv.x-.5)*aspect,uv.y-.435);
  float cone=exp(-pow(abs(abs(aim.x)-.067),2.)*49.-aim.y*aim.y*390.);
  color+=vec3(.91,.9,.77)*cone*.043*beams*smoothstep(1.,18.,d);
+ if(dust>0.){
+  vec2 pane=screen*vec2(510.,490.);
+  float specks=step(.987,hash(floor(pane)))*(1.-smoothstep(.05,.49,length(fract(pane)-.5)));
+  float edge=smoothstep(.19,.48,abs(screen.x-.5));
+  float arc=length(screen-vec2(.42,base));
+  float film=.009+.011*pow(abs(sin(434.*arc)),16.)+specks*.21;
+  color+=gold*dust*edge*film*(.22+shine+daylight*.39);
+ }
  color=mix(color,vec3(.88,.91,.99)*daylight,smear);
  color+=daylight*drop.z*vec3(.84,.91,1.)*(.025+max(0.,drop.y)*1.64);
  color*=1.-.16*exposure*mix(.34,1.,visible);
@@ -154,7 +162,7 @@ export function atmosphere(ctx){
  const target=new T.WebGLRenderTarget(1,1,{depthTexture:new T.DepthTexture(1,1)})
  const size=new T.Vector2(),sunPoint=new T.Vector2(),source=new T.Vector3()
  const uniforms={toWorld:{value:new T.Matrix4()},tier:{value:0},wetAir:{value:0},viewMap:{value:target.texture},depthMap:{value:target.depthTexture},size:{value:size},sunPoint:{value:sunPoint}}
- for(const key of ['time','blade','seat','exposure','shine','mist','beams','daylight','gaze'])uniforms[key]={value:0}
+ for(const key of ['dust','time','blade','seat','exposure','shine','mist','beams','daylight','gaze'])uniforms[key]={value:0}
  const pass=new T.Scene(),flat=new T.OrthographicCamera(-1,1,1,-1,0,2)
  const material=new T.ShaderMaterial({uniforms,depthTest:false,depthWrite:false,fragmentShader,
   vertexShader:'varying vec2 st; void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}'})
@@ -188,9 +196,11 @@ export function atmosphere(ctx){
   const strength=Number(sun)*glow*Math.max(0,1-Math.abs(source.x)*.93)*(1-.4*Math.min(1,Math.abs(g.peek||0)))
   const head=motion(g,strength)
   if(seat&&!reduced.matches){
-   cam.translateX(-head.lean*.67+(g.peek||0)*.21);cam.translateY(head.heave*.4);cam.translateZ(-head.nod*1.8)
-   cam.rotateX(-head.nod*.6);cam.rotateZ(head.lean*.095)
+   const k=g.life.comfort??1
+   cam.translateX(-head.lean*.67*k+(g.peek||0)*.21);cam.translateY(head.heave*.4*k);cam.translateZ(-head.nod*1.8*k)
+   cam.rotateX(-head.nod*.6*k);cam.rotateZ(head.lean*.095*k)
   }
+  uniforms.dust.value=seat&&view.driverView?Math.min(1,Math.max(0,(g.elapsed-(g.life.washed??-120))/90)):0
   uniforms.time.value=g.elapsed;uniforms.blade.value=view.blade
   uniforms.seat.value=Number(seat&&view.glass);uniforms.exposure.value=seat?head.adapt:0
   uniforms.shine.value=sun?glow*(.68+strength*.48):0

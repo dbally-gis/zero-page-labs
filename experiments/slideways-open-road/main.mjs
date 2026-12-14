@@ -75,7 +75,11 @@ if(!saved)put(g,edges.WA,216)
 for(const p of [places.home,...stops,places.market,places.farm,places.books,places.fuel,places.lake,places.school])$('departure').add(new Option(p.name,p.id))
 $('departure').onchange=()=>{$('parkingChoice').hidden=!$('departure').value;if($('departure').value)$('job').value='free';menu()}
 const scenery=front(render)
-const signals=driverAids($)
+import {suspension,pedals} from './ride.mjs'
+import {powertrain} from './powertrain.mjs'
+let motor
+import {drivingRoom} from './driving-room.mjs'
+const signals=driverAids($),roomSetup=drivingRoom($),ride=suspension(),keysDrive=pedals()
 const studio=graphics(render,()=>{signals(null);scenery.refresh()},draw,signals)
 const race=arcade(render,()=>sound?audio:null)
 function frontState(){
@@ -130,9 +134,9 @@ function audioStart(){
  if(!sound||!window.AudioContext)return
  if(audio){audio.resume();return}
  audio=new AudioContext();radio=broadcast(audio);playSounds=roadSound(audio);engine=audio.createOscillator();volume=audio.createGain()
- engine.type='triangle';volume.gain.value=0;engine.connect(volume).connect(audio.destination);engine.start()
+ engine.type='triangle';volume.gain.value=0;engine.connect(volume);engine.start()
  harmonic=audio.createOscillator();harmGain=audio.createGain()
- harmonic.type='sine';harmGain.gain.value=0;harmonic.connect(harmGain).connect(audio.destination);harmonic.start()
+ harmonic.type='sine';harmGain.gain.value=0;harmonic.connect(harmGain);harmonic.start()
  const data=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate)
  const values=data.getChannelData(0)
  for(let i=0;i<values.length;i++)values[i]=Math.random()*2-1
@@ -145,7 +149,8 @@ function audioStart(){
  passTone=audio.createGain();passPan=audio.createStereoPanner();passTone.gain.value=0
  low.connect(passTone).connect(passPan).connect(audio.destination)
  roadPan=audio.createStereoPanner()
- noise.connect(roadTone).connect(roadNoise).connect(roadPan).connect(audio.destination)
+ noise.connect(roadTone).connect(roadNoise).connect(roadPan)
+ motor=powertrain(audio,engine,volume,harmGain,roadPan,noise)
  noise.connect(low).connect(thunder).connect(audio.destination)
 }
 function ping(){
@@ -262,6 +267,8 @@ $('intensity').value='2'
 $('intensity').onchange=()=>tune(g,$('intensity').value)
 const loop=practiceLoop({
  current:()=>g,
+ assistance:()=>roomSetup.tutor,
+ speak:tip=>{if(sound&&roomSetup.tutor==='auto')narrator.say(tip)},
  enter(state,sky,rain){
   const restore={g,weather,wipers,mode,homeMenu}
   g=state;weather=sky;wipers=rain;homeMenu=false;acc=0
@@ -325,7 +332,7 @@ function simpleMenu(){
  $('title').textContent=r?'Drive paused':'Open Road'
  $('eyebrow').textContent=r?edges[g.edge].road.name.toUpperCase()+'  /  '+climate(conditions[weather],g.elapsed,g.life).clock:'SLIDEWAYS   /   CEDAR COUNTY'
  $('description').textContent=r?fleet[g.vehicle].name+' · '+Math.round(100*(g.life.damage||0))+'% damage · '+Math.ceil(g.life.fuel)+'% fuel':'Take the wheel. The weather changes, the traffic has a mind of its own and a quiet street can surprise you.'
- $('help').innerHTML='↑ Gas · ↓ Brake · ← → Steer · Z / X Signal · Space Pause<br>Q / E Look · H Beams · W Wipers · D Defrost · K Camera · R Recenter'+(r?'<br>V Straight · B Reverse · J Replay · Stop for roadside service':'')
+ $('help').innerHTML='↑ Gas · ↓ Brake · ← → Steer · Z / X Signal · Space Pause<br>Q / E Look · H Beams · W Wipers · D Defrost · K Camera · R Recenter'+(r?'<br>V Straight · B Reverse · Y Mirrors · J Replay · Stop for roadside service':'')
  if(!r)return
  loop.menu()
  $('intensity').value=String(r.level);$('swapCar').value=g.vehicle
@@ -507,7 +514,7 @@ function screen(next){
  $('blood').hidden=next==='drive'||next==='replay'
  document.title=g.school?.lot?'Slideways Open Road — Parking Lot Free Drive':g.school?.market?'Slideways Open Road — Market parking lot':'Slideways Open Road — Cedar County'
  document.body.classList.toggle('market',!!g.school?.market&&next==='drive')
- signals(null)
+ ride.reset();keysDrive.reset();signals(null)
  mode=next;frontState();held.clear();look=mouse=0
  previousFrame=null
  $('report').hidden=next!=='report';$('strip').hidden=next!=='watch'
@@ -592,7 +599,7 @@ function changeWeather(){
  $('weather').textContent=conditions[weather]
 }
 function mute(){
- sound=!sound;$('sound').textContent=sound?'Sound on':'Sound off'
+ sound=!sound;if(!sound)narrator.stop();$('sound').textContent=sound?'Sound on':'Sound off'
  if(sound&&(mode==='drive'||mode==='arcade'))audioStart()
 }
 $('assist').onclick=toggleAssist;$('weather').onclick=changeWeather;$('sound').onclick=mute
@@ -614,7 +621,7 @@ function indicate(label){
  message(g,choose(g,label))
 }
 addEventListener('keydown',e=>{
- if(studio.open)return
+ if(studio.open||roomSetup.open)return
  if(mode==='arcade'){
   if(e.key.toLowerCase()==='m'&&!e.repeat&&!e.metaKey)mute()
   else{if(sound&&audio?.state==='suspended')audio.resume();race.key(e)}
@@ -668,6 +675,7 @@ addEventListener('keydown',e=>{
   return
  }
  if(g.roam){
+  if(k==='y'&&!loop.active&&mode==='drive'){held.add(k);return}
   if(loop.active&&['r','j','t','u','k','f'].includes(k))return
   if(sound&&audio?.state==='suspended'&&mode==='drive')audio.resume()
   if(k==='d'&&mode==='drive'&&!e.repeat){g.life.defrost=!g.life.defrost;message(g,g.life.defrost?'Defrost on':'Defrost off');return}
@@ -691,7 +699,7 @@ addEventListener('keydown',e=>{
   if(k==='i'&&!l.practice){l.season=((l.season||0)+1)%4;message(g,seasons[l.season]);return}
   if(l.days&&['1','2','-','=','+'].includes(k)){
    const d=l.days
-   if(k==='1'||k==='2'){d.seat=clamp((d.seat||0)+(k==='1'?-.06:.06),-.24,.3);message(g,'Seat height · '+Math.round(d.seat*100)+' cm')}
+   if(k==='1'||k==='2'){d.seat=g.life.seat=clamp((g.life.seat||0)+(k==='1'?-.06:.06),-.24,.3);message(g,'Seat height · '+Math.round(d.seat*100)+' cm')}
    else{d.zoom=clamp((d.zoom||0)+(k==='-'?4:-4),-16,16);message(g,'Field of view · '+d.zoom+'° offset')}
    return
   }
@@ -718,7 +726,7 @@ addEventListener('keydown',e=>{
  if(k==='m')mute()
  if(k==='w')wipers=!wipers
  if(mode!=='drive')return
- if(k==='c')cruise()
+ if(k==='c'&&!loop.active)cruise()
  if(k==='r'&&repairFlat(g)){return}
  if(k==='r'){if(town)startPractice();else{recover(g);if(!g.life.fuel){g.life.fuel=12;message(g,'Roadside reserve · 12%')}}}
  if(k==='z'||k==='x'||k==='v')indicate({z:'Left',x:'Right',v:'Straight'}[k])
@@ -731,15 +739,10 @@ addEventListener('mouseup',()=>mouse=0)
 const down=k=>held.has(k)
 let buttons=[]
 function controller(){
- if(loop.open||$('recall').open||$('academy').open)return {}
+ if(roomSetup.open||loop.open||$('recall').open||$('academy').open)return {}
  const pads=navigator.getGamepads?.()||[]
- if(g.yard&&$('wheel').checked){
-  const wheel=pads.find(p=>p?.mapping===''&&p.axes.length>=3)
-  if(wheel){
-   const pedal=n=>clamp((.94-wheel.axes[n])/1.94,0,1)
-   return {turn:wheel.axes[0],gas:pedal(1),brake:pedal(2)}
-  }
- }
+ const wheel=roomSetup.wheel()
+ if(wheel.turn!=null)return wheel
  const pad=pads.find(p=>p?.mapping==='standard')
  if(!pad){buttons=[];return {}}
  const value=i=>pad.buttons[i]?.value||0
@@ -749,7 +752,7 @@ function controller(){
   if(pressed(4))indicate('Left')
   if(pressed(5))indicate('Right')
   if(g.school&&pressed(0))recognize(g)
-  if(!g.school&&pressed(0))cruise()
+  if(!g.school&&!g.pair&&pressed(0))cruise()
   if(!g.school&&!loop.active&&pressed(3)){recover(g);if(g.roam)loop.start(g)}
  }
  buttons=pad.buttons.map(b=>b.pressed)
@@ -787,7 +790,8 @@ function updateHUD(){
   const sky=climate(conditions[weather],g.elapsed,g.life),nav=plan(g)
   $('destination').textContent=nav.e.road.name+' · '+sky.clock+' · '+sky.label
   $('cue').textContent=g.life.turnBack?'Road closed · stop, then U to turn back':g.life.condensation>.28?'D · Defrost windshield':g.life.flat?'Flat tire · stop for service':!g.life.fuel?'Out of fuel · pause for service':nav.junction<120?nav.turn+' · '+nav.next.road.name+' · '+Math.round(nav.junction*3.28)+' ft':g.trip<45?'↑ Gas · ↓ Brake · ← → Steer':'Just Drive'
-  $('keys').textContent='Z / X Signal　 V Straight　 Q / E Look　 H Beams　 J Replay　 Space Pause'
+  $('keys').textContent='Z / X Signal　 V Straight　 Q / E Look　 Y Mirrors　 J Replay　 Space Pause'
+  if(loop.active)$('keys').textContent='Z / X Signal　 Q / E Look　 C Mirrors　 Space Pause'
   loop.hud(g)
   $('keys').hidden=g.elapsed>16
   return
@@ -841,10 +845,17 @@ function frame(now){
  }
 }
 function driveFrame(now){
+ if($('riderReplay').open){
+  const replay=loop.replay(now)
+  draw(replay,conditions[weather],replay.life.look||0,false,0,graphic)
+  render(replay,conditions[weather],replay.life.look||0,false)
+  last=now;requestAnimationFrame(frame);return
+ }
  if(studio.open){studio.frame(now);last=now;requestAnimationFrame(frame);return}
- if(mode==='drive')studio.measure(now-last)
+ if(mode==='drive'&&!loop.open&&!roomSetup.open){studio.measure(now-last);roomSetup.measure(now-last)}
  if(mode==='arcade'||homeMenu&&mode==='intro'){
   if(audio)for(const gain of [volume,harmGain,rainGain,roadNoise,thunder,passTone])gain.gain.setTargetAtTime(0,audio.currentTime,.04)
+  if(audio)motor(g,false,0,false,false)
   if(mode==='arcade')race.draw(now)
   else scenery.draw(now)
   last=now;requestAnimationFrame(frame);return
@@ -855,7 +866,8 @@ function driveFrame(now){
  $('weather').textContent=sky.snow?'Snow':sky.front>.6?sky.storm?'Storm':'Showers':conditions[weather]
  const dt=Math.min(.1,(now-last)/1000);last=now
  let view=g
- const reading=loop.open||$('paper').open||$('album').open||$('recall').open
+ roomSetup.apply(g)
+ const reading=roomSetup.open||loop.open||$('paper').open||$('album').open||$('recall').open
  if(mode==='drive'&&!reading){
   if(g.roam){g.life.flurries=sky.snow;if(sound&&!audio&&held.size)audioStart()}
   if(g.inside)indoorStep(g,axis*(Number(down('arrowright'))-Number(down('arrowleft'))),Number(down('arrowup'))-Number(down('arrowdown')),dt)
@@ -864,14 +876,22 @@ function driveFrame(now){
   if(!g.school?.county&&g.life.days?.auto&&sky.rain!==!!g.life.days.raining)wipers=sky.rain
   if(g.life.days)g.life.days.raining=!!sky.rain
   const glance=axis*(Number(down('e'))-Number(down('q')))
-  look+=((mouse+glance*(g.school?1.98:1))-look)*(1-Math.exp(-dt*10))
+  roomSetup.track(now)
+  g.life.headLift=roomSetup.lift
+  look+=((mouse+roomSetup.look+glance*(g.school||g.roam?1.98:1))-look)*(1-Math.exp(-dt*10))
   g.life.lean+=((glance*.23)-(g.life.lean||0))*(1-Math.exp(-dt*13))
   g.life.aspect=innerWidth/innerHeight
   g.life.visibilityRange=sky.fog;g.life.dark=sky.night
   g.life.spray=Math.max(spray(g,sky.wet),(g.life.spray||0)-dt*(wipers?1.8:.9))
-  const input={look,mirror:down('c'),turn:axis*(Number(down('arrowright'))-Number(down('arrowleft')))||axis*(pad.turn||0),gas:down('arrowup')||pad.gas,hour:sky.hour,weekend:g.school?.mode==='saturday'||['Sat','Sun'].includes(day(g,weather)),storm:sky.storm,night:sky.night,gust:sky.gust,fog:sky.bank>.4||conditions[weather]==='Fog',brake:down('arrowdown')||pad.brake,gentle:down('shift'),reverse:down('b')||pad.reverse,wet:sky.wet}
-  while(acc>=1/90&&g.leg!==2){if(g.walk)walk(g,{step:Number(down('arrowup'))-Number(down('arrowdown')),turn:input.turn||0,side:0,fast:down('shift')},1/90)
+  const input={look,mirror:down(g.roam&&!loop.active?'y':'c'),turn:axis*(Number(down('arrowright'))-Number(down('arrowleft')))||axis*(pad.turn||0),gas:down('arrowup')||pad.gas,hour:sky.hour,weekend:g.school?.mode==='saturday'||['Sat','Sun'].includes(day(g,weather)),storm:sky.storm,night:sky.night,gust:sky.gust,fog:sky.bank>.4||conditions[weather]==='Fog',brake:down('arrowdown')||pad.brake,gentle:down('shift'),reverse:down('b')||pad.reverse,wet:sky.wet}
+  const pressed={turn:Number(down('arrowright'))-Number(down('arrowleft')),gas:down('arrowup'),brake:down('arrowdown')}
+  while(acc>=1/90&&g.leg!==2){
+   if(acc<2/90||g.trafficTime+1/90>=.05)ride.before(g)
+   const axes=keysDrive.step(pressed,pad,g.v,1/90)
+   input.turn=axes.turn*axis;input.gas=axes.gas;input.brake=axes.brake
+   if(g.walk)walk(g,{step:Number(down('arrowup'))-Number(down('arrowdown')),turn:input.turn||0,side:0,fast:down('shift')},1/90)
    if(g.roam){
+    g.life.check=input.mirror;g.life.look=look
     if(loop.step(g,input,1/90,weather,wipers)){held.clear();acc=0;break}
    }
    else if(g.road)courseStep(g,input,1/90)
@@ -917,11 +937,12 @@ function driveFrame(now){
    tone.connect(gain).connect(pan).connect(audio.destination);tone.start(t);tone.stop(t+.11)
    g.nextBeep=t+(a.cross?.22:.13+a.distance*.36)
   }
-  const duck=cabinGain(g)
+  const duck=cabinGain(g)*(window.speechSynthesis?.speaking?.36:1)
+  const coupling=motor(g,active,roomSetup.ambience*duck,wipers||g.elapsed-g.life.washed<2.4,sky.wet)
   radio(g,active&&duck>.75,conditions[weather])
   const frequency=fleet[view.vehicle].pitch*view.rpm/25*(1+.043*view.load)
-  set(volume.gain,active?duck*(.038+.046*view.load):0);set(engine.frequency,frequency)
-  set(harmonic.frequency,frequency*2.01);set(harmGain.gain,active?duck*.024*view.load:0)
+  set(volume.gain,active?(.038+.046*view.load):0);set(engine.frequency,frequency)
+  set(harmonic.frequency,frequency*2.01);set(harmGain.gain,active?.024*view.load:0)
   const since=(g.elapsed%24)-11.1
   set(thunder.gain,active&&sky.storm&&since>0?duck*.72*Math.exp(-since*1.35):0)
   const outdoors=mode==='drive'&&sound&&!reading&&g.walk&&!g.inside
@@ -938,7 +959,7 @@ function driveFrame(now){
   const seam=Math.sin((view.s||0)*.41)**24
   set(roadPan.pan,axis*clamp(((view.d??2.15)-2.15)*.28,-.65,.65))
   set(roadTone.frequency,(gravel?460:sky.wet?2100:940)*(1-.35*seam))
-  set(roadNoise.gain,active?duck*(g.life.window?1.85:1)*Math.abs(view.v)*(1+.38*seam)*(gravel?.019:sky.wet?.008:.004):0)
+  set(roadNoise.gain,active?coupling*(g.life.window?1.85:1)*Math.abs(view.v)*(1+.38*seam)*(gravel?.019:sky.wet?.008:.004):0)
  }
  signals(mode==='drive'&&!reading&&!board&&!seriousStop(g)?g:null,sound?audio:null)
  const onRoad=mode==='drive'||mode==='replay'
@@ -946,6 +967,7 @@ function driveFrame(now){
  if(onRoad&&!$('recall').open)updateHUD()
  const keyframe=[mode,weather,wipers,g.assist,innerWidth,innerHeight].join()
  if(mode==='drive'||mode==='replay'||mode==='watch'||keyframe!==previousFrame){
+  if(mode==='drive'&&!reading&&!photo)view=ride.frame(g,acc)
   const gaze=mode==='watch'&&view.life.camera===0?view.life.look||0:look
   if(!view.walk)draw(view,conditions[view.clipWeather??weather],gaze,wipers||view.elapsed-view.life.washed<2.4,view.assist,graphic)
   view.capture=photo

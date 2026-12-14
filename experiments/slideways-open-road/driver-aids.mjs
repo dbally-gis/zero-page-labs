@@ -98,7 +98,7 @@ export function driverAids($){
  try{const value=localStorage.getItem(key);if(['on','visual','off'].includes(value))pref.value=value}catch{}
  pref.onchange=()=>{try{localStorage.setItem(key,pref.value)}catch{}}
  return (g,audio,demo=false)=>{
-  if(!g||g.yard||g.walk||g.inside||g.life.camera||g.reverse||g.v<0||g.school?.exam||(!demo&&pref.value==='off')){
+  if(!g||g.yard||g.walk||g.inside||g.life.camera||g.reverse||g.v<0||g.school?.exam||(!demo&&(g.pair?g.pair==='off':pref.value==='off'))){
    update(null);layer.hidden=true;return
   }
   const {L,R,lane,conflict,pulse}=update(g)
