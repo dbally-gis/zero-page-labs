@@ -143,25 +143,57 @@ body:has(#riderReplay[open])>:not(#riderReplay,#world,#dash){visibility:hidden}
 .routePreview .browseMode{display:block;margin-top:18px;color:#ffd277}
 .routePreview .findDrive:hover,#modeGuide :is(button,a):hover{background:#28454d;color:#fff}
 .routePreview .browseMode:hover{text-decoration:underline}
-#modeGuide{width:min(920px,94vw);height:min(740px,90vh);max-height:none;margin:auto;position:fixed;inset:0;padding:22px 26px;background:#0d242b;overflow:hidden}
-#modeGuide[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:15px}
+/* Guide actions stay in one place while the scenery and route preview change. */
+.routePreview .guideShortcuts{padding:0;background:#1d393f}
+.routePreview .guideShortcuts button,.routePreview .firstDrive{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 20px;min-height:46px;font-size:15px}
+.routePreview .guideShortcuts .findDrive{background:#ffcb56;color:#12252b;font-size:17px}
+.routePreview .guideShortcuts .findDrive span{color:#503d19;font-weight:700}
+.routePreview .guideShortcuts .searchDrive{justify-content:flex-start;gap:12px;border-bottom:1px solid #ffffff24}
+.routePreview .searchDrive::before{content:'';width:12px;height:12px;border:2px solid #9be6ce;border-radius:50%}
+.routePreview .searchDrive::after{content:'';position:absolute;left:33px;margin-top:14px;width:7px;height:2px;transform:rotate(45deg);background:#9be6ce}
+.routePreview .firstDrive{color:#ffda88;border-top:1px solid #ffffff24}
+.routePreview .guideShortcuts button:hover,.routePreview .firstDrive:hover{filter:brightness(1.15);text-decoration:underline}
+.routePreview .routeInfo{padding:16px 20px}
+.routePreview .routeInfo p{margin:7px 0}
+#modeGuide{width:min(1170px,96vw);height:min(810px,94vh);max-height:none;margin:auto;position:fixed;inset:0;padding:20px 24px;background:#0d242b;overflow:hidden}
+#modeGuide[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:14px}
 #modeGuide::backdrop{background:#031419b8;backdrop-filter:blur(5px)}
-.guideHead{display:flex;justify-content:space-between;align-items:center}
-#modeGuide h2{margin:0;font:italic 900 32px/1 Arial,sans-serif;letter-spacing:-.045em;color:inherit}
+.guideHead,.guideNav{display:flex;gap:10px;align-items:center}
+#modeGuide h2{margin:0 auto 0 0;font:italic 900 32px/1 Arial,sans-serif;letter-spacing:-.045em;color:inherit;white-space:nowrap}
 #modeGuide .guideHead button{font:26px/1 system-ui;text-align:center;width:36px;height:36px;border-radius:50%;background:#ffffff12}
-#modeGuide input{box-sizing:border-box;padding:12px 16px;width:100%;background:#06191f;border:1px solid #ffffff42;border-radius:8px;color:white;font:16px system-ui;margin:0}
+#modeGuide input{box-sizing:border-box;padding:11px 16px;width:min(53%,515px);background:#06191f;border:1px solid #ffffff42;border-radius:8px;color:white;font:16px system-ui;margin:0}
 #modeGuide input::placeholder{color:#afc6c8}
 #modeGuide :focus-visible,.routePreview button:focus-visible{outline:2px solid #ffce68;outline-offset:-2px}
-.guideBody{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;min-height:0}
-.guideFilters,.guideResults{overflow:auto;overscroll-behavior:contain}
-#modeGuide .guideFilters button{display:flex;width:100%;align-items:center;justify-content:space-between;border-radius:6px;padding:12px 10px;font-size:14px}
+#modeGuide .guideNav{border-bottom:1px solid #ffffff24}
+#modeGuide .guideNav button{padding:9px 14px 12px;color:#c3d8d8;border-bottom:3px solid transparent}
+#modeGuide .guideNav [aria-pressed=true]{color:#ffda88;border-color:#ffcb56}
+.guideBody{display:grid;grid-template-columns:23% minmax(0,1fr) 33%;gap:18px;min-height:0}
+.guideFilters,.guideResults,.guideDetail{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#5b807f transparent}
+#modeGuide .guideFilters button{display:flex;width:100%;align-items:center;justify-content:space-between;border-radius:6px;padding:11px 10px;font-size:14px;gap:6px;white-space:normal}
 #modeGuide .guideFilters span{font-size:12px;opacity:.8}
-#modeGuide [aria-pressed=true]{background:#ffcb56;color:#112128}
+#modeGuide .guideFilters [aria-pressed=true],#modeGuide .startDrive{background:#ffcb56;color:#112128}
 .guideMain{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
-#modeGuide [role=status]{font:600 13px system-ui;color:#bed3d2;padding:4px 12px 10px;border-bottom:1px solid #ffffff24}
-#modeGuide h3{margin:18px 12px 3px}
-#modeGuide .guideResults :is(a,button){position:relative;box-sizing:border-box;display:block;padding:11px 40px 12px 12px;width:100%;border-bottom:1px solid #ffffff1a;white-space:normal}
-.guideResults :is(a,button)::after{content:'↗';position:absolute;right:12px;top:12px;color:#ffd277}
-.guideResults span{display:block;color:#c2d5d6;font:400 14px/1.4 system-ui;margin-top:3px}
-@media(max-height:680px){.front:has(.routePreview) .postcard{display:none}.routePreview{bottom:12vh}.routePreview div{padding:12px 18px}}
-@media(max-width:800px){.routePreview{width:auto;right:4vw;top:10px;bottom:auto}.routePreview div{display:none}.routePreview .findDrive{padding:10px}.roadLanding .routePreview{top:auto;bottom:5px}.guideBody{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:8px}.guideFilters{display:flex}#modeGuide .guideFilters button{white-space:nowrap;gap:8px;width:auto}}
+#modeGuide [role=status]{font:700 14px system-ui;color:#99e5cf;padding:5px 12px 12px;border-bottom:1px solid #ffffff24}
+#modeGuide p{font:15px/1.5 system-ui;margin:10px 0 17px;color:#ecf6f5}
+#modeGuide .guideFilters p{font-size:14px;margin:12px;color:#c4d7d5}
+#modeGuide .guideFilters h3{margin:11px}
+#modeGuide .guideResults button{position:relative;display:block;padding:13px 24px 13px 12px;width:100%;border-bottom:1px solid #ffffff1a;white-space:normal}
+.guideResults button::after{content:'›';position:absolute;right:12px;top:15px;color:#ffd277;font-size:20px}
+#modeGuide .guideResults [aria-pressed=true]{background:#245057;box-shadow:inset 3px 0 #91e5cd}
+.guideResults span{display:block;color:#c2d5d6;font:400 13px/1.4 system-ui;margin-top:4px}
+.guideDetail{border-radius:10px;background:linear-gradient(160deg,#203e45,#152f36);padding:22px}
+#modeGuide .guideDetail h3{font:800 25px/1.15 system-ui;text-transform:none;letter-spacing:-.03em;margin:7px 0;color:inherit}
+.guideDetail em{font-size:14px;color:#d4e3de}
+.guideDetail small{display:block;font:800 11px/1.4 system-ui;letter-spacing:.11em;text-transform:uppercase;color:#9be6ce}
+.guideMeta{margin:13px 0;color:#ffdb91;font-weight:650;font-size:14px}
+#modeGuide .guideKeys{font-size:14px;color:#cfdfdf}
+#modeGuide .guideDetail :is(a,button){display:block;border-radius:7px;box-sizing:border-box;padding:12px;width:100%;text-align:center;white-space:normal;margin:9px 0}
+#modeGuide .guideDetail .secondaryStart{border:1px solid #ffffff55}
+#modeGuide .guideDetail :is(a,button)+small{margin-top:24px}
+#modeGuide .guideDetail .relatedTopic{padding:4px 0;text-align:left;color:#ffe3ac;font-size:14px}
+#modeGuide .guideDetail .startDrive:hover{background:#ffe19a;color:#112128}
+#modeGuide .guideDetail .startDrive:focus-visible,.routePreview .findDrive:focus-visible,#modeGuide .guideFilters [aria-pressed=true]:focus-visible{outline:3px solid #193d43;outline-offset:-5px}
+@media(max-height:740px){.front:has(.routePreview) .postcard{top:12vh}.routePreview{bottom:13vh}.routePreview .routeInfo{padding:10px 18px}.routePreview .routeInfo p{font-size:14px}.routePreview .guideShortcuts button,.routePreview .firstDrive{padding-block:10px;min-height:40px}#modeGuide .guideFilters button{padding-block:9px}.guideDetail{padding:16px}}
+@media(max-height:625px){.front:has(.routePreview) .postcard{display:none}.routePreview{bottom:14vh}}
+@media(max-width:1000px){.guideBody{gap:10px;grid-template-columns:25% minmax(0,1fr) 34%}#modeGuide{padding:14px}.guideDetail{padding:13px}}
+@media(max-width:800px){.routePreview{width:auto;right:2vw;top:12vh;bottom:auto}.routePreview .routeInfo,.routePreview .findDrive span{display:none}.guideBody{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.guideFilters{grid-column:1/-1;display:flex;max-height:100px}.guideFilters p{display:none}#modeGuide .guideFilters button,#modeGuide .guideNav button{white-space:nowrap;width:auto}.guideNav{overflow:auto}}

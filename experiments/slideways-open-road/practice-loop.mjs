@@ -272,7 +272,7 @@ export function practiceLoop({current,enter,leave,assistance,speak}){
  }
  function ask(){
   const [,,answer,reason]=questions[quiz.index]
-  panel('PREDICT THE HAZARD　 /　 '+(quiz.index+1)+' OF '+questions.length,'What could happen next?','',done,'question')
+  panel('SPOT THE DANGER　 /　 '+(quiz.index+1)+' OF '+questions.length,'What could happen next?','',done,'question')
   const choices=element(body,'div');choices.className='answers'
   const answers=[answer,...alternatives[quiz.index]]
   const rotate=(quiz.index*2+1)%3
@@ -280,7 +280,7 @@ export function practiceLoop({current,enter,leave,assistance,speak}){
    button(choice,()=>{
     quiz.correct=choice===answer
     quiz.reason=reason
-    panel('PREDICT THE HAZARD',quiz.correct?'You spotted the risk.':'Watch for this instead.',reason+' Take the wheel and respond with the arrow keys.',done,'question')
+    panel('SPOT THE DANGER',quiz.correct?'You spotted the risk.':'Watch for this instead.',reason+' Take the wheel and respond with the arrow keys.',done,'question')
     button('Continue driving',close)
    },choices)
   }
@@ -329,7 +329,7 @@ export function practiceLoop({current,enter,leave,assistance,speak}){
     tip='You braked '+Math.abs(before.brake-s.brake).toFixed(2)+' seconds '+(before.brake>s.brake?'earlier.':'later.')
    else if(before.contact&&!s.contact)tip='You avoided the original contact.'+(Math.abs(run.track.at(-1).v)<.3?' You came to a stop.':'')
   }
-  panel(isRetry?'SECOND CHANCE　 /　 MATCHED TIMELINE':'PREDICT THE HAZARD　 /　 '+(quiz.correct?'CORRECT PREDICTION':'REVIEW'),title,tip||'Compare the timing of your brake input and the space you left.',done)
+  panel(isRetry?'SECOND CHANCE　 /　 MATCHED TIMELINE':'SPOT THE DANGER　 /　 '+(quiz.correct?'CORRECT PREDICTION':'REVIEW'),title,tip||'Compare the timing of your brake input and the space you left.',done)
   const play=compare(body,runs)
   element(body,'small','Schematic view · Estimated gaps to nearby road users and obstacles. '+(isRetry?'Both clocks start together. The shorter run holds its last frame.':'Red lights show braking.'))
   button('Try again',again);button(isRetry?'Play both':'Play trace',play)
@@ -362,7 +362,7 @@ export function practiceLoop({current,enter,leave,assistance,speak}){
  $('chanceRoad').onclick=()=>{if(record?.latest){first=record.latest;again()}}
  $('coachRoad').onclick=()=>{
   const focus=priority(log)
-  panel('PERSONAL COACH　 /　 JUST DRIVE',focus?skills[focus.skill][0]:'Building your driving history',focus?skills[focus.skill][1]+' Similar encounters will appear more often where conditions allow.':'Two recent misses in the same skill can change what you encounter. Predict the hazard also contributes.',close)
+  panel('PERSONAL COACH　 /　 JUST DRIVE',focus?skills[focus.skill][0]:'Building your driving history',focus?skills[focus.skill][1]+' Similar encounters will appear more often where conditions allow.':'Two recent misses in the same skill can change what you encounter. Spot the Danger also contributes.',close)
   route()
   for(const [key,[name]] of Object.entries(skills)){
    const items=log.filter(x=>x.skill===key).slice(-6)
@@ -391,7 +391,7 @@ export function practiceLoop({current,enter,leave,assistance,speak}){
     $('destination').textContent='Warnings '+g.pair+' · '+Math.ceil(Math.max(0,12-g.elapsed-1e-7))+' s'
     $('cue').textContent='Move one lane right when clear'
    }else if(drill){
-    $('destination').textContent=transfer?transfer.road:first?'Second Chance':'Predict the hazard'
+    $('destination').textContent=transfer?transfer.road:first?'Second Chance':'Spot the Danger'
     $('cue').textContent=transfer?'No prompts · Drive independently':first?'Drive the same approach again':quiz.asked?'Take the wheel · ↓ Brake':'Scan ahead · The scene will pause'
    }else if(assistance()!=='off'&&coach?.tip(g.elapsed))$('cue').textContent=coach.tip(g.elapsed)
    else if(record?.latest&&g.elapsed-record.latest.end<9)$('cue').textContent='Space → Second Chance · Retry this approach'

@@ -106,7 +106,7 @@ $('varyNow').onclick=()=>$('varyLesson').click()
 $('myProgress').onclick=()=>$('profileBtn').click()
 function options(demo){
  $('challenges').hidden=demo;$('demonstrations').hidden=!demo
- $('choiceTitle').textContent=demo?'Controls & demos':'Driving Challenges'
+ $('choiceTitle').textContent=demo?'Controls & demos':'Practice Scenarios'
  $('choice').showModal()
 }
 $('extras').onclick=()=>options(true)
@@ -441,7 +441,7 @@ function menu(){
   $('lessonRow').hidden=$('support').disabled=exam
   if(exam)$('support').value='0'
   $('eyebrow').textContent='CEDAR COUNTY  /  ROADCRAFT'
-  $('title').textContent=['turns','freeway','yard','pressure'].includes(mode)?'Driving Challenges':mode==='mock'||mode==='county'||mode==='assessment'?'Driving Exam':'Driver School'
+  $('title').textContent=['turns','freeway','yard','pressure'].includes(mode)?'Practice Scenarios':['mock','county','assessment','final'].includes(mode)?'Test Yourself':mode==='saturday'?'Free Roam':'Driving Lessons'
   $('description').textContent=final?'Follow directions for three errands in 30 minutes. Stop briefly at each, then drive independently. Voice gives directions only.':county?'Drive any route for 20 minutes. Watch the weather and traffic. Manual controls, no hints.':exam?'Read the traffic on I-17. Three encounters, manual controls, no hints.':mode==='instruction'?'Start in motion. Watch for changes. Some lessons pause for a question about what you saw.':'Start in motion. Drive independently and review your decisions afterward.'
   $('stats').textContent=final?'Manual · 1 mile minimum · 15 minutes moving · No countdown':county?'No countdown · 1 mile, 10 minutes moving and one recorded event minimum':exam?'Mixed drive · Keep moving between encounters':'F marks a developing hazard · Try a new variation'
   if(saturday){
@@ -495,7 +495,7 @@ function menu(){
  const current=!$('departure').value&&!changed&&!done&&(g.trip>0||g.pin||g.leg===1)
  const dest=plan(g).dest
  const last=g.log[0]
- $('title').textContent=done?g.job==='breakfast'?'Home again':'Delivered':current?'Continue trip':'Explore Cedar County'
+ $('title').textContent=done?g.job==='breakfast'?'Home again':'Delivered':current?'Continue trip':'Free Roam'
  $('eyebrow').textContent=done?jobs[g.job].title.toUpperCase()+'  /  COMPLETE':'COUNTY DAYS  /  TEXAS'
  $('description').textContent=done?
   '+$'+(last.pay||0)+' · '+last.remaining+'% '+(job==='breakfast'?'coffee left':'cargo intact')+' · '+g.bumps+' contacts · '+g.reds+' red lights · '+last.miles.toFixed(1)+' mi · '+Math.floor(last.seconds/60)+':'+String(last.seconds%60).padStart(2,'0'):
@@ -980,6 +980,7 @@ function driveFrame(now){
 }
 import {mountGuide,activities,sections} from './mode-guide.mjs'
 function launchActivity(item){
+ if(item.button==='challengesRoad'){options(false);return}
  if(item.button){$(item.button).click();return}
  if(item.scenario){$('scenario').value=item.scenario;tabs(true);startPractice();return}
  $('session').value=item.session
@@ -995,7 +996,7 @@ const entry=new URLSearchParams(location.search).get('mode')
 if(entry==='guide'){
  const id=new URLSearchParams(location.search).get('activity')
  const item=activities.find(a=>a.id===id)
- if(item)launchActivity(item)
+ if(item)launchActivity(item.lesson&&new URLSearchParams(location.search).get('feedback')==='after'?{...item,session:'practice'}:item)
 }
 if(entry==='free')explore()
 if(entry==='school')school('instruction')

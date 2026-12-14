@@ -5,16 +5,17 @@ import {turns} from './roadcraft.mjs'
 import {challenges} from './pressure.mjs'
 import {uk,direction} from './driving-side.mjs'
 
-const count=Object.keys(lessons).length
+import {topics,describe,makeSearch} from './guide-topics.mjs'
+import {readProfile,recommendation} from './coach.mjs'
 export const modes={
  drive:['Just Drive','Starts immediately','Drive as long as you like. Weather changes and hazards arrive without warning.','Traffic · Wildlife · Changing weather'],
- predict:['Predict the Hazard','Starts a prediction quiz','Watch a short scene. When it pauses, choose what might happen next and see which clue mattered.','Watch · Predict · Review'],
- school:['Driver School','Starts the selected lesson','Get live coaching as you drive. Browse the lessons to practice one specific situation.','Deer · Distracted drivers · Snow'],
- challenges:['Driving Challenges','Opens a menu','Pick a skill to repeat. Try backing out between parked cars or joining a fast freeway.','Parking lot · Blind spots · Turns'],
- exam:['Driving Exam','Starts a timed exam','Follow the route without coaching. Review your driving afterward or print your results.','10 min town · 20 min mixed · 30 min circuit'],
- free:['Explore Cedar County','Starts free roam','Pick your own destination and run errands. Pause to change cars or choose the weather.','Map · Destinations · Garage'],
+ predict:['Spot the Danger','Starts a prediction quiz','Watch a short scene. When it pauses, choose what might happen next and see which clue mattered.','Watch · Predict · Review'],
+ school:['Driving Lessons','Choose a lesson','Work on one situation at a time. Choose live hints or get feedback after you finish.','Deer · Distracted drivers · Snow'],
+ challenges:['Practice Scenarios','Choose a scenario','Pick a skill to repeat without a full trip. Try backing out between parked cars or joining a fast freeway.','Parking lot · Blind spots · Turns'],
+ exam:['Test Yourself','Choose an exam','Follow the route without coaching. Review your driving afterward or print your results.','10 min town · 20 min mixed · 30 min circuit'],
+ free:['Free Roam','Starts free roam','Pick your own destination and run errands. Pause to change cars or choose the weather.','Map · Destinations · Garage'],
  mayhem:['Mayhem','Starts a 90-second arcade round','Smash crates, barrels and wrecks in a closed scrapyard. Chain hits for points. Your driving record stays separate.','Boost · Combos · High score'],
- tools:['Controls & demos','Opens a menu','Find the keys, adjust driving aids or watch a demonstration.','Settings · Replays · Progress']
+ tools:['Controls & demos','Open settings','Find the keys, adjust driving aids or watch a demonstration.','Settings · Replays · Progress']
 }
 const shortcut=(group,button,title,detail,tags='')=>({group,id:button,button,title,detail,tags})
 const course=(group,session,title,detail,options={})=>({group,id:session+(options.minutes||''),session,title,detail,...options})
@@ -52,7 +53,7 @@ export const activities=[
  ...['Town streets','Town and freeway','Full circuit'].map((title,i)=>course('exam','mock',title+' · '+(i+1)*10+' min','Take a timed mock exam and review the results.',{minutes:(i+1)*10})),
  course('exam','county','County exam · 20 min','Choose your own route. Drive manually without hints.'),
  course('exam','final','Independent drive · 30 min','Complete three errands, then drive independently.'),
- shortcut('free','exploreRoad','Explore Cedar County',modes.free[2],'open world garage map destinations free drive'),
+ shortcut('free','exploreRoad','Free Roam',modes.free[2],'open world garage map destinations free drive'),
  course('free','saturday','Saturday morning','Complete a four-stop errand run.'),
  shortcut('mayhem','mayhemRoad','Breakers Yard · 90 sec',modes.mayhem[2],'demolition arcade destruction'),
  shortcut('tools','extras','Controls & demos','See keyboard controls, adjust alerts or preview collision effects.','crash animals sound keyboard aids'),
@@ -63,100 +64,186 @@ export const activities=[
  shortcut('tools','compareGraphics','Compare graphics','Inspect the scenery at different quality levels.','ultra cinematic'),
  shortcut('tools','myProgress','My progress','Review your driving history and choose what to work on next.')
 ]
-export function matches(query,group=''){
- const words=query.toLowerCase().trim().split(/\s+/).map(w=>w.replace(/([^s])s$/,'$1'))
- return activities.filter(item=>{
-  if(group&&item.group!==group)return false
-  const text=[modes[item.group][0],direction(item.title),direction(item.detail),item.section,item.tags].join(' ').toLowerCase()
-  return words.every(word=>text.includes(word))
- })
+export const matches=makeSearch(activities,modes)
+export function activityURL(item,after=false){
+ const params=new URLSearchParams({mode:'guide',activity:item.id,side:uk?'uk':'us'})
+ if(item.lesson&&after)params.set('feedback','after')
+ return './drive.html?'+params
 }
-
+const actions={extras:'Open controls',openRoom:'Open settings',myProgress:'See progress',challengesRoad:'Open challenge settings',newRoad:'Choose a skill',aidDemo:'Preview warnings',traceDemo:'Open replay',compareGraphics:'Compare graphics',flockDemo:'Watch demo',predictRoad:'Start quiz',mayhemRoad:'Start arcade'}
+const firstSteps=['hazard-queue','lesson-ball','lesson-stop','predictRoad','extras']
 export function mountGuide(launch){
  const home=document.getElementById('driveHome')
  const preview=document.createElement('aside')
  preview.className='routePreview'
- preview.innerHTML=`<button class="findDrive"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search all activities</button>
- <div><small></small><strong></strong><p></p><span></span><button class="browseMode"></button></div>`
+ preview.innerHTML=`<div class="guideShortcuts"><button class="findDrive">Browse by topic <span>10 topics ›</span></button>
+ <button class="searchDrive">Search all activities</button></div>
+ <div class="routeInfo"><small></small><strong></strong><p></p><span></span></div>
+ <button class="firstDrive"></button>`
  home.append(preview)
  const dialog=document.createElement('dialog')
  dialog.id='modeGuide'
  dialog.setAttribute('aria-labelledby','guideHeading')
- dialog.innerHTML=`<div class="guideHead"><h2 id="guideHeading">Find a drive</h2><button aria-label="Close guide">×</button></div>
- <input type="search" aria-label="Search all activities" placeholder="Search for parking, deer, blind spots…" autofocus>
- <div class="guideBody"><div class="guideFilters"></div><div class="guideMain"><div role="status"></div><div class="guideResults"></div></div></div>`
+ dialog.innerHTML=`<div class="guideHead"><h2 id="guideHeading">Find a drive</h2>
+ <input type="search" aria-label="Search all activities" placeholder="Try parking, icy roads or lane changes…" autofocus>
+ <button aria-label="Close guide">×</button></div>
+ <div class="guideNav"><button>Start here</button><button>Browse by topic</button><button>Compare modes</button><button>All activities</button></div>
+ <div class="guideBody"><div class="guideFilters"></div><div class="guideMain"><div role="status"></div><div class="guideResults"></div></div>
+ <section class="guideDetail" aria-label="Activity preview"></section></div>`
  document.body.append(dialog)
- const input=dialog.querySelector('input'),results=dialog.querySelector('.guideResults')
- const filters=dialog.querySelector('.guideFilters')
- let active='',selected='drive'
- function add(parent,tag,text){
-  const el=document.createElement(tag)
-  el.textContent=text;parent.append(el);return el
+ const el=s=>dialog.querySelector(s)
+ const input=el('input'),results=el('.guideResults'),filters=el('.guideFilters'),detail=el('.guideDetail')
+ const nav=el('.guideNav').children
+ let page=0,group='',topic=null,current=null,history=[]
+ const lookup=id=>activities.find(a=>a.id===id)
+ const local=s=>launch?s:direction(s)
+ function add(parent,tag,text,cls){
+  const child=document.createElement(tag)
+  child.textContent=text
+  if(cls)child.className=cls
+  parent.append(child)
+  return child
  }
- function render(){
-  const compare=active==='overview'
-  for(const el of filters.children)el.setAttribute('aria-pressed',String(el.dataset.group===active))
-  const list=compare?Object.keys(modes).map(group=>{
-   const [title,section,detail]=modes[group]
-   return {group,title,section,detail}
-  }):matches(input.value,active)
-  dialog.querySelector('[role=status]').textContent=compare?'Select a mode to see what’s inside':list.length+(list.length===1?' activity':' activities')+(active?' in '+modes[active][0]:'')
-  results.replaceChildren()
-  if(!list.length){
-   add(results,'p','No matches. Try “parking”, “weather” or “deer”.')
-   add(results,'button','Show everything').onclick=()=>choose('')
+ function launchLink(item,label,after=false){
+  const link=add(detail,launch?'button':'a',label,after?'secondaryStart':'startDrive')
+  if(launch)link.onclick=()=>{
+   dialog.close()
+   launch(after?{...item,session:'practice'}:item)
   }
-  let last
+  else link.href=activityURL(item,after)
+ }
+ function select(item,row){
+  current?.setAttribute('aria-pressed','false')
+  row.setAttribute('aria-pressed','true');current=row
+  const {title,original,areas,level,time}=describe(item)
+  detail.replaceChildren()
+  add(detail,'small',modes[item.group][0])
+  add(detail,'h3',local(title))
+  if(original)add(detail,'em',local(original))
+  add(detail,'div',level+'  ·  '+time,'guideMeta')
+  add(detail,'p',local(item.detail))
+  const area=topic||areas[0]
+  if(area||item.group==='exam'||item.id==='focus'||item.id==='predictRoad'||item.id==='newRoad'){
+   add(detail,'small','Skills to practice')
+   add(detail,'p',area?.skills||(item.group==='exam'?'Observation · Road position · Independent decisions':item.id==='focus'?'Skills from your recent drives':'Scanning · Anticipation · Reaction time'))
+  }
+  if(item.lesson){
+   add(detail,'p','The car starts in motion. Use ↑ for gas, ↓ to brake and ← → to steer.','guideKeys')
+   launchLink(item,'Start with coaching')
+   launchLink(item,'Practice without hints',true)
+  }else{
+   if(item.id==='hazard-queue')add(detail,'p','Use ↑ for gas, ↓ to brake and ← → to steer. Press Space to pause.','guideKeys')
+   launchLink(item,actions[item.id]||(item.group==='exam'?'Start exam':item.group==='challenges'?'Start drill':'Start drive'))
+  }
+  if(areas.length>1){
+   add(detail,'small','Also in')
+   for(const t of areas.filter(t=>t!==area))add(detail,'button',t.name+' ›','relatedTopic').onclick=()=>change(1,'',t)
+  }
+  detail.scrollTop=0
+ }
+ function display(){
+  for(const [i,b] of [...nav].entries())b.setAttribute('aria-pressed',String(i===page))
+  for(const b of filters.querySelectorAll('[data-key]'))b.setAttribute('aria-pressed',String(b.dataset.key===(topic?.name||group)))
+  const starters=history.length?['lesson-'+recommendation(history),'focus','myProgress',...firstSteps]:firstSteps
+  const list=page===0?[...new Set(starters)].map(lookup).filter(Boolean):matches(input.value,group,topic)
+  // Put the coached lesson list ahead of personalized practice for a first visit.
+  if(group==='school'&&!history.length&&list[0]?.id==='focus')list.push(list.shift())
+  results.replaceChildren();detail.replaceChildren();current=null
+  el('[role=status]').textContent=page===0?(history.length?'Suggested from your progress':'Your first drive'):group==='school'?'58 lessons + My practice':(topic?.name||modes[group]?.[0]||'Results')+' · '+list.length
+  if(!list.length){
+   add(results,'p','No match. Try “parking”, “animals” or “weather”.')
+   add(results,'button','Browse by topic').onclick=()=>change(1)
+   return
+  }
   for(const item of list){
-   const section=compare?item.section:modes[item.group][0]+(item.section?' / '+item.section:'')
-   if(last!==section)add(results,'h3',section)
-   last=section
-   const row=add(results,compare||launch?'button':'a','')
-   if(compare)row.onclick=()=>choose(item.group)
-   else if(launch)row.onclick=()=>{dialog.close();launch(item)}
-   else row.href='./drive.html?mode=guide&activity='+encodeURIComponent(item.id)+'&side='+(uk?'uk':'us')
-   add(row,'b',launch?item.title:direction(item.title))
-   add(row,'span',launch?item.detail:direction(item.detail))
+   const {title,time,level}=describe(item)
+   const row=add(results,'button','','guideRow')
+   row.setAttribute('aria-pressed','false')
+   add(row,'b',local(title))
+   add(row,'span',modes[item.group][0]+' · '+(page===2?level:time))
+   row.onclick=()=>select(item,row)
+   row.onfocus=()=>{if(current!==row)select(item,row)}
+   row.onkeydown=e=>{
+    if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();el('.startDrive')?.focus()}
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+     e.preventDefault();(e.key==='ArrowDown'?row.nextElementSibling:row.previousElementSibling)?.focus()
+    }
+   }
+   if(!current)select(item,row)
   }
   results.scrollTop=0
  }
- function choose(group){
-  active=group;input.value='';render();input.focus()
+ function change(next,key='',area=null,search=false){
+  page=next;group=key;topic=area
+  if(!search)input.value=''
+  if(page===1&&!topic)topic=topics[0]
+  if(page===2&&!group)group='drive'
+  filters.replaceChildren()
+  function filter(label,n,key,fn){
+   const b=add(filters,'button',label)
+   b.dataset.key=key
+   add(b,'span',n)
+   b.onclick=()=>{fn();filters.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}
+  }
+  if(page===1){
+   for(const t of topics)filter(t.name,t.ids.length,t.name,()=>change(1,'',t))
+  }else if(page===0){
+   add(filters,'h3',history.length?'Welcome back':'New to Open Road?')
+   add(filters,'p',history.length?'Your suggested lesson uses your recent skill scores. My practice builds a five-minute drive from your history.':'Start slowly in the diner queue. Then try a coached lesson or watch a hazard unfold.')
+   add(filters,'button','I want to improve ›').onclick=()=>change(1)
+   add(filters,'button','Surprise me ›').onclick=()=>change(2,'drive')
+  }else{
+   for(const [id,[name]] of Object.entries(modes))filter(name,matches('',id).length,id,()=>change(2,id))
+   if(page===2)add(filters,'p',modes[group][2])
+  }
+  display()
+  filters.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
  }
- add(filters,'button','Compare modes').dataset.group='overview'
- filters.firstChild.onclick=()=>choose('overview')
- for(const group of ['',...Object.keys(modes)]){
-  const filter=add(filters,'button',group?modes[group][0]:'All activities')
-  filter.dataset.group=group
-  add(filter,'span',matches('',group).length)
-  filter.onclick=()=>choose(group)
+ for(const [i,b] of [...nav].entries())b.onclick=()=>change(i)
+ input.oninput=()=>change(3,'',null,true)
+ input.onkeydown=e=>{
+  if(e.key==='ArrowDown'||e.key==='Enter'&&!e.isComposing){
+   e.preventDefault()
+   if(e.key==='Enter'&&current)el('.startDrive')?.focus()
+   else results.querySelector('button')?.focus()
+  }
  }
- input.oninput=()=>{active='';render()}
  dialog.onkeydown=e=>{
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dialog.close()}
  }
- input.onkeydown=e=>{
-  if(e.key==='Enter'&&!e.isComposing){e.preventDefault();results.querySelector('a,button')?.click()}
+ el('.guideHead button').onclick=()=>dialog.close()
+ const first=preview.querySelector('.firstDrive')
+ function refresh(){
+  history=readProfile()
+  first.textContent=history.length?'Continue practicing →':'New here? Start with the basics →'
  }
- dialog.querySelector('.guideHead button').onclick=()=>dialog.close()
- function open(group){dialog.showModal();choose(group)}
- preview.querySelector('.findDrive').onclick=()=>open('')
- const browse=preview.querySelector('.browseMode')
- browse.onclick=()=>open(matches('',selected).length>1?selected:'overview')
+ function open(next,key){
+  refresh();dialog.showModal();change(next,key)
+  if(next===3)input.focus()
+  else current?.focus({preventScroll:true})
+ }
+ preview.querySelector('.findDrive').onclick=()=>open(1)
+ preview.querySelector('.searchDrive').onclick=()=>open(3)
+ first.onclick=()=>open(0)
  function show(id){
-  selected=id
   const [name,action,detail,examples]=modes[id]
   preview.querySelector('small').textContent=action
   preview.querySelector('strong').textContent=name
   preview.querySelector('p').textContent=detail
-  preview.querySelector('span').textContent=examples
-  browse.textContent=id==='school'?'Choose from '+count+' lessons →':matches('',id).length>1?'Browse '+name+' →':'Compare modes →'
+  preview.querySelector('.routeInfo span').textContent=examples
  }
  for(const row of home.querySelectorAll('[data-scene]')){
-  const select=()=>show(row.dataset.scene)
-  row.addEventListener('pointerenter',select)
-  row.addEventListener('focus',select)
+  const id=row.dataset.scene
+  for(const type of ['pointerenter','focus'])row.addEventListener(type,()=>show(id))
+  if(['school','challenges','exam'].includes(id)){
+   row.setAttribute('aria-haspopup','dialog')
+   row.addEventListener('click',e=>{
+    e.preventDefault();e.stopImmediatePropagation();open(2,id)
+   },true)
+  }
  }
+ refresh()
+ new MutationObserver(()=>{if(!home.hidden)refresh()}).observe(home,{attributes:true,attributeFilter:['hidden']})
  show('drive')
  return dialog
 }

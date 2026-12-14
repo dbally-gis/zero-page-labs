@@ -33,13 +33,13 @@
 <div class="routes"><div class="routeBrand"><em></em> SLIDEWAYS <span>/</span> CEDAR COUNTY</div>
 <h2>Open Road</h2>
 <div class="routeList" aria-label="Driving modes" role="group">
-<button id="roll" data-scene="drive"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19 9 5h6l6 14M12 5v3m0 4v2m0 3v3"/></svg><span><b>Just Drive</b><small>Start now · Unscripted traffic and weather</small></span><i aria-hidden="true">↗</i></button>
-<button id="predictRoad" data-scene="predict"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12ZM15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg><span><b>Predict the Hazard</b><small>Watch a scene and guess what happens next</small></span><i aria-hidden="true">↗</i></button>
-<button id="studyRoad" data-scene="school"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5ZM6 11v5q6 5 12 0v-5m4-3v8"/></svg><span><b>Driver School</b><small>Start coaching · 58 lessons in the guide</small></span><i aria-hidden="true">↗</i></button>
-<button id="challengesRoad" data-scene="challenges"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20h18M6 20l4-16h4l4 16M9 9h6m-8 6h10"/></svg><span><b>Driving Challenges</b><small>Choose a drill · Parking, turns or merges</small></span><i aria-hidden="true">…</i></button>
-<button id="examRoad" data-scene="exam"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9ZM8 14l3 3 5-6"/></svg><span><b>Driving Exam</b><small>Start a timed route · Printable review</small></span><i aria-hidden="true">↗</i></button>
-<button id="exploreRoad" data-scene="free"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2ZM9 3v15m6-12v15"/></svg><span><b>Explore Cedar County</b><small>Roam with a map, errands and car choices</small></span><i aria-hidden="true">↗</i></button>
-<button id="mayhemRoad" data-scene="mayhem"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7Z"/></svg><span><b>Mayhem</b><small>Scrapyard demolition · 90 seconds</small></span><i aria-hidden="true">↗</i></button>
+<button id="roll" data-scene="drive"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19 9 5h6l6 14M12 5v3m0 4v2m0 3v3"/></svg><span><b>Just Drive</b><small>Start now · Traffic, wildlife and weather</small></span><i aria-hidden="true">↗</i></button>
+<button id="predictRoad" data-scene="predict"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12ZM15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg><span><b>Spot the Danger</b><small>Start quiz · Predict what happens next</small></span><i aria-hidden="true">↗</i></button>
+<button id="studyRoad" data-scene="school"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5ZM6 11v5q6 5 12 0v-5m4-3v8"/></svg><span><b>Driving Lessons</b><small>Choose a lesson · 58 with optional coaching</small></span><i aria-hidden="true">›</i></button>
+<button id="challengesRoad" data-scene="challenges"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20h18M6 20l4-16h4l4 16M9 9h6m-8 6h10"/></svg><span><b>Practice Scenarios</b><small>Choose a drill · Parking, turns and hazards</small></span><i aria-hidden="true">›</i></button>
+<button id="examRoad" data-scene="exam"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9ZM8 14l3 3 5-6"/></svg><span><b>Test Yourself</b><small>Choose an exam · 10, 20 or 30 minutes</small></span><i aria-hidden="true">›</i></button>
+<button id="exploreRoad" data-scene="free"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2ZM9 3v15m6-12v15"/></svg><span><b>Free Roam</b><small>Start now · Explore the map and run errands</small></span><i aria-hidden="true">↗</i></button>
+<button id="mayhemRoad" data-scene="mayhem"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7Z"/></svg><span><b>Mayhem</b><small>Start arcade · 90 seconds of demolition</small></span><i aria-hidden="true">↗</i></button>
 </div></div>
 <div class="postcard"><small id="roadType">CEDAR COUNTY　 /　 01</small><strong id="roadName">Spring Hollow Dr</strong><span id="roadTime">Sunrise</span></div>
 <button id="still" type="button" aria-pressed="false">Ⅱ　Pause scenery</button>
@@ -78,7 +78,7 @@
 </section></div><button id="resetRoom">Restore defaults</button>
 </dialog>
 <dialog id="choice" class="lab" aria-labelledby="choiceTitle">
-<form method="dialog"><button>Close ×</button></form><h2 id="choiceTitle">Driving Challenges</h2>
+<form method="dialog"><button>Close ×</button></form><h2 id="choiceTitle">Practice Scenarios</h2>
 <div id="challenges">
 <button id="mergePair">Blind spot · Compare warnings on and off ↗</button>
 <button id="newRoad">New road · React to a chain of events ↗</button>
@@ -155,7 +155,7 @@
 <dialog class="lab" id="academy">
 <div class="reportHead"><b>CEDAR COUNTY / ROADCRAFT</b><button onclick="this.closest('dialog').close()">Close</button></div>
 <h2>Defensive driving academy</h2><p>Choose a course to load its next exercise. Manual drives count toward progress.</p>
-<div id="courses"></div><small>Retry missed encounters or pick a specific one from Driver School. Course 10 requires three stops during one continuous drive.</small>
+<div id="courses"></div><small>Retry missed encounters or pick a specific one from Driving Lessons. Course 10 requires three stops during one continuous drive.</small>
 </dialog>
 <dialog class="lab" id="recall" aria-labelledby="question">
 <div class="reportHead"><b>OBSERVATION / TIME PAUSED</b><button id="skipQuiz">Skip</button></div>
@@ -172,7 +172,7 @@
 <div id="loopActions" class="buttons"></div>
 </dialog>
 <dialog id="profile" class="lab">
-<div class="reportHead"><b>DRIVER SCHOOL / LOCAL RECORD</b><button onclick="this.closest('dialog').close()">Close</button></div>
+<div class="reportHead"><b>DRIVING LESSONS / LOCAL RECORD</b><button onclick="this.closest('dialog').close()">Close</button></div>
 <h2>Learning record</h2><p id="recordSummary"></p><div id="skillList"></div>
 <section class="practicePlan"><strong id="focusTitle"></strong><p id="focusReason"></p><button id="practiceNow">Set up 5 minutes ↗</button></section>
 <p id="recommendation"></p><button id="nextLesson">Practice next</button> <button id="erase">Reset record</button>
