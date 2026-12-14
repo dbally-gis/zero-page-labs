@@ -21,10 +21,10 @@
       "eyebrow": "WORD GAMES FOR IPHONE & IPAD",
       "title": "Thumbwords",
       "deck": "Retro word games for thumbs that remember.",
-      "alt": "Thumbwords: the game library on an iPhone screen",
+      "alt": "Thumbwords: Wrong Number on a blue keypad phone",
       "art": {
         "kind": "phone",
-        "src": "/assets/thumbwords-library-current.png",
+        "src": "/assets/thumbwords-116/iphone-01-wrong.webp",
         "background": "#cbd5bd"
       }
     },

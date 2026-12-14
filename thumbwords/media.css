@@ -1,0 +1,32 @@
+.project-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,32%);align-items:center;gap:5%}
+.tw-intro .eyebrow{margin-top:36px}
+.tw-intro h1{font-size:clamp(46px,6.3vw,94px)}
+.tw-copy{max-width:550px}
+.tw-copy .lead{margin-bottom:18px}
+.tw-copy>div>p:first-child{font-size:15px;line-height:1.65;color:var(--muted)}
+.tw-copy .button{margin-top:20px}
+#preview{margin:0;text-align:center;scroll-margin-top:28px}
+#preview video{display:block;width:min(100%,310px,35vh);min-width:210px;height:auto;margin:auto;border-radius:22px;background:#291347;box-shadow:0 15px 25px #271e431e}
+#preview figcaption{margin:20px auto 0;font:12px/1.65 var(--sans)}
+#preview figcaption::first-line{font:11px var(--mono);letter-spacing:.06em}
+.tw-gallery{background:#dde3d4;padding-block:38px}
+.tw-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.tw-heading h2{margin:0;font-size:clamp(28px,4vw,48px)}
+.tw-heading button{font:600 15px var(--sans);padding:0 20px;min-height:44px;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:32px;cursor:pointer}
+.tw-heading [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tw-gallery>p{font-size:14px;margin:14px 0 0}
+.tw-gallery .screenshots{grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:30px 22px;padding-bottom:0}
+.tw-gallery figure:nth-child(2){padding:0}
+.tw-gallery img{width:100%;border-radius:14px}
+.tw-gallery .screenshot-open span{margin-top:12px}
+.tw-gallery figcaption strong{font-size:15px}
+@media(min-width:1050px){.games-section .games-grid{grid-template-columns:repeat(4,1fr);gap:32px}}
+@media(max-width:800px){.tw-gallery .screenshots{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}}
+@media(max-width:680px){.project-hero{display:block}.tw-intro h1{font-size:clamp(38px,10vw,60px)}#preview{margin-top:26px}#preview video{width:min(78%,280px)}.tw-intro .eyebrow{font-size:9px}.tw-gallery figcaption strong{font-size:13px}}
+
+.tw-player{position:relative}
+.tw-player button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:30px;border:1px solid #fff8;background:#201532ef;color:white;padding:15px 20px;cursor:pointer;font:700 15px var(--sans);white-space:nowrap;box-shadow:0 4px 16px #0003}
+.tw-player button span{color:#d6ff80;margin-right:5px}
+#preview details{font-size:13px;line-height:1.6;margin:10px auto;max-width:310px}
+#preview summary{cursor:pointer;text-decoration:underline}
+#preview details p{text-align:left;margin-top:10px}

@@ -17,3 +17,37 @@ document.querySelectorAll('.screenshot-open').forEach(link => {
     viewer.showModal();
   });
 });
+
+const gallery = document.querySelector('.tw-gallery');
+const picker = gallery.querySelector('[role=group]');
+const controls = picker.querySelectorAll('button');
+picker.hidden = false;
+controls.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    const tablet = index === 1;
+    gallery.classList.toggle('ipad', tablet);
+    controls.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+    gallery.querySelectorAll('.screenshot-open').forEach(link => {
+      const img = link.querySelector('img');
+      const changeDevice = url => url.replace(/(iphone|ipad)-/, tablet ? 'ipad-' : 'iphone-');
+      link.href = changeDevice(link.href);
+      img.src = changeDevice(img.src);
+      img.width = tablet ? 620 : 420;
+      img.height = tablet ? 827 : 913;
+    });
+  });
+});
+
+const video = document.querySelector('.tw-player video');
+const play = document.querySelector('.tw-player button');
+play.hidden = !video.paused;
+play.addEventListener('click', async () => {
+  try {
+    await video.play();
+    video.focus({ preventScroll: true });
+  } catch {
+    play.hidden = true; // Keep native controls accessible if playback is blocked.
+  }
+});
+video.addEventListener('play', () => { play.hidden = true; });
+video.addEventListener('ended', () => { play.hidden = false; });

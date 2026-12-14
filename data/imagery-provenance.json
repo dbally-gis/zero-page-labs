@@ -24,5 +24,44 @@
       "chroma-run-materials.jpg": "c93f9bc03af3451d06e051b9706594abfdfcd09925485f0c8669446fbd039df9",
       "chroma-run-result.jpg": "bd3643933bd215eab793265739c6c40e3fdeb1691d58b7a141d8bf3407d1db7d"
     }
+  },
+  "thumbwords116": {
+    "build": "1.1.6 (2026121402)",
+    "method": "Nostalgia gallery from the archived web bundle, encoded as WebP. Preview transcoded from the 19.2 second store cut with original audio retained.",
+    "assets": {
+      "ipad-01-wrong.webp": "f642f1052ddd0d2fbf8cacbb500e16f0a167f11246eb39775a0284e6ad2c6ecd",
+      "ipad-02-clean.webp": "d3406d0ae8ca072e39b9b2cd204952e6b9587ed00e3f1919e0e03ee617935677",
+      "ipad-03-plate.webp": "9e21d7d966b839ed3421cf8d8c06a33ea9ea0044fd4f34afb78aa16efcb53b1c",
+      "ipad-04-text.webp": "72bce92cba40d9e8d030668360460e11a5be74ef378436a72a8cea5e6a798c54",
+      "ipad-05-flip.webp": "96879b72eec8f1699a9506a8fc06634e0f53a87e127f58e651c7dc7c35d80271",
+      "ipad-06-phrase.webp": "eea963d4327726f029688d6f25a57acc009c2c654f46f8c67ed44fce230710a3",
+      "ipad-07-today.webp": "1bd258d8925811b64e4a8531199e62f7ad691bd92e82d39a5a3b81a12138784e",
+      "ipad-08-learn.webp": "fc1090b6d0258708d846afd9ac4d5d90bdfcc3c44225f0857644d8fd0032914d",
+      "iphone-01-wrong.webp": "0a2cbe0434fe6aba5dd63401441049c4960220ffdb39766589def5cf69db939f",
+      "iphone-02-clean.webp": "ec68ab8312bd667b7359a2b381521f2c6202d2e6f2665076eef558a74751fb08",
+      "iphone-03-plate.webp": "b602172d0422b8d3c038cb83012e3321e8269cd6c30cfd59391a8996a773e59b",
+      "iphone-04-text.webp": "ec8d897da21387a9330947e3b7a2acaf8394e447aa7c023b19a8974d9bb54adc",
+      "iphone-05-flip.webp": "a852914aa60610e969142bde1583a7073a99cbbc1938420664aa3a31ff210914",
+      "iphone-06-phrase.webp": "8bbe99bec69a22bbe82bc3bd8e6b616a210041baf27554e3bd9c638247ebdb90",
+      "iphone-07-today.webp": "a5f082e649845ccccfb5b20a32af49b81b0bb2d2d640d6b25fa207a5ab11e7a7",
+      "iphone-08-learn.webp": "87ba9042437482c1d37d7b78eaae5541c90fe03e226c4c3ac54aa8eda8020468",
+      "preview.mp4": "3841b8825dd1c58fa64ed0f8a34064afa633adbfc933885f82c90e2465cd9c76",
+      "small-ipad-01-wrong.webp": "a7f96adcd93104e0725e530c197ec3dde2ddd037342d8ed9f001b7f6a6b04099",
+      "small-ipad-02-clean.webp": "dd80b2a43982aa23ddf740a0d67c6a80f9fda8b38b5cb3213efd61fab1855043",
+      "small-ipad-03-plate.webp": "3261f101e9ce7c7da349175bc001c86313721dbe885624f8c13ca6201cab8be2",
+      "small-ipad-04-text.webp": "6fc84e27a94fbe668609ee1f0b319980fb4568cab93b2714b2e763f68298aad8",
+      "small-ipad-05-flip.webp": "e585c9fe387a34be16f87fcb03d62574696299555d49b89fbef277ea16460e1c",
+      "small-ipad-06-phrase.webp": "251e79d344f3ebb964862e40790816eaaa213f29bdb5c4c9f0362a630866f0a6",
+      "small-ipad-07-today.webp": "72b67a680eae46bc9861a49ee510a26098385723c6c806ca82488290d0365c25",
+      "small-ipad-08-learn.webp": "f029bf19a6bf82d95f917192505c4b4caf4747fd36a4009d5940c587e294b9aa",
+      "small-iphone-01-wrong.webp": "ce751d30649b0e3813aa296f73c63692d59315a3f5cb8e775dd3638ca8b72da6",
+      "small-iphone-02-clean.webp": "ca7684701080ba264e50f28294b93deb81ba753ecf3c03ac28da494efe3aff37",
+      "small-iphone-03-plate.webp": "76a66533cdb9c1ee2dceac6eda0ccfce84f6f398102cb3d6608b4a5e4f1a2b20",
+      "small-iphone-04-text.webp": "f82abc2c9c21265f67825fd44438e2b6e489bc2fef1528bce0d0df119389ec15",
+      "small-iphone-05-flip.webp": "2ffc6031d3634088e5d959a8f5b2d65a04af9c8744165ab1ce968b7cd2815b7a",
+      "small-iphone-06-phrase.webp": "21c5558fd1df3078066682215f522283354c653af2899cc28b0eb935fe929702",
+      "small-iphone-07-today.webp": "7d77f9fca06ce941c3c3e62b2a82cb2abbc86e92066890504184c3145cea232e",
+      "small-iphone-08-learn.webp": "207aa8b87b3aed173572c713c59cb8e652f304a7d238bc3615ea25630d5b9b34"
+    }
   }
 }
