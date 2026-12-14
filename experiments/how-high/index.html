@@ -10,6 +10,7 @@
   <link rel="icon" href="/assets/favicon.svg">
   <link rel="stylesheet" href="how-high.css">
   <script type="module" src="how-high.mjs"></script>
+  <script type="module" src="pines.mjs"></script>
 </head>
 <body>
 <a class="skip" href="#controls">Skip to the launch controls</a>
@@ -31,10 +32,11 @@
 
   <div class="range">
     <figure class="sky-wrap">
-      <svg id="sky" class="sky" viewBox="0 0 420 820" role="img" aria-labelledby="sky-title">
+      <div class="woodland sky-scene"><canvas aria-hidden="true"></canvas><svg id="sky" class="sky" viewBox="0 0 420 820" role="img" aria-labelledby="sky-title">
         <title id="sky-title">The flight, drawn to scale against landmark heights</title>
-      </svg>
+      </svg></div>
       <figcaption id="sky-caption" class="sky-caption" aria-live="polite">Ready on the pad.</figcaption>
+      <p class="scale-note">Landmark heights are to scale. Widths and rocket size are illustrative.</p>
     </figure>
 
     <div class="console" id="controls">
@@ -81,7 +83,7 @@
     <p class="wind-lede">Wind moves a rocket twice. On the way up it turns <em>into</em> the wind, like a weathervane; under its parachute it drifts back <em>with</em> the wind. Tilt the launch rod so it lands inside the field the safety code asks for with that engine. Five rounds, and the wind gets stronger.</p>
     <div class="wind-grid">
       <figure class="wind-wrap">
-        <svg id="wind-sky" class="wind-sky" viewBox="0 0 760 420" role="img" aria-labelledby="wind-sky-title"><title id="wind-sky-title">The launch field seen from the side, with the wind, the launch rod and the flight path</title></svg>
+        <div class="woodland wind-sky-scene"><canvas aria-hidden="true"></canvas><svg id="wind-sky" class="wind-sky" viewBox="0 0 760 420" role="img" aria-labelledby="wind-sky-title"><title id="wind-sky-title">The launch field seen from the side, with the wind, the launch rod and the flight path</title></svg></div>
         <figcaption id="w-caption" class="sky-caption" aria-live="polite">Set the rod, then launch.</figcaption>
       </figure>
       <div class="wind-console">

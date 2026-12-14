@@ -1511,3 +1511,20 @@ Daniel: "splats should be 3d so have that as part of demo. also, qc splat page f
 - [x] The 390 px page has no horizontal overflow.
 - [x] The browser console shows no errors.
 - [x] A fresh-context verifier passes (second run, after a first-run FAIL; its two low-severity notes fixed afterwards).
+
+## 2026-12-14 How High scenery
+- [x] Height view shows a woodland range.
+- [x] Wind view shows the range at phone width.
+- [x] Flight tests pass.
+
+## 2026-12-14 Live pines
+- [x] Sunlight shades 3D branches.
+- [x] Wind direction drives the field trees.
+- [x] Reduced motion freezes the canopy.
+- [x] The launch works without WebGL.
+
+## 2026-12-14 Skyline and model art
+- [x] Six landmarks have silhouettes.
+- [x] The three kit illustrations have distinct paint schemes.
+- [x] Exhaust fades after burnout.
+- [x] Flight calculations pass existing tests.

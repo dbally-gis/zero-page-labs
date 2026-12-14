@@ -38,20 +38,29 @@ h2 { font: 600 26px/1.2 var(--serif); margin: 0 0 12px; }
 /* ---------- range: sky + console ---------- */
 .range { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 28px; align-items: start; }
 .sky-wrap { margin: 0; position: sticky; top: 10px; }
-.sky { display: block; width: 100%; height: auto; max-height: calc(100vh - 70px); border: 1px solid var(--line); border-radius: 4px; background: var(--sky); }
+.sky-scene { display: block; width: min(100%, calc((100vh - 70px) * 420 / 820)); margin: auto; }
 .sky-caption { margin-top: 6px; font: 13px/1.4 var(--mono); color: var(--muted); min-height: 1.4em; }
 .ticks path { stroke: var(--ink); stroke-opacity: .5; }
-.ticks text { font: 12px var(--mono); fill: var(--ink); fill-opacity: .65; }
+.ticks text { font: 12px var(--mono); fill: var(--ink); fill-opacity: 1; }
 .marks path { stroke: var(--ink); stroke-opacity: .45; stroke-dasharray: 4 4; }
 .marks text { font: 13px var(--sans); fill: var(--ink); paint-order: stroke; stroke: #d9e7f0; stroke-width: 4px; stroke-linejoin: round; }
-.ground { fill: #7c8f5e; }
+.woodland { position: relative; overflow: hidden; background: #a3d4f5 url(clearing.webp) center / cover; border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 6px 16px #162e421c; }
+.sky-scene { background-position: left center; }
+.sky-scene.live { background-position: 16% center; }
+.sky-scene.live::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 5% 3%, #fffef5 0.6%, #ffedbc96 4%, transparent 21%); }
+.wind-sky-scene.live:has(svg[viewBox="0 0 760 420"]) { background-size: 126% 100%; }
+.woodland canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.woodland svg { z-index: 1; position: relative; display: block; width: 100%; height: auto; }
+.sky text, .wind-sky text { paint-order: stroke; stroke: #fffef4ee; stroke-width: 4px; stroke-linejoin: round; font-weight: 600; }
+.marks path, .ticks path, .pad, .w-scale, .w-land { filter: drop-shadow(0 1px 1px white); }
+.woodland .rocket, .chute, .w-sock { filter: drop-shadow(0 0 2px white) drop-shadow(1px 2px 2px #16233780); }
+.sky .trail, .wind-sky .trail, .w-ghost { filter: drop-shadow(1px 1px 1px #163555bb); }
 .pad { stroke: #444; stroke-width: 2; fill: none; }
 .trail { stroke: #fff; stroke-opacity: .85; stroke-width: 5; stroke-linecap: round; fill: none; filter: blur(1.2px); }
-.rocket .body { fill: #fafafa; stroke: var(--ink); stroke-width: 1; }
-.rocket .nose { fill: var(--red); stroke: var(--ink); stroke-width: 1; }
-.rocket .fin { fill: var(--ink); }
-.rocket .band { fill: var(--ink); }
-.flame { fill: #f6b02c; stroke: #e2561e; stroke-width: 1; }
+.rocket text { font: italic 900 5px sans-serif; stroke: none; }
+.skyline { opacity: .83; filter: drop-shadow(0 0 1px #fff9); }
+.sky .trail { stroke-width: 1.6; stroke-dasharray: 4 4; }
+.scale-note { margin: 3px 0; font-size: 12px; color: var(--muted); }
 .burst { fill: #fff3c4; stroke: #e2561e; stroke-width: 2; }
 .burst-label { font: 13px var(--mono); fill: var(--ink); paint-order: stroke; stroke: #d9e7f0; stroke-width: 4px; }
 .chute path { fill: var(--red); stroke: var(--ink); stroke-width: 1; }
@@ -147,16 +156,15 @@ button:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; }
 .wind-lede { max-width: 46em; margin: 0 0 16px; }
 .wind-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: start; }
 .wind-wrap { margin: 0; }
-.wind-sky { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
-.w-air { fill: #cfe1ec; }
-.w-field { fill: #a9c27a; }
-.w-ring { fill: #c6d99c; }
+
+.wind-sky .w-field { fill: #174b42cc; stroke: white; }
+.w-ring { fill: #ccff9899; }
 .w-label { font: 12px var(--mono); fill: var(--ink); paint-order: stroke; stroke: #e4eef4; stroke-width: 4px; stroke-linejoin: round; }
 .w-scale { stroke: var(--ink); fill: none; }
 .w-sock { fill: var(--red); stroke: var(--ink); stroke-width: 1; }
-.w-rocket { fill: var(--red); stroke: var(--ink); stroke-width: 1.5; }
+
 .w-land { stroke: var(--ink); stroke-width: 3; }
-.wind-sky .trail { stroke-width: 3; filter: none; stroke: #fff; }
+.wind-sky .trail { stroke-width: 3; stroke: #fff; }
 .wind-console { display: grid; gap: 12px; }
 .w-round { margin: 0; font: 14px/1.4 var(--mono); }
 .w-round b { color: var(--red); margin-right: 6px; }
@@ -178,7 +186,7 @@ button:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; }
 @media (max-width: 900px) {
   .range { grid-template-columns: 1fr; }
   .sky-wrap { position: static; max-width: 420px; margin: 0 auto; width: 100%; }
-  .sky { max-height: 62vh; }
+  .sky-scene { width: min(100%, 36vh); }
   .code-grid { grid-template-columns: 1fr; }
   .wind-grid { grid-template-columns: 1fr; }
 }

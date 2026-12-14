@@ -1,8 +1,8 @@
 // Wind game: five rounds of rising wind; tilt the rod so the rocket comes down inside its field.
 import { flyInWind, stars, score, MPH, modelTilt, screenX } from './wind.mjs';
 import { FT } from './model.mjs';
+import { el, rocket, exhaust } from './art.mjs';
 
-const NS = 'http://www.w3.org/2000/svg';
 const H = 420, GROUND = 372, ROUNDS = 5;
 let W = 760;                       // narrower drawing on phones, so the labels stay readable
 const $ = (id) => document.getElementById(id);
@@ -10,13 +10,6 @@ const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let data, game, raf = null;
-
-function el(name, attrs = {}, parent) {
-  const node = document.createElementNS(NS, name);
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-  if (parent) parent.append(node);
-  return node;
-}
 
 /* ---------- a game: five winds, each a little stronger, from either side ---------- */
 function newGame() {
@@ -96,8 +89,7 @@ function drawField(flight, w = wind(), tilt = Number($('w-tilt').value)) {
   const X = (ft) => W / 2 + ft * k, Y = (ft) => GROUND - ft * k;
   view = { X, Y, k };
 
-  el('rect', { class: 'w-air', x: 0, y: 0, width: W, height: GROUND }, svg);
-  el('rect', { class: 'ground', x: 0, y: GROUND, width: W, height: H - GROUND }, svg);
+  svg.dataset.breeze = w.mph * w.dir;
   el('rect', { class: 'w-field', x: X(-field / 2), y: GROUND, width: field * k, height: 14 }, svg);
   for (const f of [0.25, 0.125]) el('rect', { class: 'w-ring', x: X(-field * f), y: GROUND, width: field * f * 2 * k, height: 14 }, svg);
   const lab = el('text', { class: 'w-label', x: W / 2, y: GROUND + 34, 'text-anchor': 'middle' }, svg);
@@ -123,7 +115,9 @@ function drawField(flight, w = wind(), tilt = Number($('w-tilt').value)) {
   }
   view.trail = el('path', { class: 'trail', d: '' }, svg);
   view.marks = el('g', { class: 'events' }, svg);
-  view.dot = el('circle', { class: 'w-rocket', r: 5, cx: W / 2, cy: GROUND }, svg);
+  view.plume = exhaust(svg, 'field');
+  view.model = rocket(kit(), svg, 'field').g;
+  view.model.setAttribute('transform', `translate(${W/2} ${GROUND}) rotate(${tilt}) scale(.48)`);
 }
 
 /* ---------- a launch ---------- */
@@ -143,19 +137,26 @@ function launch() {
   $('w-caption').textContent = speed > 1.05 ? `Playing at ${speed.toFixed(0)}× speed.` : 'Playing in real time.';
   let i = 0, mark = false;
   const t0 = performance.now();
+  const burn = data.motors[code.split('-')[0]].samples.at(-1).time;
+  const interval = r.track[1].t - r.track[0].t;
   const draw = (upTo) => {
     while (i < r.track.length - 1 && r.track[i + 1].t <= upTo) i++;
     const pts = r.track.slice(0, i + 1);
     view.trail.setAttribute('d', 'M' + pts.map((p) => `${sx(p.x).toFixed(1)} ${sy(p.y).toFixed(1)}`).join(' L'));
-    view.dot.setAttribute('cx', sx(r.track[i].x));
-    view.dot.setAttribute('cy', sy(r.track[i].y));
+    const p = r.track[i], prev = r.track[Math.max(0,i-1)];
+    const angle = upTo >= r.deployT ? 160 : p.y < 1 ? tilt : Math.atan2(sx(p.x)-sx(prev.x), sy(prev.y)-sy(p.y))*180/Math.PI;
+    view.model.setAttribute('transform', `translate(${sx(p.x)} ${sy(p.y)}) rotate(${angle}) scale(.48)`);
+    view.plume(upTo, burn, time => {
+      const sample = r.track[Math.min(i, Math.floor(time / interval))];
+      return [sx(sample.x), sy(sample.y)];
+    }, w.dir*w.mph/5, .56);
     if (!mark && !r.crashed && upTo >= r.deployT) {
       mark = true;
       el('circle', { class: 'burst', cx: sx(r.deployX), cy: sy(r.deployY), r: 7 }, view.marks);
     }
   };
   const step = (now) => {
-    const t = reduced ? r.landT : (now - t0) / 1000 * speed;
+    const t = reduced ? r.landT : Math.max(0, now - t0) / 1000 * speed;
     draw(t);
     if (t >= r.landT) { finish(r, shot); return; }
     raf = requestAnimationFrame(step);

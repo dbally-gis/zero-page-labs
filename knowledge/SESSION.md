@@ -3,6 +3,18 @@ generated_by: "OpenAI Codex (exact model variant not exposed)"
 timestamp: "2026-11-07T17:04:06.403311-06:00"
 ---
 
+## 2026-12-14 How High landmark silhouettes
+
+Codex • Local graphics only. art.mjs draws six landmarks for eight height labels, three model paint schemes and time-based exhaust for both ranges. Heights use the existing scale. Widths are illustrative. Chrome checked 15 instant flights, animated each kit and exercised the 390 px wind view. 36 tests passed. Smoke age clamps to zero to prevent rounding from yielding an invalid SVG radius.
+S.D.G.: Visitors can compare a model’s climb with a familiar skyline.
+Feynman gap: The exhaust is illustrative. Dense labels still cover parts of the smaller silhouettes at 2,000 ft.
+
+## 2026-12-14 How High woodland range
+
+Codex • Local only. Both ranges layer WebGL firs over the original imagegen clearing.webp behind the measurement SVG. Wind speed and direction come from wind-game.mjs. Chrome software WebGL checks at 390 and 1440 px showed movement, stationary reduced-motion scenes and launch paths. At 375 px with WebGL disabled both launch paths rendered. 36 tests passed.
+S.D.G.: Players can judge field wind from the moving canopy.
+Feynman gap: Physical phone performance has not been measured.
+
 ## 2026-12-13 Play Like Prey: motion and the wand tuft
 
 Goal: Daniel asked to revisit the cat page under the proactive-discovery rule; Horizon found the visible gap was the drawing (a flat sliding picture, a toy glued to the pointer on a dead-straight string, the wand drawn as a tiny stick). A local ?motion test (same seed and scripted path, frame sequences in .tmp/disposable/play-like-prey-motion) showed the leap arc and swing at negligible cost; Daniel: "keep motion, crop the wand, and ship it".

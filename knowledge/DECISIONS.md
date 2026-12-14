@@ -4,6 +4,9 @@ timestamp: "2026-11-07T16:31:28.188948-06:00"
 ---
 
 # Decisions
+## 2026-12-14 — How High live foreground
+Reuse Maritime’s vendored Three.js 0.160.1 for the trees and shadows. Keep the distant range in CSS and scales in SVG so the experiment remains usable without WebGL. Include the maritime vendor module when packaging the experiment separately.
+
 ## 2026-11-07 — Small static website
 Use plain HTML/CSS/JS with a standard-library Python packaging script. A showcase with three routes does not need React or a server runtime. Render is the user-selected host. Publish only the allowlisted `dist/` output.
 

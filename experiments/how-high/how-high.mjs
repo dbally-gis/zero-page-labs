@@ -1,8 +1,8 @@
 import { simulate, delayVerdict, impulse, FT } from './model.mjs';
 import { startWindGame } from './wind-game.mjs';
+import { el, rocket, exhaust, skyline } from './art.mjs';
 
 const MPH = 2.236936;
-const NS = 'http://www.w3.org/2000/svg';
 const ALL_ENGINES = ['A8-3', 'A8-5', 'B6-2', 'B6-4', 'B6-6', 'C6-5', 'C6-7'];
 const SCALES = [200, 300, 400, 600, 800, 1000, 1200, 1600, 2000];
 const GROUND = 780, TOP = 40, ROCKET_X = 300;
@@ -16,27 +16,9 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let data, kit, engine, playing = null;
 const flights = [];
 
-function el(name, attrs = {}, parent) {
-  const node = document.createElementNS(NS, name);
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-  if (parent) parent.append(node);
-  return node;
-}
-
 function motorFor(code) { return data.motors[code.split('-')[0]]; }
 function fly(k, code) {
   return simulate({ kit: k, motor: motorFor(code), delayS: Number(code.split('-')[1]) });
-}
-
-/* ---------- rocket drawing (proportions exaggerated in width so all three read) ---------- */
-function rocket(k, parent, { x = 0, y = 0, scale = 1 } = {}) {
-  const w = k.diameterM / 0.0254 * 13 * scale, len = k.lengthIn * 2.6 * scale, nose = w * 1.6;
-  const g = el('g', { class: 'rocket', transform: `translate(${x} ${y})` }, parent);
-  el('path', { class: 'fin', d: `M${-w / 2} ${-len * 0.28} L${-w / 2 - w * 0.9} 0 L${-w / 2} 0 Z M${w / 2} ${-len * 0.28} L${w / 2 + w * 0.9} 0 L${w / 2} 0 Z` }, g);
-  el('rect', { class: 'body', x: -w / 2, y: -len, width: w, height: len }, g);
-  el('path', { class: 'nose', d: `M${-w / 2} ${-len} Q${-w / 2} ${-len - nose * 0.7} 0 ${-len - nose} Q${w / 2} ${-len - nose * 0.7} ${w / 2} ${-len} Z` }, g);
-  el('rect', { class: 'band', x: -w / 2, y: -len * 0.62, width: w, height: Math.max(2, len * 0.06) }, g);
-  return { g, w, len: len + nose };
 }
 
 /* ---------- pickers ---------- */
@@ -49,7 +31,7 @@ function renderKits() {
     b.className = 'kit';
     b.setAttribute('aria-pressed', String(k === kit));
     const svg = el('svg', { viewBox: '-30 -100 60 104', 'aria-hidden': 'true', class: 'kit-art' });
-    rocket(k, svg, { scale: 1 });
+    rocket(k, svg, 'kit-' + slug(k.name));
     const text = document.createElement('span');
     text.className = 'kit-text';
     text.innerHTML = `<b>${k.name}</b><span>${(k.massKg / 0.028349523125).toFixed(1)} oz · ${(k.diameterM / 0.0254).toFixed(2)} in wide · ${k.lengthIn} in long</span><span class="maker-line">Estes: up to ${fmt(k.projectedFt)} ft</span>`;
@@ -120,11 +102,8 @@ function drawSky(maxFt, landmarks) {
   svg.querySelectorAll(':scope > :not(title)').forEach((n) => n.remove());
   sky.scale = maxFt;
   const k = (GROUND - TOP) / maxFt;
-  const defs = el('defs', {}, svg);
-  const grad = el('linearGradient', { id: 'air', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-  el('stop', { offset: 0, 'stop-color': '#9cc3de' }, grad);
-  el('stop', { offset: 1, 'stop-color': '#eef4f6' }, grad);
-  el('rect', { x: 0, y: 0, width: 420, height: GROUND, fill: 'url(#air)' }, svg);
+
+  skyline(svg, landmarks, maxFt, GROUND, k);
   // height ticks on the right edge
   const ticks = el('g', { class: 'ticks' }, svg);
   const step = maxFt / 4;
@@ -138,19 +117,20 @@ function drawSky(maxFt, landmarks) {
   let lastY = Infinity;
   for (const lm of landmarks.filter((l) => l.ft <= maxFt)) {
     const y = GROUND - lm.ft * k;
-    const ly = Math.min(y, lastY - 15);
+    const ly = Math.min(y, lastY - 18);
     lastY = ly;
     el('path', { d: `M8 ${y} H${ROCKET_X - 22}` }, marks);
     el('text', { x: 10, y: ly - 4 }, marks).textContent = `${lm.label} · ${fmt(lm.ft)} ft`;
   }
-  el('rect', { class: 'ground', x: 0, y: GROUND, width: 420, height: 40 }, svg);
+  el('ellipse', { cx: ROCKET_X + 22, cy: GROUND + 4, rx: 42, ry: 4, fill: '#17291680' }, svg);
+  el('path', { d: 'M278 780 h44 l6 5 h-56 Z', fill: '#33404a', stroke: '#f7e3ad' }, svg);
   el('path', { class: 'pad', d: `M${ROCKET_X - 16} ${GROUND} h32 M${ROCKET_X} ${GROUND} v-70` }, svg);
   const flight = el('g', {}, svg);
   const trail = el('path', { class: 'trail', d: '' }, flight);
+  const plume = exhaust(flight, 'main');
   const marker = el('g', { class: 'events' }, flight);
   const body = el('g', {}, flight);
-  const r = rocket(kit, body);
-  const flame = el('path', { class: 'flame', d: `M${-r.w * 0.35} 0 Q0 ${r.w * 2.6} ${r.w * 0.35} 0 Z`, visibility: 'hidden' }, r.g);
+  const r = rocket(kit, body, 'main');
   const chute = el('g', { class: 'chute', visibility: 'hidden' }, svg);
   if (kit.recovery === 'parachute') {
     el('path', { d: 'M-22 -38 Q0 -66 22 -38 Z' }, chute);
@@ -158,16 +138,15 @@ function drawSky(maxFt, landmarks) {
   } else {
     el('path', { class: 'streamer', d: 'M0 0 C 6 -14 -6 -26 4 -44 C 10 -54 2 -62 6 -70' }, chute);
   }
-  sky.layers = { k, trail, marker, body, flame, chute, rocketLen: r.len };
-  place(0, false);
+  sky.layers = { k, trail, marker, body, plume, chute, rocketLen: r.len };
+  place(0);
 }
 
 function yOf(ft) { return GROUND - ft * sky.layers.k; }
 
-function place(hM, burning) {
-  const { body, flame } = sky.layers;
+function place(hM) {
+  const { body } = sky.layers;
   body.setAttribute('transform', `translate(${ROCKET_X} ${yOf(hM / FT)})`);
-  flame.setAttribute('visibility', burning ? 'visible' : 'hidden');
 }
 
 function pickScale(peakFt) {
@@ -195,13 +174,17 @@ function launch() {
     popped = true;
     const y = yOf(ejectFt);
     el('circle', { class: 'burst', cx: ROCKET_X, cy: y - sky.layers.rocketLen, r: 9 }, marker);
-    el('text', { class: 'burst-label', x: ROCKET_X - 16, 'text-anchor': 'end', y: y - sky.layers.rocketLen + 4 }, marker).textContent = `${kit.recovery} out`;
+    // Keep the event clear of the landmark names even at compact scales.
+    const baselines = [...$('sky').querySelectorAll('.marks text')].map(node => Number(node.getAttribute('y')));
+    let labelY = Math.max(18, y - sky.layers.rocketLen + 4);
+    while (baselines.some(b => Math.abs(b - labelY) < 19)) labelY += 19;
+    el('text', { class: 'burst-label', x: ROCKET_X - 20, 'text-anchor': 'end', y: labelY }, marker).textContent = `${kit.recovery} out`;
   };
   const trailTo = (hFt) => trail.setAttribute('d', `M${ROCKET_X} ${GROUND} V${yOf(hFt)}`);
   const finish = () => {
     if (!popped) pop();
     trailTo(peakFt);
-    place(0, false);
+    place(0);
     chute.setAttribute('visibility', 'hidden');
     playing = null;
     showResult(r);
@@ -209,7 +192,7 @@ function launch() {
 
   if (instant) {
     trailTo(peakFt);
-    place(r.apogeeM, false);
+    place(r.apogeeM);
     pop();
     setCaption(`Top of the flight: ${fmt(peakFt)} ft.`);
     showResult(r);
@@ -219,11 +202,15 @@ function launch() {
   const start = performance.now();
   const descentS = 2.5;
   const step = (now) => {
-    const t = (now - start) / 1000;
+    const t = Math.max(0, (now - start) / 1000);
+    sky.layers.plume(t, r.burnoutT, time => {
+      const sample = r.track[Math.min(r.track.length-1, Math.floor(time / .02))];
+      return [ROCKET_X, yOf(sample.h / FT)];
+    });
     if (t <= last.t) {
       const i = Math.min(r.track.length - 1, Math.floor(t / 0.02));
       const p = r.track[i];
-      place(p.h, t < r.burnoutT);
+      place(p.h);
       trailTo(Math.max(p.h, 0) / FT);
       if (!popped && t >= r.ejectT) pop();
       const dir = p.v >= 0 ? 'climbing' : 'falling';
@@ -233,7 +220,7 @@ function launch() {
       if (!popped) pop();
       const u = (t - last.t) / descentS;
       const h = last.h * (1 - u);
-      place(h, false);
+      place(h);
       chute.setAttribute('visibility', 'visible');
       chute.setAttribute('transform', `translate(${ROCKET_X} ${yOf(h / FT) - sky.layers.rocketLen})`);
       setCaption(`Coming down under the ${kit.recovery} (drawn, not worked out)`);
