@@ -405,7 +405,7 @@ function menu(){
  if(homeMenu||g.roam){simpleMenu();return}
  $('setup').hidden=false
  $('setupLabel').textContent=schoolMenu?'Lesson settings':practiceMenu?'Drill settings':'Trip settings'
- $('varyNow').hidden=!schoolMenu||!g.school
+ $('varyNow').hidden=!schoolMenu||!matches()
  $('scenarioRow').hidden=!practiceMenu;$('picker').hidden=$('startRow').hidden=practiceMenu
  $('mapBtn').hidden=practiceMenu||schoolMenu
  $('weather').hidden=schoolMenu
