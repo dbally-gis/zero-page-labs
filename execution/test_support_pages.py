@@ -45,13 +45,20 @@ class SupportPages(unittest.TestCase):
             'orbits': ('The Space Devs', 'Pending Watch transfers', 'Microsoft Planetary Computer'),
             'ham-radio': ('SatNOGS DB', 'AMSAT', 'temporary camera location fix'),
             'airwaves': ('iPhone and iPad', 'does not track you in the background', 'USGS 3DEP'),
-            'thumbwords': ('seven retro keypad', 'Earlier subscription entitlements', 'does not restore puzzle progress'),
+            'thumbwords': ('eight retro keypad', 'Wrong Number', 'motion effects', 'Earlier subscription entitlements', 'does not restore puzzle progress'),
             'chroma-run': ('Full Coloring Book', 'makes no other network requests'),
         }
         for app, needles in expectations.items():
             text = (ROOT / app / 'privacy/index.html').read_text()
             for needle in needles:
                 self.assertIn(needle, text)
+    def test_thumbwords_release(self):
+        for page in ('thumbwords/index.html', 'thumbwords/support/index.html'):
+            text = (ROOT / page).read_text()
+            self.assertIn('1.1.6', text)
+            for game in ('Wrong Number', 'Think &amp; Flip', 'Textfall', 'Sprint', 'Key Ladder', 'Hidden Phrase', 'Number Hunt', 'Codebreaker'):
+                self.assertIn(game, text)
+
     def test_home_exposes_support(self):
         self.assertIn('href="/support/"', (ROOT / 'index.html').read_text())
 
