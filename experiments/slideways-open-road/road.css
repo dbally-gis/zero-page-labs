@@ -80,7 +80,9 @@ button:disabled{opacity:.5}
 .reportHead,#reviewList{display:flex;align-items:center;justify-content:space-between;gap:6px}
 #reviewList button{flex:1}
 #report button,#strip button{padding:9px 13px;font-size:13px}
-#report #watch,#report button[aria-pressed=true]{color:#122829;background:var(--gold)}
+#report #retryLesson::after{content:"R" / "";margin-left:7px;border:1px solid #12282966;border-radius:4px;padding:0 4px;font-size:11px}
+#report #watch::before{content:"▶" / "";margin-right:6px;font-size:10px}
+#report #retryLesson,#report button[aria-pressed=true]{color:#122829;background:var(--gold)}
 #findings dl{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ffffff15;border-radius:9px;overflow:hidden;margin:13px 0}
 #findings dl div{padding:8px 12px;background:#1e3739}
 #findings dt,#report small,#controls{color:#b4cbc7;font-size:12px}
@@ -99,7 +101,7 @@ nav[hidden]{display:none}
 .distance span{position:absolute;inset:0;background:#26625f;z-index:-1}
 .distance:first-of-type span{background:#775226}
 
-#report .buttons{position:sticky;bottom:-1px;background:#10272a;padding:6px 0;box-shadow:0 4px 0 #10272a}
+#report .buttons{flex-wrap:wrap;gap:7px;position:sticky;bottom:-1px;background:#10272a;padding:6px 0;box-shadow:0 4px 0 #10272a}
 #report button:disabled,#strip button:disabled{opacity:.55;cursor:default}
 @media(max-height:780px){#findings dl{margin:7px 0}#report .buttons{margin-top:6px}#report small{margin-top:5px}#report p{margin:7px 0}}
 

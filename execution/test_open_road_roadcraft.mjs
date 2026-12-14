@@ -109,6 +109,7 @@ test('Exam report navigates backward to a recorded parking fault',t=>{
    setAttribute(k,v){this.attributes[k]=v},showModal(){this.open=true},querySelector(){return null}}
  }
  const html=readFileSync(new URL('../experiments/slideways-open-road/drive.html',import.meta.url),'utf8')
+ assert.match(html,/<button id="retryLesson"[^>]*>Try again<\/button>\s*<button id="watch">Watch replay<\/button>/)
  for(const m of html.matchAll(/id="([^"]+)"/g))ids.set(m[1],element(m[1]))
  const get=id=>{assert.ok(ids.has(id),id);return ids.get(id)}
  const old={document:globalThis.document,requestAnimationFrame:globalThis.requestAnimationFrame,cancelAnimationFrame:globalThis.cancelAnimationFrame}
@@ -131,6 +132,7 @@ test('Exam report navigates backward to a recorded parking fault',t=>{
  assert.ok(Math.abs(book.spent-600)<.001)
  get('watch').onclick=()=>review.start()
  review.show(county.school,true)
+ assert.equal(get('retryLesson').textContent,'Restart exam')
  assert.ok(get('nextTask').hidden)
  assert.ok(!get('printDrive').hidden)
  get('findings').children.find(b=>b.tag==='button').click()

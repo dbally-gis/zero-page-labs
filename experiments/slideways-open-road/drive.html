@@ -122,13 +122,13 @@
 <label>Intensity<select id="intensity"></select></label>
 <div class="buttons"><button id="chanceRoad">Second Chance</button><button id="coachRoad">Personal coach</button><button id="pauseRoom">Cockpit</button></div>
 <div id="runStats"></div><div id="moments"></div>
-<div class="buttons"><button id="backWheel">Resume ↗</button><button id="lastClip">Replay incident</button><button id="rewind">Last 10 s</button></div>
+<div class="buttons"><button id="backWheel">Resume ↗</button><button id="lastClip">Watch incident</button><button id="rewind">Watch last 10 s</button></div>
 <div class="buttons"><select id="swapCar" aria-label="Vehicle for roadside service"></select><button id="pitStop">Repair &amp; refuel</button></div>
 <div class="buttons"><button id="anotherRoad">New drive</button><button id="finishRoad">End drive</button></div>
 </div>
 <p id="description">Pick up breakfast at Sunrise Diner and bring it home. Easy on the brakes once you’ve got the coffee.</p>
 <div id="stats"></div>
-<div class="buttons"><button id="go">Start drive ↗</button><button id="replay" hidden>Replay 10s</button></div>
+<div class="buttons"><button id="go">Start drive ↗</button><button id="replay" hidden>Watch last 10 s</button></div>
 <div class="buttons"><button id="assist">Lane assist on</button><button id="restart" hidden>New trip</button><button id="varyNow" hidden>New variation</button><button id="endSession">End session</button></div>
 <details id="setup"><summary id="setupLabel">Settings</summary>
 <div id="schoolOptions">
@@ -154,7 +154,7 @@
 <h2 id="summary"></h2><div id="reviewList"></div>
 <section id="journey" hidden></section><div id="findings"></div>
 <button id="targetPractice" hidden></button><button id="printDrive" hidden>Print report</button>
-<div class="buttons"><button id="watch">Replay</button><button id="compare">What if?</button><button id="retryLesson">Retry</button><button id="varyLesson">New variation</button></div>
+<div class="buttons"><button id="retryLesson" aria-keyshortcuts="R" title="Start this attempt over (R)">Try again</button><button id="watch">Watch replay</button><button id="compare">What if?</button><button id="varyLesson">New variation</button></div>
 <small>Simulation estimates. Cue time marks a scripted change. Input timing cannot measure attention or fitness to drive.</small>
 </section>
 <dialog class="lab" id="academy">

@@ -38,7 +38,6 @@ export function roadReport(s,line,jump){
  $('watch').disabled=!s.frames.length
  $('compare').hidden=true
  $('targetPractice').hidden=true
- $('retryLesson').textContent=book?'Restart exam':'Retry'
  $('varyLesson').textContent=book?'New exam':'New run'
  $('nextTask').hidden=!book||examSummary(book).finished
  $('printDrive').hidden=!book

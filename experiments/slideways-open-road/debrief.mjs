@@ -68,6 +68,7 @@ export function debrief(){
   }
   $('nextTask').hidden=$('printDrive').hidden=$('targetPractice').hidden=true
   $('compare').hidden=!!s.yard
+  $('retryLesson').textContent=s.book?'Restart exam':'Try again'
   if(s.book||s.road){
    roadReport(s,line,(part,clip,time)=>{
     s=part;index=clip;focusTime=time;$('watch').click()
@@ -100,7 +101,7 @@ export function debrief(){
      if(e.hit){focusTime=e.hitAt;if(!t.contact||t.contact.startsWith('parked-'))line('Next attempt',s.market.tip)}
      if(t.child){
       const child=document.createElement('button')
-      child.textContent='Replay from child height'
+      child.textContent='Watch from child height'
       child.onclick=()=>{focusTime=t.child.time;pointOfView=t.child.id;$('watch').click()}
       panel.append(child)
      }
@@ -112,7 +113,6 @@ export function debrief(){
    if(e.id==='hill')line('Rollback',Math.round(s.rollback*100)+' cm')
    line('View inputs',(s.left||0)+' left · '+(s.right||0)+' right · '+(s.mirrors||0)+' mirror selections')
    $('watch').disabled=false
-   $('retryLesson').textContent=s.lot?'Retry trip':'Retry maneuver'
    $('varyLesson').textContent=s.lot?'Another trip':s.market?'Different encounter':'New run'
    return
   }
@@ -169,7 +169,6 @@ export function debrief(){
   if(s.unsaved)line('Storage','Progress could not be saved in this browser.')
   $('compare').disabled=!s.frames.some(f=>f.time>=(e.cue??e.start)&&f.time<=e.end)
   $('compare').onclick=()=>reconstruction(s,e)
-  $('retryLesson').textContent=exam?'Retry drive':'Retry'
   $('varyLesson').textContent=s.surprise?'Next surprise':s.pressure?(s.complete&&!s.baseline?'Repeat under pressure':'New relaxed drive'):exam?'New drive':'New variation'
   $('watch').disabled=!s.frames.some(f=>f.time>=e.start&&f.time<=e.end)
  }
