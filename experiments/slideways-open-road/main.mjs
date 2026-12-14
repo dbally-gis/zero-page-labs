@@ -200,7 +200,7 @@ function profile(){
 $('academyBtn').onclick=()=>academy(()=>{tabs(false,true);startLesson()})
 $('profileBtn').onclick=()=>{profile();$('profile').showModal()}
 for(const [id,[name]] of Object.entries(catalog)){
- const label={trailing:'Anticipation',crest:'Visibility and weather',shoulder:'Observation and compound hazards',ball:'Hazard perception',dismissal:'County environments',peek:'Intersections and rail',text:'Distracted drivers',tail:'Defensive driving',tire:'Vehicle control'}[id]
+ const label=sections[id]
  if(label){group=document.createElement('optgroup');group.label=label;$('lesson').append(group)}
  group.append(new Option(name,id))
 }
@@ -621,7 +621,7 @@ function indicate(label){
  message(g,choose(g,label))
 }
 addEventListener('keydown',e=>{
- if(studio.open||roomSetup.open)return
+ if(studio.open||roomSetup.open||guide.open)return
  if(mode==='arcade'){
   if(e.key.toLowerCase()==='m'&&!e.repeat&&!e.metaKey)mute()
   else{if(sound&&audio?.state==='suspended')audio.resume();race.key(e)}
@@ -978,8 +978,25 @@ function driveFrame(now){
  }
  requestAnimationFrame(frame)
 }
+import {mountGuide,activities,sections} from './mode-guide.mjs'
+function launchActivity(item){
+ if(item.button){$(item.button).click();return}
+ if(item.scenario){$('scenario').value=item.scenario;tabs(true);startPractice();return}
+ $('session').value=item.session
+ if(item.lesson)$('lesson').value=item.lesson
+ if(item.minutes)$('examMinutes').value=String(item.minutes)
+ if(item.variant)$({yard:'maneuver',turns:'turnCase',pressure:'challenge'}[item.session]).value=item.variant
+ $('support').value='0'
+ tabs(false,true);startLesson()
+}
+const guide=mountGuide(launchActivity)
 screen('intro')
 const entry=new URLSearchParams(location.search).get('mode')
+if(entry==='guide'){
+ const id=new URLSearchParams(location.search).get('activity')
+ const item=activities.find(a=>a.id===id)
+ if(item)launchActivity(item)
+}
 if(entry==='free')explore()
 if(entry==='school')school('instruction')
 if(entry==='exam')school('mock')

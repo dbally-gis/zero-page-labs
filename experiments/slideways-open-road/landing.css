@@ -127,3 +127,41 @@ body:has(#riderReplay[open])>:not(#riderReplay,#world,#dash){visibility:hidden}
 .roomGrid button{font-size:13px;padding:8px;margin-top:7px}
 #trackingView{width:145px;transform:scaleX(-1)}
 #headOff{position:fixed;bottom:1vh;right:1vw;z-index:10;color:#92f6bc}
+
+/* Keep the center of the road clear while previewing a route. */
+.front:has(.routePreview) .postcard{top:13vh;bottom:auto}
+.front:has(.routePreview) .postcard strong{font-size:clamp(27px,2.4vw,46px)}
+.routePreview,#modeGuide{box-sizing:border-box;color:#fff9e9;background:#0b2229f5;border:1px solid #afcdc557;border-radius:14px;box-shadow:0 16px 48px #00111654;font:15px/1.45 system-ui,sans-serif;text-align:left}
+.routePreview{position:absolute;right:5vw;bottom:11vh;width:clamp(335px,28vw,430px);overflow:hidden}
+.routePreview div{padding:19px 22px}
+.routePreview small,#modeGuide h3{display:block;text-transform:uppercase;font:800 11px/1.4 system-ui;letter-spacing:.12em;color:#93e4cf}
+.routePreview strong{display:block;margin:5px 0;font:850 25px/1.12 system-ui;letter-spacing:-.04em}
+.routePreview p{margin:10px 0;font:15px/1.45 system-ui;color:#eff5f2;min-height:4.35em}
+.routePreview span{display:block;font:600 13px/1.45 system-ui;color:#bed3d2}
+.routePreview button,#modeGuide button,#modeGuide a{border:0;border-radius:0;background:none;color:inherit;cursor:pointer;text-align:left;text-decoration:none;font:700 15px/1.35 system-ui;margin:0;padding:0}
+.routePreview .findDrive{display:flex;align-items:center;gap:11px;padding:15px 22px;width:100%;color:#fff3ce;border-bottom:1px solid #ffffff30;background:#234148}
+.routePreview .browseMode{display:block;margin-top:18px;color:#ffd277}
+.routePreview .findDrive:hover,#modeGuide :is(button,a):hover{background:#28454d;color:#fff}
+.routePreview .browseMode:hover{text-decoration:underline}
+#modeGuide{width:min(920px,94vw);height:min(740px,90vh);max-height:none;margin:auto;position:fixed;inset:0;padding:22px 26px;background:#0d242b;overflow:hidden}
+#modeGuide[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:15px}
+#modeGuide::backdrop{background:#031419b8;backdrop-filter:blur(5px)}
+.guideHead{display:flex;justify-content:space-between;align-items:center}
+#modeGuide h2{margin:0;font:italic 900 32px/1 Arial,sans-serif;letter-spacing:-.045em;color:inherit}
+#modeGuide .guideHead button{font:26px/1 system-ui;text-align:center;width:36px;height:36px;border-radius:50%;background:#ffffff12}
+#modeGuide input{box-sizing:border-box;padding:12px 16px;width:100%;background:#06191f;border:1px solid #ffffff42;border-radius:8px;color:white;font:16px system-ui;margin:0}
+#modeGuide input::placeholder{color:#afc6c8}
+#modeGuide :focus-visible,.routePreview button:focus-visible{outline:2px solid #ffce68;outline-offset:-2px}
+.guideBody{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;min-height:0}
+.guideFilters,.guideResults{overflow:auto;overscroll-behavior:contain}
+#modeGuide .guideFilters button{display:flex;width:100%;align-items:center;justify-content:space-between;border-radius:6px;padding:12px 10px;font-size:14px}
+#modeGuide .guideFilters span{font-size:12px;opacity:.8}
+#modeGuide [aria-pressed=true]{background:#ffcb56;color:#112128}
+.guideMain{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
+#modeGuide [role=status]{font:600 13px system-ui;color:#bed3d2;padding:4px 12px 10px;border-bottom:1px solid #ffffff24}
+#modeGuide h3{margin:18px 12px 3px}
+#modeGuide .guideResults :is(a,button){position:relative;box-sizing:border-box;display:block;padding:11px 40px 12px 12px;width:100%;border-bottom:1px solid #ffffff1a;white-space:normal}
+.guideResults :is(a,button)::after{content:'↗';position:absolute;right:12px;top:12px;color:#ffd277}
+.guideResults span{display:block;color:#c2d5d6;font:400 14px/1.4 system-ui;margin-top:3px}
+@media(max-height:680px){.front:has(.routePreview) .postcard{display:none}.routePreview{bottom:12vh}.routePreview div{padding:12px 18px}}
+@media(max-width:800px){.routePreview{width:auto;right:4vw;top:10px;bottom:auto}.routePreview div{display:none}.routePreview .findDrive{padding:10px}.roadLanding .routePreview{top:auto;bottom:5px}.guideBody{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:8px}.guideFilters{display:flex}#modeGuide .guideFilters button{white-space:nowrap;gap:8px;width:auto}}

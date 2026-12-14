@@ -1,3 +1,4 @@
+import {mirrorLayout} from './driver-seat.mjs'
 import {cabins} from './ride.mjs'
 import {uk,lettering} from './driving-side.mjs'
 import {X,spur,towns} from './roadcraft.mjs'
@@ -231,9 +232,9 @@ export function cockpit(canvas){
    c.strokeStyle='#171f24';c.lineWidth=12;c.beginPath()
    c.roundRect((side<0?.014:.88)*w,h*.58,sw,sh,13);c.stroke()
   }
-  const mw=Math.min(256,w*.195)
-  box(w/2-14,0,28,18,2,'#1a2022')
-  c.strokeStyle='#161c1e';c.lineWidth=12;c.beginPath();c.roundRect((w-mw)/2-2,18,mw+4,mw/4+4,9);c.stroke()
+  const {mw,mh,center}=mirrorLayout(g,w,h)
+  box(center-14,0,28,18,2,'#1a2022')
+  c.strokeStyle='#161c1e';c.lineWidth=12;c.beginPath();c.roundRect(center-mw/2-2,18,mw+4,mh+4,9);c.stroke()
   c.strokeStyle='#566060';c.lineWidth=1;c.stroke()
  }
  return {draw,display}

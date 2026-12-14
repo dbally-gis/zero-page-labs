@@ -1,3 +1,4 @@
+import {driverAxis} from './driver-seat.mjs'
 import {cabins,handPose} from './ride.mjs'
 import {drivingGlove} from './close-detail.mjs'
 import {lettering} from './driving-side.mjs'
@@ -34,6 +35,10 @@ export function cabin(renderer,display){
  block(root,0,118,7,4450,12,10,trim,3)
  block(root,0,73,-15,493,253,74,rubber,34)
  block(root,501,91,4,270,202,39,rubber,16)
+ // Passenger side glovebox seam, recessed pull and matching outer air vent.
+ block(root,907,43,3,460,97,7,rubber,12)
+ block(root,907,42,6,454,92,6,leather,10)
+ block(root,903,74,11,103,12,6,trim,3)
  const rings=new T.Group();root.add(rings)
  for(const x of [-117,117]){
   add(rings,new T.TorusGeometry(76,3,10,76),trim,x,101,28)
@@ -70,6 +75,8 @@ export function cabin(renderer,display){
   add(vent,new T.CylinderGeometry(16,16,12,28),rubber,x,-64,9).rotation.x=Math.PI/2
   block(vent,x+4,-55,17,3,7,2,thread,1)
  }
+ const passengerVent=vent.clone()
+ passengerVent.position.set(795,142,25);root.add(passengerVent)
  const breakfast=new T.Group();root.add(breakfast)
  breakfast.position.set(-455,26,61)
  const paper=material(0xc49157)
@@ -90,7 +97,7 @@ export function cabin(renderer,display){
   cam.left=-innerWidth/(2*k);cam.right=-cam.left;cam.top=innerHeight/k;cam.updateProjectionMatrix()
   const {lat,pitch,bump}=motion(g)
   const [,accent,hide,metal,rise,weight]=cabins[g.vehicle]||cabins.sedan
-  root.position.set(-46-look*innerWidth*.61/k,rise-bump*152-pitch*90,0)
+  root.position.set((driverAxis-.5-look*.61)*innerWidth/k,rise-bump*152-pitch*90,0)
   leather.color.set(hide);trim.color.set(metal);thread.color.set(accent)
   rings.visible=!['van','coupe'].includes(g.vehicle)
   vent.scale.x=weight

@@ -45,7 +45,11 @@ test('Eye height, pillars, spray, lights and glass angle affect the visibility e
  assert.equal(sight(g).visible,false)
  g.actors[0].reflective=true
  assert.equal(sight(g).visible,true)
+ // The off-axis lens moved the passenger pillar farther right.
+ g.life.dark=false
  g.actors[0].x=74
+ assert.equal(sight(g).visible,true)
+ g.actors[0].x=97
  assert.equal(sight(g).reason,'Windshield pillar')
  g.life.look=-1.7
  assert.equal(sight(g).reason,'Outside view')

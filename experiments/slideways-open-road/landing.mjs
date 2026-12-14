@@ -1,4 +1,6 @@
 import {configureSide,uk} from './driving-side.mjs'
+import {mountGuide} from './mode-guide.mjs'
+mountGuide()
 configureSide(document.getElementById('drivingSide'))
 for(const a of document.querySelectorAll('a[href*="drive.html?"]')){
  const url=new URL(a.href)

@@ -5,6 +5,7 @@ import {chassis,panelGeometry,finish as lacquer} from './coachwork.mjs'
 import {trafficModel,residentRig} from './cedar-models.mjs'
 import {roadView} from './roadcraft-view.mjs'
 import {yardView} from './yard-view.mjs'
+import {eyeSide,forwardAxis,mirrorLayout,projectSeat} from './driver-seat.mjs'
 import {eyeHeight,verticalFov} from './sight.mjs'
 import {trainingView} from './training-view.mjs'
 import {district} from './district.mjs'
@@ -521,13 +522,14 @@ export function world(canvas,display,extension,cinematic=false){
   const p=g.walk||g,h=p.h
   cam.position.set(p.x,elevation(p.x,p.z)+(g.walk?1.67:eyeHeight(g))+bump,p.z)
   if(!g.walk&&!g.life.camera){
-   const lean=(g.life.lean||0)-.32
+   const lean=eyeSide(g.life)
    const back=g.life.back||0
    cam.position.x+=Math.cos(h)*lean-Math.sin(h)*back;cam.position.z+=Math.sin(h)*lean+Math.cos(h)*back
    cam.position.y+=g.life.headLift||0
   }
   const fov=verticalFov(cam.aspect,g.life.days?.zoom)
-  if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix()}
+  const seated=!g.walk&&!g.life.camera&&!g.observer&&!g.preview&&!g.roadsideImpact
+  projectSeat(cam,fov,seated?forwardAxis(look):.5)
   cam.rotation.set(g.walk?-.07:-.048+pitch+grade(g),-h-look,g.walk?0:roll,'YXZ')
   const view=g.walk?0:g.life.camera||0
   stream(p)
@@ -663,7 +665,7 @@ export function world(canvas,display,extension,cinematic=false){
    }
   }
   if(g.walk||view)return subject
-  const trip=g.yard?.id==='lot',lot=g.yard?.id==='market'||trip&&g.backCamera&&!g.life.check,backing=lot||!trip&&g.yard&&g.reverse
+  const {trip,lot,backing,mw,mh,center}=mirrorLayout(g,innerWidth,innerHeight)
   if(glass.width!==(lot?1024:512)){
    glass.setSize(lot?1024:512,lot?512:128)
    mirrorTime=-1
@@ -686,8 +688,7 @@ export function world(canvas,display,extension,cinematic=false){
   }
   windshield.needsUpdate=true
   renderer.autoClear=false;renderer.render(front,flat)
-  const mw=lot?Math.min(innerWidth*.53,innerHeight*.88,850):backing?Math.min(420,innerWidth*.31):g.life.check?Math.min(544,innerWidth*.42):Math.min(256,innerWidth*.195),mh=mw/(backing?2:4)
-  renderer.setViewport((innerWidth-mw)/2,innerHeight-20-mh,mw,mh)
+  renderer.setViewport(center-mw/2,innerHeight-20-mh,mw,mh)
   const mask=g.vehicle+'-'+rain+!!backing+lot+(trip&&lot?Math.round(g.steer*80)+'guides':'')
   if(mask!==previousMask){
    previousMask=mask
