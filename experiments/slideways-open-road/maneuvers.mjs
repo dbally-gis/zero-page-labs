@@ -13,7 +13,7 @@ export const drillsLow={
  three:['Three-point turn','Turn around between the curbs. Reverse at least once and return through the gold bay.'],
  blind:['Blind driveway','Back out past the vans. Stop in the gold bay facing the driveway.'],
  garage:['Parking garage','Turn right between the columns. Park nose first in gold.'],
- hill:['Hill start','Hold ↓ at release. Start up the slope and stop in gold.']
+ hill:['Hill start','Hold ↓ to prevent rollback. Release it and press ↑ to climb. Stop in the gold bay.']
 }
 export function yard(id,seed,vehicle,options={}){
  const g=lesson('practice','wheels',seed,0,vehicle),s=g.school

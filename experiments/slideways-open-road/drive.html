@@ -27,6 +27,7 @@
 <button id="blood" aria-pressed="true" title="Toggle blood and gore for hard traffic crashes and serious pedestrian or cyclist collisions">Blood effects on</button>
 <button id="sound" title="Sound (M)">Sound on</button>
 <button id="mapBtn">Map · J</button>
+<button id="showHelp" aria-keyshortcuts="?" hidden>Controls · ?</button>
 <button id="pause" hidden>Pause Ⅱ</button>
 </nav>
 <div class="front" id="driveHome">
@@ -112,8 +113,8 @@
 <div id="combo"></div>
 <canvas id="yardRadar" width="320" height="320" aria-label="Remaining targets, with moving cars in orange"></canvas>
 <div id="rev"><strong id="velocity"></strong>　BOOST <meter id="nitro" min="0" max="1"></meter></div>
-<div id="raceKeys">↑ Gas　 ↓ Brake / reverse　 ← → Steer　 Shift Boost　 Space Pause　 R Restart</div>
-<dialog id="raceBreak" class="lab"><small>MAYHEM　 /　 BREAKERS YARD</small><h2 id="raceTitle"></h2><p id="raceStats"></p><div class="buttons"><button id="raceResume">Resume</button><button id="raceAgain">Run again</button><button id="raceLeave">All modes</button></div></dialog>
+<div id="raceKeys">↑ Gas　 ↓ Brake / reverse　 ← → Steer　 Shift Boost　 Space Pause　 R Try again</div>
+<dialog id="raceBreak" class="lab"><small>MAYHEM　 /　 BREAKERS YARD</small><h2 id="raceTitle"></h2><p id="raceStats"></p><div class="buttons"><button id="raceResume">Resume</button><button id="raceAgain">Try again</button><button id="raceLeave">Exit to home</button></div></dialog>
 </section>
 <section id="menu">
 <div id="eyebrow">SPRING HOLLOW &nbsp; • &nbsp; TEXAS</div>
@@ -124,12 +125,12 @@
 <div id="runStats"></div><div id="moments"></div>
 <div class="buttons"><button id="backWheel">Resume ↗</button><button id="lastClip">Watch incident</button><button id="rewind">Watch last 10 s</button></div>
 <div class="buttons"><select id="swapCar" aria-label="Vehicle for roadside service"></select><button id="pitStop">Repair &amp; refuel</button></div>
-<div class="buttons"><button id="anotherRoad">New drive</button><button id="finishRoad">End drive</button></div>
+<div class="buttons"><button id="anotherRoad">New drive</button><button id="finishRoad">Exit to home</button></div>
 </div>
 <p id="description">Pick up breakfast at Sunrise Diner and bring it home. Easy on the brakes once you’ve got the coffee.</p>
 <div id="stats"></div>
 <div class="buttons"><button id="go">Start drive ↗</button><button id="replay" hidden>Watch last 10 s</button></div>
-<div class="buttons"><button id="assist">Lane assist on</button><button id="restart" hidden>New trip</button><button id="varyNow" hidden>New variation</button><button id="endSession">End session</button></div>
+<div class="buttons"><button id="assist">Lane assist on</button><button id="restart" hidden>New trip</button><button id="varyNow" hidden>New variation</button><button id="endSession">Exit to home</button></div>
 <details id="setup"><summary id="setupLabel">Settings</summary>
 <div id="schoolOptions">
 <label>Session<select id="session"><option value="instruction">Instruction · live coaching</option><option value="practice">Practice · feedback afterward</option><optgroup label="Roadcraft"><option value="turns">Turning · choose a gap</option><option value="freeway">I-17 · freeway journey</option><option value="mock">Mock driving exam</option></optgroup><option value="yard">Vehicle mastery · low speed</option><option value="pressure">Under pressure · two drives</option><option value="focus">My practice · 5 minutes</option><option value="saturday">Saturday morning · 4 stops</option><option value="county">County exam · 20 minutes</option><option value="final">Independent drive · 30 minutes</option><option value="assessment">Assessment · unannounced hazards</option></select></label>
@@ -146,15 +147,15 @@
 <div id="startRow"><label for="departure">Start from</label><select id="departure"><option value="">Current location</option></select><label id="parkingChoice" hidden><input type="checkbox" id="parkHere"> Start parked at the stop</label></div><div id="picker"><label>Trip<select id="job"></select></label><label>Vehicle<select id="vehicle"></select></label></div>
 <div class="buttons" id="setupLinks"><button id="academyBtn">Academy</button><button id="profileBtn">Progress</button></div>
 </details>
-<div id="resumeNote"></div><p id="help">↑ Gas &nbsp; ↓ Brake &nbsp; ← → Steer &nbsp; B Reverse<br>Z Left · X Right · V Straight · J Map<br>C Adaptive cruise &nbsp; Shift + ↓ Gentle brake<br>Hold Q / E to look &nbsp; W Wipers &nbsp; R Reset lane<br>F Get out &nbsp; H High beams &nbsp; G Horn<br>K View · N Radio · I Season · P Photo · Y Album<br>U Gazette · Space Pause · A Assist · ? More</p>
+<div id="resumeNote"></div><p id="help">↑ Gas &nbsp; ↓ Brake &nbsp; ← → Steer &nbsp; B Reverse<br>Z Left · X Right · V Straight · J Map<br>C Adaptive cruise &nbsp; Shift + ↓ Gentle brake<br>Hold Q / E to look &nbsp; W Wipers &nbsp; R Recenter car<br>F Get out &nbsp; H High beams &nbsp; G Horn<br>K View · N Radio · I Season · P Photo · Y Album<br>U Gazette · Space Pause · A Assist · ? Controls while driving</p>
 </section>
 <section id="report" hidden aria-label="Driving report">
-<div class="reportHead"><b id="verdict"></b><button id="closeReport">Menu</button></div>
+<div class="reportHead"><b id="verdict"></b><button id="closeReport">Drive settings</button></div>
 <button id="nextTask" hidden></button>
 <h2 id="summary"></h2><div id="reviewList"></div>
 <section id="journey" hidden></section><div id="findings"></div>
 <button id="targetPractice" hidden></button><button id="printDrive" hidden>Print report</button>
-<div class="buttons"><button id="retryLesson" aria-keyshortcuts="R" title="Start this attempt over (R)">Try again</button><button id="watch">Watch replay</button><button id="compare">What if?</button><button id="varyLesson">New variation</button></div>
+<div class="buttons"><button id="retryLesson" aria-keyshortcuts="R" title="Start this attempt over (R)">Try again</button><button id="watch">Watch replay</button><button id="compare">Test braking</button><button id="varyLesson">New variation</button></div>
 <small>Simulation estimates. Cue time marks a scripted change. Input timing cannot measure attention or fitness to drive.</small>
 </section>
 <dialog class="lab" id="academy">
@@ -180,12 +181,12 @@
 <div class="reportHead"><b>DRIVING LESSONS / LOCAL RECORD</b><button onclick="this.closest('dialog').close()">Close</button></div>
 <h2>Learning record</h2><p id="recordSummary"></p><div id="skillList"></div>
 <section class="practicePlan"><strong id="focusTitle"></strong><p id="focusReason"></p><button id="viewLog">Personal instructor · Progress &amp; print</button> <button id="practiceNow">Set up 5 minutes ↗</button></section>
-<p id="recommendation"></p><button id="nextLesson">Practice next</button> <button id="erase">Reset record</button>
+<p id="recommendation"></p><button id="nextLesson">Practice next</button> <button id="erase">Erase driving history</button>
 <small>Manual observations from up to 60 recent sessions in this browser. Mark cues with F to track recognition. Practice estimates only.</small>
 </dialog>
 <dialog id="sandbox" class="lab">
 <div class="reportHead"><b>RECONSTRUCTION / OVERHEAD</b><button onclick="this.closest('dialog').close()">Back to report</button></div>
-<h2>What if?</h2>
+<h2>What if I braked differently?</h2>
 <div class="reportHead"><button id="holdSpeed">Hold approach speed</button><button id="firstVisible">First visible frame</button></div>
 <div class="reportHead"><button id="splitView" aria-pressed="true">Split view</button><button id="prevFrame">‹ Frame</button><button id="nextFrame">Frame ›</button><button id="rate">½ speed</button></div>
 <div class="legend"><b>Recorded</b><b>Trial</b><b>Traffic</b><span id="testTime"></span></div>
@@ -199,13 +200,16 @@
 <div id="strip" hidden>
 <div class="reportHead"><strong id="moment"></strong><span id="controls"></span></div>
 <input aria-label="Replay time" type="range" step="0.01" min="0" id="seek">
-<div class="reportHead"><button id="playClip">Play</button><button id="cueFrame">First cue</button><button id="reactionFrame">Input</button><button id="earlier">‹</button><button id="later">›</button><button id="angle">Chase</button><button id="backReport">Report</button></div>
+<div class="reportHead"><button id="playClip">Play</button><button id="cueFrame">First cue</button><button id="reactionFrame">My response</button><button id="earlier" aria-label="Previous frame" title="Previous frame">‹</button><button id="later" aria-label="Next frame" title="Next frame">›</button><button id="angle">Chase</button><button id="backReport">Back to report</button></div>
 </div>
 <aside id="shop" hidden><div id="shopKicker"></div><h2 id="place"></h2><p id="talk"></p><div id="offers"></div><p id="balance"></p><small>Arrow keys · Walk around indoors</small><button id="leave">F &nbsp; Step outside</button></aside>
 <dialog id="outing"><canvas id="viewfinder" width="660" height="430"></canvas><p id="hint" aria-live="polite"></p><button id="action"></button> <button onclick="this.parentNode.close()">Back</button></dialog>
 <dialog id="paper"><div class="mast"><span id="stamp"></span><button id="fold">Close ×</button></div><h2>The Cedar Gazette</h2><div id="columns"></div><div id="ledger"></div><button id="fronts"></button></dialog>
 <dialog id="album"><button onclick="this.parentNode.close()">Close ×</button><h2>County album</h2><p>Last 12 photos · select to download</p><div id="photos"></div></dialog>
-<aside id="manual" hidden><strong>At the wheel</strong><p>↑ Accelerate · ↓ Brake · B Reverse<br>← → Steer · A Change assistance<br>Z / X Signal & turn · V Straight<br>H High beams · W Wipers · G Horn<br>L Hazard lights · [ ] Mirror angle<br>Q / E Look · C Adaptive cruise<br>J Map · T Conditions · M Sound</p><strong>Cedar County</strong><p>K Camera · P Photo · Y Album<br>N Radio · O Window · I Season<br>D Wash glass · R Repair flat when parked<br>U Gazette · − / + Field of view<br>1 / 2 Seat height · Shift Jog · E Greet</p><strong>Around town</strong><p>Stop and press F to step out. Use the arrow keys to walk and turn. E enters a nearby stop. F returns you to the car.</p><strong>Practice</strong><p>Brake for hazards yourself. R retries. Space pauses. Select Town to return to your saved car.</p><button id="closeHelp">Close · ?</button></aside>
+<dialog id="manual" aria-labelledby="manualTitle">
+<div class="reportHead"><strong id="manualTitle"></strong><button id="closeHelp">Back to pause · Esc</button></div>
+<dl id="controlList"></dl><button id="resumeHelp" autofocus>Resume driving</button>
+</dialog>
 <aside id="board"  hidden>
 <div class="mapTop"><b>Cedar County</b><button id="closeMap">Close ×</button></div>
 <canvas width="1160" height="1200" id="atlas" aria-label="Cedar County road map"></canvas>
@@ -215,6 +219,6 @@
 </aside>
 <div id="mission" hidden><strong id="destination"></strong><div id="cue"></div></div>
 <div id="toast" hidden role="status"></div>
-<footer id="keys" hidden>↑ Gas　 ↓ Brake　 ← → Steer　 Z / X Turn　 J Map　 F Get out　 ? Help</footer>
+<footer id="keys" hidden>↑ Gas　 ↓ Brake　 ← → Steer　 Z / X Turn　 J Map　 F Get out　 ? Controls</footer>
 <script type="module" src="main.mjs"></script>
 </body></html>

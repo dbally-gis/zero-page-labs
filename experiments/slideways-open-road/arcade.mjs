@@ -53,7 +53,10 @@ export function arcade(render,getAudio){
  function key(e){
   if(e.metaKey||e.ctrlKey||e.altKey)return
   const k=e.key.toLowerCase()
-  if(dialog.open)return
+  if(dialog.open){
+   if(k==='r'&&!e.repeat){e.preventDefault();start()}
+   return
+  }
   if(['arrowup','arrowdown','arrowright','arrowleft',' ','shift','escape','r'].includes(k))e.preventDefault()
   if(k===' '||k==='escape'){if(!e.repeat)pause();return}
   if(k==='r'){if(!e.repeat)start();return}

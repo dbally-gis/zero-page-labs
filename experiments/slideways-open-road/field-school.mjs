@@ -61,7 +61,7 @@ export function outcome(g,guess){
  if(g.school.done)return g.school.event.reason+' · Try again'
  if(Math.abs(g.v)>.03)return 'Stop before measuring.'
  if(id==='line')return cm(d)+(d<0?' past the line':' short of the line')+(Math.abs(g.x-g.yard.origin.x)>1.5?' · Outside the lane':'')
- if(g.yard.offCourse)return 'Outside the gate course · Restart to try again'
+ if(g.yard.offCourse)return 'Outside the gate course · Press R to try again'
  return d>0?'Rear bumper still '+cm(d)+' short of the finish':'Cleared · Tightest gap '+cm(g.school.event.gap)
 }
 // Plan view at ground level. Trace each ray to the first parked vehicle.

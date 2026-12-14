@@ -38,7 +38,7 @@ export function roadReport(s,line,jump){
  $('watch').disabled=!s.frames.length
  $('compare').hidden=true
  $('targetPractice').hidden=true
- $('varyLesson').textContent=book?'New exam':'New run'
+ $('varyLesson').textContent=book?'New exam':'New variation'
  $('nextTask').hidden=!book||examSummary(book).finished
  $('printDrive').hidden=!book
  if(book){
@@ -57,7 +57,7 @@ export function roadReport(s,line,jump){
     else button($('findings'),label,()=>jump(part,clip,time))
    }
   }
-  if(!finished)$('nextTask').textContent='Continue · '+(book.parts.length+1)+' of '+book.tasks.length
+  if(!finished)$('nextTask').textContent='Next task · '+(book.parts.length+1)+' of '+book.tasks.length
   line('Conditions',fleet[book.vehicle].name+' · '+({1:'Midday',2:'Rain',4:'Golden hour'})[book.weather]+' on the road')
   line('Faults',totals.Critical+' critical · '+totals.Serious+' serious · '+totals.Minor+' minor')
   line('Practice target','Finish each task with no serious or critical faults and fewer than five minor faults. Simulated exercise only. No licensing result.')

@@ -291,7 +291,7 @@ export function practiceLoop({current,enter,leave,assistance,speak}){
   begin(state,settings.weather,settings.wipers)
   trialEnd=first.end
   panel('SECOND CHANCE　 /　 LIVE CONTROLS','Take the wheel again',mph(state.v)+' mph · '+(first.end-state.elapsed).toFixed(1)+' seconds to the original endpoint. Use the arrow keys to steer, brake or accelerate.',done,'question')
-  button('Start retry',close)
+  button('Start driving',close)
  }
  function tryTransfer(skill){
   const from=current().edge
@@ -312,7 +312,7 @@ export function practiceLoop({current,enter,leave,assistance,speak}){
   const play=compare(body,isRetry?[first,run]:[run])
   element(body,'small','Estimated gaps in this simulation. Only the first attempt on each new road counts toward your coach history.')
   button('Different road',()=>tryTransfer(skill))
-  button('Same approach',again);button('Play trace',play);button('Finish',done)
+  button('Try again',again);button('Watch path',play);button('Finish',done)
  }
  function report(){
   const run=drill.finish(),isRetry=!!first
@@ -332,7 +332,7 @@ export function practiceLoop({current,enter,leave,assistance,speak}){
   panel(isRetry?'SECOND CHANCE　 /　 MATCHED TIMELINE':'SPOT THE DANGER　 /　 '+(quiz.correct?'CORRECT PREDICTION':'REVIEW'),title,tip||'Compare the timing of your brake input and the space you left.',done)
   const play=compare(body,runs)
   element(body,'small','Schematic view · Estimated gaps to nearby road users and obstacles. '+(isRetry?'Both clocks start together. The shorter run holds its last frame.':'Red lights show braking.'))
-  button('Try again',again);button(isRetry?'Play both':'Play trace',play)
+  button('Try again',again);button(isRetry?'Watch both paths':'Watch path',play)
   const skill=quiz?skillFor(questions[quiz.index][0]):first.skill
   if(skill)button('Try a new road',()=>tryTransfer(skill))
   if(quiz)button('Next scene',next)
@@ -350,7 +350,7 @@ export function practiceLoop({current,enter,leave,assistance,speak}){
   const select=body.querySelector('select')
   select.value='brake';select.onchange()
   element(body,'small','The line to the pedestrian turns green when the view clears. This example leaves your coach record unchanged.')
-  button('Play both',play);button('Finish',close)
+  button('Watch both paths',play);button('Finish',close)
  }
  $('newRoad').onclick=()=>{
   panel('NEW ROAD　 /　 NO PROMPTS','Choose a skill','A ten-second drive with no hints. Watch the traffic ahead and decide when to react.',close,'question')
@@ -377,7 +377,7 @@ export function practiceLoop({current,enter,leave,assistance,speak}){
   element(body,'small','Counts contacts, close calls and missed predictions. '+(saved?'Last 24 outcomes on this device only.':'Device storage unavailable. This session only.'))
   button('Try a new road',()=>tryTransfer(focus?.skill||log.at(-1)?.skill||'space'))
   button('Back to pause',close)
-  if(log.length)button('Reset coach',()=>{log=[];persist();delete current().roam.focus;close()})
+  if(log.length)button('Erase coach history',()=>{if(!confirm('Erase your personal coach history in this browser?'))return;log=[];persist();delete current().roam.focus;close()})
  }
  return {
   get active(){return !!drill},get open(){return dialog.open},pause,

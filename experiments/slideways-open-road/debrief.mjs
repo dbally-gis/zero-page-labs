@@ -1,3 +1,4 @@
+import {variationLabel} from './control-guide.mjs'
 import {roadReport,practiceRows} from './road-report.mjs'
 import {pathChart} from './maneuvers.mjs'
 import {fleet} from './town.mjs'
@@ -68,7 +69,9 @@ export function debrief(){
   }
   $('nextTask').hidden=$('printDrive').hidden=$('targetPractice').hidden=true
   $('compare').hidden=!!s.yard
+  $('varyLesson').hidden=!variationLabel(s)
   $('retryLesson').textContent=s.book?'Restart exam':'Try again'
+  $('retryLesson').title=s.book?'Restart the entire exam (R)':'Repeat this drive (R)'
   if(s.book||s.road){
    roadReport(s,line,(part,clip,time)=>{
     s=part;index=clip;focusTime=time;$('watch').click()
@@ -113,7 +116,7 @@ export function debrief(){
    if(e.id==='hill')line('Rollback',Math.round(s.rollback*100)+' cm')
    line('View inputs',(s.left||0)+' left · '+(s.right||0)+' right · '+(s.mirrors||0)+' mirror selections')
    $('watch').disabled=false
-   $('varyLesson').textContent=s.lot?'Another trip':s.market?'Different encounter':'New run'
+   $('varyLesson').textContent=variationLabel(s)
    return
   }
   if(s.pressure){
@@ -200,10 +203,13 @@ export function debrief(){
   start(){
    const e=s.results[index]
    if(s.market)camera=pointOfView?6:s.lot?5:0
+   else if(camera>4)camera=2
    $('seek').min=e.start;$('seek').max=e.end
    $('cueFrame').textContent=s.lot?'Closest gap':s.market?'First movement':s.road?'Closest gap':e.manual?'Your mark':'First cue'
    $('cueFrame').disabled=s.lot?e.closest==null:!s.road&&e.cue===null&&!e.manual
-   $('reactionFrame').disabled=e.response===null
+   $('reactionFrame').disabled=e.response==null||e.cue==null
+   $('reactionFrame').hidden=$('reactionFrame').disabled
+   $('cueFrame').hidden=$('cueFrame').disabled
    seek((focusTime??e.markTime??e.cue??e.start)-1.8);playing=true
   },
   frame(dt){
@@ -216,6 +222,7 @@ export function debrief(){
    const t=at-(e.cue??e.start)
    $('seek').value=at
    $('playClip').textContent=playing?'Pause':'Play'
+   $('angle').title='Switch camera (K)'
    $('angle').textContent=['Driver','','Chase','Witness','Other vehicle','Overhead','Their view'][camera]+' · K'
    $('moment').textContent=(e.manual?'Your mark · '+(at-e.markTime).toFixed(2)+' s':s.yard||s.road?seconds(at):e.cue===null?'Approach':Math.abs(t)<.08?'FIRST CUE':(t<0?'Before cue · ':'After cue · ')+seconds(Math.abs(t)))
    $('controls').textContent=[mph(Math.abs(f.v))+' mph',f.brake?'Brake':f.reverse?'Reverse':f.gas?'Gas':'Coast',f.turn?'Steer':'',f.life.autoBrake?'Auto brake':'',Math.abs(f.life.guide)>.0001?'Auto steer':'',f.life.abs?'ABS':''].filter(Boolean).join(' · ')

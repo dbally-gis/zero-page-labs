@@ -35,22 +35,24 @@ export function fieldSchool(draw,render,exit){
   el.innerHTML=`<div class="fieldTop"><button id="leave93">‹ Home</button>
   <select id="station93" aria-label="Exercise">${ids.map(k=>`<option value="${k}">${stations[k][0]}</option>`).join('')}</select>
   <select id="car93" aria-label="Vehicle">${vehicles.map(k=>`<option value="${k}">${k.toUpperCase()}</option>`).join('')}</select>
-  <button id="next93">Next →</button></div>
+  <button id="next93">Next exercise →</button></div>
   <div class="fieldPrompt"><strong>${study?'The Invisible World':'Know Your Car'}</strong> · ${stations[id][1]}</div>
   <aside id="map93" hidden></aside>
   <div class="fieldBottom"><output id="msg93" aria-live="polite"></output>
-  <small>↑ Gas · ↓ Brake · ← → Steer · B Reverse · Q / E Look · Space Pause</small><br>
+  <small>↑ Gas · ↓ Brake · ← → Steer · Hold B to reverse · Q / E Look · Space Pause · R Try again</small><br>
   ${study?`<label>Lean <input type="range" id="lean93" min="-50" max="50" value="0"></label>
   <label>Side mirrors <input type="range" id="angle93" min="-12" max="22" value="0"></label>
   <button id="turn93">Shoulder check</button><button id="show93">Reveal overhead</button>`:
   measured?'<button id="show93">Measure</button>':
   '<label>Gap in cm <input id="guess93" type="number" min="0" max="9999" required></label><button id="show93">Check estimate</button>'}
-  <button id="reset93">Restart</button></div>`
+  <button id="reset93">Try again</button>
+  ${id==='bumper'||id==='flank'?'<button id="gap93">New gap</button>':''}</div>`
   const car=get('car93'),station=get('station93'),show=get('show93'),map=get('map93'),msg=get('msg93')
   car.value=vehicle;station.value=id
   car.onchange=station.onchange=()=>start(station.value,car.value)
   get('next93').onclick=()=>start(ids[(ids.indexOf(id)+1)%ids.length],vehicle)
-  get('reset93').onclick=()=>{seed=Math.random();start(id,vehicle)}
+  get('reset93').onclick=()=>start(id,vehicle)
+  if(get('gap93'))get('gap93').onclick=()=>{seed=Math.random();start(id,vehicle)}
   get('leave93').onclick=close
   function reveal(){
    const info=study?visibleFrom(g):null
@@ -85,8 +87,10 @@ export function fieldSchool(draw,render,exit){
  }
  addEventListener('keydown',e=>{
   if(!g)return
+  if(e.metaKey||e.altKey||e.ctrlKey)return
   if(e.key==='Escape'){close();return}
   if(e.target.matches('input,select')){if(e.key==='Enter'&&e.target.id==='guess93')get('show93').click();return}
+  if(e.code==='KeyR'){if(!e.repeat)get('reset93').click();return}
   if(e.code==='KeyQ'||e.code==='KeyE'){
    if(e.repeat)return
    const a=axis*(e.code==='KeyQ'?-1:1)*2.02
@@ -107,7 +111,7 @@ export function fieldSchool(draw,render,exit){
    const input={turn:axis*(has('ArrowRight')-has('ArrowLeft')),gas:has('ArrowUp'),brake:has('ArrowDown'),reverse:has('KeyB')}
    while(dt>0){const step=Math.min(dt,1/90);move(g,input,step);dt-=step}
    if(g.school.done){
-    keys.clear();get('msg93').textContent=g.school.event.reason+' · Restart to try again'
+    keys.clear();get('msg93').textContent=g.school.event.reason+' · Press R to try again'
     refreshMap()
    }else if(g.v){
     if(!g.focusActor)get('map93').hidden=true

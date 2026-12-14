@@ -47,7 +47,7 @@ export function surroundSchool(draw,render,exit){
  <div><span>Driver view</span> · <span>Mirrors</span><small>Estimated coverage</small></div></div>
  <div class="surFoot"><output aria-live="polite"></output>
  <div><span></span> <button data-turn>Look ${side}</button> <button data-pause>Pause</button>
- <button data-auto aria-pressed="false">Pause at blind spot</button> <button data-zones aria-pressed="true">Sight zones</button> <button data-reset>Restart</button></div></div>`
+ <button data-auto aria-pressed="false">Pause at blind spot</button> <button data-zones aria-pressed="true">Sight zones</button> <button data-reset>Try again</button></div></div>`
  const get=q=>root.querySelector(q)
  const car=get('select')
  let mode='parking'
@@ -61,7 +61,7 @@ export function surroundSchool(draw,render,exit){
   root.hidden=false;document.body.classList.add('fieldActive')
   auto.hidden=mode!=='cyclist'
   g.surround.autoPause=auto.getAttribute('aria-pressed')==='true'
-  get('.surFoot span').textContent='↑ Gas · ↓ Brake · ← → Steer · B Reverse · Q / E Look'
+  get('.surFoot span').textContent='↑ Gas · ↓ Brake · ← → Steer · Hold B to reverse · Q / E Look · Space Pause'
   get('[data-home]').focus({preventScroll:true})
  }
  function close(){g=null;keys.clear();root.hidden=true;document.body.classList.remove('fieldActive');exit()}
@@ -75,7 +75,7 @@ export function surroundSchool(draw,render,exit){
  }
  function describe(){
   const s=g.surround
-  if(g.school.done)return (g.school.event.reason||'Stopped')+' · Restart to try again.'
+  if(g.school.done)return (g.school.event.reason||'Stopped')+' · Press R to try again.'
   if(s.frozen&&g.yard.subject&&cycleState(g)==='shoulder')return 'There they are! Compare the side window with the circle above.'
   if(s.frozen)return 'Paused · Space to resume'+(s.mode==='cyclist'&&g.yard.subject&&cycleState(g)==='hidden'?' · Try a shoulder check with '+key:'')
   if(s.parked)return 'Nicely parked! Compare your space on each side or drive out again.'
@@ -104,8 +104,10 @@ export function surroundSchool(draw,render,exit){
  zones.onclick=()=>{show=!show;zones.setAttribute('aria-pressed',String(show));get('.surFeed div').hidden=!show;dirty=true}
  addEventListener('keydown',e=>{
   if(!g)return
+  if(e.metaKey||e.ctrlKey||e.altKey)return
   if(e.key==='Escape'){close();return}
   if(e.target.matches('select'))return
+  if(e.code==='KeyR'){if(!e.repeat)start();return}
   if(!['Space','KeyB','KeyQ','KeyE','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))return
   e.preventDefault()
   if(e.repeat)return
@@ -139,8 +141,9 @@ export function surroundSchool(draw,render,exit){
   say(caption,describe())
   say(get('.surFeed span:last-of-type'),g.reverse?'Rear + sides':'Mirrors')
   say(turn,g.life.look?'Face forward':'Look '+side)
+  get('[data-reset]').hidden=g.school.done
   say(pause,g.school.done?'Try again':s.frozen?'Resume':'Pause')
-  const state=s.frozen?'PAUSED':g.reverse||g.v<-.01?'REVERSE':'FREE DRIVE'
+  const state=g.school.done?'STOPPED':s.frozen?'PAUSED':g.reverse||g.v<-.01?'REVERSE':'FREE DRIVE'
   say(get('.surFeed strong'),state+' · '+Math.round(Math.abs(g.v)*2.237)+' MPH · FRONT ↑')
   draw(g,'Noon',g.life.look,false,0,false)
   render(g,'Noon',g.life.look,false)

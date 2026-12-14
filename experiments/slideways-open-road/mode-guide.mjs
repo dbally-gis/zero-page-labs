@@ -133,7 +133,7 @@ export function mountGuide(launch){
    add(detail,'p',area?.skills||(item.group==='exam'?'Observation · Road position · Independent decisions':item.id==='focus'?'Skills from your recent drives':'Scanning · Anticipation · Reaction time'))
   }
   if(item.lesson){
-   add(detail,'p','The car starts in motion. Use ↑ for gas, ↓ to brake and ← → to steer.','guideKeys')
+   add(detail,'p','Start in motion. ↑ Gas · ↓ Brake · ← → Steer · F Mark a hazard · ? Controls','guideKeys')
    launchLink(item,'Start with coaching')
    launchLink(item,'Practice without hints',true)
   }else{
@@ -196,7 +196,7 @@ export function mountGuide(launch){
    add(filters,'h3',history.length?'Welcome back':'New to Open Road?')
    add(filters,'p',history.length?'Your suggested lesson uses your recent skill scores. My practice builds a five-minute drive from your history.':'Start slowly in the diner queue. Then try a coached lesson or watch a hazard unfold.')
    add(filters,'button','I want to improve ›').onclick=()=>change(1)
-   add(filters,'button','Surprise me ›').onclick=()=>change(2,'drive')
+   add(filters,'button','Just Drive ›').onclick=()=>change(2,'drive')
   }else{
    for(const [id,[name]] of Object.entries(modes))filter(name,matches('',id).length,id,()=>change(2,id))
    if(page===2)add(filters,'p',modes[group][2])

@@ -54,7 +54,7 @@ export function specialHUD(g){
   const local=neighbors.findIndex((_,i)=>{const a=schedule(g,i);return !a.away&&dist(g.walk,a.position)<4.5})
   if(local!==-1&&(!id||dist(g.walk,places[id])>=8))$('cue').textContent='E · Say hello to '+neighbors[local][0]
  }
- $('keys').textContent=g.walk?'↑ ↓ Walk　 ← → Turn　 F Back to car':(l.result?'R Try again　 Space Menu':'↑ Gas　 ↓ Brake　 ← → Steer　 B Reverse　 R Try again　 Space Menu')
+ $('keys').textContent=g.walk?'↑ ↓ Walk　 ← → Turn　 F Back to car':(l.result?'R Try again　 Space Options':'↑ Gas　 ↓ Brake　 ← → Steer　 B Reverse　 R Try again　 Space Pause')
  return true
 }
 export function roadSound(audio){

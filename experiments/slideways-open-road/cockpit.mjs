@@ -129,7 +129,7 @@ export function cockpit(canvas){
   text('CEDAR COUNTY',0,-38,9,dim)
   box(-117,48,234,41,9,'#233f3f')
   text(g.school?.final&&dest?(g.school.mode==='saturday'&&pin==='fuel'?'RX LOCKER':dest.label):g.sessionLabel|| (g.life?.practice?'PRACTICE':dest?.label||'FREE DRIVE'),-103,69,13,ivory,'left')
-  if(!dest){text(g.roam?'J  REPLAY':g.sessionLabel?'':g.life?.practice?'R  RETRY':'J  MAP',103,69,14,amber,'right');return}
+  if(!dest){text(g.roam?'J  WATCH CLIP':g.sessionLabel?'':g.life?.practice?'R  TRY AGAIN':'J  MAP',103,69,12,amber,'right');return}
   text(dist< -8?'REVERSE':Math.abs(dist)<8?'STOP':dist>161? (dist/1609).toFixed(1)+' mi':Math.round(dist*3.281)+' ft',103,69,17,amber,'right')
  }
  function draw(g,mode,look,wipers,assist,graphic){

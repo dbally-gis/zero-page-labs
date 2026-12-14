@@ -1,3 +1,4 @@
+import {controlsFor,variationLabel} from './control-guide.mjs'
 import {surroundSchool} from './surround-ui.mjs'
 import {fieldSchool} from './field-ui.mjs'
 import {openLog} from './practice-log.mjs'
@@ -95,7 +96,7 @@ function frontState(){
 }
 function home(){
  if(mode==='arcade'){race.stop();$('smash').hidden=true;document.body.classList.remove('racing')}
- tabs(false);homeMenu=true;$('manual').hidden=true;screen('intro')
+ tabs(false);homeMenu=true;$('manual').close();screen('intro')
 }
 function mayhem(){
  document.title='Mayhem — Breakers Yard | Open Road'
@@ -198,8 +199,8 @@ function profile(){
  $('nextLesson').onclick=()=>{
   $('profile').close();$('lesson').value=id;$('session').value='instruction';$('support').value='0';tabs(false,true);startLesson()
  }
- $('erase').textContent='Reset record'
- $('erase').onclick=()=>{if($('erase').textContent==='Confirm reset'){resetProfile();profile()}else $('erase').textContent='Confirm reset'}
+ $('erase').textContent='Erase driving history'
+ $('erase').onclick=()=>{if($('erase').textContent==='Confirm erase'){resetProfile();profile()}else $('erase').textContent='Confirm erase'}
 }
 $('academyBtn').onclick=()=>academy(()=>{tabs(false,true);startLesson()})
 $('profileBtn').onclick=()=>{profile();$('profile').showModal()}
@@ -278,7 +279,7 @@ const loop=practiceLoop({
  enter(state,sky,rain){
   const restore={g,weather,wipers,mode,homeMenu}
   g=state;weather=sky;wipers=rain;homeMenu=false;acc=0
-  $('manual').hidden=true
+  $('manual').close()
   $('weather').hidden=$('mapBtn').hidden=true
   audioStart();screen('drive')
   return restore
@@ -295,7 +296,7 @@ function roll(){
  loop.start(g)
  weather=0;wipers=climate(conditions[weather],0,g.life).rain
  schoolMenu=practiceMenu=homeMenu=false
- $('manual').hidden=true;acc=0;replayClip=null
+ $('manual').close();acc=0;replayClip=null
  $('weather').hidden=$('mapBtn').hidden=true
  audioStart();screen('drive')
 }
@@ -338,7 +339,7 @@ function simpleMenu(){
  $('title').textContent=r?'Drive paused':'Open Road'
  $('eyebrow').textContent=r?edges[g.edge].road.name.toUpperCase()+'  /  '+climate(conditions[weather],g.elapsed,g.life).clock:'SLIDEWAYS   /   CEDAR COUNTY'
  $('description').textContent=r?fleet[g.vehicle].name+' · '+Math.round(100*(g.life.damage||0))+'% damage · '+Math.ceil(g.life.fuel)+'% fuel':'Take the wheel. The weather changes, the traffic has a mind of its own and a quiet street can surprise you.'
- $('help').innerHTML='↑ Gas · ↓ Brake · ← → Steer · Z / X Signal · Space Pause<br>Q / E Look · H Beams · W Wipers · D Defrost · K Camera · R Recenter'+(r?'<br>V Straight · B Reverse · Y Mirrors · J Watch replay · Stop for roadside service':'')
+ $('help').innerHTML='↑ Gas · ↓ Brake · ← → Steer · Z / X Signal · Space Pause<br>Q / E Look · H Beams · W Wipers · D Defrost · K Camera · R Recenter'+(r?'<br>V Straight · B Reverse · Y Mirrors · J Watch replay · C Cruise':'')
  if(!r)return
  loop.menu()
  $('intensity').value=String(r.level);$('swapCar').value=g.vehicle
@@ -373,10 +374,24 @@ function visit(){
 }
 $('leave').onclick=()=>{outside(g);shop(g);held.clear();save()}
 function help(){
- if(mode==='drive'||mode==='replay')pause()
- $('manual').hidden=!$('manual').hidden
+ if(!['drive','paused'].includes(mode)||g.inside||loop.active||board||document.querySelector('dialog[open]'))return
+ const {name,rows}=controlsFor({school:g.school,roam:g.roam,practice:g.life.practice,walk:g.walk,road:g.road})
+ const pending=mode==='paused'
+ if(!pending)pause()
+ $('resumeHelp').hidden=pending
+ $('manualTitle').textContent=name+' · Controls'
+ $('controlList').replaceChildren(...rows.flatMap(([key,action])=>{
+  const label=document.createElement('dt'),detail=document.createElement('dd')
+  label.textContent=key;detail.textContent=action
+  return [label,detail]
+ }))
+ $('resumeHelp').textContent=g.walk?'Resume walking':'Resume driving'
+ $('manual').showModal()
 }
-$('closeHelp').onclick=help
+$('showHelp').onclick=help
+$('closeHelp').onclick=()=>$('manual').close()
+$('resumeHelp').onclick=()=>{$('manual').close();screen('drive')}
+
 for(const p of Object.values(places))$('pin').add(new Option(p.name,p.id))
 $('pin').value='books'
 $('job').value=g.job;$('vehicle').value=g.vehicle
@@ -429,7 +444,7 @@ function menu(){
  if(homeMenu||g.roam){simpleMenu();return}
  $('setup').hidden=false
  $('setupLabel').textContent=schoolMenu?'Lesson settings':practiceMenu?'Drill settings':'Trip settings'
- $('varyNow').hidden=!schoolMenu||!matches()
+ $('varyNow').hidden=!schoolMenu||!matches()||!variationLabel(g.school)
  $('scenarioRow').hidden=!practiceMenu;$('picker').hidden=$('startRow').hidden=practiceMenu
  $('mapBtn').hidden=practiceMenu||schoolMenu
  $('weather').hidden=schoolMenu
@@ -466,7 +481,7 @@ function menu(){
   }else if(mode==='yard'){
    $('description').textContent=drillsLow[$('maneuver').value][1]
    $('stats').textContent='Hold still in gold for 1 s · 2 min limit'
-   $('help').innerHTML='↑ Drive · B Reverse + camera · ↓ Brake · ← → Steer<br>Q / E Look · C Mirrors · [ ] Adjust · 1 / 2 Seat · R Try again · Space Pause'
+   $('help').innerHTML='↑ Drive · Hold B to reverse · ↓ Brake · ← → Steer<br>Q / E Look · C Mirrors · [ ] Adjust · 1 / 2 Seat · R Try again · Space Pause'
   }
   if(mode==='pressure'){
    $('description').textContent='Drive relaxed first. Repeat from the report with pressure. '+challenges[$('challenge').value][1]
@@ -475,16 +490,19 @@ function menu(){
   if(craft){
    $('description').textContent=mode==='mock'?'Complete each assignment, then follow the examiner into the county. Stop at the pins and finish with independent driving.':mode==='turns'?turns[$('turnCase').value][1]:'Enter I-17 from the ramp. Follow the signs to your assigned exit. If you miss it, use the next connector.'
    $('stats').textContent=mode==='mock'?'Directions only · Timed driving · Printable review':mode==='turns'?'Finish between the gold lines · 70 seconds':'Four lanes · 65 mph target · 7 minute limit'
-   $('help').innerHTML='↑ Gas · ↓ Brake · ← → Steer · Z / X Signal · C Mirrors<br>Q / E Shoulder · B Reverse in parking · Space Pause · R Restart'
+   $('help').innerHTML='↑ Gas · ↓ Brake · ← → Steer · Z / X Signal · C Mirrors<br>Q / E Shoulder · Space Pause'+(mode==='mock'?' · Hold B to reverse in parking · R Restart entire exam':' · R Try again')
   }
   $('go').textContent=matches()?'Resume ↗':craft?mode==='mock'?'Begin exam ↗':'Start drive ↗':mode==='yard'?'Start maneuver ↗':mode==='pressure'?'Start relaxed drive ↗':focus?'Begin practice ↗':saturday?'Start Saturday ↗':exam?'Begin assessment ↗':'Start lesson ↗'
   $('resumeNote').textContent='Illustrative simulation · No fitness or licensing score'
-  $('restart').hidden=!matches();$('restart').textContent='Try again'
+  $('restart').hidden=!matches()
+  $('restart').textContent=mode==='mock'?'Restart exam':'Try again'
+  $('varyNow').textContent=variationLabel(g.school)
   return
  }
+ if(practiceMenu)$('help').innerHTML='↑ Gas · ↓ Brake · ← → Steer · Hold B to reverse<br>Q / E Look · H High beams · W Wipers · Space Pause'
  $('assist').hidden=practiceMenu&&['exit','parking'].includes($('scenario').value)
  $('replay').hidden=g.history.length<3
- $('assist').textContent=assists[g.assist]
+ $('assist').textContent='Assist: '+assists[g.assist]
  if(practiceMenu){
   const id=$('scenario').value,active=g.life.practice===id
   $('title').textContent='Practice'
@@ -492,11 +510,11 @@ function menu(){
   $('description').textContent=drills[id][2]
   $('stats').textContent=active&&g.life.result?g.life.result:conditions[drills[id][1]]+' · Town progress stays separate'
   $('go').textContent=active&&!g.life.result?'Resume ↗':'Start practice ↗'
-  $('resumeNote').textContent='Brake yourself. R retries. Choose Town to return.'
+  $('resumeNote').textContent='Brake yourself. Press R to try again or Space to pause.'
   $('restart').hidden=!active;$('restart').textContent='Try again'
   return
  }
- $('restart').textContent='Restart here'
+ $('restart').textContent='Restart trip here'
  const job=$('job').value,changed=g.job!==job,done=g.leg===2&&!changed
  const current=!$('departure').value&&!changed&&!done&&(g.trip>0||g.pin||g.leg===1)
  const dest=plan(g).dest
@@ -509,7 +527,7 @@ function menu(){
  $('stats').textContent=day(g,weather)+' · $'+g.life.cash+' · '+Math.ceil(g.life.fuel)+'% fuel · '+(g.odometer/1609).toFixed(1)+' mi · '+g.found.length+'/'+Object.keys(places).length+' places · '+g.total+' deliveries'+(g.best[job]!==undefined?' · Best '+g.best[job]+'/100':'')
  $('resumeNote').textContent=writeFailed?'Browser storage unavailable. Progress lasts for this session.':changed&&g.leg!==2&&g.trip?'Starting this trip replaces the current errand.':current?'Parked on '+edges[g.edge].road.name+' · saved locally':g.assist===2?'Relaxed follows GPS. Brake for lights and stops.':'Choose your own turns with the arrow keys.'
  $('go').textContent=$('departure').value?'Start here ↗':current?'Resume ↗':done?'Drive again ↗':'Start drive ↗'
- $('assist').textContent=assists[g.assist]
+ $('assist').textContent='Assist: '+assists[g.assist]
  $('restart').hidden=!current
 }
 $('job').onchange=()=>{menu();showBoard()}
@@ -540,8 +558,13 @@ function screen(next){
 function go(fresh=false,pin=null){
  if(homeMenu){roll();return}
  if(g.roam){screen('drive');return}
- $('manual').hidden=true
- if(schoolMenu){if(matches()&&!fresh)screen('drive');else startLesson(fresh&&matches()?(g.school.book?.seed??g.school.seed):undefined,fresh&&matches()?g.school.baseline:undefined);return}
+ $('manual').close()
+ if(schoolMenu){
+  if(!matches())startLesson()
+  else if(fresh)$('retryLesson').click()
+  else screen('drive')
+  return
+ }
  if(practiceMenu){
   if(fresh||g.life.practice!==$('scenario').value||g.life.result)startPractice()
   else screen('drive')
@@ -566,7 +589,7 @@ function go(fresh=false,pin=null){
 function pause(){
  if(mode==='arcade'){race.pause();return}
  if(loop.active){if(!loop.open){held.clear();loop.pause()}return}
- if(!$('manual').hidden){$('manual').hidden=true;return}
+ if($('manual').open)return
  if(g.inside){$('leave').click();return}
  if(mode==='replay')screen(previous)
  else if(mode==='drive')screen('paused')
@@ -575,7 +598,7 @@ function pause(){
 }
 $('go').onclick=()=>go()
 $('restart').onclick=()=>{if(!town)recover(g);go(true)}
-$('restart').textContent='Restart here'
+$('restart').textContent='Restart trip here'
 $('pause').onclick=()=>pause()
 $('replay').onclick=()=>instant(g.history)
 function toggleAssist(){
@@ -640,6 +663,11 @@ addEventListener('keydown',e=>{
  if($('album').open||$('outing').open)return
  if($('paper').open){if(e.key.toLowerCase()==='u')$('paper').close();return}
  const k=e.key.toLowerCase()
+ if($('manual').open){
+  if(k==='?'||k==='/'||k===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat)($('resumeHelp').hidden?$('closeHelp'):$('resumeHelp')).click()}
+  return
+ }
+ if((mode==='drive'||mode==='paused')&&(k==='?'||k==='/')&&!loop.active&&!g.inside&&!board){e.preventDefault();if(!e.repeat)help();return}
  if(mode==='report'||mode==='watch'){
   if(mode==='report'&&k==='r'&&!e.repeat){e.preventDefault();$('retryLesson').click();return}
   if(k==='escape')$(mode==='report'?'closeReport':'backReport').click()
@@ -649,18 +677,19 @@ addEventListener('keydown',e=>{
  }
  if(schoolMenu){
   if(g.school?.market&&mode==='drive'&&sound&&audio?.state==='suspended')audio.resume()
-  if((k==='enter'||k===' ')&&e.target.tagName==='BUTTON')return
+  if((k==='enter'||k===' ')&&['BUTTON','SUMMARY'].includes(e.target.tagName))return
   if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault()
   if(e.repeat)return
   if(k==='m')mute()
   if(k===' '||k==='escape'&&mode==='drive'||k==='enter'&&mode!=='drive'){pause();return}
+  if(k==='escape'&&mode==='paused'&&matches()){screen('drive');return}
   if(mode!=='drive')return
   if(k==='u'&&g.school.county&&g.life.turnBack&&Math.abs(g.v)<.5){
    const e=edges[g.edge]
    const reverse=Object.values(edges).find(n=>n.road===e.road&&n!==e)
    put(g,reverse,Math.max(5,e.len-g.u));g.life.turnBack=false;return
   }
-  if(k==='r'){startLesson(g.school.book?.seed??g.school.seed,g.school.baseline,null,g.school.surprise);return}
+  if(k==='r'){$('retryLesson').click();return}
   if(k==='f')recognize(g)
   if(k==='g'){g.life.horn=.5;g.life.sound='horn';g.life.soundAt=g.elapsed}
   if(k==='1'||k==='2')g.life.seat=clamp((g.life.seat||0)+(k==='1'?-.07:.07),-.28,.35)
@@ -692,13 +721,11 @@ addEventListener('keydown',e=>{
  }
  if(k==='u'&&!g.life.turnBack&&!e.repeat){news();return}
  if(k==='y'&&!e.repeat&&!g.inside){if(mode==='drive')pause();$('album').showModal();return}
- if((k==='enter'||k===' ')&&e.target.tagName==='BUTTON')return
+ if((k==='enter'||k===' ')&&['BUTTON','SUMMARY'].includes(e.target.tagName))return
  if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault()
  if(e.repeat)return
  if(board&&k==='enter'){$('route').click();return}
  if(g.inside){if(k==='f'||k==='escape')$('leave').click();else held.add(k);return}
- if(k==='?'||k==='/'){help();return}
- if(!$('manual').hidden){if(k==='escape')help();return}
  if(mode==='drive'&&seriousStop(g)&&![' ','escape','m','r'].includes(k))return
  if(mode==='drive'){
   const l=g.life
@@ -726,7 +753,7 @@ addEventListener('keydown',e=>{
   if(k==='['||k===']'){l.mirror=clamp(l.mirror+(k==='['?-.06:.06),-.18,.42);message(g,'Mirror angle · '+Math.round((l.mirror+.27)*57.3)+'°')}
  }
  if(k==='j'){toggleMap();return}
- if(k===' '||k==='escape'&&(board||mode==='drive'||mode==='replay')){pause();return}
+ if(k===' '||k==='escape'&&(board||mode==='drive'||mode==='replay'||mode==='paused'&&g.roam)){pause();return}
  if(k==='enter'&&mode!=='drive'&&mode!=='replay'||k==='arrowup'&&mode==='intro')go()
  if(k==='t')changeWeather()
  if(k==='a'&&!$('assist').hidden)toggleAssist()
@@ -746,7 +773,7 @@ addEventListener('mouseup',()=>mouse=0)
 const down=k=>held.has(k)
 let buttons=[]
 function controller(){
- if(roomSetup.open||loop.open||$('recall').open||$('academy').open)return {}
+ if($('manual').open||roomSetup.open||loop.open||$('recall').open||$('academy').open)return {}
  const pads=navigator.getGamepads?.()||[]
  const wheel=roomSetup.wheel()
  if(wheel.turn!=null)return wheel
@@ -778,7 +805,8 @@ function updateHUD(){
    if(s.announcement&&sound&&$('voice').value==='on')narrator.say(s.announcement)
    s.announcement=''
   }else narrator.update(g,coach&&sound&&$('voice').value==='on')
-  $('keys').textContent=s.road?'↑ Gas　↓ Brake　Z / X Signal　C Mirrors　Q / E Shoulder　Space Pause':s.lot?'↑ Drive　↓ Brake　← → Steer　B Reverse　Q / E Look　C Mirrors　R Try again　Space Pause':s.market?'B Back up　↓ Brake　↑ Forward　Q / E Look　C Mirrors　R Try again　Space Pause':s.yard?'↑ Drive　B Reverse　↓ Brake　Q / E Look　C Mirrors　R Try again':s.mode==='saturday'||s.pressure?'↑ Gas　 ↓ Brake　 ← → Steer　 Z / X Signal　 V Straight　 W Wipers　 Space Pause':'↑ Gas　 ↓ Brake　 ← → Steer　 F Mark hazard　 Q / E Shoulder　 C Mirrors　 Space Pause'
+  $('keys').textContent=s.road?'↑ Gas　↓ Brake　Z / X Signal　C Mirrors　Q / E Shoulder　Space Pause':s.lot?'↑ Drive　↓ Brake　← → Steer　B Reverse　Q / E Look　C Mirrors　R Try again　Space Pause':s.market?'Hold B to reverse　↓ Brake　↑ Forward　Q / E Look　C Mirrors　R Try again　Space Pause':s.yard?'↑ Drive　B Reverse　↓ Brake　← → Steer　Q / E Look　C Mirrors　Space Pause':s.mode==='saturday'||s.pressure?'↑ Gas　 ↓ Brake　 ← → Steer　 Z / X Signal　 V Straight　 W Wipers　 Space Pause':'↑ Gas　 ↓ Brake　 ← → Steer　 F Mark hazard　 Q / E Shoulder　 C Mirrors　 Space Pause'
+  if(s.book)$('keys').textContent=$('keys').textContent.replace('　R Try again','')+'　R Restart exam'
   if(s.lot){
    const a=g.alert,side=a?.side<0?'LEFT':a?.side>0?'RIGHT':'CENTER'
    $('destination').textContent=g.sessionLabel+' · '+(g.life.flurries?'Snow':conditions[weather])
@@ -797,14 +825,14 @@ function updateHUD(){
   const sky=climate(conditions[weather],g.elapsed,g.life),nav=plan(g)
   $('destination').textContent=nav.e.road.name+' · '+sky.clock+' · '+sky.label
   $('cue').textContent=g.life.turnBack?'Road closed · stop, then U to turn back':g.life.condensation>.28?'D · Defrost windshield':g.life.flat?'Flat tire · stop for service':!g.life.fuel?'Out of fuel · pause for service':nav.junction<120?nav.turn+' · '+nav.next.road.name+' · '+Math.round(nav.junction*3.28)+' ft':g.trip<45?'↑ Gas · ↓ Brake · ← → Steer':'Just Drive'
-  $('keys').textContent='Z / X Signal　 V Straight　 Q / E Look　 Y Mirrors　 J Watch replay　 Space Pause'
+  $('keys').textContent='↑ Gas　↓ Brake　← → Steer　Z / X Signal　Q / E Look　Y Mirrors　Space Pause'
   if(loop.active)$('keys').textContent='Z / X Signal　 Q / E Look　 C Mirrors　 Space Pause'
   loop.hud(g)
   $('keys').hidden=g.elapsed>16
   return
  }
  if(specialHUD(g))return
- $('keys').textContent='↑ Gas　 ↓ Brake　 ← → Steer　 Z / X Turn　 J Map　 F Get out　 K View　 ? Help'
+ $('keys').textContent='↑ Gas　 ↓ Brake　 ← → Steer　 Z / X Turn　 J Map　 F Get out　 K View　 ? Controls'
  const {dest,e,next,distance:d,turn:dir,junction}=plan(g),light=signalAhead(g)
  if(g.life.days)light.color=countyLight(e,g.elapsed)
  const close=Math.abs(d)<7
@@ -871,6 +899,7 @@ function driveFrame(now){
  }
  const sky=climate(conditions[weather],g.elapsed,g.life),pad=controller()
  if(g.life.days)g.life.days.base=sky.start
+ $('showHelp').hidden=mode!=='drive'&&mode!=='paused'||loop.active||!!g.inside||board
  $('paperBtn').hidden=homeMenu||!!g.roam||schoolMenu||!!g.life.practice||!!g.inside
  $('weather').textContent=sky.snow?'Snow':sky.front>.6?sky.storm?'Storm':'Showers':conditions[weather]
  const dt=Math.min(.1,(now-last)/1000);last=now

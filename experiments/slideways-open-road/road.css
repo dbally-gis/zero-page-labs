@@ -39,13 +39,19 @@ select{display:block;font:700 14px system-ui;color:#fff8e5;background:#253a39;bo
 #tabs{display:flex;gap:3px;padding:3px;background:#081818;border-radius:9px;margin:12px 0}
 #tabs button{flex:1;border:0;padding:7px;background:transparent;color:#b2cfc4}
 #tabs [aria-pressed=true]{background:#36574f;color:#fff4cd}
-#shop,#manual{position:fixed;right:5vw;top:52%;transform:translateY(-50%);background:#102222f5;border:1px solid #fff3;box-shadow:0 20px 60px #0005;padding:24px;border-radius:14px;width:360px;z-index:4;max-height:85vh;overflow:auto}
+#shop{position:fixed;right:5vw;top:52%;transform:translateY(-50%);background:#102222f5;border:1px solid #fff3;box-shadow:0 20px 60px #0005;padding:24px;border-radius:14px;width:360px;z-index:4;max-height:85vh;overflow:auto}
 #shopKicker,#balance,#manual strong{color:#ffc348;font-weight:750;font-size:14px}
 #shop h2{font:italic 900 32px/1 system-ui;letter-spacing:-.04em;margin:12px 0}
 #shop button{width:100%;margin:4px 0;text-align:left}
 #offers button:not(:disabled){background:#ffc348;color:#192728}
 button:disabled{opacity:.5}
-#manual{font-size:14px;line-height:1.6}
+#manual{color:#f5f7ef;background:#102727;border:1px solid #fff3;border-radius:16px;padding:20px 24px;width:min(510px,94vw);max-height:90vh;overflow:auto}
+#manual::backdrop{background:#06131499}
+#manual dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;font-size:14px;line-height:1.4}
+#manual dt{font-weight:750;color:#95ebd7;text-align:right}
+#manual dd{margin:0}
+#resumeHelp{background:var(--gold);color:#122829;width:100%}
+@media(max-height:760px){#manual dl{font-size:13px;row-gap:2px}}
 #menu h1{font-size:clamp(34px,3.4vw,48px);margin:7px 0}
 #menu{top:53%;padding:18px 22px;max-height:calc(100vh - 112px)}
 #help{line-height:1.48}
