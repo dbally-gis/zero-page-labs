@@ -129,7 +129,7 @@ export function occupants(root){
   group.visible=!p.parked
   const dip=p.dip||0
   head.position.set(0,.59-.122*dip,-.019-.103*dip)
-  head.rotation.set(-.71*dip,p.indicator?-.55*p.indicator:.14*Math.sin(t*1.5)-.32*dip,0)
+  head.rotation.set(-.71*dip,p.glance!=null?-.71*p.glance:p.indicator?-.55*p.indicator:.14*Math.sin(t*1.5)-.32*dip,0)
   forearm.visible=!p.invite;gesture.visible=!!p.invite;gesture.rotation.z=Math.sin(t*8)*.55
   passenger.visible=p.drop?p.drop.time<=.95:!!p.w&&p.paint===0xe6c87f
   phone.visible=dip>.15

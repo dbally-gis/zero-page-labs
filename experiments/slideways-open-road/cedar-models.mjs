@@ -108,6 +108,7 @@ function vehicle(root,a,traffic=false){
   [-.45,.851,.898,1.518],[.13,.852,.907,1.548],[end,.847,.915,1.525],[end+.103,.846,.921,1.477],
   [1.621,.829,.928,1.046],[1.703,.791,.94,1.009]])
  if(!van){
+  windows.name='Cabin glass'
   windows.material.transparent=true;windows.material.opacity=.37;windows.material.depthWrite=false
   windows.castShadow=false
   kit.occupants=occupants(root)

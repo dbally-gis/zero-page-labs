@@ -1,3 +1,5 @@
+import {touring} from './touring.mjs'
+import {detail} from './detail-level.mjs'
 import {finish} from './coachwork.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {RoundedBoxGeometry} from './trim.mjs'
@@ -8,6 +10,8 @@ import {shift} from './network.mjs'
 
 export function playerCar(scene){
  const car=new T.Group();scene.add(car)
+ const variants=new Map()
+ const paints=[0x316f75,0xb84224,0xe2b94b,0x273745]
  const paint=finish(0xffffff),rubber=new T.MeshLambertMaterial({color:0x14181a})
  const chrome=new T.MeshStandardMaterial({color:0xbec9cb,roughness:.22,metalness:.32})
  const glass=finish(0x223743,true)
@@ -90,6 +94,7 @@ export function playerCar(scene){
   }
  }
  return (g,visible,roll,lights)=>{
+  for(const v of variants.values())v.car.visible=false
   car.visible=visible
   if(!visible)return
   car.position.set(g.x,g.arcade?(g.lift||0)+.026:elevation(g.x,g.z)+.026,g.z);car.rotation.set(g.arcade?0:grade(g),-g.h,roll,'YXZ')
@@ -97,10 +102,19 @@ export function playerCar(scene){
   cargo.visible=g.vehicle==='van'
   const fold=crushShape(g)
   deform(fold)
+  const color=paints[g.life.paint]??paints[0]
+  if(g.vehicle==='sedan'&&!g.arcade&&!fold&&!damage&&detail>0&&!g.yard){
+   let model=variants.get(color)
+   if(!model){model=touring(scene,color);variants.set(color,model)}
+   car.visible=false;model.car.visible=true
+   model.car.position.copy(car.position);model.car.rotation.copy(car.rotation)
+   model.update(g,lights)
+   return
+  }
   const dent=fold?0:damage
   hood.rotation.x=-.047-dent*.51;hood.rotation.z=dent*.14;hood.position.y=.947+dent*.23;hood.scale.z=1-dent*.33
   car.scale.set(1,truck||g.vehicle==='suv'?1.2:g.vehicle==='coupe'?.87:1,truck||cargo.visible?1.16:1)
-  paint.color.set([0x316f75,0xb84224,0xe2b94b,0x273745][g.life.paint])
+  paint.color.set(color)
   brake.color.set(g.acceleration< -1?0xff3218:0x8d1c18);head.color.set(!fold&&damage>.42?0x252321:lights?0xffffcd:0xa1aca9)
   for(const {bulb,s} of indicators)bulb.visible=(g.life.hazards||g.life.blink===s)&&Math.sin(g.elapsed*8)>0
   bed.visible=truck

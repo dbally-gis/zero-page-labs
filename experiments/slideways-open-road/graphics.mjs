@@ -82,6 +82,11 @@ export function graphics(render,refresh,draw,signals){
    view??=photograph($('siteChoice').value,weather,+motion.value)
    const lens=$('viewChoice').value
    if(lens!=='seat')view.life.camera=1
+   if(lens==='rider'){
+    view.life.camera=2;view.life.look=1.42*Math.max(0,Math.cos((+motion.value-1.5)*1.4));view.life.blink=1
+    view.elapsed=+motion.value+.18
+    view.preview={side:4.13,distance:3.67,height:1.61,aim:0,pan:0,targetHeight:.69}
+   }
    if(lens==='side')view.preview={side:3.25,distance:-4.15,height:1.04,aim:7.65,offset:-.51,pan:0}
    if(lens==='wild')view.preview={side:1.45,distance:-(view.vergeFox.u-view.u-3.7),height:.83,aim:view.vergeFox.u-view.u,offset:2.9,pan:0,targetHeight:.38}
    if(lens==='seat')draw(view,weather,0,true,view.assist,false)
