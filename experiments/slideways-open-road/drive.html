@@ -36,7 +36,6 @@
 <div class="postcard"><small id="roadType">CEDAR COUNTY　 /　 01</small><strong id="roadName">Spring Hollow Dr</strong><span id="roadTime">Sunrise</span></div>
 <button id="still" type="button" aria-pressed="false">Ⅱ　Pause scenery</button>
 </div>
-<button id="homeButton" hidden>← All modes</button>
 <div id="homeTools"><button id="myProgress">My progress</button><button id="extras">Controls &amp; demos</button></div>
 <dialog id="choice" class="lab" aria-labelledby="choiceTitle">
 <form method="dialog"><button>Close ×</button></form><h2 id="choiceTitle">Driving Challenges</h2>
@@ -76,7 +75,11 @@
 <div class="buttons"><select id="swapCar" aria-label="Vehicle for roadside service"></select><button id="pitStop">Repair &amp; refuel</button></div>
 <div class="buttons"><button id="anotherRoad">New drive</button><button id="finishRoad">End drive</button></div>
 </div>
-<div id="tabs"><button id="quickRoad">Just Drive</button><button id="schoolTab">Driver School</button><button id="practiceTab">Other drills</button><button id="townTab">Explore</button></div>
+<p id="description">Pick up breakfast at Sunrise Diner and bring it home. Easy on the brakes once you’ve got the coffee.</p>
+<div id="stats"></div>
+<div class="buttons"><button id="go">Start drive ↗</button><button id="replay" hidden>Replay 10s</button></div>
+<div class="buttons"><button id="assist">Lane assist on</button><button id="restart" hidden>New trip</button><button id="varyNow" hidden>New variation</button><button id="endSession">End session</button></div>
+<details id="setup"><summary id="setupLabel">Settings</summary>
 <div id="schoolOptions">
 <label>Session<select id="session"><option value="instruction">Instruction · live coaching</option><option value="practice">Practice · feedback afterward</option><optgroup label="Roadcraft"><option value="turns">Turning · choose a gap</option><option value="freeway">I-17 · freeway journey</option><option value="mock">Mock driving exam</option></optgroup><option value="yard">Vehicle mastery · low speed</option><option value="pressure">Under pressure · two drives</option><option value="focus">My practice · 5 minutes</option><option value="saturday">Saturday morning · 4 stops</option><option value="county">County exam · 20 minutes</option><option value="final">Independent drive · 30 minutes</option><option value="assessment">Assessment · unannounced hazards</option></select></label>
 <label id="turnRow" hidden>Intersection<select id="turnCase"></select></label>
@@ -90,10 +93,8 @@
 </div>
 <label id="scenarioRow" hidden>Encounter<select id="scenario"></select></label>
 <div id="startRow"><label for="departure">Start from</label><select id="departure"><option value="">Current location</option></select><label id="parkingChoice" hidden><input type="checkbox" id="parkHere"> Start parked at the stop</label></div><div id="picker"><label>Trip<select id="job"></select></label><label>Vehicle<select id="vehicle"></select></label></div>
-<p id="description">Pick up breakfast at Sunrise Diner and bring it home. Easy on the brakes once you’ve got the coffee.</p>
-<div id="stats"></div>
-<div class="buttons"><button id="go">Start drive ↗</button><button id="academyBtn">Academy</button><button id="profileBtn">Progress</button><button id="replay" hidden>Replay 10s</button></div>
-<div class="buttons"><button id="assist">Lane assist on</button><button id="restart" hidden>New trip</button></div>
+<div class="buttons" id="setupLinks"><button id="academyBtn">Academy</button><button id="profileBtn">Progress</button></div>
+</details>
 <div id="resumeNote"></div><p id="help">↑ Gas &nbsp; ↓ Brake &nbsp; ← → Steer &nbsp; B Reverse<br>Z Left · X Right · V Straight · J Map<br>C Adaptive cruise &nbsp; Shift + ↓ Gentle brake<br>Hold Q / E to look &nbsp; W Wipers &nbsp; R Reset lane<br>F Get out &nbsp; H High beams &nbsp; G Horn<br>K View · N Radio · I Season · P Photo · Y Album<br>U Gazette · Space Pause · A Assist · ? More</p>
 </section>
 <section id="report" hidden aria-label="Driving report">

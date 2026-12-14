@@ -71,8 +71,6 @@ function frontState(){
  const show=homeMenu&&mode==='intro'
  document.body.classList.toggle('atHome',show)
  $('driveHome').hidden=$('homeTools').hidden=!show
- $('homeButton').textContent=mode==='paused'&&g.school?'← End session & see modes':'← All modes'
- $('homeButton').hidden=show||!!g.roam||!['intro','paused'].includes(mode)
  if(show)scenery.refresh()
  previousFrame=null
 }
@@ -88,7 +86,8 @@ function mayhem(){
  audioStart();race.start()
 }
 $('mayhemRoad').onclick=mayhem
-$('homeButton').onclick=$('raceLeave').onclick=home
+$('endSession').onclick=$('raceLeave').onclick=home
+$('varyNow').onclick=()=>$('varyLesson').click()
 $('myProgress').onclick=()=>$('profileBtn').click()
 function options(demo){
  $('challenges').hidden=demo;$('demonstrations').hidden=!demo
@@ -100,10 +99,10 @@ $('challengesRoad').onclick=()=>options(false)
 function school(session){
  $('session').value=session
  if(session==='yard')$('maneuver').value='parallel'
- tabs(false,true)
+ tabs(false,true);startLesson()
 }
 for(const b of document.querySelectorAll('[data-course]'))b.onclick=()=>school(b.dataset.course)
-$('otherDrills').onclick=()=>tabs(true)
+$('otherDrills').onclick=()=>{tabs(true);startPractice()}
 $('choice').addEventListener('click',e=>{
  if(e.target.closest('button')&&!e.target.closest('form'))$('choice').close()
 },true)
@@ -172,17 +171,17 @@ function profile(){
  $('focusTitle').textContent='My practice · '+plan.skill
  $('focusReason').textContent=plan.reason+' Focus on '+catalog[plan.pool[0]][0]+' in changing traffic.'
  $('practiceNow').onclick=()=>{
-  $('profile').close();if(homeMenu)tabs(false,true);$('session').value='focus';menu();$('go').focus()
+  $('profile').close();$('session').value='focus';tabs(false,true);startLesson()
  }
  const id=recommendation(data)
  $('recommendation').textContent='Suggested lesson · '+catalog[id][0]
  $('nextLesson').onclick=()=>{
-  $('profile').close();if(homeMenu)tabs(false,true);$('lesson').value=id;$('session').value='instruction';$('support').value='0';menu()
+  $('profile').close();$('lesson').value=id;$('session').value='instruction';$('support').value='0';tabs(false,true);startLesson()
  }
  $('erase').textContent='Reset record'
  $('erase').onclick=()=>{if($('erase').textContent==='Confirm reset'){resetProfile();profile()}else $('erase').textContent='Confirm reset'}
 }
-$('academyBtn').onclick=()=>academy(menu)
+$('academyBtn').onclick=()=>academy(()=>{tabs(false,true);startLesson()})
 $('profileBtn').onclick=()=>{profile();$('profile').showModal()}
 for(const [id,[name]] of Object.entries(catalog)){
  const label={trailing:'Anticipation',crest:'Visibility and weather',shoulder:'Observation and compound hazards',ball:'Hazard perception',dismissal:'County environments',peek:'Intersections and rail',text:'Distracted drivers',tail:'Defensive driving',tire:'Vehicle control'}[id]
@@ -221,7 +220,6 @@ function startLesson(seed=Math.random(),baseline,book){
  wipers=weather===2
  acc=0;audioStart();screen('drive')
 }
-$('schoolTab').onclick=()=>tabs(false,true)
 $('closeReport').onclick=()=>screen('paused')
 $('watch').onclick=()=>{review.start();screen('watch')}
 $('backReport').onclick=()=>{screen('report');review.show(g.school,false)}
@@ -246,8 +244,6 @@ function tabs(on,school=false){
  }
  schoolMenu=school;practiceMenu=on;board=false;showBoard();menu()
 }
-$('townTab').onclick=()=>tabs(false)
-$('practiceTab').onclick=()=>tabs(true)
 $('scenario').onchange=menu
 for(const [n,title] of intensity.entries())$('intensity').add(new Option(title,n))
 for(const [id,v] of Object.entries(fleet))$('swapCar').add(new Option(v.name,id))
@@ -284,7 +280,7 @@ function instant(clip,preview=false){
  if(!clip?.length)return
  replayClip=clip;previous=mode;replayTime=0;screen('replay')
 }
-$('quickRoad').onclick=$('roll').onclick=$('anotherRoad').onclick=roll
+$('roll').onclick=$('anotherRoad').onclick=roll
 for(const kind of Object.keys(cast))$('critter').add(new Option(kind[0].toUpperCase()+kind.slice(1),kind))
 $('flockDemo').onclick=()=>{audioStart();instant(blackbirdPreview())}
 $('animalGag').onclick=()=>{audioStart();instant(impactPreview($('critter').value),true)}
@@ -304,7 +300,8 @@ $('lotRoad').onclick=()=>lotRoad()
 $('parkRoad').onclick=parkRoad
 $('studyRoad').onclick=()=>school('instruction')
 $('examRoad').onclick=()=>school('mock')
-$('exploreRoad').onclick=()=>tabs(false)
+function explore(){tabs(false);go()}
+$('exploreRoad').onclick=explore
 $('lastClip').onclick=()=>instant(g.roam.clip)
 $('rewind').onclick=()=>instant(g.history)
 $('backWheel').onclick=()=>screen('drive')
@@ -313,7 +310,7 @@ $('swapCar').onchange=()=>{$('pitStop').textContent=$('swapCar').value===g.vehic
 $('pitStop').onclick=()=>{if(service(g,$('swapCar').value))menu()}
 function simpleMenu(){
  const r=g.roam
- for(const key of ['mapBtn','weather','scenarioRow','schoolOptions','picker','startRow','tabs'])$(key).hidden=true
+ for(const key of ['mapBtn','weather','setup'])$(key).hidden=true
  $('title').textContent=r?'Drive paused':'Open Road'
  $('eyebrow').textContent=r?edges[g.edge].road.name.toUpperCase()+'  /  '+climate(conditions[weather],g.elapsed,g.life).clock:'SLIDEWAYS   /   CEDAR COUNTY'
  $('description').textContent=r?fleet[g.vehicle].name+' · '+Math.round(100*(g.life.damage||0))+'% damage · '+Math.ceil(g.life.fuel)+'% fuel':'Take the wheel. The weather changes, the traffic has a mind of its own and a quiet street can surprise you.'
@@ -406,14 +403,13 @@ function menu(){
  if(!lotMenu&&!setup.contains(options))setup.append(options)
  frontState();$('roamPanel').hidden=!g.roam
  if(homeMenu||g.roam){simpleMenu();return}
- $('tabs').hidden=false
+ $('setup').hidden=false
+ $('setupLabel').textContent=schoolMenu?'Lesson settings':practiceMenu?'Drill settings':'Trip settings'
+ $('varyNow').hidden=!schoolMenu||!g.school
  $('scenarioRow').hidden=!practiceMenu;$('picker').hidden=$('startRow').hidden=practiceMenu
- $('townTab').setAttribute('aria-pressed',String(!practiceMenu&&!schoolMenu))
- $('practiceTab').setAttribute('aria-pressed',String(practiceMenu))
  $('mapBtn').hidden=practiceMenu||schoolMenu
  $('weather').hidden=schoolMenu
- $('schoolTab').setAttribute('aria-pressed',String(schoolMenu))
- $('academyBtn').hidden=$('profileBtn').hidden=$('schoolOptions').hidden=!schoolMenu
+ $('setupLinks').hidden=$('schoolOptions').hidden=!schoolMenu
  $('help').innerHTML=schoolMenu?'↑ Gas · ↓ Brake · ← → Steer · F Mark hazard · Space Pause<br>Q / E Shoulder · C Mirrors · [ ] Adjust · 1 / 2 Seat · Z / X Signal<br>H Beams · W Wipers · G Horn · D Defrost · L Hazards · R Retry<br>Shift + ↓ Gentle brake · Drag to look around':countyHelp
  if(schoolMenu){
   const mode=$('session').value,saturday=mode==='saturday',focus=mode==='focus',final=mode==='final'||saturday,county=mode==='county'||final||focus,craft=['turns','freeway','mock'].includes(mode),exam=craft||mode==='assessment'||county||mode==='yard'||mode==='pressure'
@@ -945,7 +941,7 @@ function driveFrame(now){
 }
 screen('intro')
 const entry=new URLSearchParams(location.search).get('mode')
-if(entry==='free')tabs(false)
+if(entry==='free')explore()
 if(entry==='school')school('instruction')
 if(entry==='exam')school('mock')
 if(entry==='challenges')options(false)
