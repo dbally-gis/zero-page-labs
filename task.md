@@ -1528,3 +1528,11 @@ Daniel: "splats should be 3d so have that as part of demo. also, qc splat page f
 - [x] The three kit illustrations have distinct paint schemes.
 - [x] Exhaust fades after burnout.
 - [x] Flight calculations pass existing tests.
+
+## 2026-12-14 Launch audio
+- [x] Motor audio follows the engine burn time.
+- [x] Wind playback scales motor duration.
+- [x] Both Sound controls reflect the same preference.
+- [x] Instant playback stays quiet.
+- [x] Recovery is audible during animated flight.
+- [x] Landing is audible during animated flight.

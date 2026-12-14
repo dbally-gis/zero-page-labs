@@ -1,3 +1,4 @@
+import { launchAudio } from './sound.mjs';
 // Wind game: five rounds of rising wind; tilt the rod so the rocket comes down inside its field.
 import { flyInWind, stars, score, MPH, modelTilt, screenX } from './wind.mjs';
 import { FT } from './model.mjs';
@@ -137,7 +138,9 @@ function launch() {
   $('w-caption').textContent = speed > 1.05 ? `Playing at ${speed.toFixed(0)}× speed.` : 'Playing in real time.';
   let i = 0, mark = false;
   const t0 = performance.now();
-  const burn = data.motors[code.split('-')[0]].samples.at(-1).time;
+  const motor = data.motors[code.split('-')[0]];
+  const burn = motor.samples.at(-1).time;
+  const audio = launchAudio(motor, speed, reduced);
   const interval = r.track[1].t - r.track[0].t;
   const draw = (upTo) => {
     while (i < r.track.length - 1 && r.track[i + 1].t <= upTo) i++;
@@ -152,13 +155,14 @@ function launch() {
     }, w.dir*w.mph/5, .56);
     if (!mark && !r.crashed && upTo >= r.deployT) {
       mark = true;
+      audio.recover(shot.kit.recovery);
       el('circle', { class: 'burst', cx: sx(r.deployX), cy: sy(r.deployY), r: 7 }, view.marks);
     }
   };
   const step = (now) => {
     const t = reduced ? r.landT : Math.max(0, now - t0) / 1000 * speed;
     draw(t);
-    if (t >= r.landT) { finish(r, shot); return; }
+    if (t >= r.landT) { audio.land(r.crashed); finish(r, shot); return; }
     raf = requestAnimationFrame(step);
   };
   raf = requestAnimationFrame(step);

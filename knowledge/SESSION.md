@@ -3,15 +3,21 @@ generated_by: "OpenAI Codex (exact model variant not exposed)"
 timestamp: "2026-11-07T17:04:06.403311-06:00"
 ---
 
+## 2026-12-14 How High launch sound
+
+Codex • Local only. sound.mjs synthesizes motor audio from the flight curve plus recovery and touchdown cues. The latest flight owns the mix. Both controls use how-high:sound. Chrome 390px verified both flight modes, mute persistence and instant silence. Alpha III C6-5 recording measured -18.3 LUFS and -6.2 dBTP after restoring silent intervals with aresample=async=1. Site verification and 36 tests passed.
+S.D.G.: Players can hear the motor cut out and distinguish recovery from touchdown.
+Feynman gap: Speaker playback and physical iPhone Safari remain unchecked.
+
 ## 2026-12-14 How High landmark silhouettes
 
-Codex • Local graphics only. art.mjs draws six landmarks for eight height labels, three model paint schemes and time-based exhaust for both ranges. Heights use the existing scale. Widths are illustrative. Chrome checked 15 instant flights, animated each kit and exercised the 390 px wind view. 36 tests passed. Smoke age clamps to zero to prevent rounding from yielding an invalid SVG radius.
+Codex • Published 317afde on 2026-12-14. GitHub run 49284201918 passed. Public deployment fingerprint and seven changed files matched the local build. art.mjs draws six landmarks for eight height labels, three model paint schemes and time-based exhaust for both ranges. Heights use the existing scale. Widths are illustrative. Chrome checked 15 instant flights, animated each kit and exercised the 390 px wind view. 36 tests passed. Smoke age clamps to zero to prevent rounding from yielding an invalid SVG radius.
 S.D.G.: Visitors can compare a model’s climb with a familiar skyline.
 Feynman gap: The exhaust is illustrative. Dense labels still cover parts of the smaller silhouettes at 2,000 ft.
 
 ## 2026-12-14 How High woodland range
 
-Codex • Local only. Both ranges layer WebGL firs over the original imagegen clearing.webp behind the measurement SVG. Wind speed and direction come from wind-game.mjs. Chrome software WebGL checks at 390 and 1440 px showed movement, stationary reduced-motion scenes and launch paths. At 375 px with WebGL disabled both launch paths rendered. 36 tests passed.
+Codex • Published with 317afde. Both ranges layer WebGL firs over the original imagegen clearing.webp behind the measurement SVG. Wind speed and direction come from wind-game.mjs. Chrome software WebGL checks at 390 and 1440 px showed movement, stationary reduced-motion scenes and launch paths. At 375 px with WebGL disabled both launch paths rendered. 36 tests passed.
 S.D.G.: Players can judge field wind from the moving canopy.
 Feynman gap: Physical phone performance has not been measured.
 
@@ -470,6 +476,7 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-12-11 22:15 — commit: Play Like Prey: chase a toy that has just run off | execution/qa_play_like_prey.py,execution/test_play_like_prey.mjs,experiments/play-like-prey/cat.mjs
 - 2026-12-11 22:19 — commit: Session log: Play Like Prey live | knowledge/SESSION.md,task.md
 - 2026-12-13 05:55 — commit: Play Like Prey: a cat that moves, a toy on a real string | execution/prepare_play_like_prey_art.py,execution/qa_play_like_prey.py,experiments-source/play-like-prey/art.json,experiments/play-like-prey/art/meta.json,experiments/play-like-prey/art/toy-wand.webp
+- 2026-12-14 06:16 — commit: How High: add a wind-responsive 3D woodland, landmark skyline and model rocket exhaust | experiments/how-high/art.mjs,experiments/how-high/clearing.webp,experiments/how-high/how-high.css,experiments/how-high/how-high.mjs,experiments/how-high/index.html
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 

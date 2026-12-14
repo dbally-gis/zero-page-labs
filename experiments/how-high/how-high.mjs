@@ -1,3 +1,4 @@
+import { launchAudio } from './sound.mjs';
 import { simulate, delayVerdict, impulse, FT } from './model.mjs';
 import { startWindGame } from './wind-game.mjs';
 import { el, rocket, exhaust, skyline } from './art.mjs';
@@ -161,6 +162,7 @@ function launch() {
   drawSky(pickScale(peakFt), data.landmarks);
   $('readout').hidden = true;
   const instant = reduced || $('instant').checked;
+  const audio = launchAudio(motorFor(engine), 1, instant);
   const box = $('sky').getBoundingClientRect();
   if (box.top < 0 || box.bottom > innerHeight) {
     scrollTo({ top: scrollY + box.top - 10, behavior: reduced ? 'auto' : 'smooth' });
@@ -172,6 +174,7 @@ function launch() {
 
   const pop = () => {
     popped = true;
+    audio.recover(kit.recovery);
     const y = yOf(ejectFt);
     el('circle', { class: 'burst', cx: ROCKET_X, cy: y - sky.layers.rocketLen, r: 9 }, marker);
     // Keep the event clear of the landmark names even at compact scales.
@@ -186,6 +189,7 @@ function launch() {
     trailTo(peakFt);
     place(0);
     chute.setAttribute('visibility', 'hidden');
+    audio.land();
     playing = null;
     showResult(r);
   };
@@ -231,7 +235,7 @@ function launch() {
     }
     playing.raf = requestAnimationFrame(step);
   };
-  playing = { raf: requestAnimationFrame(step) };
+  playing = { audio, raf: requestAnimationFrame(step) };
 }
 
 function setCaption(text) { $('sky-caption').textContent = text; }
@@ -304,6 +308,7 @@ function renderSources() {
 
 /* ---------- state ---------- */
 function sync() {
+  playing?.audio.stop();
   renderKits();
   renderEngines();
   renderCode();
