@@ -1536,3 +1536,36 @@ Daniel: "splats should be 3d so have that as part of demo. also, qc splat page f
 - [x] Instant playback stays quiet.
 - [x] Recovery is audible during animated flight.
 - [x] Landing is audible during animated flight.
+
+## 2026-12-14 Open Road release-readiness audit + listing refresh
+
+Scope (Daniel, 2026-12-14): audit the live Slideways Open Road only; refresh its site listing (summary, tagline, cover, share image). Desktop only. Branch dbally-gis/open-road-release.
+
+Audit (live zeropagelabs.com, Chrome, 1280×720 / 1440×900 / 1920×1080):
+- [x] The Open Road landing page has no horizontal overflow at each of the three sizes.
+- [x] Just Drive starts from the home list.
+- [x] Predict the Hazard starts from the home list.
+- [x] Driver School starts from the home list.
+- [x] Each Driving Challenges course starts (Turning, Freeway, Low-speed, Under pressure, Quick backing, Other drills, Parking Lot Free Drive).
+- [x] Driving Exam starts from the home list.
+- [x] Explore Cedar County starts from the home list.
+- [x] Mayhem starts from the home list.
+- [x] Each Controls & demos preview plays (blackbird swarm, traffic, pedestrian, cyclist, animal).
+- [x] Pause then Resume returns to driving in each started mode that has a pause panel.
+- [x] End session returns to the home list.
+- [x] A finished lesson shows a report.
+- [x] The report's Menu button opens the compact pause panel.
+- [x] No page errors during the audit run.
+- [x] No failed (4xx/5xx) requests during the audit run.
+- [x] Driving holds at least 30 fps at 1440×900 in headless Chrome (57 fps; a floor, not a real-device figure).
+- [x] Every number in the listing and home-list copy matches the code (lessons, turns, Mayhem length).
+- [x] Every finding is fixed or listed for Daniel's decision. (Fixed: redundant New variation after a finished lesson. For Daniel: consent banner under Predict modal on first visit; Analytics settings chip over the map label; plain gray parking-yard buildings.)
+
+Listing refresh:
+- [x] The summary names the modes on the current home list.
+- [x] The cover is a new 960×640 capture from the current game.
+- [x] The cover alt text describes the new cover.
+- [x] The share image is rebuilt with build_share_cards.py.
+- [x] build_site.py succeeds.
+- [x] verify_site.py --deep passes.
+- [ ] Daniel approves before it is pushed to main.
