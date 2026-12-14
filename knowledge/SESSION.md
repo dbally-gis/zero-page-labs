@@ -3,6 +3,18 @@ generated_by: "OpenAI Codex (exact model variant not exposed)"
 timestamp: "2026-11-07T17:04:06.403311-06:00"
 ---
 
+## 2026-12-14 Open Road: one-click modes, release audit, listing refresh
+
+Goal: Daniel found the old tabbed Driver School panel confusing next to the new home list; chose "start directly" (2026-12-14), then asked for a release-readiness audit of Open Road only and a refreshed ZPL listing.
+Agent: Claude Code CLI
+Status: one-click modes live (PR #4, f010571, Render dep-dcfuns0m7kps73fmibg0 verified). Audit fix + listing refresh committed as 6f0ad12 on branch dbally-gis/open-road-release; awaiting Daniel's approval to push to main.
+- Old #menu tab row and #homeButton removed; settings live in a collapsed <details id="setup">; pause panel = Resume / Retry / New variation / End session.
+- Live audit (44 checks, 1280/1440/1920): every home mode, 7 challenge courses, 5 demos, pause/resume, report, End session; no page errors or failed requests; 57 fps headless at 1440x900.
+- Left for Daniel: consent banner sits under the Predict modal on first visit (modal dialogs are top layer); "Analytics settings" chip covers the minimap label; parking-yard buildings are plain gray boxes.
+- QA gotchas: Python's http.server drops ~100 parallel module loads unless request_queue_size is raised; Chrome reports offsetWidth for content inside a closed <details> (use screenshots or checkVisibility); Playwright's bundled browser is not installed, use channel="chrome" with ~/Git/.venv.
+- S.D.G.: serves first-time drivers who want to practice hazard reading: every mode now opens in one click, and the ZPL card shows what the game is today.
+- Feynman gap: frame rate measured only in headless Chrome on this Mac; no real-player observation of the new pause panel.
+
 ## 2026-12-14 How High launch sound
 
 Codex • Local only. sound.mjs synthesizes motor audio from the flight curve plus recovery and touchdown cues. The latest flight owns the mix. Both controls use how-high:sound. Chrome 390px verified both flight modes, mute persistence and instant silence. Alpha III C6-5 recording measured -18.3 LUFS and -6.2 dBTP after restoring silent intervals with aresample=async=1. Site verification and 36 tests passed.
@@ -477,6 +489,8 @@ Source blockers resolved: static hosting adaptation; proxy removal; bounded inta
 - 2026-12-11 22:19 — commit: Session log: Play Like Prey live | knowledge/SESSION.md,task.md
 - 2026-12-13 05:55 — commit: Play Like Prey: a cat that moves, a toy on a real string | execution/prepare_play_like_prey_art.py,execution/qa_play_like_prey.py,experiments-source/play-like-prey/art.json,experiments/play-like-prey/art/meta.json,experiments/play-like-prey/art/toy-wand.webp
 - 2026-12-14 06:16 — commit: How High: add a wind-responsive 3D woodland, landmark skyline and model rocket exhaust | experiments/how-high/art.mjs,experiments/how-high/clearing.webp,experiments/how-high/how-high.css,experiments/how-high/how-high.mjs,experiments/how-high/index.html
+- 2026-12-14 06:29 — commit: Slideways Open Road: one-click modes and a compact pause panel | experiments/slideways-open-road/drive.html,experiments/slideways-open-road/main.mjs,experiments/slideways-open-road/road.css
+- 2026-12-14 08:07 — commit: Slideways Open Road: release audit and refreshed listing | assets/experiment-slideways-open-road.jpg,assets/share/slideways-open-road.png,data/experiments.json,data/share-cards.json,experiments/slideways-open-road/main.mjs
 ## Published result
 Source commit324794cfc3053c3e771cb5deefd928722785206e. GitHub run42430166067 passed tests, build, Render deployment, and public fingerprint verification. Live homepage Experiments section and /experiments/ observed. Live Retro mutation completed3effects with export ready; live Lexical switched to Throughline with398mapped nodes. Console error/warning logs empty on these live checks. Screenshot:.tmp/experiments-live.jpg. Ready for public experiment use within documented limits; physical iPhone/Safari testing remains open.
 
