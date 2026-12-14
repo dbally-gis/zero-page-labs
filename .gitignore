@@ -51,3 +51,6 @@ build/
 # Local agent configuration
 .claude/
 .git-hooks/
+
+# Local recording originals and generated audio preview
+/experiments-source/open-road-witness/

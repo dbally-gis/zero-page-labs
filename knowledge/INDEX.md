@@ -7,10 +7,11 @@ timestamp: "2026-11-07T16:31:28.188948-06:00"
 | File | Type | Date | Summary |
 |---|---|---|---|
 | [context.md](context.md) | domain | 2026-11-16 | Brand, dual goal (Showcase/Credibility + Craft/Playground), and current surface |
-| [SESSION.md](SESSION.md) | log | 2026-12-14 | How High launch sound, woodland graphics and browser checks |
+| [SESSION.md](SESSION.md) | log | 2026-12-14 | Open Road closeout, How High launch sound, woodland graphics and browser checks |
 | [DECISIONS.md](DECISIONS.md) | decision | 2026-12-14 | How High live foreground, static architecture, released content, full-book bounded views; series entry points and companion folders |
 | [ERRORS.md](ERRORS.md) | errors | 2026-12-06 | Card numeral descenders, Quintain latency and scan indexing; background http.server refused by the permission classifier |
 | [domain/content.md](domain/content.md) | domain | 2026-11-25 | Availability and asset provenance; generated Bellona cover |
+| [procedural/open_road.md](procedural/open_road.md) | procedural | 2026-12-14 | Desktop release checks, offline comparison and audio tools |
 | [procedural/deploy_site.md](procedural/deploy_site.md) | procedural | 2026-11-29 | Build, deployment, analytics, best timing and PNG export verification |
 | [REFLECTIONS.jsonl](REFLECTIONS.jsonl) | reflection | 2026-11-07 | Launch lessons |
 | [archive/launch-and-catalog-20261107.md](archive/launch-and-catalog-20261107.md) | archive | 2026-11-07 | Launch, imagery, catalog and Gridcore checkpoints |

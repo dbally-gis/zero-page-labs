@@ -1516,3 +1516,8 @@ Feynman gap: the 1,200 target is a judgement, not measured against real players'
 - Includes touch controls (hidden under pointer:fine) built before the "Slideways is desktop only" note; harmless, can be removed.
 - S.D.G.: serves drivers practising sustained attention on monotonous night roads, where complacency rather than skill causes the miss.
 - Feynman gap: no real 10-minute human playtest yet; beam reach, glare and steering-drift tuning are estimates. Minor visual artefact: hard verge edge on the final off-road frame.
+
+### 2026-12-14 — Slideways Open Road paused
+Codex · Game release b42b0ee verified on ZPL. Six patches on publish-open-road were already present on main. The merge records their ancestry while retaining the deployed game tree. Offline environment comparison and sound tooling are under execution. See procedural/open_road.md before resuming.
+S.D.G.: Learners keep the verified controls while maintainers retain the tools to reproduce the experience.
+Feynman gap: Safari covered representative drills. A complete exam still needs a human playthrough.

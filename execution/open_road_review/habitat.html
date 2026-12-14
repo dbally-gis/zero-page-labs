@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedar County · Field drive</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#111e20;--light:#f7f4e8;--mint:#a8eed2;--rule:#ffffff30;--amber:#ffbe70}
+body{margin:0;background:var(--ink);font:14px system-ui,sans-serif;color:var(--light);overflow:hidden}
+canvas{width:100vw;height:100vh;position:fixed;inset:0}
+body:after{content:'';pointer-events:none;position:fixed;inset:0;background:linear-gradient(#07151977,transparent 22%,transparent 72%,#031111a3);z-index:0}
+button,input{cursor:pointer;accent-color:var(--amber);font:inherit}
+button{color:inherit;font-weight:600;background:none;padding:10px 13px;border:0;border-radius:7px;white-space:nowrap}
+button:hover{background:#ffffff22}
+:focus-visible{outline:3px solid var(--mint)}
+button:disabled{opacity:.46;cursor:default}
+[hidden]{display:none!important}
+header,footer,aside,#status,#help{position:fixed;z-index:1}
+header,footer,.row,nav,.switch,.strip,#brand{display:flex;align-items:center;gap:8px}
+header,footer{left:22px;right:22px;justify-content:space-between}
+header{top:20px;align-items:flex-start}
+.panel,aside{background:#102022f2;border:1px solid var(--rule);box-shadow:0 7px 24px #0003;border-radius:12px;padding:6px}
+#brand{padding:10px 17px 11px 11px;gap:13px}
+svg{width:40px;color:var(--amber)}
+small,time,kbd,#weather,#score,th{font:600 11px ui-monospace,monospace;letter-spacing:.075em}
+small,th{color:var(--amber);text-transform:uppercase}
+h1{letter-spacing:-.6px;font-size:20px;margin:0}
+#weather{margin-top:2px;color:#bdd2cc}
+.switch button{display:flex;gap:8px;align-items:center}
+kbd{padding:3px 5px;background:#ffffff1c;border-radius:4px}
+[aria-pressed=true],#play,.go{background:var(--amber);color:var(--ink)}
+[aria-pressed=true] kbd{background:#111e2020}
+nav [aria-pressed=true]{background:#294744;color:var(--mint)}
+footer{bottom:17px;display:block}
+.strip{justify-content:space-between;margin-bottom:8px;flex-wrap:wrap}
+#track{flex:1;min-width:275px;padding-right:14px}
+#play{min-width:95px}
+input{width:100%;min-width:75px}
+time{white-space:nowrap}
+nav{justify-content:space-between}
+nav button{flex:1;font-size:13px}
+nav b{color:#b7c4c1;font:11px ui-monospace,monospace;margin-right:8px}
+#score{padding:0 12px;color:var(--mint)}
+#status{left:50%;transform:translateX(-50%);top:16%;text-align:center;padding:12px 20px;max-width:550px;line-height:1.5}
+#status strong{display:block;font-size:16px;margin-bottom:3px}
+aside{top:89px;right:22px;width:320px;padding:18px;line-height:1.5}
+p{margin:9px 0;color:#dde6e2}
+table{font-variant-numeric:tabular-nums;width:100%;text-align:right;margin:9px 0}
+th:first-child,td:first-child{text-align:left}
+#help{top:109px;left:22px;padding:9px 13px;color:#e8ece6;font-size:13px}
+#ready{position:fixed;inset:0;display:grid;place-content:center;background:var(--ink);z-index:4;white-space:pre-wrap;padding:45px}
+@media(max-width:1250px){button{padding:8px;font-size:13px}nav b,#score{display:none}#brand{padding:7px}#help{top:103px}#status{top:21%}header,footer{left:12px;right:12px}}
+@media(max-width:980px){nav{flex-wrap:wrap}.switch{gap:1px}.switch kbd,#help{display:none}#track{order:3;flex-basis:100%}}
+</style></head><body>
+<canvas id="world" aria-label="Driver's view of Cedar County"></canvas><canvas id="dash" hidden></canvas>
+<header>
+<div id="brand" class="panel">
+<svg viewBox="0 0 42 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M21 2 4 11v24l17 10 17-10V11Z"/><path d="M21 10 11 27h20L21 10Zm0 17v10M16 20h10"/></svg>
+<div><small>Open Road　/　70–73</small><h1>Pinewood Forest</h1><div id="weather"></div></div></div>
+<div class="row panel"><button id="season">Summer</button><button id="sky">Weather</button><button id="compare" aria-expanded="false">Compare</button><button id="full" title="Full screen">⛶</button></div>
+</header>
+<div id="help" class="panel">Q / E　Look around　 ·　 H　Hide controls</div>
+<aside id="stats" hidden><small>Matched playback</small>
+<p>Same driver, light and hazard. Each pass runs from 5 to 11 seconds.</p>
+<table><thead><tr><th>Look</th><th>FPS</th><th>p95</th></tr></thead><tbody></tbody></table>
+<button class="go" id="bench">Run three passes</button>
+<p id="perf"></p></aside>
+<div id="status" class="panel" hidden role="status"></div>
+<footer>
+<div class="strip">
+<div class="switch panel"><button><kbd>A</kbd>Driver</button><button><kbd>B</kbd>Terrain</button><button><kbd>C</kbd>Full detail</button></div>
+<div id="track" class="panel row"><button id="play">▶ Play</button><button id="reset" title="Restart (R)">↺</button>
+<input id="seek" type="range" min="0" max="20" step=".01" value="0" aria-label="Drive time"><time>0.0 / 20 s</time></div>
+<div class="panel row"><span id="score"></span><button id="cue">Hazard</button><button id="drive" class="go">Take the wheel</button></div>
+</div>
+<nav class="panel" aria-label="County drives"></nav>
+</footer>
+<div id="ready">Growing Pinewood Forest…</div>
+<script>window.addEventListener('error',e=>{const out=document.getElementById('ready');out.hidden=false;out.textContent=e.message+' · '+e.lineno})</script>
+<script type="module" src="habitat.mjs"></script>
+</body></html>

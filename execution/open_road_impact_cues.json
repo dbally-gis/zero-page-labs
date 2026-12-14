@@ -1,0 +1,5 @@
+[
+ {"name":"witness-cry-v1","duration":1.55,"influence":0.55,"prompt":"A single adult woman in a street, four metres away, lets out a sudden terrified involuntary scream, breaks for breath and cuts off. Raw real human panic, dry isolated film sound effect. No words, no music or other sounds."},
+ {"name":"witness-call-v1","duration":2.15,"influence":0.6,"prompt":"A single adult male bystander in shock, outdoors, cries out in a cracking panicked voice in English: Oh God! Someone call for help! Urgent and breathless. Dry isolated voice, no other sounds or music."},
+ {"name":"rider-crash-v1","duration":1.4,"influence":0.55,"prompt":"Close bicycle frame folding under a hard collision, a violent metallic snap, chain whips the asphalt, brittle spokes ping and a freewheel chatters to a stop. Dry isolated foley, no people, no music."}
+]

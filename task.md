@@ -1569,3 +1569,8 @@ Listing refresh:
 - [x] build_site.py succeeds.
 - [x] verify_site.py --deep passes.
 - [ ] Daniel approves before it is pushed to main.
+
+### 2026-12-14 — Slideways Open Road closeout
+- [x] ZPL served b42b0ee.
+- [x] The offline environment comparison builds outside the public site.
+- [x] Sound installer tests run without paid requests.
