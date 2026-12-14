@@ -1,3 +1,4 @@
+import {lettering} from './driving-side.mjs'
 import {restoreBody,changeBody} from './impact.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {message} from './drive.mjs'
@@ -213,7 +214,7 @@ export function interior(renderer){
   const c=document.createElement('canvas');c.width=1024;c.height=160
   const ctx=c.getContext('2d');ctx.fillStyle='#172e2e';ctx.fillRect(0,0,1024,160)
   ctx.strokeStyle=ctx.fillStyle='#ffdc86';ctx.lineWidth=5;ctx.strokeRect(9,9,1006,142)
-  ctx.font='italic 900 88px Arial';ctx.textAlign='center';ctx.fillText(venues[id][0].toUpperCase(),512,114,934)
+  ctx.font='italic 900 88px Arial';ctx.textAlign='center';lettering(ctx,venues[id][0].toUpperCase(),512,114,934)
   const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace
   const sign=box(0,2.97,-2.61,5.64,.88,.061,0xffffff)
   sign.material.dispose();sign.material=new T.MeshBasicMaterial({map})

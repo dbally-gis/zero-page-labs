@@ -1,3 +1,4 @@
+import {axis} from './driving-side.mjs'
 import {sight as estimate} from './sight.mjs'
 import {simulate} from './town.mjs'
 import {relative,edges,point} from './network.mjs'
@@ -84,7 +85,7 @@ export function reconstruction(s,e){
   c.save()
   const top=panel===2?171:0,height=split?168:340
   c.beginPath();c.rect(0,top,900,height);c.clip()
-  const xy=p=>{const r=relative(origin,p);return [72+r.ahead*scale,top+height/2+r.side*scale]}
+  const xy=p=>{const r=relative(origin,p);return [72+r.ahead*scale,top+height/2+axis*r.side*scale]}
   function line(points,width,color){
    c.beginPath()
    for(const p of points)c.lineTo(...xy(p))
@@ -96,7 +97,7 @@ export function reconstruction(s,e){
   if(panel!==2)line(frames.slice(0,index+1),4,'#ffc652')
   if(panel!==1)line(comparison.path.slice(0,index+1),3,'#47dfcd')
   function mark(p,color,w=1.92,l=4.4){
-   c.save();c.translate(...xy(p));c.rotate(p.h-origin.h)
+   c.save();c.translate(...xy(p));c.rotate(axis*(p.h-origin.h))
    c.fillStyle=color;c.strokeStyle='#0b1f22';c.lineWidth=1.5
    c.beginPath();c.roundRect(-l*scale/2,-w*scale/2,l*scale,w*scale,3);c.fill();c.stroke()
    c.restore()

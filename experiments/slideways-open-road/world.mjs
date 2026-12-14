@@ -1,3 +1,4 @@
+import {lettering} from './driving-side.mjs'
 import {cladding} from './showcase.mjs'
 import {chassis,panelGeometry,finish as lacquer} from './coachwork.mjs'
 import {trafficModel,residentRig} from './cedar-models.mjs'
@@ -139,7 +140,7 @@ export function world(canvas,display,extension,cinematic=false){
    const ctx=c.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height)
    ctx.fillStyle=ctx.strokeStyle='#fff6d8';ctx.lineWidth=8;ctx.strokeRect(9,9,c.width-18,c.height-18)
    ctx.font='900 '+Math.round(c.height*.59)+'px Helvetica, Arial';ctx.textAlign='center';ctx.textBaseline='middle'
-   ctx.fillText(label,384,c.height*.54,704)
+   lettering(ctx,label,384,c.height*.54,704)
    const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
    signs.set(key,new T.MeshBasicMaterial({map,side:T.DoubleSide}))
   }
@@ -514,7 +515,7 @@ export function world(canvas,display,extension,cinematic=false){
   const p=g.walk||g,h=p.h
   cam.position.set(p.x,elevation(p.x,p.z)+(g.walk?1.67:eyeHeight(g))+bump,p.z)
   if(!g.walk&&!g.life.camera){
-   const lean=g.life.lean||0
+   const lean=(g.life.lean||0)-.32
    cam.position.x+=Math.cos(h)*lean;cam.position.z+=Math.sin(h)*lean
   }
   const fov=verticalFov(cam.aspect,g.life.days?.zoom)
@@ -617,6 +618,7 @@ export function world(canvas,display,extension,cinematic=false){
    if(!a.visible)return
    a.position.set(c.x,elevation(c.x,c.z)+.04,c.z);a.rotation.set(grade(c),-c.h,0,'YXZ')
    for(const lamp of a.userData.halos||[])lamp.visible=c.lit!==false&&(night||rain||!!c.flash)
+   a.userData.occupants?.({...c,dip:Math.min(1,Math.abs(c.drift||0))},g.elapsed)
    for(const wheel of a.userData.wheels||[])wheel.rotation.x=-(c.u??0)/.368
    a.userData.head.forEach(m=>m.scale.x=(a.userData.lampWidth||.42)*(c.flash?1.74:1))
    a.userData.lights.forEach((m,j)=>m.visible=c.lit!==false&&Math.floor(g.elapsed*7)%2===j)
@@ -685,7 +687,7 @@ export function world(canvas,display,extension,cinematic=false){
     ink.save();ink.lineWidth=3;ink.strokeStyle='#0b171b';ink.strokeRect(1,1,510,126)
     ink.fillStyle='#0b171be0';ink.fillRect(210,2,92,12)
     ink.fillStyle='#ffda83';ink.textAlign='center';ink.font='bold 9px sans-serif'
-    ink.scale(1.65,1);ink.fillText('REAR VIEW',256/1.65,11);ink.restore()
+    ink.scale(1.65,1);lettering(ink,'REAR VIEW',256/1.65,11);ink.restore()
    }
    if(trip&&lot){
     // Project the two swept edges of the bumper through the actual mirrored camera.

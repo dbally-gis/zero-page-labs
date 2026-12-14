@@ -1,3 +1,4 @@
+import {lettering as paintLabel} from './driving-side.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {rng} from './habitat-route.mjs'
 
@@ -28,9 +29,9 @@ export function signSheet(){
   p.fillStyle=color;p.fillRect(0,0,512,256)
   p.strokeStyle='#f7dfb3';p.lineWidth=5;p.strokeRect(10,10,492,236)
   p.lineWidth=1.7;p.strokeRect(17,17,478,222)
-  p.textAlign='center';p.fillStyle='#ffcc7d';p.font='bold 28px sans-serif';p.fillText(label,256,58,439)
-  p.fillStyle='#fff4ce';p.font='bold 88px Georgia';p.fillText(title,256,151,436)
-  p.font='bold 27px sans-serif';p.fillText(note,256,213,372)
+  p.textAlign='center';p.fillStyle='#ffcc7d';p.font='bold 28px sans-serif';paintLabel(p,label,256,58,439)
+  p.fillStyle='#fff4ce';p.font='bold 88px Georgia';paintLabel(p,title,256,151,436)
+  p.font='bold 27px sans-serif';paintLabel(p,note,256,213,372)
   for(let j=0;j<1800;j++){
    p.fillStyle=j%2?'#fff8c822':'#24180626'
    p.fillRect(rand()*512,rand()*256,rand()*6,rand()*2)

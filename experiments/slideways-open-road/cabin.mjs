@@ -1,3 +1,5 @@
+import {drivingGlove} from './close-detail.mjs'
+import {lettering} from './driving-side.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {RoundedBoxGeometry} from './trim.mjs'
 import {clamp} from './drive.mjs'
@@ -46,22 +48,10 @@ export function cabin(renderer,display){
  }
  wheel.add(stitches)
  block(wheel,0,0,10,176,159,42,leather,19)
- const glove=material(0x694433),cuff=material(0x304d57),seam=material(0x946044)
- const oval=new T.SphereGeometry(1,20,12)
- function ell(parent,x,y,z,sx,sy,sz,mat,rot=0){
-  const m=add(parent,oval,mat,x,y,z);m.scale.set(sx,sy,sz);m.rotation.z=rot;return m
- }
  for(const side of [-1,1]){
   block(wheel,side*167,16,-8,211,43,16,trim,7).rotation.z=side*.14
   const hand=new T.Group();hand.position.set(side*266,78,0);hand.rotation.z=-side*.28;wheel.add(hand);hands.push({hand,side})
-  ell(hand,side*30,-92,24,49,102,48,cuff,side*.26)
-  ell(hand,side*12,-39,21,44,22,33,leather)
-  ell(hand,side*8,1,21,40,52,25,glove)
-  ell(hand,-side*21,10,35,15,34,14,glove,side*.34)
-  for(let i=0;i<4;i++){
-   ell(hand,side*19,36-i*17,6,25,10,19,glove)
-   ell(hand,side*14,34-i*16,39,5,4,3,seam)
-  }
+  drivingGlove(hand,side,grain)
  }
  const lever=new T.Group();root.add(lever)
  lever.position.set(313,46,87)
@@ -87,7 +77,7 @@ export function cabin(renderer,display){
   const k=Math.min(innerWidth/1340,innerHeight/735)
   cam.left=-innerWidth/(2*k);cam.right=-cam.left;cam.top=innerHeight/k;cam.updateProjectionMatrix()
   const {lat,pitch,bump}=motion(g)
-  root.position.set(-look*innerWidth*.61/k,-bump*152-pitch*90,0)
+  root.position.set(-46-look*innerWidth*.61/k,-bump*152-pitch*90,0)
   leather.color.set(({truck:0x493526,coupe:0x221b24,wagon:0x2e3934})[g.vehicle]||0x202426)
   trim.color.set(({truck:0xb99d77,coupe:0xe14927,wagon:0xba9157})[g.vehicle]||0x989994)
   for(const {hand,side} of hands){
@@ -115,8 +105,8 @@ export function cabin(renderer,display){
   const level=Math.round(g.coffee)
   if(level!==last){
    ctx.clearRect(0,0,256,128);ctx.fillStyle='#fff4d6';ctx.textAlign='center'
-   ctx.font='bold 38px Arial';ctx.fillText('SUNRISE',128,43)
-   ctx.font='bold 65px Arial';ctx.fillText(level+'%',128,110)
+   ctx.font='bold 38px Arial';lettering(ctx,'SUNRISE',128,43)
+   ctx.font='bold 65px Arial';lettering(ctx,level+'%',128,110)
    labelMap.needsUpdate=true;last=level
   }
   cup.rotation.z=lat*.018;cup.rotation.x=.23-pitch*2

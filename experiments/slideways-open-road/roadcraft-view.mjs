@@ -1,3 +1,4 @@
+import {lettering} from './driving-side.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {X,towns,spur,taper} from './roadcraft.mjs'
 
@@ -17,8 +18,8 @@ export function roadView(scene,roadMat){
    const c=canvas.getContext('2d')
    function draw(a,b){
     c.fillStyle=color;c.fillRect(0,0,512,192);c.lineWidth=6;c.strokeStyle=c.fillStyle='#fffce6';c.strokeRect(6,6,500,180)
-    c.textAlign='center';c.font='bold 65px Arial';c.fillText(a,256,84,465)
-    c.font='bold 46px Arial';c.fillText(b,256,153,460)
+    c.textAlign='center';c.font='bold 65px Arial';lettering(c,a,256,84,465)
+    c.font='bold 46px Arial';lettering(c,b,256,153,460)
    }
    draw(caption,sub)
    const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace

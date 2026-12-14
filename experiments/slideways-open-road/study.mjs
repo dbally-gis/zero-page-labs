@@ -1,3 +1,4 @@
+import {axis} from './driving-side.mjs'
 import {courses,nextStudy,quizCheck} from './academy.mjs'
 import {readProfile} from './coach.mjs'
 import {relative} from './network.mjs'
@@ -36,7 +37,7 @@ function diagram(q){
  c.fillStyle='#ffca67';c.fillRect(320-2*scale,115-scale,4*scale,2*scale)
  c.font='bold 17px system-ui';c.textAlign='center'
  c.fillText('YOU  →',320,115+scale+22)
- const x=320+r.ahead*scale,y=115+r.side*scale
+ const x=320+r.ahead*scale,y=115+axis*r.side*scale
  c.fillStyle=q.target.paint?'#'+q.target.paint.toString(16):'#62e8cf';c.beginPath();c.arc(x,y,8,0,2*Math.PI);c.fill()
  c.fillStyle='#62e8cf'
  c.fillText(q.target.type.toUpperCase(),x,y+(y>170?-18:26))

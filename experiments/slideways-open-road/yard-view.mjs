@@ -1,3 +1,4 @@
+import {lettering} from './driving-side.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {locations} from './parking-trip.mjs'
 export function yardView(scene,block,roadMat){
@@ -125,7 +126,7 @@ export function yardView(scene,block,roadMat){
      const ink=canvas.getContext('2d')
      ink.fillStyle=text==='STOP'?'#bc3525':('#'+green.toString(16).padStart(6,'0'));ink.fillRect(0,0,1024,144)
      ink.fillStyle='#fff0cb';ink.textAlign='center';ink.font='900 108px Georgia'
-     ink.fillText(text,512,109,970)
+     lettering(ink,text,512,109,970)
      const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace
      const face=box(x,z,w,.025,h,0xffffff,y,true)
      face.material.map=tex

@@ -1,3 +1,4 @@
+import {curbResponse} from './reactions.mjs'
 import {worksDay,edges,point,dist,relative,bend,lightAt} from './network.mjs'
 import {clamp} from './drive.mjs'
 
@@ -98,7 +99,7 @@ for(const e of Object.values(edges)){
 }
 // Set dressing stays out of the active lane. Moving road users use the traffic colliders.
 const blocks=[['WA',159],['WA',460],['WP',113],['PM',172],['ML',200],['MS',94],['LF',113],['EW',2110],['WE',431],['PN',214],['AB',273]]
-export function neighborhood(g){
+export function neighborhood(g,dt=1/90){
  const items=[],t=g.elapsed
  for(const b of signs)if(dist(g.walk||g,b)<165)items.push(b.type==='arrow'?{...b,green:countyLight(edges.LM,t)==='green'}:b)
  const day=worksDay(g)
@@ -118,13 +119,15 @@ export function neighborhood(g){
   const e=edges[id],p=point(e,u,6.5)
   const range=dist(g.walk||g,p)
   if(range>135)continue
-  const alarm=clamp(1-range/29+(g.life.horn&&range<55?.95:0),0,1)
+  const side=i%2?-1:1
+  const response=g.school?null:curbResponse(g,i,point(e,u,side*5.75),dt)
+  const alarm=response?.alarm??clamp(1-range/29+(g.life.horn&&range<55?.95:0),0,1)
+  const attention=response?.check||0
   const wave=Math.sin(t*.61+i)
   function add(type,along,d,extra={}){
    const place=point(e,u+along,d)
    items.push({...place,type,phase:t*7+i,...extra,h:place.h+(extra.turn||0)})
   }
-  const side=i%2?-1:1
   add('yard',0,side*9.1,{variant:i%3,night:g.hour>17.6||g.hour<7})
   if(i%3===0){
    add('ball',6*Math.sin(t*.83+i)+.53,side*(7.6+Math.sin(2*(t*.83+i))*.82+alarm),{lift:.19+.95*Math.abs(Math.sin(t*4))})
@@ -134,7 +137,7 @@ export function neighborhood(g){
     add('child',6*Math.sin(f),side*(7.6+Math.sin(2*f)*.82+alarm),{turn:Math.cos(f)>0?0:Math.PI,phase:t*13+j})
    }
    const cycle=(t+i*7+g.seed*31)%29
-   const door=side===1?clamp(Math.min(cycle-5,11-cycle)*1.6,0,1):0
+   const door=side===1?(1-alarm)*clamp(Math.min(cycle-5,11-cycle)*1.6,0,1):0
    add('car',-1,side*5.74,{door,tall:true,width:1,length:2.2})
    if(door>0)add('panel',0,4.76-.58*door,{width:.58*door,length:.4})
    add('cat',-2.4-alarm,side*(5.62+2.7*alarm),{turn:side*1.57})
@@ -142,17 +145,17 @@ export function neighborhood(g){
    // Look toward the lane before making room for a curbside obstacle.
    const glance=Math.max(0,Math.sin(t*.83+i))**8
    const pass=Math.max(0,Math.sin((t-1.32)*.83+i))**4
-   add('bike',Math.sin(t*.21)*18,-side*(5.63-.86*pass),{turn:Math.cos(t*.21)>0?0:Math.PI,glance:side*glance})
+   add('bike',Math.sin(t*.21)*18,-side*(5.63-.86*pass*(1-alarm)),{turn:Math.cos(t*.21)>0?0:Math.PI,glance:side*Math.max(attention,glance)})
    if(g.hour<12)add('person',12+wave*2,side*7,{bag:true})
    const check=clamp((Math.sin(t*.61+i)-.53)*3,0,1)
    const approach=check*(1-alarm)
-   add('person',wave*6,side*(6.3-1.32*approach),{phone:check<.3,glance:side*check,phase:check>.4?0:7*t,turn:Math.cos(t*.61+i)>0?0:Math.PI})
+   add('person',wave*6,side*(6.3-1.32*approach),{phone:Math.max(check,attention)<.3,glance:side*Math.max(check,attention),phase:check>.4?0:7*t,turn:Math.cos(t*.61+i)>0?0:Math.PI})
    add('person',-10+wave*4,-side*6.4,{jog:true,phase:t*12,turn:Math.cos(t*.61+i)>0?0:Math.PI})
   }else{
    add('person',1.45,7.2,{turn:Math.PI,wave:true})
    const pull=Math.max(0,Math.sin(t*1.52+i))**4*(1-alarm)
    const follow=Math.max(0,Math.sin((t-.34)*1.52+i))**4*(1-alarm)
-   add('person',0,6.9-.38*follow,{wave:alarm>.2,glance:-pull})
+   add('person',0,6.9-.38*follow,{wave:alarm>.2,glance:-Math.max(pull,attention)})
    add('dog',1,5.47+alarm-.98*pull,{turn:-1.57,leash:1.43-alarm+.98*pull-.38*follow})
   }
  }

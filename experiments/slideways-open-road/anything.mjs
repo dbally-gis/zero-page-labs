@@ -1,3 +1,4 @@
+import {cascade,chainKey,chains} from './reactions.mjs'
 import {guidedPick} from './habits.mjs'
 import {cast} from './cartoon.mjs'
 import {create,put,simulate,collision,recordFrame,seriousStop,fleet} from './town.mjs'
@@ -73,6 +74,11 @@ export function pool(g,input){
  if(input.storm&&!high)ids.push('tree','branch')
  if(input.fog)ids.push('brake')
  if(!high&&!country)ids.push('squirrel','duck')
+ // Begin with a single familiar encounter before introducing chains.
+ if(g.roam?.recent.length&&g.roam.level>=2&&g.v>8&&g.v<17&&!input.fog&&!input.storm){
+  ids.push('chain-space','chain-debris')
+  if(!high)ids.push('chain-crossing','chain-animals')
+ }
  return ids
 }
 function compose(g,i){
@@ -81,7 +87,7 @@ function compose(g,i){
  let id=guidedPick(picks,random(r),r.focus)
  const compound=random(r)<rates[r.level][2],v=Math.max(6,g.v)
  const quiet=!compound&&random(r)<.32
- const range=Math.max(48,Math.min(144,v*4.2+12))
+ const range=chainKey(id)?Math.max(69,v*5.4):Math.max(48,Math.min(144,v*4.2+12))
  const site=g.u+range
  const event={id,edge:g.edge,u:g.u,site,v,r:random(r),delay:Math.max(.25,range/v-3.5),start:g.elapsed,quiet,compound,min:Infinity}
  const arrival=left/v
@@ -94,7 +100,10 @@ function compose(g,i){
   if(['merge','ripple','freight'].includes(id)&&left<340)return
   if(g.cars.some(c=>c.edge===g.edge&&c.u>g.u&&c.u<site+10))return
   if(['glance','weave'].includes(id)&&left<range+110)return
-  if(roadProps.has(id)){
+  if(chainKey(id)){
+   event.quiet=false;event.compound=true
+   if(left<range+90||g.cars.some(c=>c.edge===g.edge&&Math.abs(c.u-site)<45))return
+  }else if(roadProps.has(id)){
    const o=incident(id,g.edge,site,event.r)
    o.generated=true
    if(id==='duck')o.members.at(-1).delay+=compound?1.4:0
@@ -136,7 +145,7 @@ function finish(g,e,contact=false){
  const r=g.roam
  const near=!contact&&e.min>=0&&e.min<1.1&&e.moving
  if(near)r.near++
- const title=titles[e.id]||situations[e.id]?.[0]||e.id
+ const title=chains[chainKey(e.id)]?.[0]||titles[e.id]||situations[e.id]?.[0]||e.id
  remember(g,(contact?'Contact · ':near?'Close call · ':'')+title)
  r.active=null;schedule(r)
  if(contact)r.wait=Math.max(15,r.wait)
@@ -166,7 +175,7 @@ export function driveStep(g,i,dt,onCompose){
   e.launched=true
   g.flock={edge:e.edge,site:e.site,start:g.elapsed,seed:e.r,side:e.r<.5?-1:1}
  }
- if(e&&!roadProps.has(e.id))g.actors=staged(e,g.elapsed-e.start)
+ if(e&&!roadProps.has(e.id))g.actors=chainKey(e.id)?cascade(g,e,dt):staged(e,g.elapsed-e.start)
  if(e&&e.id==='ambulance'&&g.elapsed-e.start<dt){g.life.sound='horn';g.life.soundAt=g.elapsed}
  simulate(g,i,dt)
  let hit=!!g.life.encounters[0]?.hit

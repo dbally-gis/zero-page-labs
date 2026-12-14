@@ -68,3 +68,9 @@ body.racing :is(header,#menu,#dash,#board,#mission,#keys,#toast,#aftermath,#home
 #raceKeys{max-width:76%;line-height:1.6}
 body.atHome .routes button{margin:0}
 body.atHome .routes button[data-scene=mayhem]{margin-top:clamp(3px,.9vh,14px)}
+
+#drivingSide{display:none}
+.roadLanding #drivingSide{position:absolute;right:calc(5vw + 155px);top:18px;z-index:6}
+:is(.atHome,.roadLanding) #drivingSide{display:block;width:auto;margin:0;padding:8px 10px;font:700 13px system-ui;background:#10262e;color:#ffdc91;border:1px solid #ffcf7e80;border-radius:7px;cursor:pointer}
+.uk:not(.racing) :is(#world,#aftermath,#atlas){transform:scaleX(-1)}
+#newRoad{display:block;width:100%;margin:12px 0;color:#102727;background:#ffce68}

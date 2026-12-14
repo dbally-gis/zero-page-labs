@@ -1,3 +1,4 @@
+import {uk,lettering} from './driving-side.mjs'
 import {roads,edges,point,places,plan,trace} from './network.mjs'
 export const coords=p=>[218+p.x*.121,400+p.z*.163]
 export function atlas(canvas,g){
@@ -10,7 +11,7 @@ export function atlas(canvas,g){
   c.lineCap='round';c.lineJoin='round';c.strokeStyle=color;c.lineWidth=width;c.stroke()
  }
  function label(s,x,y,color,size=13){
-  c.font='bold '+size+'px system-ui';c.fillStyle=color;c.textAlign='center';c.fillText(s,x,y)
+  c.font='bold '+size+'px system-ui';c.fillStyle=color;c.textAlign='center';lettering(c,s,x,y)
  }
  for(let i=0;i<600;i+=25){
   stroke([[i,0],[i,600]],'#1c3635',1);stroke([[0,i],[580,i]],'#1c3635',1)
@@ -45,7 +46,7 @@ export function atlas(canvas,g){
 }
 export function mapHit(canvas,event){
  const rect=canvas.getBoundingClientRect()
- const x=(event.clientX-rect.left)*580/rect.width,y=(event.clientY-rect.top)*600/rect.height
+ const x=(uk?rect.right-event.clientX:event.clientX-rect.left)*580/rect.width,y=(event.clientY-rect.top)*600/rect.height
  return Object.values(places).sort((p,q)=>{const d=a=>Math.hypot(coords(a)[0]-x,coords(a)[1]-y);return d(p)-d(q)}).find(p=>{
   const [a,b]=coords(p);return Math.abs(a-x)<37&&Math.abs(y-b)<26
  })

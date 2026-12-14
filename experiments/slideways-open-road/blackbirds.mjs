@@ -1,3 +1,4 @@
+import {axis} from './driving-side.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {edges,point} from './network.mjs'
 import {elevation} from './living.mjs'
@@ -86,6 +87,6 @@ export function wingSound(ctx,g,enabled){
  }
  const pulse=.63+.22*Math.sin(age*25)+.15*Math.sin(age*38)
  voice.filter.frequency.setTargetAtTime(460+820*pulse,now,.018)
- voice.pan.pan.setTargetAtTime(f.side*Math.tanh(1.65-age*1.4),now,.05)
+ voice.pan.pan.setTargetAtTime(axis*f.side*Math.tanh(1.65-age*1.4),now,.05)
  voice.gain.gain.setTargetAtTime(.28*pulse*Math.exp(-1.55*(age-1.37)**2),now,.018)
 }

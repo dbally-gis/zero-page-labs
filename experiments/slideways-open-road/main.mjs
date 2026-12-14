@@ -1,3 +1,4 @@
+import {axis,uk,configureSide,direction} from './driving-side.mjs'
 import {front} from './front.mjs'
 import {arcade} from './arcade.mjs'
 import {turns,courseDrive,courseStep} from './roadcraft.mjs'
@@ -37,13 +38,19 @@ import {climate,conditions} from './climate.mjs'
 import {world} from './world.mjs'
 import {cockpit} from './cockpit.mjs'
 const $=id=>document.getElementById(id)
+configureSide($('drivingSide'))
 const {draw,display}=cockpit($('dash')),held=new Set()
 const consequenceView=consequence($('aftermath'),$('consequence'))
 let graphic=true
-$('blood').onclick=()=>{
- graphic=!graphic
+try{graphic=sessionStorage.getItem('open-road.graphic')!=='off'}catch{}
+function showEffects(){
  $('blood').textContent='Blood effects '+(graphic?'on':'off')
  $('blood').setAttribute('aria-pressed',String(graphic))
+}
+showEffects()
+$('blood').onclick=()=>{
+ graphic=!graphic;showEffects()
+ try{sessionStorage.setItem('open-road.graphic',graphic?'on':'off')}catch{}
 }
 let render
 try{render=world($('world'),display,countyHabitat,true)}catch(error){
@@ -596,6 +603,7 @@ function cruise(){
  message(g,g.cruise?'Adaptive cruise · '+mph(g.v)+' mph · brake for lights':'Cruise off')
 }
 function indicate(label){
+ label=direction(label)
  const l=g.life
  l.blink=label==='Left'?-1:label==='Right'?1:0;l.blinked=g.elapsed;l.from=g.edge
  message(g,choose(g,label))
@@ -712,7 +720,7 @@ addEventListener('keydown',e=>{
 })
 addEventListener('keyup',e=>{if(mode==='arcade')race.up(e);held.delete(e.key.toLowerCase())})
 addEventListener('blur',()=>{if(mode==='arcade'&&!race.paused){race.pause();return}if($('outing').open||$('recall').open)return;if(mode==='drive'||mode==='replay'){if(g.inside)$('leave').click();pause()}})
-addEventListener('mousemove',e=>{if(e.buttons===1)mouse=clamp(mouse+e.movementX*.004,-1.1,1.1)})
+addEventListener('mousemove',e=>{if(e.buttons===1)mouse=clamp(mouse+axis*e.movementX*.004,-1.1,1.1)})
 addEventListener('mouseup',()=>mouse=0)
 const down=k=>held.has(k)
 let buttons=[]
@@ -787,7 +795,7 @@ function updateHUD(){
  let cue=dest?'Follow the gold route':'J · Town map'
  if(g.trip<38)cue='↑ Gas · ↓ Brake · J Map'
  if(junction<155){
-  const opts=choices(e).map(n=>({Straight:'V ↑',Left:'Z ←',Right:'X →'}[turn(e,n)])).join('   ')
+  const opts=choices(e).map(n=>({Straight:'V ↑',Left:uk?'X ←':'Z ←',Right:uk?'Z →':'X →'}[turn(e,n)])).join('   ')
   cue=dir+' · '+next.road.name+' · '+Math.round(Math.max(0,junction)*3.28)+' ft  '+opts
   if(g.life.days&&e.to==='E'&&light.gap>0)cue='STOP · '+cue
   if(g.life.days&&e.to==='P'&&light.gap>0)cue='YIELD · '+cue
@@ -842,18 +850,18 @@ function driveFrame(now){
  const reading=loop.open||$('paper').open||$('album').open||$('recall').open
  if(mode==='drive'&&!reading){
   if(g.roam){g.life.flurries=sky.snow;if(sound&&!audio&&held.size)audioStart()}
-  if(g.inside)indoorStep(g,Number(down('arrowright'))-Number(down('arrowleft')),Number(down('arrowup'))-Number(down('arrowdown')),dt)
+  if(g.inside)indoorStep(g,axis*(Number(down('arrowright'))-Number(down('arrowleft'))),Number(down('arrowup'))-Number(down('arrowdown')),dt)
   else{acc+=dt;accumulate(g.life,sky,dt)}
   const leg=g.leg
   if(!g.school?.county&&g.life.days?.auto&&sky.rain!==!!g.life.days.raining)wipers=sky.rain
   if(g.life.days)g.life.days.raining=!!sky.rain
-  const glance=Number(down('e'))-Number(down('q'))
+  const glance=axis*(Number(down('e'))-Number(down('q')))
   look+=((mouse+glance*(g.school?1.98:1))-look)*(1-Math.exp(-dt*10))
   g.life.lean=glance*.23
   g.life.aspect=innerWidth/innerHeight
   g.life.visibilityRange=sky.fog;g.life.dark=sky.night
   g.life.spray=Math.max(spray(g,sky.wet),(g.life.spray||0)-dt*(wipers?1.8:.9))
-  const input={look,mirror:down('c'),turn:Number(down('arrowright'))-Number(down('arrowleft'))||pad.turn,gas:down('arrowup')||pad.gas,hour:sky.hour,weekend:g.school?.mode==='saturday'||['Sat','Sun'].includes(day(g,weather)),storm:sky.storm,night:sky.night,gust:sky.gust,fog:sky.bank>.4||conditions[weather]==='Fog',brake:down('arrowdown')||pad.brake,gentle:down('shift'),reverse:down('b')||pad.reverse,wet:sky.wet}
+  const input={look,mirror:down('c'),turn:axis*(Number(down('arrowright'))-Number(down('arrowleft')))||axis*(pad.turn||0),gas:down('arrowup')||pad.gas,hour:sky.hour,weekend:g.school?.mode==='saturday'||['Sat','Sun'].includes(day(g,weather)),storm:sky.storm,night:sky.night,gust:sky.gust,fog:sky.bank>.4||conditions[weather]==='Fog',brake:down('arrowdown')||pad.brake,gentle:down('shift'),reverse:down('b')||pad.reverse,wet:sky.wet}
   while(acc>=1/90&&g.leg!==2){if(g.walk)walk(g,{step:Number(down('arrowup'))-Number(down('arrowdown')),turn:input.turn||0,side:0,fast:down('shift')},1/90)
    if(g.roam){
     if(loop.step(g,input,1/90,weather,wipers)){held.clear();acc=0;break}
@@ -895,7 +903,7 @@ function driveFrame(now){
   wingSound(audio,view,active||mode==='replay'&&sound)
   if(active&&g.alert&&t>=(g.nextBeep||0)){
    const a=g.alert,tone=audio.createOscillator(),pan=audio.createStereoPanner(),gain=audio.createGain()
-   tone.frequency.value=a.cross?1240:840;pan.pan.value=a.side*.86
+   tone.frequency.value=a.cross?1240:840;pan.pan.value=axis*a.side*.86
    gain.gain.setValueAtTime(.001,t);gain.gain.linearRampToValueAtTime(.065,t+.008)
    gain.gain.exponentialRampToValueAtTime(.001,t+.105)
    tone.connect(gain).connect(pan).connect(audio.destination);tone.start(t);tone.stop(t+.11)
@@ -916,11 +924,11 @@ function driveFrame(now){
    const dx=other.x-g.x,dz=other.z-g.z,r=Math.hypot(dx,dz)
    if(r<distance&&other.v>4){distance=r;side=dx*Math.cos(g.h)+dz*Math.sin(g.h)}
   }
-  set(passPan.pan,clamp(side/5,-1,1))
+  set(passPan.pan,axis*clamp(side/5,-1,1))
   set(passTone.gain,active?duck*(g.life.window?1:.62)*(1-distance/42)**3:0)
   const gravel=view.surface==='gravel'
   const seam=Math.sin((view.s||0)*.41)**24
-  set(roadPan.pan,clamp(((view.d??2.15)-2.15)*.28,-.65,.65))
+  set(roadPan.pan,axis*clamp(((view.d??2.15)-2.15)*.28,-.65,.65))
   set(roadTone.frequency,(gravel?460:sky.wet?2100:940)*(1-.35*seam))
   set(roadNoise.gain,active?duck*(g.life.window?1.85:1)*Math.abs(view.v)*(1+.38*seam)*(gravel?.019:sky.wet?.008:.004):0)
  }

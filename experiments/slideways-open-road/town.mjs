@@ -1,3 +1,4 @@
+import {followLeader} from './reactions.mjs'
 import {behavior,countyLight,roadRules,junctionSpace,neighborhood} from './community.mjs'
 import {traction} from './dynamics.mjs'
 import {neighbors,schedule} from './days.mjs'
@@ -141,7 +142,7 @@ function advanceTraffic(g,dt){
  populate(g)
  const closed=worksDay(g)===2
  const live=g.life?.days
- if(live)g.community=neighborhood(g)
+ if(live)g.community=neighborhood(g,dt)
  const obstacles=g.life?roadUsers(g):[]
  for(const a of g.cars){
   const e=edges[a.edge],gap=e.len-a.u,light=live?countyLight(e,g.elapsed):signalAhead({...a,elapsed:g.elapsed}).color
@@ -202,14 +203,20 @@ function advanceTraffic(g,dt){
   if(approach.to===e.to&&approach!==e&&approach.len-g.u<10&&gap>7&&
      (next.id===plan(g).next.id||Math.cos(g.h-a.h)>-.6))space=Math.min(space,gap-8)
   if(gap>9.6&&(light==='red'||light==='amber'&&gap>16&&a.style!=='commuter'))space=Math.min(space,gap-11)
+  let leader,distance=Infinity
   for(const b of [g,...g.cars,...g.folks,...obstacles,...(g.actors||[]),...(g.community||[])]){
    if(b.type&&!b.width||b.away||a===b||Math.abs(a.x-b.x)>40||Math.abs(a.z-b.z)>40)continue
    const {ahead,side}=relative(a,b)
    if(a.service==='rescue'&&b.pull>1.7)continue
    if(ahead>0&&Math.abs(side)<(b.activity?1.46:2.04)){
     const crossing=Math.cos(a.h-b.h)<.48
+    if(!crossing&&ahead<distance&&Number.isFinite(b.v)&&!b.activity&&b.edge===a.edge){leader=b;distance=ahead}
     if(!crossing||b.activity||b===g||ahead<9)space=Math.min(space,ahead-(b.activity?4:live?5+Math.min(15,a.v*a.follow*.49):6))
    }
+  }
+  if(live&&!g.school){
+   if(leader)speed=Math.min(speed,followLeader(a,leader,distance,dt))
+   else a.notice=0
   }
   if(space<35)speed=Math.min(speed,Math.sqrt(6*Math.max(0,space)),Math.max(0,space)*.92)
   a.braking=speed<a.v-.3||a.v<.2
@@ -465,7 +472,7 @@ export function recordFrame(g){
  if(g.school)return
  if(!g.history.length||g.elapsed-g.history.at(-1).elapsed>=.098||g.life?.impact?.at===g.elapsed){
   const {history,log,best,roam,...frame}=g
-  history.push({...frame,life:g.life&&{...g.life,springs:[...g.life.springs],days:g.life.days&&{...g.life.days},encounters:g.life.encounters.map(o=>({...o,members:o.members.map(m=>({...m}))}))},cars:g.cars.map(a=>({...a})),events:g.events.map(a=>({...a}))})
+  history.push({...frame,curbMemory:undefined,life:g.life&&{...g.life,springs:[...g.life.springs],days:g.life.days&&{...g.life.days},encounters:g.life.encounters.map(o=>({...o,members:o.members.map(m=>({...m}))}))},cars:g.cars.map(a=>({...a})),events:g.events.map(a=>({...a}))})
   if(history.length>100)history.shift()
  }
 }

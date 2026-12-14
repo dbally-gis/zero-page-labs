@@ -25,7 +25,7 @@ export function sight(frame,serial){
  const actors=frame.actors||[],life=frame.life||{}
  const target=(serial==null?null:frame.cars.find(a=>a.serial===serial))||actors.find(a=>a.secondary)||actors.find(a=>a.observe)||actors.find(a=>heights[a.type])||actors.find(a=>a.type==='car'&&a.v!=null)
  if(!target)return
- const eye=shift(frame,life.lean||0)
+ const eye=shift(frame,(life.lean||0)-.32)
  const r=relative(eye,target),distance=Math.hypot(r.ahead,r.side)
  if(distance<.01)return
  const look=life.look||0,angle=Math.atan2(r.side,r.ahead)-look

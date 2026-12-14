@@ -1,3 +1,4 @@
+import {direction,uk} from './driving-side.mjs'
 import {planPractice,tripScores} from './anticipation.mjs'
 export {planPractice}
 export const skills={
@@ -96,8 +97,8 @@ export function coach(){
  function say(text){
   if(!voice)return
   stop()
-  const line=new SpeechSynthesisUtterance(text)
-  line.lang='en-US';line.rate=1.02;line.volume=.8
+  const line=new SpeechSynthesisUtterance(direction(text))
+  line.lang=uk?'en-GB':'en-US';line.rate=1.02;line.volume=.8
   active=true;voice.speak(line)
  }
  return {stop,say,available:!!voice,update(g,enabled){

@@ -1,5 +1,7 @@
-import {alternatives,attempt,prediction,questions,recorder,retry,summarize} from './second-chance.mjs'
-import {profileKey,skills,lessonOutcome,priority,historyOf} from './habits.mjs'
+import {uk} from './driving-side.mjs'
+import {chains} from './reactions.mjs'
+import {transferDrive,transferResult,alternatives,attempt,prediction,questions,recorder,retry,summarize} from './second-chance.mjs'
+import {skillFor,profileKey,skills,lessonOutcome,priority,historyOf} from './habits.mjs'
 import {relative} from './network.mjs'
 import {mph} from './drive.mjs'
 
@@ -21,7 +23,8 @@ function compare(content,runs){
  const duration=Math.max(...runs.map(r=>r.end-r.state.elapsed))
  const origin=runs[0].state
  const hit=runs[0].track.find(p=>p.bumps>origin.bumps)
- slider.max=duration;slider.value=hit?hit.time-origin.elapsed:duration
+ const cue=runs[0].track.find(p=>p.cue!=null)?.cue
+ slider.max=duration;slider.value=cue??(hit?hit.time-origin.elapsed:duration)
  const colors=['#ffcb63','#66e3c3']
  const fields=runs.map(({track},i)=>{
   const panel=element(metrics,'div'),s=summarize(track)
@@ -39,6 +42,7 @@ function compare(content,runs){
    const w=runs.length===1?720:354
    ctx.beginPath();ctx.rect(0,0,w,224);ctx.clip()
    ctx.fillStyle='#192f2f';ctx.fillRect(0,0,w,224)
+   ctx.save();if(uk){ctx.translate(w,0);ctx.scale(-1,1)}
    const x=w/2,scale=5.2,center=relative(origin,f).ahead
    ctx.fillStyle='#35464a';ctx.fillRect(x-6.45*scale,0,8.6*scale,224)
    ctx.strokeStyle='#f1e4bd8c';ctx.lineWidth=1.3
@@ -70,7 +74,7 @@ function compare(content,runs){
    for(const b of f.objects)shape(b)
    shape(f,true)
    ctx.fillStyle=colors[i];ctx.font='bold 12px system-ui'
-   ctx.fillText(i?'RETRY':'FIRST',13,22)
+   ctx.restore();ctx.fillText(i?'RETRY':'FIRST',13,22)
    ctx.restore()
   })
  }
@@ -90,6 +94,7 @@ function compare(content,runs){
 
 export function practiceLoop({current,enter,leave}){
  const dialog=$('practiceLoop'),body=$('loopContent'),actions=$('loopActions')
+ let transfer,serial=0
  let log=[],saved=true,record,drill,first,quiz,exit,session,trialEnd
  try{log=historyOf(localStorage.getItem(profileKey))}catch{saved=false}
  function persist(){
@@ -117,7 +122,8 @@ export function practiceLoop({current,enter,leave}){
  dialog.oncancel=e=>{e.preventDefault();exit()}
  function done(){
   close()
-  drill=quiz=first=null
+  transfer=drill=quiz=first=null
+  if(session?.g.roam)session.g.roam.focus=priority(log)?.skill
   const restore=session;session=null
   leave(restore)
  }
@@ -157,8 +163,30 @@ export function practiceLoop({current,enter,leave}){
   panel('SECOND CHANCE　 /　 LIVE CONTROLS','Take the wheel again',mph(state.v)+' mph · '+(first.end-state.elapsed).toFixed(1)+' seconds to the original endpoint. Use the arrow keys to steer, brake or accelerate.',done,'question')
   button('Start retry',close)
  }
+ function tryTransfer(skill){
+  const from=current().edge
+  first=quiz=null
+  transfer=transferDrive(skill,from,serial++)
+  begin(transfer.g,transfer.weather,false)
+  panel('NEW ROAD　 /　 NO PROMPTS',transfer.road,'You are already moving at '+mph(transfer.g.v)+' mph. Use the arrow keys. Watch how the traffic responds and brake when needed.',done,'question')
+  button('Take the wheel',close)
+ }
+ function transferReview(run,isRetry){
+  const {skill,road}=transfer
+  const {timing,result}=transferResult(run)
+  const [,hint]=chains[skill]
+  if(!isRetry)learn({skill,result})
+  first??={...run,skill,weather:transfer.weather,wipers:false}
+  const title={clear:'You left room',contact:'Contact recorded',close:'A close pass',miss:'Review your approach'}[result]
+  panel('NEW ROAD　 /　 '+road.toUpperCase(),title,timing+' '+hint,done)
+  const play=compare(body,isRetry?[first,run]:[run])
+  element(body,'small','Estimated gaps in this simulation. Only the first attempt on each new road counts toward your coach history.')
+  button('Different road',()=>tryTransfer(skill))
+  button('Same approach',again);button('Play trace',play);button('Finish',done)
+ }
  function report(){
   const run=drill.finish(),isRetry=!!first
+  if(transfer)return transferReview(run,isRetry)
   const runs=isRetry?[first,run]:[run]
   first??=run
   const s=summarize(run.track)
@@ -175,12 +203,20 @@ export function practiceLoop({current,enter,leave}){
   const play=compare(body,runs)
   element(body,'small','Schematic view · Estimated gaps to nearby road users and obstacles. '+(isRetry?'Both clocks start together. The shorter run holds its last frame.':'Red lights show braking.'))
   button('Try again',again);button(isRetry?'Play both':'Play trace',play)
+  const skill=quiz?skillFor(questions[quiz.index][0]):first.skill
+  if(skill)button('Try a new road',()=>tryTransfer(skill))
   if(quiz)button('Next scene',next)
   button(quiz?'Back to menu':'Return to drive',done)
  }
  function pause(){
   panel('PRACTICE PAUSED','Ready when you are','Your original drive is saved in this session.',done,'question')
   button('Resume',close);button('Leave practice',done)
+ }
+ $('newRoad').onclick=()=>{
+  panel('NEW ROAD　 /　 NO PROMPTS','Choose a skill','A ten-second drive with no hints. Watch the traffic ahead and decide when to react.',close,'question')
+  const choices=element(body,'div');choices.className='answers'
+  for(const [skill,[title]] of Object.entries(skills))button(title,()=>tryTransfer(skill),choices)
+  button('Back',close)
  }
  $('predictRoad').onclick=next
  $('chanceRoad').onclick=()=>{if(record?.latest){first=record.latest;again()}}
@@ -193,6 +229,7 @@ export function practiceLoop({current,enter,leave}){
    element(row,'b',name);element(row,'span',items.length?items.filter(x=>x.result!=='clear').length+' to review / '+items.length:'No observations')
   }
   element(body,'small','Counts contacts, close calls and missed predictions. '+(saved?'Last 24 outcomes on this device only.':'Device storage unavailable. This session only.'))
+  button('Try a new road',()=>tryTransfer(focus?.skill||log.at(-1)?.skill||'space'))
   button('Back to pause',close)
   if(log.length)button('Reset coach',()=>{log=[];persist();delete current().roam.focus;close()})
  }
@@ -205,8 +242,8 @@ export function practiceLoop({current,enter,leave}){
   },
   hud(g){
    if(drill){
-    $('destination').textContent=first?'Second Chance':'Predict the hazard'
-    $('cue').textContent=first?'Drive the same approach again':quiz.asked?'Take the wheel · ↓ Brake':'Scan ahead · The scene will pause'
+    $('destination').textContent=transfer?transfer.road:first?'Second Chance':'Predict the hazard'
+    $('cue').textContent=transfer?'No prompts · Drive independently':first?'Drive the same approach again':quiz.asked?'Take the wheel · ↓ Brake':'Scan ahead · The scene will pause'
    }else if(record?.latest&&g.elapsed-record.latest.end<9)$('cue').textContent='Space → Second Chance · Retry this approach'
   },
   step(g,input,dt,weather,wipers){
@@ -220,8 +257,8 @@ export function practiceLoop({current,enter,leave}){
    if(quiz&&!first&&!quiz.asked)input={...input,gas:g.v<13,brake:false,reverse:false,turn:0}
    drill.tick(input,dt)
    if(quiz&&!first&&!quiz.asked&&g.elapsed>=quiz.freeze){quiz.asked=true;drill=attempt(g);ask();return true}
-   const end=first?trialEnd+(quiz?0:1.6):8.5
-   if(g.elapsed>=end&&(!drill.hitAt||g.elapsed-drill.hitAt>=(g.life.impact?.serious?4.3:1.7))){
+   const end=transfer?10:first?trialEnd+(quiz?0:1.6):8.5
+   if(g.elapsed+1e-8>=end&&(!drill.hitAt||g.elapsed-drill.hitAt>=(g.life.impact?.serious?4.3:1.7))){
     report();return true
    }
    return false

@@ -1,3 +1,4 @@
+import {lettering} from './driving-side.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
 import {elevation} from './living.mjs'
 import {cast} from './cartoon.mjs'
@@ -9,7 +10,7 @@ function placard(group,word,color,w=1.3,h=1.3,y=2.25){
  c.fillStyle=color;c.strokeStyle='#fff';c.lineWidth=9;c.beginPath()
  for(let i=0;i<8;i++){const a=(i+.5)*Math.PI/4;c.lineTo(128+121*Math.cos(a),128+121*Math.sin(a))}
  c.closePath();c.fill();c.stroke()
- c.fillStyle='#fff';c.font='900 '+(word.length>1?62:153)+'px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText(word,128,132,202)
+ c.fillStyle='#fff';c.font='900 '+(word.length>1?62:153)+'px Arial';c.textAlign='center';c.textBaseline='middle';lettering(c,word,128,132,202)
  const mesh=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:new T.CanvasTexture(canvas),transparent:true,side:T.DoubleSide}))
  mesh.position.y=y;group.add(mesh);return mesh
 }
@@ -51,11 +52,11 @@ export function trainingView(scene,block,car,residents){
     a.userData.blinkers?.forEach((m,i)=>m.visible=p.indicator===i*2-1&&Math.sin(t*10)>0)
     a.userData.lights?.forEach((m,i)=>m.visible=Math.floor(t*8)%2===i)
     door.visible=!!p.door;door.rotation.y=-(p.door||0)*1.33;truck.visible=!!p.truck
-    stop.visible=!!p.braking;stop.position.y=p.beacon?2.16:1.54
+    stop.visible=!!p.braking&&!!p.beacon;stop.position.y=p.beacon?2.16:1.54
     indicator.visible=!!p.indicator&&Math.sin(t*10)>0
     reverseLamps.forEach(lamp=>lamp.visible=!!p.reverse)
     a.userData.brakes.forEach(m=>m.material.color.set(p.braking?0xff1900:0x791619))
-    for(const wheel of a.userData.wheels||[])wheel.rotation.x=-t*(p.v||0)/.368
+    for(const wheel of a.userData.wheels||[])wheel.rotation.x=-(p.travel??(t*(p.v||0)))/.368
     a.userData.front.forEach(m=>m.rotation.y=-(p.steer||0))
    }
   }else if(type==='motorcycle'){

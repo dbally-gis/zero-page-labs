@@ -1,3 +1,5 @@
+import {lettering} from './driving-side.mjs'
+import {rearDetail} from './close-detail.mjs'
 import {finish,panelGeometry,chassis,detailing,alloy,roadContact,beams} from './coachwork.mjs'
 import {dress,sleeves,occupants} from './citizens.mjs'
 import * as T from '../maritime/vendor/three-0.160.1.module.min.js'
@@ -77,7 +79,7 @@ function parcelMark(root){
   c.beginPath();c.moveTo(22+i*21,90);c.lineTo(44+i*21,30);c.lineTo(59+i*21,30);c.lineTo(37+i*21,90);c.fill()
  }
  c.font='bold 47px sans-serif';c.fillStyle='#fff7d8'
- c.fillText('CEDAR PARCEL',116,78,375)
+ lettering(c,'CEDAR PARCEL',116,78,375)
  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace
  const panel=new T.Mesh(new T.PlaneGeometry(1.58,.37),new T.MeshLambertMaterial({map}))
  panel.position.set(0,.924,2.218);root.add(panel)
@@ -100,6 +102,11 @@ function vehicle(root,a,traffic=false){
   kit.occupants=occupants(root)
  }
  detailing(root,paint,van,wagon)
+ rearDetail(root,van,wagon)
+ if(traffic){
+  const high=shape(root,cube,0x752010,0,van?2.27:1.055,van?2.17:1.62,.46,.045,.051,'lamp')
+  high.material=high.material.clone();kit.brakes.push(high)
+ }
  if(van){
   shell(root,paint,[[-.74,.88,.88,2.21],[-.58,.952,.82,2.38],[2.15,.953,.44,2.35]])
   shape(root,cube,black,0,1.54,2.16,1.72,.76,.044)

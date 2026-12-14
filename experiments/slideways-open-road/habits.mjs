@@ -1,9 +1,9 @@
 // Keep only recent outcomes, never a route or a replay.
 export const skills={
- crossing:['Crossings','Check the gaps beside parked cars. Leave time for someone else to follow.','hidden delivery ball tailstop loading escape'],
- animals:['Unpredictable animals','Ease off at the first movement. Check the verge for a second animal.','duck trailing squirrel deer dog leash returner undercar opossum raccoon cow armadillo blackbirds'],
- space:['Space around traffic','Open a gap before a vehicle pulls out or drifts into your lane.','wheels door rider glance weave merge ripple brake reverse freight'],
- debris:['Road surface','Look past the vehicle ahead for debris or a change in grip.','tire cargo nails tree ladder branch pot water ice cart']
+ crossing:['Crossings','Check the gaps beside parked cars. Leave time for someone else to follow.','chain-crossing hidden delivery ball tailstop loading escape'],
+ animals:['Unpredictable animals','Ease off at the first movement. Check the verge for a second animal.','chain-animals duck trailing squirrel deer dog leash returner undercar opossum raccoon cow armadillo blackbirds'],
+ space:['Space around traffic','Open a gap before a vehicle pulls out or drifts into your lane.','chain-space wheels door rider glance weave merge ripple brake reverse freight'],
+ debris:['Road surface','Look past the vehicle ahead for debris or a change in grip.','chain-debris tire cargo nails tree ladder branch pot water ice cart']
 }
 export const skillFor=id=>Object.keys(skills).find(k=>skills[k][2].split(' ').includes(id))
 export const profileKey='open-road.coach.1'

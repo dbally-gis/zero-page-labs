@@ -1,3 +1,4 @@
+import {cascade} from './reactions.mjs'
 import {driveStep,newDrive} from './anything.mjs'
 import {edges,relative} from './network.mjs'
 import {put} from './town.mjs'
@@ -53,7 +54,7 @@ function sample(g,brake){
  for(const b of g.cars)add(b,b.motorcycle?.34:.94,b.motorcycle?1:2.1)
  for(const b of g.folks)add(b,.27,b.activity==='bike'?.9:.31)
  for(const b of g.community||[])add(b,b.width||(['child','person','bike','dog'].includes(b.type)?.27:0),b.length||.35)
- return {time:g.elapsed,x:g.x,z:g.z,h:g.h,v:g.v,brake:!!brake,objects,gap:Math.max(0,gap),bumps:g.bumps}
+ return {cue:g.roam?.active?.sequence?.signal,time:g.elapsed,x:g.x,z:g.z,h:g.h,v:g.v,brake:!!brake,objects,gap:Math.max(0,gap),bumps:g.bumps}
 }
 export function summarize(track){
  const start=track[0],end=track.at(-1),brake=track.find(f=>f.brake)
@@ -116,4 +117,32 @@ export function attempt(g){
    if(track.at(-1).time!==g.elapsed)track.push(sample(g,g.life.pedal))
    return {state,track,end:g.elapsed}
   }}
+}
+
+// Unprompted follow-through. Keep the same skill, change the road, traffic
+// and light. No prediction freeze or steering assistance in this trial.
+const destinations={animals:['BC','HL'],crossing:['AB','SF'],space:['WA','PN'],debris:['HL','AB']}
+export function transferDrive(skill,from,serial=0){
+ const routes=destinations[skill]||destinations.space
+ const edge=routes.find(id=>edges[id].road!==edges[from]?.road&&id===routes[serial%2])||
+  routes.find(id=>edges[id].road!==edges[from]?.road)
+ const g=newDrive(.345+serial%5*.1)
+ put(g,edges[edge],90+serial%3*18)
+ g.cars=[];g.v=12+serial%3;g.life.season=serial%3
+ Object.assign(g.life.days,{offset:0,weatherSeed:0,auto:false})
+ g.roam.active={id:'chain-'+skill,site:g.u+69+serial%3*3,edge,u:g.u,v:g.v,delay:0,start:0,r:.46,min:Infinity,quiet:false}
+ g.actors=cascade(g,g.roam.active,0)
+ g.roam.wait=Infinity;g.roam.seen=1
+ return {g,skill,road:edges[edge].road.name,weather:[4,6,1][serial%3]}
+}
+
+export function transferResult(run){
+ const {contact,brake,gap}=summarize(run.track)
+ const cue=run.track.find(f=>f.cue!=null)?.cue
+ const response=brake==null||cue==null?null:brake-cue
+ const ready=cue!=null&&run.track.some(f=>f.time>=cue&&(f.brake||f.v<1))
+ const result=contact?'contact':gap<1.1?'close':!ready?'miss':'clear'
+ const timing=response==null?'No timed brake input.':response<0?'Braking began before the first cue.':
+  'Brake input began '+response.toFixed(2)+' s after the first cue.'
+ return {result,timing,gap}
 }

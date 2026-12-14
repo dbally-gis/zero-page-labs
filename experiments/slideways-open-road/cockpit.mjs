@@ -1,3 +1,4 @@
+import {uk,lettering} from './driving-side.mjs'
 import {X,spur,towns} from './roadcraft.mjs'
 import {windscreenImpact,crushShape} from './impact.mjs'
 import {hardStrike} from './hard-hit.mjs'
@@ -35,7 +36,7 @@ export function cockpit(canvas){
   if(stroke){c.strokeStyle=col;c.lineWidth=stroke;c.stroke()}else{c.fillStyle=col;c.fill()}
  }
  function text(s,x,y,size,col=ivory,align='center'){
-  c.font='bold '+size+'px Arial';c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;c.fillText(s,x,y)
+  c.font='bold '+size+'px Arial';c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;lettering(c,s,x,y)
  }
  function gradient(y,end,...colors){
   const g=c.createLinearGradient(0,y,0,end)
@@ -46,12 +47,12 @@ export function cockpit(canvas){
   circle(0,0,76,'#050a0c');circle(0,0,72,gradient(-72,72,'#a3acaa','#343c3d','#788480'),3)
   circle(0,0,68,gradient(-68,70,'#203236','#0a1418'))
   for(let i=0;i<=40;i++){
-   const a=2.32+i*.119
+   const a=uk?Math.PI-2.32-i*.119:2.32+i*.119
    c.save();c.rotate(a);path([[i%5?59:54,0],[64,0]],i>34&&step===1?'#fc643a':ivory,i%5?1:3);c.restore()
    if(!(i%5))text(i/5*step,44*Math.cos(a),44*Math.sin(a),11)
   }
   text(label,0,36,10,dim)
-  c.rotate(2.32+fraction*4.76);path([[-11,-3],[62,0],[-11,3]],'#ff7337')
+  c.rotate(uk?Math.PI-2.32-fraction*4.76:2.32+fraction*4.76);path([[-11,-3],[62,0],[-11,3]],'#ff7337')
   circle(0,0,8,'#6b7779');circle(0,0,5,'#162123');c.restore()
  }
  function gps(g){
