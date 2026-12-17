@@ -57,6 +57,7 @@ const sun=()=>lightWorld().i===7?-1:1
 const canShift=()=>!!forkAt(r.x)&&r.x<r.forks[r.leg].end-240
 const jumpHeld=()=>down('KeyW','Space')
 const storageKey='zpl.triaxis.xviii.v1'
+let freeCPU=false
 let stats={},saved=true,run,notice='',practiceType='jump'
 try{const data=JSON.parse(localStorage.getItem(storageKey));if(data&&typeof data==='object'&&!Array.isArray(data))stats=data}catch{}
 function persist(){
@@ -77,7 +78,10 @@ function newRun(){
 function enter(stage,leg=0,practice='',speed=320,charge=startCharge){
  clearKeys();notice='';mode='run';bank=0
  r=makeRider(stage,leg,practice,speed,charge)
- if(!practice&&run.event===2)shareRoad(r)
+ if(practice==='free'){
+  run={practicePack:freeCPU,elapsed:0,roads:[]}
+  if(freeCPU)regroup()
+ }else if(!practice&&run.event===2)shareRoad(r)
 }
 function makeRider(stage,leg,practice,speed,charge){
  const arc=stages[stage],x=legSize*leg+(practice==='turn'?1620:0)
@@ -99,7 +103,13 @@ function finishStage(){
   // Keep the clock, held inputs and frame accumulator alive across the seam.
   const next=makeRider((r.stage+1)%stages.length,0,'free',r.v,r.charge)
   for(const k of ['time','spin','lastBoost','thrustAt','burstAt','boostGain','lead'])next[k]=r[k]
+  if(run.practicePack){
+   const ahead=run.pack.filter(b=>b.time!==null&&b.time<run.elapsed).length
+   next.result=r.arc.name+'   ·   '+placeText[ahead]+' of 4'
+   next.resultUntil=next.time+1.65
+  }
   r=next
+  if(run.practicePack)regroup()
   return
  }
  if(run.event===4){
@@ -129,6 +139,7 @@ function tick(){
  if(mode!=='run')return
  const rider=r
  updateActions()
+ if(r.practice==='free'&&run.practicePack){run.elapsed+=dt;advanceCPU()}
  if(!r.practice){
   run.elapsed+=dt;advanceEvent();if(mode!=='run')return
   run.peak=Math.max(run.peak,r.v)
@@ -246,6 +257,7 @@ function modeMenu(){
  txt(mobile?'Tap a race to start.':'Press 1–6 or click a race to start.',60,679,22,muted)
 }
 function raceStrip(){
+ if(r.practice==='free'&&run.practicePack)return packStrip()
  if(r.practice||!run.event)return
  if(run.event===2)return packStrip()
  const i=run.event,color=events[i][2],other=opponent(),gap=other?Math.round(distance(r)-other[0]):0
@@ -304,11 +316,17 @@ const drivers=[
  {name:'Ember',ink:'#ffb348',shade:'#972b06',jump:110,turn:2720},
  {name:'Drift',ink:'#b4ff71',shade:'#285213',jump:55,turn:2390}
 ]
-function startPack(){
+// Each practice world starts on a fresh shared road, at the player's pace.
+function regroup(){
+ run.roads=[]
+ shareRoad(r)
+ startPack(r.stage,r.leg,r.v,r.charge)
+}
+function startPack(stage=0,leg=0,speed=320,charge=startCharge){
  run.pack=drivers.map(profile=>{
-  const rider=makeRider(0,0,'cpu',320,startCharge)
+  const rider=makeRider(stage,leg,'cpu',speed,charge)
   shareRoad(rider)
-  return {...profile,rider,retries:0,time:null,boost:-1}
+  return {...profile,rider,opening:stage*legs+leg,retries:0,time:null,boost:-1}
  })
 }
 function drive(bot){
@@ -318,9 +336,9 @@ function drive(bot){
  if(bot.name==='Flux'){
   if(u>245&&u<347)keys.add('ArrowDown')
   if(u>990&&u<1130)keys.add('ArrowUp')
-  boost=id===0?u>243:r.leg===3&&u>3510
+  boost=id===bot.opening?u>243:r.leg===3&&u>3510
  }else if(bot.name==='Ember'){
-  boost=id%2===0&&u>20
+  boost=(id===bot.opening||id%2===0)&&u>20
   if(u>3150&&u<3380)keys.add('ArrowDown')
  }else{
   if(u>600&&u<690)keys.add('ArrowUp')
@@ -346,7 +364,7 @@ function advanceCPU(){
    r=bot.rider
    drive(bot)
    materialStep()
-   if(r.done&&r.stage===stages.length-1){bot.time=run.elapsed;continue}
+   if(r.done&&(run.practicePack||r.stage===stages.length-1)){bot.time=run.elapsed;continue}
    if(!r.failed&&!r.done)continue
    if(r.failed){bot.retries++;bot.boost=-1}
    bot.rider=makeRider(r.stage+Number(!!r.done),r.done?0:r.leg,'cpu',r.done?r.v:r.checkpoint,r.done?r.charge:r.savedCharge)
@@ -507,8 +525,7 @@ function baseSurface(x,l){
  return d>=0&&d<t.len?null:0
 }
 function materialMiss(reason){
- if(r.bot){r.failed=true;return}
- if(r.practice==='free'){
+ if(r.practice==='free'||(r.bot&&run.practicePack)){
   const t=r.tests[r.leg]
   if(!t.cleared){
    r.x=Math.max(r.x,t.edge+t.len+12)
@@ -524,6 +541,7 @@ function materialMiss(reason){
   burst('land',.55);ping(170,.12,0,110)
   return
  }
+ if(r.bot){r.failed=true;return}
  if(!r.practice&&run.event===4){endEvent('Run ended');return}
  if(!r.practice){count('miss.'+r.stage+'.'+r.leg+'.'+(r.tests[r.leg].cleared?'gate':'gap'));persist()}
  r.reason=reason;mode='materialMiss';clearKeys();ping(230,.29,0,65)
@@ -826,7 +844,8 @@ function scene(){
 
  const [x,y]=projectRoad(r.x,r.y,visualLane())
  effects()
- if(!r.practice)drawOpponent()
+ if(r.practice==='free'&&run.practicePack)drawPack()
+ else if(!r.practice)drawOpponent()
  boostWake(x,y-17)
  ascentBall(x,y-17,track)
  if(r.time-r.brushAt<.6)drawBrush()
@@ -1300,10 +1319,16 @@ function practiceMenu(){
    btn(320+j*178,y+16,166,86,(j+1)+'   '+hint,'Drill'+(i*legs+j),false,21)
   }
  }
- txt(practiceType==='free'?'Pick a start. Roll through obstacles, recover from falls and loop all three worlds.':'Select a section. Practice leaves your race times unchanged.',62,638,24,F)
+ if(practiceType==='free'){
+  btn(60,589,180,90,'Solo','Solo',!freeCPU,26)
+  btn(254,589,242,90,'Race 3 CPUs','Rivals',freeCPU,26)
+  txt(freeCPU?'The pack regroups in each world.':'Ride alone through all three worlds.',524,625,25,F,'left',800)
+  txt('Pick a start above. Misses never stop you.'+(mobile?'':'   B swaps modes.'),524,660,21,muted)
+ }else txt('Select a section. Practice leaves your race times unchanged.',62,638,24,F)
 }
 function cue(){
  const t=r.tests[r.leg],f=r.forks[r.leg],d=t.edge-r.x
+ if(r.time<r.resultUntil)return r.result
  if(r.practice==='free'&&r.time-r.assistAt<.62)return r.assist
  if(t.passed)return r.leg===4?(nextWorld()?'Entering '+nextWorld().name:r.practice==='free'?'Back to Gridcore':'Finish ahead'):'Back to 2D'
  if(t.cleared){
@@ -1647,6 +1672,11 @@ function key(k){
  }
  if(mode==='practice'){
   if(k==='KeyF')practiceType='free'
+  if(practiceType==='free'){
+   if(k==='Solo')freeCPU=false
+   if(k==='Rivals')freeCPU=true
+   if(k==='KeyB')freeCPU=!freeCPU
+  }
   if(k==='KeyT'||k==='KeyC')practiceType=k==='KeyT'?'turn':'jump'
   if(k==='Escape')key('KeyH')
   if(/^Drill\d+$/.test(k)){const n=+k.slice(5);enter(Math.floor(n/legs),n%legs,practiceType)}
