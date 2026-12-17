@@ -1,12 +1,22 @@
-<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>TRIAXIS · Escape Protocol · Depth XIV</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#030812;color:white;display:grid;place-items:center;height:100dvh;overflow:hidden}canvas{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;width:min(100vw,177.777dvh);aspect-ratio:16/9;touch-action:none;user-select:none;cursor:pointer}@media(orientation:portrait){body:after{position:fixed;top:10%;content:'Turn sideways for full-size controls';font:600 16px system-ui;color:#bceeff}}body{height:calc(100dvh - 46px)}
-canvas{width:min(100vw,calc((100dvh - 46px) * 16 / 9))}
-</style></head><body><h1 hidden>TRIAXIS · Escape Protocol · Depth XIV</h1>
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TRIAXIS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#030812">
+<title>TRIAXIS · Escape Protocol · Depth XIV</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#030812;color:white;display:grid;place-items:center;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
+canvas{display:block;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;width:100vw;height:100vh;height:100dvh;touch-action:none;user-select:none;cursor:pointer}
+#insets{position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+@media(orientation:portrait){canvas{height:56.25vw}body:after{position:fixed;top:10%;content:'Turn sideways for full-size controls';font:600 16px system-ui;color:#bceeff}}
+</style><link rel="manifest" href="./app.webmanifest"></head><body><h1 hidden>TRIAXIS · Escape Protocol · Depth XIV</h1><div id="insets"></div>
 <canvas width=1280 height=720 aria-label="TRIAXIS Escape Protocol · Depth XIV. Press Enter to start. Hold Space to jump. Q near, E far."></canvas>
 <script>
 'use strict'
-const cv=document.querySelector('canvas'),c=cv.getContext('2d'),W=1280,H=720,C='#60faff',G='#ffce70',R='#ff7680',F='#f3fcff',D='#061121',pi=Math.PI,dt=1/120
+const cv=document.querySelector('canvas'),c=cv.getContext('2d'),C='#60faff',G='#ffce70',R='#ff7680',F='#f3fcff',D='#061121',pi=Math.PI,dt=1/120
 const clamp=(v,l=0,h=1)=>Math.max(l,Math.min(h,v)),lerp=(a,b,t)=>a+(b-a)*t,smooth=x=>clamp(x)**2*(3-2*clamp(x))
+let W=1280,H=720
 let r,mode='home',keys=new Set(),touch=new Map(),sound=true,hints=false,ac,last=0,bank=0,buttons=[]
 function ping(f,d=.18,delay=0,end=f){
  if(r?.preview||!ac||!sound)return
@@ -42,7 +52,7 @@ const legSize=4200,edgeAt=1550,legs=5,matEnd=legSize*legs,shiftTime=.24
 const gravityY=690,holdTime=.22,mint='#7dffbd',depthLanes=['FAR','MID','NEAR']
 const realFraction=()=>Math.min(1,(r.stage+r.x/matEnd)/2)
 const nextWorld=()=>stages[r.stage+1]
-const lightWorld=()=>boundary(425)<286?nextWorld():r.arc
+const lightWorld=()=>boundary(425+(H-720)/2)<anchorX()?nextWorld():r.arc
 const sun=()=>lightWorld().i===7?-1:1
 const canShift=()=>!!forkAt(r.x)&&r.x<r.forks[r.leg].end-240
 const jumpHeld=()=>down('KeyW','Space')
@@ -281,11 +291,11 @@ function projectRoad(x,h,l=r.lane,z=0){
  const fan=r.hybrid?spread(x-r.base):1
  const d=(l-visualLane())*lanePitch*fan+z
  const away=u*sinYaw-d*cosYaw,k=1/(1+away/2500)
- const y=429+r.cameraY*.38
- const px=286+r.offset+(u*cosYaw+d*sinYaw)*k,py=y-(h*Math.cos(tilt)+away*Math.sin(tilt))*k
+ const y=429+(H-720)/2+r.cameraY*.38
+ const px=anchorX()+r.offset+(u*cosYaw+d*sinYaw)*k,py=y-(h*Math.cos(tilt)+away*Math.sin(tilt))*k
  if(!r.hybrid)return [px,py]
  const mix=spread(r.x-r.base)
- return [lerp(286+r.offset+u,px,mix),lerp(426+r.cameraY*.38-h,py,mix)]
+ return [lerp(anchorX()+r.offset+u,px,mix),lerp(426+(H-720)/2+r.cameraY*.38-h,py,mix)]
 }
 function post3D(o,world){
  const l=o.lane,x=r.base+o.x
@@ -386,7 +396,7 @@ function materialCrossing(t){
 }
 function litLane(){return r.time-r.laneSwitchAt<shiftTime*.65?Math.round(r.laneFrom):r.lane}
 function decks(world){
- const a=Math.floor((r.x-540)/4)*4,b=r.x+1520
+ const a=Math.floor((r.x-anchorX()-220)/4)*4,b=r.x+Math.max(1520,W*1.35)
  for(const l of [0,1,2])if(l!==litLane())for(const f of r.forks){
   const lo=Math.max(a,f.start),hi=Math.min(b,f.end)
   if(hi>lo)materialStrip(l,lo,hi,world)
@@ -618,7 +628,8 @@ function drawObstacle(x,y,w,h,lane,hit,corners,i){
 
 function arcBackdrop(w,pan){
  const img=images[w.image]
- if(img.naturalWidth)c.drawImage(img,-122*pan,-35,1402,790)
+ const zoom=Math.max(W/1280,H/720)
+ if(img.naturalWidth)c.drawImage(img,-122*pan*zoom,(H-790*zoom)/2,1402*zoom,790*zoom)
  if(!w.i){
   c.save()
   c.strokeStyle='#1d9ed752';c.lineWidth=1;c.beginPath()
@@ -643,7 +654,7 @@ function panorama(){
  const amount=revealFraction()
  if(amount===0||amount===1){landscape(amount?nextWorld():r.arc);return}
  const line=[]
- for(let y=0;y<=H;y+=5)line.push([boundary(y),y])
+ for(let y=0;y<=H+5;y+=5)line.push([boundary(y),y])
  for(const side of [0,W]){
   c.save();c.beginPath();c.moveTo(side,0)
   for(const [x,y] of line)c.lineTo(x,y)
@@ -669,8 +680,8 @@ function atmosphere(w){
  if(w.i===8&&mode==='arrival')return
  box(0,0,W,H,grad(0,H,'#02112536','#04142705','#05142444'))
  for(let i=0;i<48;i++){
-  const d=grain(i*22),x=wrap(grain(i+202)*1320-r.x*(.05+.2*d),1320)
-  const y=wrap(grain(i+44)*730+(w.i===7?48:-12)*r.time*d,730)
+  const d=grain(i*22),x=wrap(grain(i+202)*(W+40)-r.x*(.05+.2*d),(W+40))
+  const y=wrap(grain(i+44)*(H+10)+(w.i===7?48:-12)*r.time*d,(H+10))
   if(w.i===7)dot(x+24*Math.sin(i+r.time),y,1+d*2,F)
   else if(w.i<3)box(x,y,2+d*3,2+d*3,w.ink+'99')
   else dot(x,y,.6+d*1.7,w.ink+'ad')
@@ -811,7 +822,13 @@ function cover(){
  box(0,0,W,H,g);box(0,0,W,H,grad(0,H,'#01081964','#01081900','#010819ef'))
 }
 function home(){
- cover()
+ if(!standalone()&&document.fullscreenEnabled){
+  btn(811,30,224,84,document.fullscreenElement?'Exit full screen':'Full screen','Full',false,23)
+ }else if(!standalone()&&mobile){
+  txt('Full screen on iPhone',1017,200,26,F,'center',850)
+  txt('Share → Add to Home Screen',1017,239,23,F,'center')
+ }
+ if(notice)txt(notice,800,140,19,F)
  txt('ZERO PAGE LABS     /     DEPTH XIV',62,72,20,C,'left',800)
  txt('TRIAXIS',52,240,126,F,'left',950)
  txt('E S C A P E    P R O T O C O L',62,292,30,C,'left',850)
@@ -819,13 +836,13 @@ function home(){
  txt(stats.best?'Best escape   '+clockText(stats.best):'3 worlds     /     15 crossings     /     ~3 min',62,417,22,muted)
  btn(62,473,315,89,mobile?'Start escape   ›':'Enter    Start escape','Enter',true,26)
  btn(395,473,221,89,'Practice','KeyC')
- btn(1052,30,177,65,sound?'Sound on':'Sound off','KeyM',false,20)
+ btn(1052,30,177,84,sound?'Sound on':'Sound off','KeyM',false,20)
  txt(mobile?'Hold Jump, then drag to steer.':'Hold Space to jump. Use A / D to steer in flight.',62,633,22,F)
  txt(mobile?'Use the left pad to shape the track or switch lanes.':'Q / E   Near / far      S   Dive      ↑ ↓   Terrain      ← →   Brush',62,670,20,muted)
- btn(996,614,232,68,'Playtest data','KeyL',false,20)
+ btn(996,524,232,86,'Playtest data','KeyL',false,20)
 }
 function practiceMenu(){
- cover();box(0,0,W,H,'#041322ad')
+
  txt('Practice',58,110,60,F,'left',900)
  btn(527,50,215,78,'Jumps','KeyC',practiceType==='jump')
  btn(758,50,245,78,'Transitions','KeyT',practiceType==='turn')
@@ -855,7 +872,34 @@ function cue(){
  if(d<470)return 'Jump at the gold stripe'
  return mobile?'Hold Jump to cross the gap':'Hold Space to cross the gap'
 }
+function touchHud(){
+ const left=safe.left+20,right=W-safe.right-20,top=safe.top+14
+ const width=right-left
+ const h=Math.min(170,Math.max(132,unit*64)),y=H-safe.bottom-h-18
+ const pad=Math.min(width*.19,Math.max(210,unit*106))
+ const split=canShift(),bar=Math.max(96,Math.min(124,unit*46))
+ const tool=width*.124,info=width*.22
+ box(left,top,info,bar,panel,16)
+ txt(r.arc.name,left+16,top+bar*.5,29,r.arc.ink,'left',850)
+ txt((r.leg+1)+'/5',left+info-16,top+bar*.5,24,F,'right')
+ box(left+16,top+bar*.72,info-32,6,'#50627c',3)
+ box(left+16,top+bar*.72,(info-32)*r.x/matEnd,r.arc.ink,3)
+ const a=left+info+12,b=right-tool*2-24
+ box(a,top,b-a,bar,panel,16)
+ txt(cue(),(a+b)/2,top+bar/2+10,29,F,'center',800)
+ btn(b+12,top,tool,bar,'Retry','KeyR',false,28)
+ btn(right-tool,top,tool,bar,'Pause','KeyP',false,28)
+ btn(left,y,pad,h,split?'↓ Near':'↑ Raise',split?'KeyQ':'ArrowUp',split&&r.lane===2,33)
+ btn(left+pad+14,y,pad,h,split?'↑ Far':'↓ Lower',split?'KeyE':'ArrowDown',split&&r.lane===0,33)
+ btn(right-pad*1.75,y,pad*1.75,h,'Jump','Space',true,39)
+ const mid=(left+pad*2+14+right-pad*1.75)/2
+ box(mid-109,y+h/2-51,218,102,panel,18)
+ txt(r.practice?'Practice':clockText(run.elapsed),mid,y+h/2-6,30,F,'center',800)
+ txt(Math.round(r.v)+' px/s',mid,y+h/2+31,24,r.arc.ink,'center')
+}
 function hud(){
+ if(mobile||matchMedia('(pointer: coarse)').matches)return touchHud()
+
  box(24,22,273,84,panel,16)
  txt(r.arc.name,43,61,26,r.arc.ink,'left',850)
  txt((r.leg+1)+' / 5',277,60,21,F,'right')
@@ -879,7 +923,7 @@ function hud(){
 }
 function overlay(){
  const miss=mode==='materialMiss',win=mode==='clear'
- box(0,0,W,H,'#01132769');box(128,141,1024,438,panel,25)
+ box(128,141,1024,438,panel,25)
  txt(r.arc.name.toUpperCase()+'     /     '+(r.leg+1)+' OF 5',640,205,21,r.arc.ink,'center',800)
  txt(win?'Section cleared':miss?'Try again':'Paused',640,280,52,F,'center',900)
  const hint=r.tests[r.leg].cleared?'Follow the green check to the '+depthLanes[r.forks[r.leg].target].toLowerCase()+' lane.':'Hold '+(mobile?'Jump':'Space')+' from the gold stripe to clear the gap.'
@@ -891,7 +935,7 @@ function overlay(){
  btn(530,528,220,64,sound?'Sound on':'Sound off','KeyM',false,19)
 }
 function arrival(){
- arcBackdrop(stages[2],1);box(0,0,W,H,grad(0,H,'#04132677','#031427a6','#020f22fa'))
+
  txt('TRIAXIS    /    ESCAPE PROTOCOL',58,76,22,F)
  txt('You reached Reality.',53,198,73,F,'left',900)
  txt(clockText(run.elapsed),56,322,90,G,'left',900)
@@ -904,7 +948,6 @@ function arrival(){
  txt(notice||'Your iOS vote stays on this device until you export your playtest data.',62,651,21,F)
 }
 function report(){
- box(0,0,W,H,D)
  txt('Local playtest',58,98,54,F,'left',900)
  txt('Counts from this browser only. No automatic uploads or contact details.',60,157,24,muted)
  const rows=[['Starts','starts'],['Gridcore clears','clearedGridcore'],['Alpine clears','clearedAlpine'],['Escapes','finishes'],['Starts after a finish','postFinishStarts'],['Retries','retries'],['Jumps','jumps'],['Lane changes','shifts'],['Air corrections','steer'],['Terrain edits','sculpt']]
@@ -918,14 +961,65 @@ function report(){
  btn(891,561,310,83,'Clear local data','Reset')
  txt(notice,60,692,20,F)
 }
+// Keep ZPL's consent dialog intact. Its settings shortcut returns on pause.
+let analyticsSettings
+document.addEventListener('DOMContentLoaded',()=>{
+ for(const host of document.body.children){
+  const button=host.shadowRoot?.querySelector('button.settings')
+  if(button)analyticsSettings=button
+ }
+})
 function render(){
- buttons=[];ascentSound()
- if(mode==='home')return home()
- if(mode==='practice')return practiceMenu()
- if(mode==='report')return report()
- if(mode==='arrival')return arrival()
- scene()
- if(mode==='run')hud();else overlay()
+ if(analyticsSettings)analyticsSettings.hidden=mode==='run'
+
+ buttons=[];ascentSound();resetFrame()
+ if(mode==='run'){scene();hud();return}
+ if(mode==='home'||mode==='practice'){
+  c.save();c.scale(W/1280,H/720);cover();c.restore()
+  if(mode==='practice')box(0,0,W,H,'#041322ad')
+ }else if(mode==='report')box(0,0,W,H,D)
+ else if(mode==='arrival'){
+  arcBackdrop(stages[2],1);box(0,0,W,H,grad(0,H,'#04132677','#031427a6','#020f22fa'))
+ }else{scene();box(0,0,W,H,'#01132769')}
+ menuFrame()
+ if(mode==='home')home()
+ else if(mode==='practice')practiceMenu()
+ else if(mode==='report')report()
+ else if(mode==='arrival')arrival()
+ else overlay()
+}
+
+// Expand the view, not the physics. Menu coordinates retain their design grid.
+let frameX=0,frameY=0,frameScale=1,unit=1
+const safe={left:0,right:0,top:0,bottom:0}
+const anchorX=()=>Math.max(286,W*.2234)
+const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches
+function fitScreen(){
+ const b=cv.getBoundingClientRect()
+ if(!b.width||!b.height)return
+ unit=Math.max(1280/b.width,720/b.height)
+ W=Math.round(b.width*unit);H=Math.round(b.height*unit)
+ if(cv.width!==W)cv.width=W
+ if(cv.height!==H)cv.height=H
+ const style=getComputedStyle(document.getElementById('insets'))
+ for(const side in safe)safe[side]=Math.ceil(parseFloat(style.getPropertyValue('padding-'+side))*unit)||0
+ if(ready)render()
+}
+window.addEventListener('resize',fitScreen)
+new ResizeObserver(fitScreen).observe(cv)
+document.addEventListener('fullscreenchange',fitScreen)
+function toggleScreen(){
+ const transition=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+ transition.catch(()=>{notice='Use your browser menu to open in full screen.'})
+}
+function menuFrame(){
+ frameScale=Math.min((W-safe.left-safe.right)/1280,(H-safe.top-safe.bottom)/720)
+ frameX=safe.left+(W-safe.left-safe.right-1280*frameScale)/2
+ frameY=safe.top+(H-safe.top-safe.bottom-720*frameScale)/2
+ c.setTransform(frameScale,0,0,frameScale,frameX,frameY)
+}
+function resetFrame(){
+ frameX=frameY=0;frameScale=1;c.resetTransform()
 }
 
 let mobile=matchMedia('(pointer: coarse)').matches,ready=false
@@ -947,6 +1041,7 @@ function exportStats(){
 }
 function key(k){
  if(!ready)return
+ if(k==='Full'){toggleScreen();return}
  if(k==='KeyM'){sound=!sound;return}
  if(k==='KeyH'){clearKeys();mode='home';notice='';return}
  const go=k==='Space'||k==='Enter'
@@ -1004,7 +1099,8 @@ onblur=()=>{clearKeys();if(mode==='run')key('KeyP')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)onblur()})
 function pos(e){
  const b=cv.getBoundingClientRect()
- return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]
+ const u=(e.clientX-b.left)*W/b.width,v=(e.clientY-b.top)*H/b.height
+ return [(u-frameX)/frameScale,(v-frameY)/frameScale]
 }
 cv.onpointerdown=e=>{
  if(!ready)return
@@ -1013,7 +1109,7 @@ cv.onpointerdown=e=>{
  const k=button?.[4]||(mode==='run'&&x>=W*.63?'Space':'')
  if(!k&&mode!=='run')return
  touch.set(e.pointerId,{x,y,key:k,brush:!k})
- if(k)key(k)
+ if(k&&k!=='Full')key(k)
 }
 cv.onpointermove=e=>{
  const f=touch.get(e.pointerId)
@@ -1021,11 +1117,16 @@ cv.onpointermove=e=>{
  const [x,y]=pos(e),dx=x-f.x,dy=y-f.y
  if(f.key==='Space')f.axis=dy>38?'KeyS':dx>36?'KeyD':dx< -36?'KeyA':''
  if(f.brush){
-  r.lead=clamp(x-286,78,560)
+  r.lead=clamp(x-anchorX(),78,560)
   f.axis=dy>16?'ArrowDown':dy< -16?'ArrowUp':''
  }
 }
-cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>touch.delete(e.pointerId)
+cv.onpointerup=e=>{
+ const full=touch.get(e.pointerId)?.key==='Full'
+ touch.delete(e.pointerId)
+ if(full)key('Full')
+}
+cv.onpointercancel=cv.onlostpointercapture=e=>touch.delete(e.pointerId)
 cv.oncontextmenu=e=>e.preventDefault()
 function frame(now){
  if(mode==='run'){
@@ -1036,7 +1137,7 @@ function frame(now){
 }
 r={}
 Promise.all([...Object.values(images),obstacleSheet].map(img=>img.decode())).then(()=>{
- ready=true;render();requestAnimationFrame(frame)
+ ready=true;fitScreen();render();requestAnimationFrame(frame)
 }).catch(()=>txt('Artwork could not load. Reopen the game.',640,360,32,F,'center'))
 
 </script></body></html>
