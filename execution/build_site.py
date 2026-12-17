@@ -20,7 +20,7 @@ def build() -> None:
     for directory in ('assets', 'src', 'thumbwords', 'watchfaces', 'gridcore', 'experiments', 'chroma-run', 'orbits', 'ham-radio', 'airwaves', 'support', 'privacy', 'tournament', 'notes'):
         shutil.copytree(ROOT / directory, output / directory)
     # Ship only the unlisted TRIAXIS builds and their own launch manifests.
-    for slug in ('triaxis', 'triaxis-xv', 'triaxis-xvi', 'triaxis-xvii', 'triaxis-xviii', 'triaxis-xix', 'triaxis-xx'):
+    for slug in ('triaxis', 'triaxis-xv', 'triaxis-xvi', 'triaxis-xvii', 'triaxis-xviii', 'triaxis-xix', 'triaxis-xx', 'triaxis-xxi'):
         playtest = Path('playtest') / slug
         (output / playtest).mkdir(parents=True, exist_ok=True)
         for name in ('index.html', 'app.webmanifest'):

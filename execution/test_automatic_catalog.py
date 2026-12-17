@@ -127,6 +127,7 @@ class SyncTests(unittest.TestCase):
             self.assertIn('Depth XVIII', (root/'dist/playtest/triaxis-xviii/index.html').read_text())
             self.assertIn('Depth XIX', (root/'dist/playtest/triaxis-xix/index.html').read_text())
             self.assertIn('Depth XX', (root/'dist/playtest/triaxis-xx/index.html').read_text())
+            self.assertIn('Depth XXI', (root/'dist/playtest/triaxis-xxi/index.html').read_text())
             self.assertIn('Depth XIV', (root/'dist/playtest/triaxis/index.html').read_text())
             output=(root/'dist/watchfaces/index.html').read_text()
             self.assertIn('New Face',output)
