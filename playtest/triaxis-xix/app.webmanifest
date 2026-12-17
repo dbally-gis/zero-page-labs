@@ -1,0 +1,10 @@
+{
+  "name": "TRIAXIS · Escape Protocol · Depth XIX",
+  "short_name": "TRIAXIS XIX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "theme_color": "#030812",
+  "background_color": "#030812"
+}
