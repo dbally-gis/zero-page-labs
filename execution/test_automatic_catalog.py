@@ -101,7 +101,7 @@ class SyncTests(unittest.TestCase):
         entries,_=discovery.parse_page(html([app(),app(B,'New Face')]),1)
         with TemporaryDirectory(dir=REPO/'.tmp') as temp:
             root=Path(temp)
-            for directory in ('assets','src','thumbwords','watchfaces','gridcore','data','experiments','chroma-run','orbits','ham-radio','airwaves','support','privacy','tournament','notes'):
+            for directory in ('assets','src','thumbwords','watchfaces','gridcore','data','experiments','chroma-run','orbits','ham-radio','airwaves','support','privacy','tournament','notes','playtest'):
                 shutil.copytree(REPO/directory,root/directory)
             shutil.copytree(REPO/'experiments-source',root/'experiments-source',ignore=shutil.ignore_patterns('node_modules'))
             for name in ('index.html','style.css','robots.txt','sitemap.xml','404.html','privacy.html'):
@@ -120,6 +120,7 @@ class SyncTests(unittest.TestCase):
             with patch.object(sync,'ROOT',root),patch.object(discovery,'discover',return_value=snapshot(entries)),patch.object(sync,'fetch',side_effect=fetch):
                 self.assertTrue(sync.sync(refresh=True))
             with patch.object(builder,'ROOT',root),patch.dict('os.environ',{'RENDER_GIT_COMMIT':COMMIT}):builder.build()
+            self.assertIn('Escape Protocol', (root/'dist/playtest/triaxis/index.html').read_text())
             output=(root/'dist/watchfaces/index.html').read_text()
             self.assertIn('New Face',output)
             self.assertIn('data-filter="Other"',output)
