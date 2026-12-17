@@ -95,6 +95,13 @@ function retry(){
  enter(r.stage,r.leg,r.practice,r.checkpoint,r.savedCharge)
 }
 function finishStage(){
+ if(r.practice==='free'){
+  // Keep the clock, held inputs and frame accumulator alive across the seam.
+  const next=makeRider((r.stage+1)%stages.length,0,'free',r.v,r.charge)
+  for(const k of ['time','spin','lastBoost','thrustAt','burstAt','boostGain','lead'])next[k]=r[k]
+  r=next
+  return
+ }
  if(run.event===4){
   run.laps++
   enter((r.stage+1)%3,0,'',r.v,r.charge)
@@ -465,7 +472,8 @@ function actionPress(k){
  }
  r.lastBoost=r.time
  pushSpeed(sign,impulseSpeed)
- ping(390,.1,0,sign<0?210:640)
+ if(sign>0){ping(180,.22,0,780);ping(520,.16,.04,1040)}
+ else ping(390,.1,0,210)
  return sign
 }
 function sustain(f){
@@ -500,6 +508,22 @@ function baseSurface(x,l){
 }
 function materialMiss(reason){
  if(r.bot){r.failed=true;return}
+ if(r.practice==='free'){
+  const t=r.tests[r.leg]
+  if(!t.cleared){
+   r.x=Math.max(r.x,t.edge+t.len+12)
+   r.y=materialHeight(r.x);r.lastY=r.y;r.vy=0;r.ground=true
+   r.manualLift=0;r.trail.length=0;t.cleared=true;t.at=r.time;t.rescued=true
+   r.assist='Gap missed · back on track'
+  }else{
+   if(t.clipped)return
+   t.clipped=true
+   r.assist='Pillar hit · keep rolling'
+  }
+  r.assistAt=r.time
+  burst('land',.55);ping(170,.12,0,110)
+  return
+ }
  if(!r.practice&&run.event===4){endEvent('Run ended');return}
  if(!r.practice){count('miss.'+r.stage+'.'+r.leg+'.'+(r.tests[r.leg].cleared?'gate':'gap'));persist()}
  r.reason=reason;mode='materialMiss';clearKeys();ping(230,.29,0,65)
@@ -567,7 +591,7 @@ function materialStep(){
   const top=materialHeight(post.x+post.w/2,post.lane)+post.h
   if(r.y<top)return materialMiss('Jump higher or switch to the '+depthLanes[f.target]+' lane. Follow the green check.')
  }
- if(!t.passed&&r.x>f.gate+63){t.passed=true;ping(800)}
+ if(!t.passed&&r.x>f.gate+63){t.passed=true;if(!t.clipped)ping(800)}
  if(oldX<f.end&&r.x>=f.end){r.lane=r.laneFrom=1}
  if(r.turn&&t.passed&&r.x>=f.end+120){mode='clear';clearKeys();return}
  if(r.x>=matEnd){
@@ -803,17 +827,34 @@ function scene(){
  const [x,y]=projectRoad(r.x,r.y,visualLane())
  effects()
  if(!r.practice)drawOpponent()
- const age=Math.min(r.time-(r.burstAt??-5),r.time-(r.thrustAt??-5))
- if(age<.38){
-  c.save();c.globalAlpha=1-age/.38
-  for(const offset of [-9,0,9]){
-   const py=y-17+offset
-   path([[x-23,py],[x-(offset?70:100)-age*75,py]],offset?C:F,offset?3:5)
-  }
-  c.restore()
- }
+ boostWake(x,y-17)
  ascentBall(x,y-17,track)
  if(r.time-r.brushAt<.6)drawBrush()
+}
+
+// Player-only exhaust follows the ball. No camera movement or hitbox changes.
+function boostWake(x,y){
+ const since=r.time-(r.burstAt??-5),age=Math.min(since,r.time-(r.thrustAt??-5))
+ if(age>=.52)return
+ const power=1-smooth(age/.52),length=80+96*power
+ c.save();c.translate(x,y)
+ c.globalAlpha=power
+ const plume=c.createLinearGradient(-length,0,-12,0)
+ plume.addColorStop(0,'#04bfff00');plume.addColorStop(.66,'#00eaffaa');plume.addColorStop(1,'#ffffed')
+ path([[-length,0],[-12,-16],[-6,0],[-12,16]],plume)
+ for(let j=0;j<10;j++){
+  const f=(r.time*3.7+j*.381)%1,u=22+f*length,v=(j%2?1:-1)*(8+f*(14+j))
+  path([[-u,v],[-u-9-j*2,v]],j%3?C:F,2)
+ }
+ if(since<.36){
+  const k=since/.36
+  c.globalAlpha=1-k
+  dot(0,0,23+48*k,C,5-3*k)
+  dot(0,0,21+36*k,F,2)
+ }
+ c.globalAlpha=power
+ dot(0,0,22,'#46faff',4)
+ c.restore()
 }
 
 // Surface decoration follows projected samples. All contact stays in materialHeight.
@@ -1153,7 +1194,7 @@ function ascentBall(x,y,track){
 }
 // Landing the fifth jump reveals the destination before the camera arrives.
 function revealFraction(){
- if(!nextWorld()||r.practice)return 0
+ if(!nextWorld()||(r.practice&&r.practice!=='free'))return 0
  const steps=[0,.06,.12,.19,.30,1],t=r.tests[r.leg]
  return lerp(steps[r.leg],steps[r.leg+1],smooth((r.time-(t.at??Infinity))/(r.leg===4?3.1:1.3)))
 }
@@ -1245,7 +1286,8 @@ function home(){
 }
 function practiceMenu(){
 
- txt('Practice',58,110,60,F,'left',900)
+ txt('Practice',58,106,44,F,'left',900)
+ btn(282,50,228,78,'Free Practice','KeyF',practiceType==='free',22)
  btn(527,50,215,78,'Jumps','KeyC',practiceType==='jump')
  btn(758,50,245,78,'Transitions','KeyT',practiceType==='turn')
  btn(1020,50,197,78,'Home','KeyH')
@@ -1254,15 +1296,16 @@ function practiceMenu(){
   box(60,y,1158,118,panel,16)
   txt(stages[i].name,90,y+70,32,stages[i].ink,'left',800)
   for(let j=0;j<legs;j++){
-   const hint=practiceType==='turn'?depthLanes[stages[i].lanes[j]]:stages[i].gaps[j]+' px'
+   const hint=practiceType==='free'?'Start':practiceType==='turn'?depthLanes[stages[i].lanes[j]]:stages[i].gaps[j]+' px'
    btn(320+j*178,y+16,166,86,(j+1)+'   '+hint,'Drill'+(i*legs+j),false,21)
   }
  }
- txt('Select a section. Practice leaves your race times unchanged.',62,638,24,F)
+ txt(practiceType==='free'?'Pick a start. Roll through obstacles, recover from falls and loop all three worlds.':'Select a section. Practice leaves your race times unchanged.',62,638,24,F)
 }
 function cue(){
  const t=r.tests[r.leg],f=r.forks[r.leg],d=t.edge-r.x
- if(t.passed)return r.leg===4?(nextWorld()?'Entering '+nextWorld().name:'Finish ahead'):'Back to 2D'
+ if(r.practice==='free'&&r.time-r.assistAt<.62)return r.assist
+ if(t.passed)return r.leg===4?(nextWorld()?'Entering '+nextWorld().name:r.practice==='free'?'Back to Gridcore':'Finish ahead'):'Back to 2D'
  if(t.cleared){
   const k=f.target===0?'Far':'Near',dir=f.target===0?'E':'Q'
   if(r.lane===f.target)return 'Stay '+k.toLowerCase()+'   ✓'
@@ -1499,7 +1542,7 @@ function driveMeter(){
  const boosting=r.time-(r.burstAt??-5)<.5||r.time-(r.thrustAt??-5)<.15
  c.save();c.translate(mid,base);c.scale(scale,scale)
  box(-110,-61,220,61,panel,15)
- txt(r.practice?'Practice':clockText(run.elapsed),-96,-39,15,F,'left',800)
+ txt(r.practice==='free'?'Free play':r.practice?'Practice':clockText(run.elapsed),-96,-39,15,F,'left',800)
  txt(Math.round(r.v)+' px/s',96,-39,14,C,'right',800)
  txt(low?'RECHARGE':boosting?'BOOST':clean?'CLEAN':'MOMENTUM',-96,-15,10,low?G:clean?mint:muted,'left',800)
  for(let i=0;i<maxCharge;i++){
@@ -1589,6 +1632,7 @@ function key(k){
   if(k==='Escape')key('KeyH')
   return
  }
+ if(mode==='home'&&k==='KeyF'){practiceType='free';enter(0,0,'free');return}
  if(mode==='home'){
   if(go)newRun()
   if(k==='KeyL'){mode='report';notice=''}
@@ -1602,6 +1646,7 @@ function key(k){
   return
  }
  if(mode==='practice'){
+  if(k==='KeyF')practiceType='free'
   if(k==='KeyT'||k==='KeyC')practiceType=k==='KeyT'?'turn':'jump'
   if(k==='Escape')key('KeyH')
   if(/^Drill\d+$/.test(k)){const n=+k.slice(5);enter(Math.floor(n/legs),n%legs,practiceType)}
