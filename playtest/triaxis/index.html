@@ -106,6 +106,31 @@ function shift(dir){
  }else r.y=Math.max(r.y,materialHeight(r.x))
  recordAction('shifts');ping(480,.13,0,840)
 }
+// Keep the race moving forward. Limit the added lift to one impulse per flight.
+function actionPress(k){
+ if(k==='Space'){
+  if(r.ground||r.time-r.lastShift<shiftTime){manualLeap();return}
+  if(r.extraLiftUsed)return
+  r.extraLiftUsed=true
+  r.vy=Math.min(525,Math.max(0,r.vy)+185)
+  r.manualLift=0;ping(485,.14,0,810)
+ }else if(k==='KeyS'){
+  if(r.ground||r.time-r.lastShift<shiftTime)return
+  r.manualLift=0;r.vy=Math.max(-880,Math.min(0,r.vy)-250)
+  ping(250,.12,0,115)
+ }else{
+  if(r.time-(r.lastBoost??-1)<.16)return
+  const dir=k==='BoostLeft'?-1:1
+  r.lastBoost=r.time
+  const air=!r.ground&&r.time-r.lastShift>=shiftTime
+  const min=air?Math.max(160,r.takeoffV-145):245
+  const max=air?Math.min(620,r.takeoffV+155):620
+  r.v=clamp(r.v+dir*85,min,max)
+  if(!r.ground&&!air)r.takeoffV=r.v
+  ping(390,.1,0,dir<0?210:640)
+ }
+ recordAction('boosts')
+}
 function tick(){
  if(mode!=='run')return
  const rider=r
@@ -118,6 +143,7 @@ function tick(){
  }
  materialStep()
  if(r!==rider)return
+ if(r.ground)r.extraLiftUsed=false
  r.cameraY+=.085*(clamp(r.y,-150,180)-r.cameraY)
  if(r.ground)r.omega=Math.hypot(r.v,(r.y-r.lastY||0)/dt)/18
  r.lastY=r.y;r.spin+=dt*r.omega
@@ -291,7 +317,7 @@ let cameraLift=0
 function frameTouchTrack(){
  cameraLift=0
  if(!mobile&&!matchMedia('(pointer: coarse)').matches)return
- const pad=padGeometry(),bottom=pad.y-pad.radius-12*unit
+ const pad=padGeometry(),bottom=pad.bottom-107*pad.scale-8*unit
  const top=safe.top+14+Math.max(96,Math.min(124,unit*46))+48
  const contact=projectRoad(r.x,r.y,visualLane())[1]
  const normal=clamp(426+(H-720)/2-bottom+54,0,104)
@@ -850,7 +876,7 @@ function home(){
  btn(395,473,221,89,'Practice','KeyC')
  btn(1052,30,177,84,sound?'Sound on':'Sound off','KeyM',false,20)
  txt(mobile?'D-pad   ↑ ↓ Shape terrain    ← → Move brush':'Hold Space to jump. Use A / D to steer in flight.',62,633,22,F)
- txt(mobile?'In flight, steer with ← → or tap Drop to dive.':'Q / E   Near / far      S   Dive      ↑ ↓   Terrain      ← →   Brush',62,670,20,muted)
+ txt(mobile?'Tap Jump again for lift. Tap ← / → to boost.':'Q / E   Near / far      S   Dive      ↑ ↓   Terrain      ← →   Brush',62,670,20,muted)
  handButton(820,414,408)
  btn(996,524,232,86,'Playtest data','KeyL',false,20)
 }
@@ -878,9 +904,10 @@ function cue(){
   const k=f.target===0?'Far':'Near',dir=f.target===0?'E':'Q'
   if(r.lane===f.target)return 'Stay '+k.toLowerCase()+'   ✓'
   if(!canShift())return 'At the split, go '+k.toLowerCase()
+  if(mobile)return 'Hold + swipe '+(f.target<r.lane?'← Far':'→ Near')+(Math.abs(f.target-r.lane)>1?' twice':'')
   return (mobile?'Tap ':dir+'   ')+k+(Math.abs(f.target-r.lane)>1?' twice':'')
  }
- if(!r.ground)return mobile?'Steer with ← →   ·   Drop to dive':'A   Shorten     D   Extend     S   Dive'
+ if(!r.ground)return mobile?'Tap ↑ to lift   ·   ↓ to dive':'A   Shorten     D   Extend     S   Dive'
  if(d<115)return 'Jump now!'
  if(d<470)return 'Jump at the gold stripe'
  return mobile?'Hold Jump to cross the gap':'Hold Space to cross the gap'
@@ -932,7 +959,7 @@ function overlay(){
  txt(r.arc.name.toUpperCase()+'     /     '+(r.leg+1)+' OF 5',640,205,21,r.arc.ink,'center',800)
  txt(win?'Section cleared':miss?'Try again':'Paused',640,280,52,F,'center',900)
  const hint=r.tests[r.leg].cleared?'Follow the green check to the '+depthLanes[r.forks[r.leg].target].toLowerCase()+' lane.':'Hold '+(mobile?'Jump':'Space')+' from the gold stripe to clear the gap.'
- txt(win?clockText(r.time):miss?hint:mobile?'Hold Jump, then slide to Far or Near to change lanes.':'A / D   Air steer      S   Dive      Q / E   Switch lanes',640,340,25,F,'center')
+ txt(win?clockText(r.time):miss?hint:mobile?'Hold the center, then swipe left for Far or right for Near.':'A / D   Air steer      S   Dive      Q / E   Switch lanes',640,340,25,F,'center')
  txt(mobile?'D-pad   ↑ ↓ Terrain    ← → Brush or air steering':'↑ ↓   Shape terrain      ← →   Move brush',640,382,21,muted,'center')
  btn(182,422,292,88,win?'Next section':miss?'Retry':'Resume','Enter',true)
  btn(490,422,292,88,miss&&!r.practice?'Restart race':'Retry section',miss&&!r.practice?'KeyX':'KeyR')
@@ -1010,8 +1037,8 @@ function handButton(x,y,w){
 }
 function padGeometry(){
  const edge=unit*9,lo=safe.left+edge,hi=W-safe.right-edge
- const scale=Math.min(unit*1.3,Math.max(unit,1.9),(hi-lo)/545,(H-safe.bottom-safe.top)/275)
- const radius=68*scale,bottom=H-safe.bottom-edge
+ const scale=Math.min(unit*1.3,Math.max(unit,1.9),(hi-lo)/652,(H-safe.bottom-safe.top)/275)
+ const radius=78*scale,bottom=H-safe.bottom-edge-13*scale
  return {x:padLeft?lo+radius:hi-radius,y:bottom-radius,radius,scale,bottom,
   actionX:d=>padLeft?hi-d*scale:lo+d*scale}
 }
@@ -1027,7 +1054,8 @@ function padAxis(f){
  return f.axis
 }
 function drawPad(){
- const {x,y,radius:R,scale:s}=padGeometry()
+ const {x,y,radius:R}=padGeometry()
+ const s=R/68
  c.save();c.translate(x,y)
  dot(0,0,R,'#041526d9');dot(0,0,R,'#b7eeff90',2)
  for(const [i,k] of ['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].entries()){
@@ -1043,48 +1071,67 @@ function drawPad(){
  for(const j of [-1,0,1])dot(j*6*s,0,1.4*s,'#abdaed')
  c.restore()
 }
-function actionDisc(x,y,rad,jump){
- const k=jump?'Space':'KeyS',pressed=down(k),color=jump?C:G
+// The diamond keeps its compass orientation on either side of the phone.
+const laneHold=.38, laneSwipe=30
+function actionDisc(x,y,rad,k,label,angle,color){
+ const pressed=down(k),jump=k==='Space',lit=jump||pressed
  buttons.push([x-rad,y-rad,2*rad,2*rad,k])
  dot(x,y,rad+3,'#041326e5')
- const fill=jump?grad(y-rad,y+rad,'#b8ffff','#42e2f5'):grad(y-rad,y+rad,'#254359','#081729')
- dot(x,y,rad,pressed?(jump?F:G):fill)
- dot(x,y,rad,pressed?F:color,3)
- const ink=jump||pressed?D:G
- c.save();c.translate(x,y);c.scale(rad/40,rad/40)
+ const fill=jump?grad(y-rad,y+rad,'#b8ffff','#42e2ef'):grad(y-rad,y+rad,'#23425b','#081729')
+ dot(x,y,rad,pressed?(jump?F:color):fill)
+ dot(x,y,rad,pressed?F:color,2.6)
+ const ink=lit?D:color
+ c.save();c.translate(x,y);c.scale(rad/32,rad/32)
  c.lineJoin='round';c.lineCap='round'
- const dir=jump?-1:1
- path([[-10,-9-dir*2],[0,-9+dir*7],[10,-9-dir*2]],ink,3.5)
- if(jump)path([[0,-15],[0,0]],ink,3.5)
- else path([[-10,2],[10,2]],ink,2.5)
- txt(jump?'JUMP':'DROP',0,19,15,ink,'center',900);c.restore()
+ c.save();c.translate(0,-7);c.rotate(angle)
+ path([[-8,0],[0,-8],[8,0]],ink,3.7)
+ path([[0,-6],[0,8]],ink,3.7)
+ c.restore()
+ txt(label,0,16,12,ink,'center',900)
+ c.restore()
 }
 function touchPads(){
- const {scale:s,bottom:y,actionX:x,x:padX,radius}=padGeometry()
+ const {scale:s,bottom:y,actionX:at}=padGeometry()
  drawPad()
- actionDisc(x(124),y-71*s,41*s,true)
- actionDisc(x(206),y-36*s,33*s,false)
- if(canShift()){
-  const target=r.forks[r.leg].target
-  for(const [lane,k,title] of [[0,'KeyE','↑ Far'],[2,'KeyQ','↓ Near']]){
-   const cx=x(37),cy=y-(lane===0?94:34)*s
-   buttons.push([cx-37*s,cy-26*s,74*s,52*s,k])
-   const selected=r.lane===lane,hot=lane===target
-   box(cx-37*s,cy-26*s,74*s,52*s,selected?C:panel,14*s)
+ const x=at(98),cy=y-75*s,d=54*s
+ const airborne=!r.ground&&r.time-r.lastShift>=shiftTime
+ actionDisc(x,cy-d,32*s,'Space',airborne?(r.extraLiftUsed?'USED':'LIFT'):'JUMP',0,C)
+ actionDisc(x,cy+d,29*s,'KeyS','DROP',pi,G)
+ actionDisc(x-d,cy,29*s,'BoostLeft','BOOST',-pi/2,'#d0edff')
+ actionDisc(x+d,cy,29*s,'BoostRight','BOOST',pi/2,'#d0edff')
+ const mid=(W+safe.left-safe.right)/2
+ const lanes=canShift()
+ let progress=0
+ if(lanes){
+  buttons.push([x-23*s,cy-23*s,46*s,46*s,'LaneHold'])
+  for(const f of touch.values())if(f.arm!=null&&!f.swiped)progress=Math.max(progress,clamp((r.time-f.arm)/laneHold))
+  dot(x,cy,22*s,panel);dot(x,cy,21*s,'#a7cce077',2)
+  if(progress){
+   c.beginPath();c.arc(x,cy,21*s,-pi/2,2*pi*progress-pi/2);c.strokeStyle=mint;c.lineWidth=5;c.stroke()
+  }
+  txt(progress===1?'↔':'HOLD',x,cy+(progress===1?7:4)*s,progress===1?21*s:10*s,mint,'center',850)
+  const gap=Math.min(140*s,(W-safe.left-safe.right)/2-232*s)
+  for(const [lane,k,title] of [[0,'KeyE','← Far'],[2,'KeyQ','Near →']]){
+   const cx=mid+(lane===0?-gap:gap),center=y-19*s
+   buttons.push([cx-38*s,center-23*s,76*s,46*s,k])
+   const selected=r.lane===lane,hot=lane===r.forks[r.leg].target
+   box(cx-38*s,center-23*s,76*s,46*s,selected?C:panel,14*s)
    c.lineWidth=2;c.strokeStyle=hot?mint:'#b0d3ed99';c.stroke()
-   txt(title,cx,cy+5*s,15*s,selected?D:hot?mint:F,'center',800)
+   txt(title,cx,center+5*s,14*s,selected?D:hot?mint:F,'center',800)
   }
  }
- const mid=(x(240)+padX+(padLeft?radius:-radius))/2
- box(mid-104,y-96,208,94,panel,18)
- txt(r.practice?'Practice':clockText(run.elapsed),mid,y-56,28,F,'center',800)
- txt(Math.round(r.v)+' px/s',mid,y-20,23,r.arc.ink,'center')
+ const half=lanes?Math.min(54*s,(W-safe.left-safe.right)/2-274*s):62*s
+ box(mid-half,y-43*s,half*2,48*s,panel,16)
+ txt(progress===1?'SWIPE':r.practice?'Practice':clockText(run.elapsed),mid,y-23*s,14*s,progress===1?mint:F,'center',800)
+ txt(Math.round(r.v)+' px/s',mid,y-6*s,12*s,r.arc.ink,'center')
 }
 
 // Expand the view, not the physics. Menu coordinates retain their design grid.
 let frameX=0,frameY=0,frameScale=1,unit=1
 const safe={left:0,right:0,top:0,bottom:0}
-const anchorX=()=>Math.max(286,W*.2234)
+// Keep the runner ahead of either thumb even with a landscape cutout.
+let thumbClearance=0
+const anchorX=()=>Math.max(286,W*.2234,thumbClearance)
 const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches
 function fitScreen(){
  const b=cv.getBoundingClientRect()
@@ -1095,6 +1142,7 @@ function fitScreen(){
  if(cv.height!==H)cv.height=H
  const style=getComputedStyle(document.getElementById('insets'))
  for(const side in safe)safe[side]=Math.ceil(parseFloat(style.getPropertyValue('padding-'+side))*unit)||0
+ thumbClearance=safe.left+unit*9+179*padGeometry().scale
  if(ready)render()
 }
 window.addEventListener('resize',fitScreen)
@@ -1209,7 +1257,14 @@ cv.onpointerdown=e=>{
  }
  const k=button?.[4]||(mode==='run'&&!usePad&&x>=W*.63?'Space':'')
  if(!k&&mode!=='run')return
- touch.set(e.pointerId,{x,y,key:k,brush:!k})
+ const f={x,y,key:k,brush:!k}
+ touch.set(e.pointerId,f)
+ if(mode==='run'&&usePad){
+  const side=k==='BoostLeft'||k==='BoostRight'
+  if(canShift()&&(k==='LaneHold'||k==='Space'||side))f.arm=r.time
+  if(side&&f.arm!=null){f.pending=true;return}
+  if(side||k==='Space'||k==='KeyS'){actionPress(k);return}
+ }
  if(k&&k!=='Full')key(k)
 }
 cv.onpointermove=e=>{
@@ -1217,6 +1272,20 @@ cv.onpointermove=e=>{
  if(!f||mode!=='run')return
  const [x,y]=pos(e),dx=x-f.x,dy=y-f.y
  if(f.pad){padDirection(f,x,y);return}
+ if(f.swiped)return
+ if(f.arm!=null){
+  const elapsed=r.time-f.arm
+  if(!canShift()||(elapsed<laneHold&&Math.hypot(dx,dy)>13*unit)){
+   f.arm=null
+  }else if(elapsed>=laneHold){
+   f.axis=''
+   if(Math.abs(dx)>=laneSwipe*unit&&Math.abs(dx)>Math.abs(dy)*1.35){
+    f.swiped=true;f.pending=false
+    key(dx<0?'KeyE':'KeyQ')
+   }
+   return
+  }
+ }
  if(f.key==='Space'){
   const lane=buttons.find(([a,b,w,h,k])=>(k==='KeyQ'||k==='KeyE')&&x>=a&&x<a+w&&y>=b&&y<b+h)?.[4]
   if(lane&&!f.lane){key(lane);f.axis=''}
@@ -1229,7 +1298,9 @@ cv.onpointermove=e=>{
  }
 }
 cv.onpointerup=e=>{
- const full=touch.get(e.pointerId)?.key==='Full'
+ const f=touch.get(e.pointerId),full=f?.key==='Full'
+ if(f?.arm!=null&&mode==='run'&&r.time-f.arm>=laneHold)cv.onpointermove(e)
+ if(f?.pending&&mode==='run'&&(f.arm==null||r.time-f.arm<laneHold))actionPress(f.key)
  touch.delete(e.pointerId)
  if(full)key('Full')
 }
