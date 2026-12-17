@@ -429,7 +429,7 @@ function debit(){
 function speedLimit(sign){
  const air=!r.ground&&r.time-r.lastShift>=shiftTime
  if(sign<0)return air?Math.max(160,r.takeoffV-145):245
- return air?Math.min(620,r.takeoffV+155):620
+ return 620
 }
 function pushSpeed(sign,delta){
  const v=r.v+sign*delta
@@ -453,7 +453,16 @@ function actionPress(k){
   return
  }
  const sign=k==='BoostLeft'?-1:1
- if(r.time-(r.lastBoost??-1)<.16||sign*(speedLimit(sign)-r.v)<=0||!debit())return
+ if(r.time-(r.lastBoost??-1)<.16)return
+ if(sign*(speedLimit(sign)-r.v)<=0){
+  if(sign>0)r.limitAt=r.time
+  return
+ }
+ if(!debit())return
+ if(sign>0){
+  r.burstAt=r.time;r.limitAt=r.emptyAt=-5
+  r.boostGain=Math.round(Math.min(impulseSpeed,speedLimit(sign)-r.v))
+ }
  r.lastBoost=r.time
  pushSpeed(sign,impulseSpeed)
  ping(390,.1,0,sign<0?210:640)
@@ -467,7 +476,10 @@ function sustain(f){
  }
  const duration=Math.min(dt,r.charge/sustainCost)
  if(dir==='lift')r.vy+=duration*410
- else pushSpeed(dir,thrustRate*duration)
+ else{
+  pushSpeed(dir,thrustRate*duration)
+  if(dir>0)r.thrustAt=r.time
+ }
  r.charge=Math.max(0,r.charge-duration*sustainCost)
 }
 
@@ -507,7 +519,9 @@ function materialStep(){
  }else if(r.time-dt-r.lastShift>=shiftTime){
   // Air control is relative to launch speed. Neutral carries the last impulse.
   const steer=Number(down('KeyD'))-Number(down('KeyA'))
-  r.v=clamp(r.v+steer*360*dt,r.takeoffV-145,r.takeoffV+155)
+  // Steering cannot create boost speed or erase a powered impulse on the next tick.
+  const steeringCeiling=Math.max(r.v,r.takeoffV+155)
+  r.v=clamp(r.v+steer*360*dt,r.takeoffV-145,steeringCeiling)
  }
  r.v=clamp(r.v,160,620)
  if(!r.practice&&run.event===4)r.v=Math.max(r.v,survivalPace())
@@ -789,6 +803,15 @@ function scene(){
  const [x,y]=projectRoad(r.x,r.y,visualLane())
  effects()
  if(!r.practice)drawOpponent()
+ const age=Math.min(r.time-(r.burstAt??-5),r.time-(r.thrustAt??-5))
+ if(age<.38){
+  c.save();c.globalAlpha=1-age/.38
+  for(const offset of [-9,0,9]){
+   const py=y-17+offset
+   path([[x-23,py],[x-(offset?70:100)-age*75,py]],offset?C:F,offset?3:5)
+  }
+  c.restore()
+ }
  ascentBall(x,y-17,track)
  if(r.time-r.brushAt<.6)drawBrush()
 }
@@ -1292,7 +1315,10 @@ function hud(){
  }
  chip(2,'S   Dive','KeyS')
  chip(3,'Z   Brake','KeyZ')
- chip(4,'X   Boost','KeyX')
+ const fired=r.time-(r.burstAt??-5)<.55||r.time-(r.thrustAt??-5)<.15
+ const boostLabel=r.time-r.emptyAt<.8?'Need 1 bar':r.time-(r.limitAt??-5)<.55?'Max speed':
+  r.time-(r.thrustAt??-5)<.15?'Thrust':fired?'Boost +'+r.boostGain:'X   Boost'
+ chip(4,boostLabel,'KeyX',fired)
  chip(5,r.ground?'Space   Jump':r.extraLiftUsed?'Lift used':'Space   Lift','Space',r.ground)
 }
 function overlay(){
@@ -1470,11 +1496,12 @@ function driveMeter(){
  const mid=(W+safe.left-safe.right)/2,base=H-safe.bottom-16
  const scale=mobile?Math.min(unit*1.23,(W-safe.left-safe.right)/670,2.3):1.42
  const low=r.time-r.emptyAt<.9,clean=r.time-r.cleanAt<.8
+ const boosting=r.time-(r.burstAt??-5)<.5||r.time-(r.thrustAt??-5)<.15
  c.save();c.translate(mid,base);c.scale(scale,scale)
  box(-110,-61,220,61,panel,15)
  txt(r.practice?'Practice':clockText(run.elapsed),-96,-39,15,F,'left',800)
  txt(Math.round(r.v)+' px/s',96,-39,14,C,'right',800)
- txt(low?'RECHARGE':clean?'CLEAN':'MOMENTUM',-96,-15,10,low?G:clean?mint:muted,'left',800)
+ txt(low?'RECHARGE':boosting?'BOOST':clean?'CLEAN':'MOMENTUM',-96,-15,10,low?G:clean?mint:muted,'left',800)
  for(let i=0;i<maxCharge;i++){
   const x=-18+40*i,f=clamp(r.charge-i)
   box(x,-24,35,10,'#395269',4)
@@ -1603,13 +1630,20 @@ function audioStart(){
  ac??=new AudioContext()
  if(ac.state==='suspended')ac.resume().catch(()=>{})
 }
+// Some desktop layouts and embedded browsers report only the character.
+function gameCode(e){
+ if(e.code==='KeyX'||e.key==='x'||e.key==='X')return 'KeyX'
+ return e.code
+}
 onkeydown=e=>{
  if(e.metaKey||e.ctrlKey||e.altKey)return
- if(e.code.startsWith('Arrow')||e.code==='Space')e.preventDefault()
+ const code=gameCode(e)
+ if(!code)return
+ if(code.startsWith('Arrow')||code==='Space'||(code==='KeyX'&&mode==='run'))e.preventDefault()
  if(!touch.size&&!matchMedia('(pointer: coarse)').matches)mobile=false
- if(!e.repeat){audioStart();keys.add(e.code);key(e.code)}
+ if(!e.repeat){audioStart();keys.add(code);key(code)}
 }
-onkeyup=e=>{keys.delete(e.code);heldActions.delete(e.code)}
+onkeyup=e=>{const code=gameCode(e);keys.delete(code);heldActions.delete(code)}
 onblur=()=>{clearKeys();if(mode==='run')key('KeyP')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)onblur()})
 function pos(e){
