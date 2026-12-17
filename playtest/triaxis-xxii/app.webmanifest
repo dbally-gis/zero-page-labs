@@ -1,0 +1,10 @@
+{
+  "name": "TRIAXIS · Escape Protocol · Depth XXII",
+  "short_name": "TRIAXIS XXII",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "theme_color": "#030812",
+  "background_color": "#030812"
+}
