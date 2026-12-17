@@ -52,7 +52,7 @@ const legSize=4200,edgeAt=1550,legs=5,matEnd=legSize*legs,shiftTime=.24
 const gravityY=690,holdTime=.22,mint='#7dffbd',depthLanes=['FAR','MID','NEAR']
 const realFraction=()=>Math.min(1,(r.stage+r.x/matEnd)/2)
 const nextWorld=()=>stages[r.stage+1]
-const lightWorld=()=>boundary(425+(H-720)/2)<anchorX()?nextWorld():r.arc
+const lightWorld=()=>boundary(425+(H-720)/2-cameraLift)<anchorX()?nextWorld():r.arc
 const sun=()=>lightWorld().i===7?-1:1
 const canShift=()=>!!forkAt(r.x)&&r.x<r.forks[r.leg].end-240
 const jumpHeld=()=>down('KeyW','Space')
@@ -286,16 +286,27 @@ const yaw=pi/12,cosYaw=Math.cos(yaw),sinYaw=Math.sin(yaw)
 const tilt=.42,deckHalfWidth=54,lanePitch=160
 // Follow the lateral handoff over the same interval as the PLAN dot.
 const visualLane=()=>lerp(r.laneFrom,r.lane,smooth(clamp((r.time-r.laneSwitchAt)/shiftTime)))
+// Keep the marble between the cue and the thumb controls. Only shift the projection.
+let cameraLift=0
+function frameTouchTrack(){
+ cameraLift=0
+ if(!mobile&&!matchMedia('(pointer: coarse)').matches)return
+ const pad=padGeometry(),bottom=pad.y-pad.radius-12*unit
+ const top=safe.top+14+Math.max(96,Math.min(124,unit*46))+48
+ const contact=projectRoad(r.x,r.y,visualLane())[1]
+ const normal=clamp(426+(H-720)/2-bottom+54,0,104)
+ cameraLift=clamp(normal,contact-bottom,contact-top)
+}
 function projectRoad(x,h,l=r.lane,z=0){
  const u=x-r.x
  const fan=r.hybrid?spread(x-r.base):1
  const d=(l-visualLane())*lanePitch*fan+z
  const away=u*sinYaw-d*cosYaw,k=1/(1+away/2500)
- const y=429+(H-720)/2+r.cameraY*.38
+ const y=429+(H-720)/2+r.cameraY*.38-cameraLift
  const px=anchorX()+r.offset+(u*cosYaw+d*sinYaw)*k,py=y-(h*Math.cos(tilt)+away*Math.sin(tilt))*k
  if(!r.hybrid)return [px,py]
  const mix=spread(r.x-r.base)
- return [lerp(anchorX()+r.offset+u,px,mix),lerp(426+(H-720)/2+r.cameraY*.38-h,py,mix)]
+ return [lerp(anchorX()+r.offset+u,px,mix),lerp(426+(H-720)/2+r.cameraY*.38-cameraLift-h,py,mix)]
 }
 function post3D(o,world){
  const l=o.lane,x=r.base+o.x
@@ -406,6 +417,7 @@ function decks(world){
  for(const post of r.pillars)if(post.x>a&&post.x<b)post3D(post,world)
 }
 function scene(){
+ frameTouchTrack()
  panorama()
  if(!r.turn)for(const t of r.tests)materialCrossing(t)
  for(const f of r.forks)if(f.gate>r.x+90&&f.gate<r.x+1130){
@@ -837,8 +849,9 @@ function home(){
  btn(62,473,315,89,mobile?'Start escape   ›':'Enter    Start escape','Enter',true,26)
  btn(395,473,221,89,'Practice','KeyC')
  btn(1052,30,177,84,sound?'Sound on':'Sound off','KeyM',false,20)
- txt(mobile?'Hold Jump, then drag to steer.':'Hold Space to jump. Use A / D to steer in flight.',62,633,22,F)
- txt(mobile?'Use the left pad to shape the track or switch lanes.':'Q / E   Near / far      S   Dive      ↑ ↓   Terrain      ← →   Brush',62,670,20,muted)
+ txt(mobile?'D-pad   ↑ ↓ Shape terrain    ← → Move brush':'Hold Space to jump. Use A / D to steer in flight.',62,633,22,F)
+ txt(mobile?'In flight, steer with ← → or tap Drop to dive.':'Q / E   Near / far      S   Dive      ↑ ↓   Terrain      ← →   Brush',62,670,20,muted)
+ handButton(820,414,408)
  btn(996,524,232,86,'Playtest data','KeyL',false,20)
 }
 function practiceMenu(){
@@ -867,7 +880,7 @@ function cue(){
   if(!canShift())return 'At the split, go '+k.toLowerCase()
   return (mobile?'Tap ':dir+'   ')+k+(Math.abs(f.target-r.lane)>1?' twice':'')
  }
- if(!r.ground)return mobile?'Drag Jump left or right to steer':'A   Shorten     D   Extend     S   Dive'
+ if(!r.ground)return mobile?'Steer with ← →   ·   Drop to dive':'A   Shorten     D   Extend     S   Dive'
  if(d<115)return 'Jump now!'
  if(d<470)return 'Jump at the gold stripe'
  return mobile?'Hold Jump to cross the gap':'Hold Space to cross the gap'
@@ -875,9 +888,7 @@ function cue(){
 function touchHud(){
  const left=safe.left+20,right=W-safe.right-20,top=safe.top+14
  const width=right-left
- const h=Math.min(170,Math.max(132,unit*64)),y=H-safe.bottom-h-18
- const pad=Math.min(width*.19,Math.max(210,unit*106))
- const split=canShift(),bar=Math.max(96,Math.min(124,unit*46))
+ const bar=Math.max(96,Math.min(124,unit*46))
  const tool=width*.124,info=width*.22
  box(left,top,info,bar,panel,16)
  txt(r.arc.name,left+16,top+bar*.5,29,r.arc.ink,'left',850)
@@ -889,13 +900,7 @@ function touchHud(){
  txt(cue(),(a+b)/2,top+bar/2+10,29,F,'center',800)
  btn(b+12,top,tool,bar,'Retry','KeyR',false,28)
  btn(right-tool,top,tool,bar,'Pause','KeyP',false,28)
- btn(left,y,pad,h,split?'↓ Near':'↑ Raise',split?'KeyQ':'ArrowUp',split&&r.lane===2,33)
- btn(left+pad+14,y,pad,h,split?'↑ Far':'↓ Lower',split?'KeyE':'ArrowDown',split&&r.lane===0,33)
- btn(right-pad*1.75,y,pad*1.75,h,'Jump','Space',true,39)
- const mid=(left+pad*2+14+right-pad*1.75)/2
- box(mid-109,y+h/2-51,218,102,panel,18)
- txt(r.practice?'Practice':clockText(run.elapsed),mid,y+h/2-6,30,F,'center',800)
- txt(Math.round(r.v)+' px/s',mid,y+h/2+31,24,r.arc.ink,'center')
+ touchPads()
 }
 function hud(){
  if(mobile||matchMedia('(pointer: coarse)').matches)return touchHud()
@@ -927,12 +932,13 @@ function overlay(){
  txt(r.arc.name.toUpperCase()+'     /     '+(r.leg+1)+' OF 5',640,205,21,r.arc.ink,'center',800)
  txt(win?'Section cleared':miss?'Try again':'Paused',640,280,52,F,'center',900)
  const hint=r.tests[r.leg].cleared?'Follow the green check to the '+depthLanes[r.forks[r.leg].target].toLowerCase()+' lane.':'Hold '+(mobile?'Jump':'Space')+' from the gold stripe to clear the gap.'
- txt(win?clockText(r.time):miss?hint:mobile?'Drag Jump sideways to steer or down to dive.':'A / D   Air steer      S   Dive      Q / E   Switch lanes',640,340,25,F,'center')
- txt(mobile?'Drag the terrain up or down to shape it.':'↑ ↓   Shape terrain      ← →   Move brush',640,382,21,muted,'center')
+ txt(win?clockText(r.time):miss?hint:mobile?'Hold Jump, then slide to Far or Near to change lanes.':'A / D   Air steer      S   Dive      Q / E   Switch lanes',640,340,25,F,'center')
+ txt(mobile?'D-pad   ↑ ↓ Terrain    ← → Brush or air steering':'↑ ↓   Shape terrain      ← →   Move brush',640,382,21,muted,'center')
  btn(182,422,292,88,win?'Next section':miss?'Retry':'Resume','Enter',true)
  btn(490,422,292,88,miss&&!r.practice?'Restart race':'Retry section',miss&&!r.practice?'KeyX':'KeyR')
  btn(798,422,292,88,r.practice?'Practice':'Home',r.practice?'KeyT':'KeyH')
- btn(530,528,220,64,sound?'Sound on':'Sound off','KeyM',false,19)
+ handButton(312,522,407)
+ btn(735,522,216,86,sound?'Sound on':'Sound off','KeyM',false,19)
 }
 function arrival(){
 
@@ -989,6 +995,92 @@ function render(){
  else overlay()
 }
 
+// Hand preference is independent of results and practice progress.
+const handKey=storageKey+'.dpad'
+let padLeft=false
+try{padLeft=localStorage.getItem(handKey)==='left'}catch{}
+function swapPads(){
+ clearKeys()
+ padLeft=!padLeft
+ try{localStorage.setItem(handKey,padLeft?'left':'right')}catch{}
+ render()
+}
+function handButton(x,y,w){
+ btn(x,y,w,86,'D-pad on '+(padLeft?'left':'right')+'   ⇄   Swap sides','Swap',false,23)
+}
+function padGeometry(){
+ const edge=unit*9,lo=safe.left+edge,hi=W-safe.right-edge
+ const scale=Math.min(unit*1.3,Math.max(unit,1.9),(hi-lo)/545,(H-safe.bottom-safe.top)/275)
+ const radius=68*scale,bottom=H-safe.bottom-edge
+ return {x:padLeft?lo+radius:hi-radius,y:bottom-radius,radius,scale,bottom,
+  actionX:d=>padLeft?hi-d*scale:lo+d*scale}
+}
+// Give each thumb its own pointer. The centre is neutral and corners combine axes.
+function padDirection(f,x,y){
+ const pad=padGeometry(),dx=(x-pad.x)/pad.radius,dy=(y-pad.y)/pad.radius
+ const threshold=Math.max(.18,Math.max(Math.abs(dx),Math.abs(dy))*.46)
+ f.key=Math.abs(dy)>threshold?(dy<0?'ArrowUp':'ArrowDown'):''
+ f.horizontal=Math.abs(dx)>threshold?Math.sign(dx):0
+}
+function padAxis(f){
+ if(f.horizontal)return r.ground?(f.horizontal<0?'ArrowLeft':'ArrowRight'):(f.horizontal<0?'KeyA':'KeyD')
+ return f.axis
+}
+function drawPad(){
+ const {x,y,radius:R,scale:s}=padGeometry()
+ c.save();c.translate(x,y)
+ dot(0,0,R,'#041526d9');dot(0,0,R,'#b7eeff90',2)
+ for(const [i,k] of ['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].entries()){
+  const active=down(k,i===1?'KeyD':i===3?'KeyA':k)
+  c.save();c.rotate(i*pi/2)
+  box(-21*s,-64*s,42*s,47*s,active?C:'#214360',11*s)
+  c.strokeStyle=active?F:'#78bbd7a6';c.lineWidth=1.4;c.stroke()
+  c.lineCap='round';c.lineJoin='round'
+  path([[-9*s,-39*s],[0,-48*s],[9*s,-39*s]],active?D:F,4*s)
+  c.restore()
+ }
+ dot(0,0,18*s,'#102940');dot(0,0,14*s,'#638ca599',2)
+ for(const j of [-1,0,1])dot(j*6*s,0,1.4*s,'#abdaed')
+ c.restore()
+}
+function actionDisc(x,y,rad,jump){
+ const k=jump?'Space':'KeyS',pressed=down(k),color=jump?C:G
+ buttons.push([x-rad,y-rad,2*rad,2*rad,k])
+ dot(x,y,rad+3,'#041326e5')
+ const fill=jump?grad(y-rad,y+rad,'#b8ffff','#42e2f5'):grad(y-rad,y+rad,'#254359','#081729')
+ dot(x,y,rad,pressed?(jump?F:G):fill)
+ dot(x,y,rad,pressed?F:color,3)
+ const ink=jump||pressed?D:G
+ c.save();c.translate(x,y);c.scale(rad/40,rad/40)
+ c.lineJoin='round';c.lineCap='round'
+ const dir=jump?-1:1
+ path([[-10,-9-dir*2],[0,-9+dir*7],[10,-9-dir*2]],ink,3.5)
+ if(jump)path([[0,-15],[0,0]],ink,3.5)
+ else path([[-10,2],[10,2]],ink,2.5)
+ txt(jump?'JUMP':'DROP',0,19,15,ink,'center',900);c.restore()
+}
+function touchPads(){
+ const {scale:s,bottom:y,actionX:x,x:padX,radius}=padGeometry()
+ drawPad()
+ actionDisc(x(124),y-71*s,41*s,true)
+ actionDisc(x(206),y-36*s,33*s,false)
+ if(canShift()){
+  const target=r.forks[r.leg].target
+  for(const [lane,k,title] of [[0,'KeyE','↑ Far'],[2,'KeyQ','↓ Near']]){
+   const cx=x(37),cy=y-(lane===0?94:34)*s
+   buttons.push([cx-37*s,cy-26*s,74*s,52*s,k])
+   const selected=r.lane===lane,hot=lane===target
+   box(cx-37*s,cy-26*s,74*s,52*s,selected?C:panel,14*s)
+   c.lineWidth=2;c.strokeStyle=hot?mint:'#b0d3ed99';c.stroke()
+   txt(title,cx,cy+5*s,15*s,selected?D:hot?mint:F,'center',800)
+  }
+ }
+ const mid=(x(240)+padX+(padLeft?radius:-radius))/2
+ box(mid-104,y-96,208,94,panel,18)
+ txt(r.practice?'Practice':clockText(run.elapsed),mid,y-56,28,F,'center',800)
+ txt(Math.round(r.v)+' px/s',mid,y-20,23,r.arc.ink,'center')
+}
+
 // Expand the view, not the physics. Menu coordinates retain their design grid.
 let frameX=0,frameY=0,frameScale=1,unit=1
 const safe={left:0,right:0,top:0,bottom:0}
@@ -1023,7 +1115,7 @@ function resetFrame(){
 }
 
 let mobile=matchMedia('(pointer: coarse)').matches,ready=false
-const down=(...names)=>names.some(k=>keys.has(k)||Array.from(touch.values()).some(f=>k===f.key||k===f.axis))
+const down=(...names)=>names.some(k=>keys.has(k)||Array.from(touch.values()).some(f=>k===f.key||k===padAxis(f)))
 function clearKeys(){keys.clear();touch.clear()}
 async function share(){
  const text='I escaped Gridcore in '+clockText(run.elapsed)+' with '+run.retries+' retries. TRIAXIS · Zero Page Labs'
@@ -1041,6 +1133,7 @@ function exportStats(){
 }
 function key(k){
  if(!ready)return
+ if(k==='Swap'){swapPads();return}
  if(k==='Full'){toggleScreen();return}
  if(k==='KeyM'){sound=!sound;return}
  if(k==='KeyH'){clearKeys();mode='home';notice='';return}
@@ -1106,7 +1199,15 @@ cv.onpointerdown=e=>{
  if(!ready)return
  mobile=e.pointerType==='touch';audioStart();cv.setPointerCapture(e.pointerId)
  const [x,y]=pos(e),button=buttons.find(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h)
- const k=button?.[4]||(mode==='run'&&x>=W*.63?'Space':'')
+ const usePad=mobile||matchMedia('(pointer: coarse)').matches
+ if(mode==='run'&&usePad&&!button){
+  const pad=padGeometry()
+  if(Math.hypot(x-pad.x,y-pad.y)<=pad.radius*1.15){
+   const f={pad:true}
+   padDirection(f,x,y);touch.set(e.pointerId,f);return
+  }
+ }
+ const k=button?.[4]||(mode==='run'&&!usePad&&x>=W*.63?'Space':'')
  if(!k&&mode!=='run')return
  touch.set(e.pointerId,{x,y,key:k,brush:!k})
  if(k&&k!=='Full')key(k)
@@ -1115,7 +1216,13 @@ cv.onpointermove=e=>{
  const f=touch.get(e.pointerId)
  if(!f||mode!=='run')return
  const [x,y]=pos(e),dx=x-f.x,dy=y-f.y
- if(f.key==='Space')f.axis=dy>38?'KeyS':dx>36?'KeyD':dx< -36?'KeyA':''
+ if(f.pad){padDirection(f,x,y);return}
+ if(f.key==='Space'){
+  const lane=buttons.find(([a,b,w,h,k])=>(k==='KeyQ'||k==='KeyE')&&x>=a&&x<a+w&&y>=b&&y<b+h)?.[4]
+  if(lane&&!f.lane){key(lane);f.axis=''}
+  f.lane=lane
+  if(!lane)f.axis=dy>38?'KeyS':dx>36?'KeyD':dx< -36?'KeyA':''
+ }
  if(f.brush){
   r.lead=clamp(x-anchorX(),78,560)
   f.axis=dy>16?'ArrowDown':dy< -16?'ArrowUp':''
