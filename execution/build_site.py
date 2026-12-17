@@ -19,11 +19,12 @@ def build() -> None:
         shutil.copyfile(ROOT / file, output / file)
     for directory in ('assets', 'src', 'thumbwords', 'watchfaces', 'gridcore', 'experiments', 'chroma-run', 'orbits', 'ham-radio', 'airwaves', 'support', 'privacy', 'tournament', 'notes'):
         shutil.copytree(ROOT / directory, output / directory)
-    # Only the standalone TRIAXIS phone test is public under this path.
-    playtest = Path('playtest/triaxis/index.html')
-    (output / playtest.parent).mkdir(parents=True, exist_ok=True)
-    for path in (playtest, playtest.with_name("app.webmanifest")):
-        shutil.copyfile(ROOT / path, output / path)
+    # Ship only the two unlisted TRIAXIS builds and their own launch manifests.
+    for slug in ('triaxis', 'triaxis-xv'):
+        playtest = Path('playtest') / slug
+        (output / playtest).mkdir(parents=True, exist_ok=True)
+        for name in ('index.html', 'app.webmanifest'):
+            shutil.copyfile(ROOT / playtest / name, output / playtest / name)
     faces = json.loads((ROOT / 'data/watchfaces.json').read_text())
     if not faces:
         raise ValueError('Cannot build an empty face catalog')

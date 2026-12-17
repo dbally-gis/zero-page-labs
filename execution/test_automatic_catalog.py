@@ -121,6 +121,8 @@ class SyncTests(unittest.TestCase):
                 self.assertTrue(sync.sync(refresh=True))
             with patch.object(builder,'ROOT',root),patch.dict('os.environ',{'RENDER_GIT_COMMIT':COMMIT}):builder.build()
             self.assertIn('Escape Protocol', (root/'dist/playtest/triaxis/index.html').read_text())
+            self.assertIn('Depth XV', (root/'dist/playtest/triaxis-xv/index.html').read_text())
+            self.assertIn('Depth XIV', (root/'dist/playtest/triaxis/index.html').read_text())
             output=(root/'dist/watchfaces/index.html').read_text()
             self.assertIn('New Face',output)
             self.assertIn('data-filter="Other"',output)
