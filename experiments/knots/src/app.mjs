@@ -695,6 +695,10 @@ requestAnimationFrame(loop);
 resize();
 const first = location.hash.slice(1);
 loadKnot(BY_ID[first] ? first : 'overhand');
+window.addEventListener('hashchange', () => {
+  const id = location.hash.slice(1);
+  if (BY_ID[id] && state.knot?.id !== id) loadKnot(id);
+});
 // Test hook: run the loop by hand when the tab is in the background.
 window.__knots = {
   state, loadKnot, applyProgress, paint,

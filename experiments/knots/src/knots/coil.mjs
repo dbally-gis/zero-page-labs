@@ -89,3 +89,23 @@ export function ring({ name, center = [0, 0, 0], major, tube, axis = 'z', color 
   };
   return { kind: 'ring', name, axis, center, major, tube, radius: major + tube, color, shank, gap };
 }
+
+// Wrap a rope around the rim of a z-axis ring prop.
+// keys: [{ alpha, beta, lift }] in degrees; alpha = angle around ring (0 = +x, +90 = +y),
+// beta = angle around ring tube cross-section (0 = outer +x, 90 = front +z, 180 = hole -x, 270 = back -z).
+export function torusWrap(center, major, baseRho, keys, step = 5) {
+  const pts = [];
+  for (let k = 0; k < keys.length - 1; k++) {
+    const a = keys[k], b = keys[k + 1];
+    const n = Math.max(1, Math.round(Math.abs(b.beta - a.beta) / step));
+    for (let i = k === 0 ? 0 : 1; i <= n; i++) {
+      const s = smoothstep(0, 1, i / n);
+      const alpha = ((a.alpha + (b.alpha - a.alpha) * s) * Math.PI) / 180;
+      const beta = ((a.beta + ((b.beta - a.beta) * i) / n) * Math.PI) / 180;
+      const rho = baseRho + (a.lift || 0) + ((b.lift || 0) - (a.lift || 0)) * s;
+      const R = major + rho * Math.cos(beta);
+      pts.push([center[0] + R * Math.cos(alpha), center[1] + R * Math.sin(alpha), center[2] + rho * Math.sin(beta)]);
+    }
+  }
+  return pts;
+}

@@ -624,7 +624,7 @@
       "category": "CRAFT · 3D ROPE",
       "added": "2026-12-18",
       "status": "live",
-      "summary": "Twenty-two scouting, naval, fishing, climbing and lashing knots built from one rope record each: watch them tie and untie in 3D, follow numbered over/under moves, filter by industry or job, flip for left hands, print a step sheet, or pull a reef and granny tight in live rope physics.",
+      "summary": "Sixty-two scouting, naval, fishing, climbing, arborist, camping and lashing knots built from one rope record each: watch them tie and untie in 3D, follow numbered over/under moves, filter by industry or job, flip for left hands, print a step sheet, or pull a reef and granny tight in live rope physics.",
       "tagline": "Watch a rope tie itself, turn it over, and pull it tight.",
       "cta": "Tie a knot",
       "cover": {
@@ -634,7 +634,7 @@
         "height": 640,
         "label": "Open Knots You Can Turn Over"
       },
-      "note": "22 KNOTS · 5 INDUSTRIES · LIVE PHYSICS",
+      "note": "62 KNOTS · 7 INDUSTRIES · LIVE PHYSICS",
       "links": [],
       "schema": {
         "type": "LearningResource",
