@@ -131,7 +131,7 @@ async function loadKnot(id) {
   $('[data-angle=tier]').hidden = !knot.tier;
   $('#view-note').textContent = '';
   $('#part-note').textContent = '';
-  $('#sheet-link').href = `sheet.html#${knot.id}`;
+  $('#sheet-link').href = new URL(`../sheet.html#${knot.id}`, import.meta.url).href;
 }
 
 function frame() {

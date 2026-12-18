@@ -25,7 +25,7 @@ $('#name').textContent = knot.name;
 $('#aka').textContent = knot.aka;
 $('#use').textContent = knot.use;
 $('#check').textContent = knot.check;
-$('#back').href = `index.html#${id}`;
+$('#back').href = new URL(`../#${id}`, import.meta.url).href;
 
 function frame(i) {
   const step = knot.steps[i];
