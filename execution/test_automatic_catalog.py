@@ -129,6 +129,9 @@ class SyncTests(unittest.TestCase):
             self.assertIn('Depth XX', (root/'dist/playtest/triaxis-xx/index.html').read_text())
             self.assertIn('Depth XXI', (root/'dist/playtest/triaxis-xxi/index.html').read_text())
             self.assertIn('Depth XXII', (root/'dist/playtest/triaxis-xxii/index.html').read_text())
+            self.assertIn('Playtest Bundle', (root/'dist/playtest/triaxis-bundle/index.html').read_text())
+            for game in ('nine-worlds','airstream','boardwalk'):
+                self.assertIn('zpl-bundle-home', (root/f'dist/playtest/triaxis-bundle/{game}/index.html').read_text())
             self.assertIn('Depth XIV', (root/'dist/playtest/triaxis/index.html').read_text())
             output=(root/'dist/watchfaces/index.html').read_text()
             self.assertIn('New Face',output)

@@ -25,6 +25,8 @@ def build() -> None:
         (output / playtest).mkdir(parents=True, exist_ok=True)
         for name in ('index.html', 'app.webmanifest'):
             shutil.copyfile(ROOT / playtest / name, output / playtest / name)
+    # The three-game bundle has per-game subfolders and launcher thumbnails, so copy it whole.
+    shutil.copytree(ROOT / 'playtest/triaxis-bundle', output / 'playtest/triaxis-bundle')
     faces = json.loads((ROOT / 'data/watchfaces.json').read_text())
     if not faces:
         raise ValueError('Cannot build an empty face catalog')

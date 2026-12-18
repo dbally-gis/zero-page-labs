@@ -1,0 +1,10 @@
+{
+  "name": "TRIAXIS \u00b7 Playtest Bundle",
+  "short_name": "TRIAXIS",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "theme_color": "#030812",
+  "background_color": "#030812"
+}

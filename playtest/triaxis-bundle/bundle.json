@@ -1,0 +1,31 @@
+{
+  "games": [
+    {
+      "slug": "nine-worlds",
+      "title": "Nine Worlds",
+      "branch": "triaxis-project-initialization",
+      "commit": "fabc49ff3799ba8061d4b9d52eb0ec7bc6ee2da4",
+      "path": "TRIAXIS-Nine-Worlds-Depth-XXII.html",
+      "bytes": 13521067,
+      "sha256": "fb729e9f5d58e5078bd079ac8ef9b5e5436f454c25bdb108697d54a10f614393"
+    },
+    {
+      "slug": "airstream",
+      "title": "Airstream",
+      "branch": "dbally-gis/gun-version",
+      "commit": "56bb3e6a1162ea30fac13fcdfb4084d0f6d0bf0d",
+      "path": "TRIAXIS-Airstream-Ember.html",
+      "bytes": 7669655,
+      "sha256": "76444fafb5ff780cd5b4e959f3a21a554906ee2476852a16052466deb7b09210"
+    },
+    {
+      "slug": "boardwalk",
+      "title": "Boardwalk",
+      "branch": "dbally-gis/roller-coaster",
+      "commit": "8a3db5385e1b795dfaf6bbccc275cb6135f5f0df",
+      "path": "TRIAXIS-Boardwalk-VII.html",
+      "bytes": 11369120,
+      "sha256": "2bb4d9e7d4ce2fb622b7008278420d0239b9b1c316288052a9c3844e520326a6"
+    }
+  ]
+}

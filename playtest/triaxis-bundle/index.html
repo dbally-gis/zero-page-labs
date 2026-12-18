@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TRIAXIS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#030812">
+<link rel="manifest" href="./app.webmanifest">
+<title>TRIAXIS · Playtest Bundle</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#030812;color:#eaf6ff;font:16px/1.35 system-ui,-apple-system,sans-serif}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:max(20px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+h1{margin:0;font-size:22px;letter-spacing:.14em;font-weight:800}
+header p{margin:0;color:#8fb3c9;font-size:15px}
+main{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-content:center}
+.card{display:flex;flex-direction:column;min-width:0;border-radius:18px;overflow:hidden;background:#0c1828;border:1px solid #1d3047;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:border-color .15s,transform .15s}
+.card:hover,.card:focus-visible{border-color:#5ee4ff;outline:none;transform:translateY(-2px)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#10202f}
+.text{display:flex;flex-direction:column;gap:4px;padding:12px 14px 4px;flex:1}
+.text strong{font-size:19px}
+.text span{color:#a9c4d6;font-size:14px}
+.play{align-self:flex-start;margin:10px 14px 14px;padding:8px 18px;border-radius:12px;background:#5ee4ff;color:#03131f;font-weight:700;font-size:15px}
+footer{margin-top:14px;color:#6f8ea3;font-size:13px}
+@media (max-height:500px) and (orientation:landscape){
+	body{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+	header{margin-bottom:8px}
+	h1{font-size:18px}
+	header p{font-size:13px}
+	main{gap:10px}
+	.card img{aspect-ratio:2/1}
+	.text{padding:8px 10px 0}
+	.text strong{font-size:16px}
+	.text span{font-size:12px}
+	.play{margin:6px 10px 10px;padding:5px 14px;font-size:14px}
+	footer{margin-top:6px;font-size:11px}
+}
+@media (orientation:portrait) and (max-width:700px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>TRIAXIS</h1><p>Three games, one playtest. Pick one and play it in landscape.</p></header>
+<main>
+<a class="card" href="./nine-worlds/" data-slug="nine-worlds"><img src="./thumbs/nine-worlds.jpg" alt="" width="640" height="360"><span class="text"><strong>Nine Worlds</strong><span>Sculpt the road and race nine worlds, solo or against three CPUs.</span></span><span class="play">Play</span></a>
+<a class="card" href="./airstream/" data-slug="airstream"><img src="./thumbs/airstream.jpg" alt="" width="640" height="360"><span class="text"><strong>Airstream</strong><span>Ride the wind through seven eras and pick the lane the flak misses.</span></span><span class="play">Play</span></a>
+<a class="card" href="./boardwalk/" data-slug="boardwalk"><img src="./thumbs/boardwalk.jpg" alt="" width="640" height="360"><span class="text"><strong>Boardwalk</strong><span>Build loops ahead of a four-seat coaster and keep every rider aboard.</span></span><span class="play">Play</span></a>
+</main>
+<footer>Unlisted playtest build. Each game saves progress in this browser. Keyboard or touch.</footer>
+</body>
+</html>
