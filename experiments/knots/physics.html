@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Pull them tight — Reef vs Granny physics — Zero Page Labs</title>
+  <meta name="description" content="Real-time 3D rope physics comparing a reef knot and a granny knot under tension. Pull both ends and watch the reef lock flat while the granny twists crooked.">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="knots.css?v=12">
+  <script type="module" src="src/physics-demo.mjs?v=12"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a href="/" class="brand"><span aria-hidden="true">ø</span> Zero Page Labs</a>
+  <a class="tag" href="index.html">← Back to the 12 knots</a>
+</header>
+<main id="main">
+  <header class="title">
+    <p class="kicker">Frontier prototype · Live XPBD rope physics</p>
+    <h1>Pull them <em>tight</em></h1>
+    <p class="lede">Same loose rope shape, same tension, same friction. One crossing is flipped. Watch what physics does: the reef locks flat while the granny twists crooked and creeps under load.</p>
+  </header>
+
+  <div class="bench">
+    <section class="stage-wrap" aria-label="Reef versus granny physics">
+      <div class="stage phys-stage" id="stage" data-split="v">
+        <canvas id="rope" tabindex="0" aria-label="Side-by-side 3D rope physics: reef on top, granny on bottom. Drag background to turn both knots, or grab any leg to pull it."></canvas>
+        <div id="phys-diagrams" class="phys-diagrams" hidden>
+          <svg id="diag-reef" role="img" aria-label="2D diagram of live reef knot"></svg>
+          <svg id="diag-granny" role="img" aria-label="2D diagram of live granny knot"></svg>
+        </div>
+        <p class="pane-label" id="label-a">Reef knot</p>
+        <p class="pane-label" id="label-b">Granny knot</p>
+        <div class="views" role="group" aria-label="View">
+          <button type="button" data-view="3d" aria-pressed="true">3D</button>
+          <button type="button" data-view="diagram" aria-pressed="false">Diagram</button>
+        </div>
+      </div>
+      <p id="caption" class="caption" aria-live="polite">Pulling all four ends equally: the reef nests flat while the granny twists out of plane.</p>
+
+      <div class="transport" role="group" aria-label="Pull mode">
+        <button type="button" data-mode="set" class="primary" aria-pressed="true">Pull all 4 ends</button>
+        <button type="button" data-mode="load" aria-pressed="false">Load standing parts</button>
+        <button type="button" data-mode="slack" aria-pressed="false">Slack (drag ends)</button>
+        <button type="button" id="pause" aria-pressed="false">Pause</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+
+      <div class="phys-sliders">
+        <label>
+          <span>Tension: <strong id="tension-val">160</strong></span>
+          <input id="tension" type="range" min="0" max="260" step="10" value="160">
+        </label>
+        <label>
+          <span>Rope friction (μ): <strong id="friction-val">0.38</strong></span>
+          <input id="friction" type="range" min="0.15" max="0.65" step="0.01" value="0.38">
+        </label>
+      </div>
+
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Colour">
+          <button type="button" data-colour="rope" aria-pressed="true">Rope colour</button>
+          <button type="button" data-colour="parts" aria-pressed="false">Colour by part</button>
+        </div>
+        <div class="seg" role="group" aria-label="Camera angle">
+          <button type="button" class="angle-only" data-angle="iso">3/4 close-up</button>
+          <button type="button" class="angle-only" data-angle="front">Front</button>
+          <button type="button" class="angle-only" data-angle="side">End-on</button>
+          <button type="button" class="angle-only" data-angle="top">Top</button>
+          <button type="button" class="angle-only" data-angle="wide">Full rope</button>
+        </div>
+        <button type="button" id="check-topo" class="chip">Check topology</button>
+        <p id="topo-note" class="view-note" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <aside class="card">
+      <p class="family">Live measurement</p>
+      <h2>Reef vs Granny</h2>
+      <p class="aka">Nothing scripted — pure contact &amp; tension</p>
+      <p class="use">Both knots start from the exact same loose paths in <code>reef.mjs</code>. Every frame runs 8 XPBD substeps with inextensible segments, capsule-to-capsule non-penetration, and Coulomb friction.</p>
+
+      <div class="metrics">
+        <div class="metric-box reef-box">
+          <h4>Reef</h4>
+          <div class="metric-row"><span>Leg twist</span><b id="r-tilt">0.0°</b></div>
+          <div class="metric-row"><span>Z-skew</span><b id="r-twist">0.000</b></div>
+          <div class="metric-row"><span>Collapse</span><b id="r-collapse">0%</b></div>
+          <div class="metric-row"><span>Tail slip</span><b id="r-slip">0.00</b></div>
+          <div class="metric-row"><span>Clearance</span><b id="r-clear">+0.01</b></div>
+        </div>
+        <div class="metric-box granny-box">
+          <h4>Granny</h4>
+          <div class="metric-row"><span>Leg twist</span><b id="g-tilt">0.0°</b></div>
+          <div class="metric-row"><span>Z-skew</span><b id="g-twist">0.000</b></div>
+          <div class="metric-row"><span>Collapse</span><b id="g-collapse">0%</b></div>
+          <div class="metric-row"><span>Tail slip</span><b id="g-slip">0.00</b></div>
+          <div class="metric-row"><span>Clearance</span><b id="g-clear">+0.01</b></div>
+        </div>
+      </div>
+
+      <div class="perf-bar">
+        <span id="perf-sim">Sim: — ms/frame</span>
+        <span id="perf-fps">FPS: —</span>
+      </div>
+
+      <h3>What to look for</h3>
+      <p class="check"><strong>1. Pull all 4 ends</strong>, then click <strong>End-on</strong> or <strong>Top</strong>: the reef stays flat in one plane while the granny’s legs twist more than 90° out of plane.</p>
+      <p class="check" style="margin-top:8px"><strong>2. Load standing parts</strong> (pulls only the two upper legs, like a real line under load): watch the granny’s free tails creep inward much faster than the reef’s.</p>
+      <p class="check" style="margin-top:8px"><strong>3. Grab any leg</strong> directly in 3D to tug either knot by hand; drag the background to orbit both knots together.</p>
+    </aside>
+  </div>
+
+  <p class="note">Frontier proof: both ropes share the same solver tested in <code>test/knots.test.mjs</code>, where the Kauffman-bracket invariant confirms zero crossing tunneling after full tightening.</p>
+</main>
+</body>
+</html>

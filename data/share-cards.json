@@ -36,8 +36,8 @@
     "inputs": "4217bfe0c1f738b4bc62e646c3f266ad4043f502442ced687aa1e8c1239b1e6d"
   },
   "experiments": {
-    "image": "9be3e43a84ee7bb09837c1371f255e796554cb22982d2bc6f9c9333d5a7915cb",
-    "inputs": "2519d8568a2269b7a0209dc50bf0cc012c42b827f7e8ea98a683564ae92977c6"
+    "image": "1c5d6f9b1f550a6cdf2e59a0de91140365753f1c763e6b4506e904edbbcea4b2",
+    "inputs": "0a76548dbcf93b6b3f8ae2aeddc01f0ab57e5c05da1ac4d6c08608902b044cf7"
   },
   "gridcore": {
     "image": "33073d6599278e89b301aa8e64a9b4f40c1aeac0f1cd2dfa16a7f5cd836eba99",
@@ -50,6 +50,10 @@
   "how-high": {
     "image": "424b83e89cb0279d459d10a827ab84ae0a4b4f3b355a07af90e4465b5eb956fd",
     "inputs": "ff617d7963837a25984a85dbdf9b6896417f235c72b99c218719366f51031a4c"
+  },
+  "knots": {
+    "image": "74882c42b3e2085aef6b7bd2afe7a65a2565bdd847e797e62d69394524c67faa",
+    "inputs": "e2554cf2c0bb8057ade45ed396f38633f54d47c23022ee835de069d12199cf4a"
   },
   "lexical": {
     "image": "83be8f5379de7d9d2570e088fc68aec69e762c9d21eede25d21ac543d127070f",

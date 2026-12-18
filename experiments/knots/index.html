@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Knots you can turn over — Zero Page Labs</title>
+  <meta name="description" content="Watch a rope tie itself in 3D, turn the knot over, follow numbered over/under moves, print a step sheet, or pull a reef and granny tight in live physics.">
+  <link rel="canonical" href="https://zeropagelabs.com/experiments/knots/">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="knots.css?v=12">
+  <script type="module" src="src/app.mjs?v=12"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a href="/" class="brand"><span aria-hidden="true">ø</span> Zero Page Labs</a>
+  <a class="tag" href="/experiments/">Experiments ↗</a>
+</header>
+<main id="main">
+  <header class="title">
+    <p class="kicker">The rigger’s bench</p>
+    <h1>Knots you can <em>turn over</em></h1>
+    <p class="lede">The rope ties itself, one move at a time, and unties again. Turn it to see the back, colour its parts, or look straight through it.</p>
+  </header>
+
+  <nav class="picker" aria-label="Knot">
+    <p class="set-name">Scouting core</p>
+    <div id="picker" class="picker-list"></div>
+  </nav>
+
+  <div class="bench">
+    <section class="stage-wrap" aria-label="Knot viewer">
+      <div class="stage">
+        <canvas id="rope" tabindex="0" aria-label="3D rope. Drag or use the arrow keys to turn it; double-click to reset."></canvas>
+        <svg id="diagram" role="img" aria-label="Flat diagram of the knot, drawn from the same rope data" hidden></svg>
+        <div id="marks" class="marks" aria-hidden="true"></div>
+        <p class="plate"><span id="count">00 / 05</span></p>
+        <div class="views" role="group" aria-label="View">
+          <button type="button" data-view="3d" aria-pressed="true">3D</button>
+          <button type="button" data-view="diagram" aria-pressed="false">Diagram</button>
+        </div>
+      </div>
+      <p id="caption" class="caption" aria-live="polite"></p>
+      <div class="transport" role="group" aria-label="Tie and untie">
+        <button type="button" id="to-start" aria-label="Back to the start">⏮</button>
+        <button type="button" id="prev" aria-label="Untie one step">‹ Step</button>
+        <button type="button" id="untie" aria-pressed="false">◀ Untie</button>
+        <button type="button" id="tie" class="primary" aria-pressed="false">Tie ▶</button>
+        <button type="button" id="next" aria-label="Tie one step">Step ›</button>
+        <button type="button" id="to-end" aria-label="Jump to the finished knot">⏭</button>
+        <label class="speed">Speed
+          <select id="speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        </label>
+      </div>
+      <label class="scrub"><span class="sr">Scrub through the tie</span><input id="scrub" type="range" min="0" max="1000" value="0"></label>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Colour">
+          <button type="button" data-colour="rope" aria-pressed="true">Rope colour</button>
+          <button type="button" data-colour="parts" aria-pressed="false">Colour by part</button>
+        </div>
+        <button type="button" id="ghost" class="chip" aria-pressed="true" title="Show the finished knot faintly ahead of the working end">Ghost</button>
+        <button type="button" id="xray" class="chip" aria-pressed="false" title="See-through rope, to follow the parts behind">X-ray</button>
+        <button type="button" id="mirror" class="chip" aria-pressed="false" title="Mirror the knot for tying left-handed">Left-handed</button>
+      </div>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Turn the knot">
+          <button type="button" class="angle-only" data-angle="front">Front</button>
+          <button type="button" class="angle-only" data-angle="side">Side</button>
+          <button type="button" class="angle-only" data-angle="back">Back</button>
+          <button type="button" class="angle-only" data-angle="top">Top</button>
+          <button type="button" class="angle-only" data-angle="tier" title="See the knot the way you hold it">Your view</button>
+        </div>
+        <button type="button" id="follow" class="chip angle-only" aria-pressed="true" title="Move the camera to the part of the rope that moves in each step">Follow</button>
+        <button type="button" id="turntable" class="chip angle-only" aria-pressed="false">Spin</button>
+        <p id="view-note" class="view-note" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <aside class="card">
+      <p class="family" id="family"></p>
+      <h2 id="name"></h2>
+      <p class="aka" id="aka"></p>
+      <p class="use" id="use"></p>
+      <p class="mistake" id="mistake" hidden>Compare with the reef: only the second half changes, and the knot stops holding.</p>
+      <h3>Parts <small>tap one to isolate it</small></h3>
+      <div id="legend" class="legend"></div>
+      <p id="part-note" class="part-note" aria-live="polite"></p>
+      <h3>Tie it</h3>
+      <p class="intro" id="intro"></p>
+      <ol id="steps" class="steps"></ol>
+      <p class="sheet-link"><a id="sheet-link" href="sheet.html">Printable step sheet →</a> · <a href="physics.html">Pull them tight: Reef vs Granny physics →</a></p>
+      <h3>Check it</h3>
+      <p class="check" id="check"></p>
+    </aside>
+  </div>
+
+  <p class="note">Each knot is stored once, as a rope path with every crossing marked over or under. The 3D rope, the animation and the flat diagram are all drawn from that one record. A test checks every knot for rope passing through itself, and proves the reef and granny are different knots.</p>
+</main>
+</body>
+</html>

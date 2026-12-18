@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Step sheet — Knots you can turn over — Zero Page Labs</title>
+  <meta name="description" content="A printable, numbered step sheet for tying the knot, drawn from the same rope data as the 3D viewer.">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="knots.css?v=12">
+  <script type="module" src="src/sheet.mjs?v=12"></script>
+</head>
+<body class="sheet-page">
+<header class="bar no-print">
+  <a href="/" class="brand"><span aria-hidden="true">ø</span> Zero Page Labs</a>
+  <a class="tag" id="back" href="index.html">← Back to the 3D knot</a>
+</header>
+<main id="main" class="sheet">
+  <header class="sheet-head">
+    <p class="kicker" id="family"></p>
+    <h1 id="name"></h1>
+    <p class="aka" id="aka"></p>
+    <p class="use" id="use"></p>
+    <div class="tools no-print">
+      <button type="button" id="mirror" class="chip" aria-pressed="false" title="Mirror every frame for tying left-handed">Left-handed</button>
+      <button type="button" id="print" class="chip">Print</button>
+    </div>
+    <p class="sheet-key"><span class="key-arrow"></span> the move in this step · <span class="key-dot"></span> where the end crosses: over or under</p>
+  </header>
+  <ol id="frames" class="frames"></ol>
+  <section class="sheet-check">
+    <h2>Check it</h2>
+    <p id="check"></p>
+  </section>
+  <p class="note">Every frame is drawn from the same rope record as the 3D viewer, so the overs and unders here are the ones the tests check.</p>
+</main>
+</body>
+</html>

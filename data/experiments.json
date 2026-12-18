@@ -617,6 +617,30 @@
         "type": "VideoGame",
         "genre": "Driving"
       }
+    },
+    {
+      "slug": "knots",
+      "title": "Knots You Can Turn Over",
+      "category": "CRAFT · 3D ROPE",
+      "added": "2026-12-18",
+      "status": "live",
+      "summary": "Twelve scouting knots and lashings built from one rope record each: watch them tie and untie in 3D, follow numbered over/under moves, colour every part, flip for left hands, print a step sheet, or pull a reef and granny tight in live rope physics.",
+      "tagline": "Watch a rope tie itself, turn it over, and pull it tight.",
+      "cta": "Tie a knot",
+      "cover": {
+        "src": "/assets/experiment-knots.jpg",
+        "alt": "A red and white laid rope tied into a reef knot on warm paper, with every over-and-under crossing clear",
+        "width": 960,
+        "height": 640,
+        "label": "Open Knots You Can Turn Over"
+      },
+      "note": "12 KNOTS · 3D + 2D DIAGRAM · LIVE PHYSICS",
+      "links": [],
+      "schema": {
+        "type": "LearningResource",
+        "learningResourceType": "Interactive 3D guide",
+        "about": "Knot tying"
+      }
     }
   ]
 }
