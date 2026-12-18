@@ -70,5 +70,22 @@ export function cylinder({ name, axis, center = [0, 0, 0], radius, from, to, col
     const off = p.map((v, d) => (d === i ? 0 : v - center[d]));
     return Math.hypot(...off) - radius;
   };
-  return { name, axis, center, radius, from, to, color, gap };
+  return { kind: 'cylinder', name, axis, center, radius, from, to, color, gap };
+}
+
+// Ring / hook-eye props (torus with optional hook shank). Used for anchor bends and fishing knots.
+export function ring({ name, center = [0, 0, 0], major, tube, axis = 'z', color = '#767b80', shank = null }) {
+  const gap = (p) => {
+    const dx = p[0] - center[0], dy = p[1] - center[1], dz = p[2] - center[2];
+    const [u, v, n] = axis === 'x' ? [dy, dz, dx] : axis === 'y' ? [dx, dz, dy] : [dx, dy, dz];
+    let d = Math.hypot(Math.hypot(u, v) - major, n) - tube;
+    if (shank) {
+      const sx = p[0] - shank.x0;
+      if (sx <= 0 && sx >= -shank.len) {
+        d = Math.min(d, Math.hypot(p[1] - center[1], p[2] - center[2]) - tube);
+      }
+    }
+    return d;
+  };
+  return { kind: 'ring', name, axis, center, major, tube, radius: major + tube, color, shank, gap };
 }

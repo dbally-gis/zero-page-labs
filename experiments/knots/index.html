@@ -8,8 +8,8 @@
   <meta name="description" content="Watch a rope tie itself in 3D, turn the knot over, follow numbered over/under moves, print a step sheet, or pull a reef and granny tight in live physics.">
   <link rel="canonical" href="https://zeropagelabs.com/experiments/knots/">
   <link rel="icon" href="/assets/favicon.svg">
-  <link rel="stylesheet" href="knots.css?v=13">
-  <script type="module" src="src/app.mjs?v=12"></script>
+  <link rel="stylesheet" href="knots.css?v=14">
+  <script type="module" src="src/app.mjs?v=14"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,7 +25,10 @@
   </header>
 
   <nav class="picker" aria-label="Knot">
-    <p class="set-name">Scouting core</p>
+    <div class="picker-bar">
+      <div id="industries" class="industries" role="group" aria-label="Filter by industry"></div>
+      <label class="search-wrap"><span class="sr">Find knot or use</span><input id="search" type="search" placeholder="Find knot or job (loop, hook, slip…)" autocomplete="off"></label>
+    </div>
     <div id="picker" class="picker-list"></div>
   </nav>
 

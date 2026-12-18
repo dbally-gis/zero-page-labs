@@ -19,6 +19,14 @@ export function diagramSVG(o) {
   (o.fitLines || o.lines).forEach((pts) => pts.forEach(([x, y]) => {
     minX = Math.min(minX, x * flip); maxX = Math.max(maxX, x * flip); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
   }));
+  (k.objects || []).forEach((q) => {
+    if (q.kind !== 'ring') return;
+    const [cx, cy] = q.center, rx = q.axis === 'x' ? q.tube : q.major + q.tube, ry = q.axis === 'y' ? q.tube : q.major + q.tube;
+    const xs = [cx - rx, cx + rx];
+    if (q.shank) xs.push(q.shank.x0, q.shank.x0 - q.shank.len);
+    xs.forEach((x) => { minX = Math.min(minX, x * flip); maxX = Math.max(maxX, x * flip); });
+    minY = Math.min(minY, cy - ry); maxY = Math.max(maxY, cy + ry);
+  });
   if (o.clipX) {
     const [x0, x1] = flip > 0 ? o.clipX : [-o.clipX[1], -o.clipX[0]];
     minX = Math.max(minX, x0); maxX = Math.min(maxX, x1);
@@ -89,6 +97,23 @@ export function diagramSVG(o) {
     const q = props[n];
     if (!q) continue;
     const [cx, cy] = q.center;
+    if (q.kind === 'ring') {
+      const sx = cx * flip, sy = -cy, op = o.xray ? ' opacity="0.5"' : '';
+      if (q.shank) {
+        const x0 = q.shank.x0 * flip, x1 = (q.shank.x0 - q.shank.len) * flip;
+        out += `<path d="M${fmt(x0)} ${fmt(sy)}L${fmt(x1)} ${fmt(sy)}" stroke="${INK}" stroke-width="${fmt(q.tube * 2 + 0.05)}" stroke-linecap="round"${op}/>`;
+        out += `<path d="M${fmt(x0)} ${fmt(sy)}L${fmt(x1)} ${fmt(sy)}" stroke="#b8bdc2" stroke-width="${fmt(q.tube * 2 - 0.02)}" stroke-linecap="round"${op}/>`;
+      }
+      if (q.axis === 'z') {
+        out += `<circle cx="${fmt(sx)}" cy="${fmt(sy)}" r="${fmt(q.major)}" stroke="${INK}" stroke-width="${fmt(q.tube * 2 + 0.05)}"${op}/>`;
+        out += `<circle cx="${fmt(sx)}" cy="${fmt(sy)}" r="${fmt(q.major)}" stroke="#b8bdc2" stroke-width="${fmt(q.tube * 2 - 0.02)}"${op}/>`;
+      } else {
+        const rx = q.axis === 'x' ? q.tube : q.major + q.tube;
+        const ry = q.axis === 'y' ? q.tube : q.major + q.tube;
+        out += `<rect x="${fmt(sx - rx)}" y="${fmt(sy - ry)}" width="${fmt(rx * 2)}" height="${fmt(ry * 2)}" rx="${fmt(q.tube)}" fill="#b8bdc2" stroke="${INK}" stroke-width="0.03"${op}/>`;
+      }
+      continue;
+    }
     const [x, y, w2, h2] = q.axis === 'x' ? [cx + q.from, -cy - q.radius, q.to - q.from, 2 * q.radius] : [cx - q.radius, -cy - q.to, 2 * q.radius, q.to - q.from];
     out += `<rect x="${flip < 0 ? -(x + w2) : x}" y="${y}" width="${w2}" height="${h2}" fill="${n % 2 ? '#d9c7ae' : '#cbb79e'}" stroke="${INK}" stroke-width="0.03"${o.xray ? ' opacity="0.5"' : ''}/>`;
   }

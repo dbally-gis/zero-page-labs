@@ -2,14 +2,15 @@
 // with the step's move shown as an arrow and every crossing it made labelled over or under.
 import { buildStrands } from './build.mjs';
 import { findCrossings } from './geometry.mjs';
-import { KNOTS } from './knots/index.mjs';
+import { BY_ID, loadKnotRecord } from './knots/catalog.mjs';
 import { ROPE } from './rope3d.mjs';
 import { diagramSVG } from './diagram.mjs';
 import { blendLines, moves, pullAnchor, setAmount, spanIndices, startOf, stepRanges, tightLines } from './tutorial.mjs';
 
 const $ = (s) => document.querySelector(s);
-const id = KNOTS[location.hash.slice(1)] ? location.hash.slice(1) : 'bowline';
-const knot = KNOTS[id];
+const rawId = location.hash.slice(1);
+const id = BY_ID[rawId] ? rawId : 'bowline';
+const knot = await loadKnotRecord(id);
 const base = buildStrands(knot);
 const tight = knot.snug ? tightLines(knot, base) : null;
 const crossings = findCrossings(base);

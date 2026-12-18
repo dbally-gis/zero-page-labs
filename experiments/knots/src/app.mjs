@@ -1,6 +1,6 @@
 import { buildStrands } from './build.mjs';
 import { findCrossings } from './geometry.mjs';
-import { KNOTS, SETS } from './knots/index.mjs';
+import { BY_ID, CATALOG, INDUSTRIES, loadKnotRecord } from './knots/catalog.mjs';
 import { T, ROPE, WHIPPING, PolyCurve, createStage, paintTube, ropeMaterial, ropeTube } from './rope3d.mjs';
 import { GUIDE, diagramSVG } from './diagram.mjs';
 import { blendLines, endOf as endOfKnot, moveStep, moves, pullAnchor, setAmount, spanIndices, stepRanges, tightLines } from './tutorial.mjs';
@@ -63,15 +63,36 @@ function paint() {
     s.ghost.geometry.setAttribute('color', attr);
     s.startCap.material.color.set(colourAt(s.k, 0));
   });
-  state.props.forEach(({ material: m }) => {
-    m.transparent = state.xray; m.opacity = state.xray ? 0.3 : 1; m.depthWrite = !state.xray; m.needsUpdate = true;
+  state.props.forEach((obj) => {
+    obj.traverse((child) => {
+      if (!child.material) return;
+      const m = child.material;
+      m.transparent = state.xray; m.opacity = state.xray ? 0.3 : 1; m.depthWrite = !state.xray; m.needsUpdate = true;
+    });
   });
   renderLegend();
   if (state.view === 'diagram') drawDiagram();
 }
 
-// Posts, stakes, logs and rails: cylinders along x or y.
+// Posts, stakes, logs, rails (cylinders) and metal rings / fishing hook eyes (tori).
 function propMesh(o) {
+  if (o.kind === 'ring') {
+    const g = new T.Group();
+    const mat = new T.MeshStandardMaterial({ color: o.color || '#767b80', roughness: 0.38, metalness: 0.45 });
+    const torus = new T.Mesh(new T.TorusGeometry(o.major, o.tube, 18, 48), mat);
+    if (o.axis === 'x') torus.rotation.y = Math.PI / 2;
+    else if (o.axis === 'y') torus.rotation.x = Math.PI / 2;
+    g.add(torus);
+    if (o.shank) {
+      const sh = new T.Mesh(new T.CylinderGeometry(o.tube, o.tube, o.shank.len, 16, 1), mat);
+      sh.rotation.z = Math.PI / 2;
+      sh.position.set(o.shank.x0 - o.center[0] - o.shank.len / 2, 0, 0);
+      g.add(sh);
+    }
+    g.position.set(...o.center);
+    world.add(g);
+    return g;
+  }
   const geo = new T.CylinderGeometry(o.radius, o.radius, o.to - o.from, 48, 1);
   geo.translate(0, (o.to + o.from) / 2, 0);
   if (o.axis === 'x') geo.rotateZ(-Math.PI / 2);
@@ -82,9 +103,13 @@ function propMesh(o) {
 }
 
 // ---------- knot loading and framing ----------
-function loadKnot(id) {
+let loadSeq = 0;
+async function loadKnot(id) {
+  const seq = ++loadSeq;
+  const entry = BY_ID[id] || BY_ID.overhand;
+  const knot = await loadKnotRecord(entry.id);
+  if (seq !== loadSeq) return; // superseded by a newer click
   world.clear();
-  const knot = KNOTS[id];
   state.knot = knot;
   state.focus = null;
   state.base = state.lines = buildStrands(knot);
@@ -101,12 +126,12 @@ function loadKnot(id) {
   paint();
   state.progress = state.goal = startOf();
   setGoal(knot.steps[0].to);
-  history.replaceState(null, '', `#${id}`);
-  $$('[data-knot]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.knot === id)));
+  history.replaceState(null, '', `#${knot.id}`);
+  $$('[data-knot]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.knot === knot.id)));
   $('[data-angle=tier]').hidden = !knot.tier;
   $('#view-note').textContent = '';
   $('#part-note').textContent = '';
-  $('#sheet-link').href = `sheet.html#${id}`;
+  $('#sheet-link').href = `sheet.html#${knot.id}`;
 }
 
 function frame() {
@@ -185,6 +210,7 @@ const stepEnd = (i) => (i <= 0 ? startOf() : state.knot.steps[i - 1].to);
 
 const BASE_SPEED = 0.13; // rope fraction per second at 1×
 function tick(dt) {
+  if (!state.knot) return;
   if (state.progress !== state.goal) {
     const move = BASE_SPEED * state.speed * dt;
     const d = state.goal - state.progress;
@@ -226,6 +252,7 @@ function applySnug() {
 }
 
 function applyProgress() {
+  if (!state.knot) return;
   dirty = true;
   const knot = state.knot;
   applySnug();
@@ -437,6 +464,7 @@ function syncTransport() {
 
 // ---------- 2D diagram: same rope data, flattened ----------
 function drawDiagram() {
+  if (!state.knot) return;
   const svg = $('#diagram');
   const k = state.knot, j = moveStep(k, state.progress);
   const reveal = state.strands.map((s) => Math.round(Math.min(1, s.spec.working ? state.progress : s.spec.start) * (state.lines[s.k].length - 1)));
@@ -487,6 +515,7 @@ function resize() {
 let dirty = true; // set whenever the picture could have changed; idle frames skip rendering
 let lastView = '';
 function draw() {
+  if (!state.knot) return;
   placeCamera();
   const v = `${state.orbit.yaw.toFixed(4)}|${state.orbit.pitch.toFixed(4)}|${state.orbit.dist.toFixed(4)}|${state.target.toArray().map((n) => n.toFixed(4))}`;
   if (!dirty && v === lastView) return;
@@ -537,6 +566,7 @@ function setColour(mode) {
   state.colour = mode;
   if (mode === 'rope') { state.focus = null; $('#part-note').textContent = ''; }
   $$('[data-colour]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.colour === mode)));
+  if (!state.knot) return;
   paint(); applyProgress();
 }
 const toggle = (id, key, after) => $(id).addEventListener('click', (e) => {
@@ -545,39 +575,72 @@ const toggle = (id, key, after) => $(id).addEventListener('click', (e) => {
   after?.();
 });
 
-// Knot picker, built from the set list: the first set's buttons, then a labelled row for each further set.
-$('#picker').replaceChildren(...SETS.flatMap((set, n) => {
-  const buttons = set.knots.map((id) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.dataset.knot = id; b.setAttribute('aria-pressed', 'false');
-    b.textContent = KNOTS[id].name.replace(' knot', '');
-    if (id === 'granny') { const m = document.createElement('small'); m.textContent = 'the mistake'; b.append(' ', m); }
-    b.addEventListener('click', () => loadKnot(id));
-    return b;
+// Knot picker: industry filter tabs + instant job/name search + compact horizontal pill strip.
+let activeIndustry = 'all';
+let searchQuery = '';
+
+function filteredCatalog() {
+  const q = searchQuery.trim().toLowerCase();
+  return CATALOG.filter((c) => {
+    if (activeIndustry !== 'all' && !c.sets.includes(activeIndustry)) return false;
+    if (!q) return true;
+    return `${c.name} ${c.family} ${c.tags}`.toLowerCase().includes(q);
   });
-  if (!n) return buttons;
-  const label = document.createElement('p');
-  label.className = 'set-name set-break'; label.textContent = set.name;
-  return [label, ...buttons];
+}
+
+function renderPicker() {
+  const list = filteredCatalog();
+  if (!list.length) {
+    $('#picker').innerHTML = '<p class="picker-empty">No knots match that search.</p>';
+    return;
+  }
+  $('#picker').replaceChildren(...list.map((c) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.knot = c.id;
+    b.setAttribute('aria-pressed', String(state.knot?.id === c.id));
+    b.textContent = c.name.replace(' knot', '');
+    if (c.badge) { const m = document.createElement('small'); m.textContent = c.badge; b.append(' ', m); }
+    b.addEventListener('click', () => loadKnot(c.id));
+    return b;
+  }));
+}
+
+$('#industries').replaceChildren(...INDUSTRIES.map((ind) => {
+  const count = ind.id === 'all' ? CATALOG.length : CATALOG.filter((c) => c.sets.includes(ind.id)).length;
+  const b = document.createElement('button');
+  b.type = 'button'; b.dataset.industry = ind.id;
+  b.setAttribute('aria-pressed', String(ind.id === activeIndustry));
+  b.textContent = `${ind.name} (${count})`;
+  b.addEventListener('click', () => {
+    activeIndustry = ind.id;
+    $$('[data-industry]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    renderPicker();
+  });
+  return b;
 }));
-const total = SETS.reduce((n, s) => n + s.knots.length, 0);
-if ($('#tag')) $('#tag').textContent = `${SETS.map((s) => s.name).join(' + ')} · ${total} knots`;
+$('#search').addEventListener('input', (e) => { searchQuery = e.target.value; renderPicker(); });
+renderPicker();
+if ($('#tag')) $('#tag').textContent = `${CATALOG.length} KNOTS · 3D + DIAGRAM`;
 $('#tie').addEventListener('click', () => {
+  if (!state.knot) return;
   if (state.goal > state.progress) setGoal(state.progress);
   else { if (state.progress >= endOf()) { state.progress = startOf(); applyProgress(); } setGoal(endOf()); }
 });
 $('#untie').addEventListener('click', () => {
+  if (!state.knot) return;
   if (state.goal < state.progress) setGoal(state.progress);
   else { if (state.progress <= startOf()) { state.progress = endOf(); applyProgress(); } setGoal(startOf()); }
 });
-$('#to-start').addEventListener('click', () => { state.progress = state.goal = startOf(); applyProgress(); syncTransport(); });
-$('#to-end').addEventListener('click', () => { state.progress = state.goal = endOf(); applyProgress(); syncTransport(); });
+$('#to-start').addEventListener('click', () => { if (!state.knot) return; state.progress = state.goal = startOf(); applyProgress(); syncTransport(); });
+$('#to-end').addEventListener('click', () => { if (!state.knot) return; state.progress = state.goal = endOf(); applyProgress(); syncTransport(); });
 $('#prev').addEventListener('click', () => {
+  if (!state.knot) return;
   // Untie back to the end of the previous step (or the start of this one if part-way through).
   setGoal(stepEnd(stepIndex(state.progress - 1e-3) - 1));
 });
-$('#next').addEventListener('click', () => setGoal(stepEnd(Math.min(state.knot.steps.length, stepIndex(state.progress + 1e-3)))));
+$('#next').addEventListener('click', () => { if (!state.knot) return; setGoal(stepEnd(Math.min(state.knot.steps.length, stepIndex(state.progress + 1e-3)))); });
 $('#scrub').addEventListener('input', (e) => {
+  if (!state.knot) return;
   state.progress = startOf() + (endOf() - startOf()) * (Number(e.target.value) / 1000);
   state.goal = state.progress;
   applyProgress(); syncTransport();
@@ -589,6 +652,7 @@ toggle('#xray', 'xray', () => { paint(); applyProgress(); });
 toggle('#turntable', 'turntable');
 toggle('#mirror', 'mirror', () => { dirty = true; world.scale.x = state.mirror ? -1 : 1; if (state.view === 'diagram') drawDiagram(); });
 $$('[data-angle]').forEach((b) => b.addEventListener('click', () => {
+  if (!state.knot) return;
   const h = state.home;
   state.aim = {
     front: { ...h },
@@ -602,7 +666,7 @@ $$('[data-angle]').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.angle === 'front') state.aim = { ...h, target: h.target.clone() };
   $('#view-note').textContent = b.dataset.angle === 'tier' ? state.knot.tier.note : '';
 }));
-toggle('#follow', 'follow', () => { if (state.follow) followStep(moveStep(state.knot, state.progress)); else state.aim = { ...state.home, yaw: state.orbit.yaw, pitch: state.orbit.pitch, target: state.home.target.clone() }; });
+toggle('#follow', 'follow', () => { if (!state.knot) return; if (state.follow) followStep(moveStep(state.knot, state.progress)); else state.aim = { ...state.home, yaw: state.orbit.yaw, pitch: state.orbit.pitch, target: state.home.target.clone() }; });
 $$('[data-view]').forEach((b) => b.addEventListener('click', () => {
   state.view = b.dataset.view; dirty = true;
   $$('[data-view]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -630,7 +694,7 @@ requestAnimationFrame(loop);
 
 resize();
 const first = location.hash.slice(1);
-loadKnot(KNOTS[first] ? first : 'overhand');
+loadKnot(BY_ID[first] ? first : 'overhand');
 // Test hook: run the loop by hand when the tab is in the background.
 window.__knots = {
   state, loadKnot, applyProgress, paint,
