@@ -26,8 +26,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
-import numpy as np
-from PIL import Image
+from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BASELINES = ROOT / ".tmp" / "studio" / "baselines"
@@ -125,22 +124,22 @@ def compare_screenshots(baseline_path: Path, current_path: Path, diff_out: Path)
     else:
         curr_resized = curr_img
 
-    a = np.asarray(base_img, dtype=np.int16)
-    b = np.asarray(curr_resized, dtype=np.int16)
-    delta = np.abs(a - b).sum(axis=2)  # RGB Manhattan distance (0..765)
-    changed_mask = delta > 24
-    diff_pct = round(float(changed_mask.mean() * 100.0), 3)
+    diff_img = ImageChops.difference(base_img, curr_resized)
+    r, g, b = diff_img.split()
+    mask = ImageChops.lighter(ImageChops.lighter(r, g), b).point(lambda v: 255 if v > 10 else 0)
+    changed_px = mask.histogram()[255]
+    total_px = base_img.width * base_img.height
+    diff_pct = round((changed_px / total_px) * 100.0, 3)
 
     diff_rel = None
     if diff_pct > 0.05:
-        overlay = curr_resized.copy()
-        ov_arr = np.asarray(overlay, dtype=np.uint8).copy()
-        ov_arr[changed_mask] = np.array([250, 76, 37], dtype=np.uint8)  # ZPL orange highlight
+        orange_layer = Image.new("RGB", base_img.size, (250, 76, 37))  # ZPL orange highlight
+        overlay = Image.composite(orange_layer, curr_resized, mask)
         w, h = base_img.size
         canvas = Image.new("RGB", (w * 3 + 24, h), (244, 241, 233))
         canvas.paste(base_img, (0, 0))
         canvas.paste(curr_resized, (w + 12, 0))
-        canvas.paste(Image.fromarray(ov_arr), (w * 2 + 24, 0))
+        canvas.paste(overlay, (w * 2 + 24, 0))
         diff_out.parent.mkdir(parents=True, exist_ok=True)
         canvas.save(diff_out, optimize=True)
         diff_rel = diff_out.name

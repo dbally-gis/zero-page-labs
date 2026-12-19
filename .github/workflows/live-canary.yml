@@ -28,7 +28,7 @@ jobs:
           python-version: '3.12'
       - name: Install Playwright and Pillow dependencies
         run: |
-          python3 -m pip install pillow numpy playwright
+          python3 -m pip install pillow playwright
           python3 -m playwright install chromium --with-deps
       - name: Run fast live HTTP canary
         run: python3 execution/studio_canary.py --origin https://zeropagelabs.com
