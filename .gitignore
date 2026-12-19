@@ -54,3 +54,7 @@ build/
 
 # Local recording originals and generated audio preview
 /experiments-source/open-road-witness/
+
+# Studio QA reports & dated launch packs (reproducible local artifacts)
+reports/launches/
+reports/qa/

@@ -55,12 +55,46 @@ def build() -> None:
     gallery = output / 'watchfaces/index.html'
     gallery.write_text(gallery.read_text().replace('{{WATCH_CARDS}}', '\n'.join(cards)))
     site_content.finish_pages(ROOT, output)
-    # Inject after generated pages exist, including nested experiment entrypoints.
+    # Inject analytics, trailing-slash canonicalizer, and root-relative preload-safe asset URLs.
+    import re
+    from urllib.parse import urljoin
+    slash_guard = "<script>if(!location.pathname.endsWith('/')&&!location.pathname.endsWith('.html'))location.replace(location.pathname+'/'+location.search+location.hash);</script>"
+    asset_tag_re = re.compile(r'(<(?:link|script|img|source|video)\b[^>]*?\b(?:href|src|poster)=)(["\'])([^"\']+)\2', re.IGNORECASE)
+    srcset_re = re.compile(r'(<(?:img|source)\b[^>]*?\bsrcset=)(["\'])([^"\']+)\2', re.IGNORECASE)
+
+    def absolutize_ref(val: str, base_dir_url: str) -> str:
+        if not val or val.startswith(('/', '#', '?', 'http://', 'https://', 'data:', 'mailto:', 'blob:')):
+            return val
+        return urljoin(base_dir_url, val)
+
+    def absolutize_assets(html_text: str, base_dir_url: str) -> str:
+        def repl(m: re.Match[str]) -> str:
+            return f"{m.group(1)}{m.group(2)}{absolutize_ref(m.group(3), base_dir_url)}{m.group(2)}"
+
+        def repl_srcset(m: re.Match[str]) -> str:
+            parts = []
+            for entry in m.group(3).split(','):
+                tokens = entry.strip().split()
+                if tokens:
+                    tokens[0] = absolutize_ref(tokens[0], base_dir_url)
+                    parts.append(' '.join(tokens))
+            return f"{m.group(1)}{m.group(2)}{', '.join(parts)}{m.group(2)}"
+
+        html_text = asset_tag_re.sub(repl, html_text)
+        return srcset_re.sub(repl_srcset, html_text)
+
     for page in output.rglob('*.html'):
         html = page.read_text()
         if '<head>' not in html:
             raise ValueError(f'Missing head in {page.relative_to(output)}')
-        html = html.replace('<head>', '<head><script src="/src/analytics.js" defer></script>', 1)
+        rel = page.relative_to(output)
+        if rel.name == 'index.html' and rel.parent != Path('.'):
+            base_url = f"/{rel.parent.as_posix()}/"
+            html = absolutize_assets(html, base_url)
+            prefix = slash_guard
+        else:
+            prefix = ''
+        html = html.replace('<head>', f'<head>{prefix}<script src="/src/analytics.js" defer></script>', 1)
         page.write_text(html)
     import os
     import subprocess

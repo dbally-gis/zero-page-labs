@@ -69,3 +69,5 @@ jobs:
           else
             python3 execution/deploy_catalog.py
           fi
+      - name: Run fast live HTTP and slashless-URL canary
+        run: python3 execution/studio_canary.py --origin https://zeropagelabs.com

@@ -8,7 +8,7 @@ timestamp: "2026-11-07T16:31:28.188948-06:00"
 |---|---|---|---|
 | [context.md](context.md) | domain | 2026-11-16 | Brand, dual goal (Showcase/Credibility + Craft/Playground), and current surface |
 | [SESSION.md](SESSION.md) | log | 2026-12-14 | Open Road closeout, How High launch sound, woodland graphics and browser checks |
-| [DECISIONS.md](DECISIONS.md) | decision | 2026-12-14 | How High live foreground, static architecture, released content, full-book bounded views; series entry points and companion folders |
+| [DECISIONS.md](DECISIONS.md) | decision | 2026-12-18 | ZPL Release, QA & Launch Studio, site-wide slashless-URL hardening, static architecture, released content |
 | [ERRORS.md](ERRORS.md) | errors | 2026-12-06 | Card numeral descenders, Quintain latency and scan indexing; background http.server refused by the permission classifier |
 | [domain/content.md](domain/content.md) | domain | 2026-11-25 | Availability and asset provenance; generated Bellona cover |
 | [procedural/open_road.md](procedural/open_road.md) | procedural | 2026-12-14 | Desktop release checks, offline comparison and audio tools |
@@ -50,3 +50,4 @@ timestamp: "2026-11-07T16:31:28.188948-06:00"
 | [domain/ring-run.md](domain/ring-run.md) | domain | 2026-11-28 | Ring tournament mechanics, artwork provenance, launch and QA boundaries |
 
 | [domain/quintain.md](domain/quintain.md) | domain | 2026-11-28 | Five-pass spinning dummy rules, shared art/control conventions and verification |
+| [../directives/zpl_release_studio.md](../directives/zpl_release_studio.md) | procedural | 2026-12-18 | Unified Release, QA, Visual-Diff, Live Canary & Launch-Kit Studio CLI and CI workflows |

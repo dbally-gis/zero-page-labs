@@ -1,0 +1,85 @@
+name: Live Browser Canary (Zero Page Labs)
+on:
+  schedule:
+    - cron: '0 11 * * *' # Daily 05:00 CST / 06:00 CDT
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Optional single experiment slug to audit (leave empty for all)
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  browser-canary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install Playwright and Pillow dependencies
+        run: |
+          python3 -m pip install pillow numpy playwright
+          python3 -m playwright install chromium --with-deps
+      - name: Run fast live HTTP canary
+        run: python3 execution/studio_canary.py --origin https://zeropagelabs.com
+      - name: Run full headless Chromium live audit
+        id: qa
+        continue-on-error: true
+        env:
+          SLUG: ${{ inputs.slug || '' }}
+        run: |
+          if [ -n "$SLUG" ]; then
+            python3 execution/zpl_studio.py qa --slug "$SLUG" --live https://zeropagelabs.com --out reports/qa/canary
+          else
+            python3 execution/zpl_studio.py qa --all --live https://zeropagelabs.com --out reports/qa/canary
+          fi
+      - name: Upload interactive QA report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zpl-live-canary-report
+          path: reports/qa/canary
+          retention-days: 14
+      - name: Open or update issue on live failure
+        if: steps.qa.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, subprocess
+          from pathlib import Path
+          data = json.loads(Path("reports/qa/canary/qa-report.json").read_text())
+          failed = [e for e in data["entries"] if not e["ok"]]
+          lines = [
+              f"Live Chromium canary failed on `{data['origin']}` ({data['summary']['failed']}/{data['summary']['total_routes']} routes failed).",
+              "",
+              f"Workflow run: https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+              "",
+              "### Failing routes",
+          ]
+          for e in failed[:20]:
+              issues = "; ".join(iss for c in e["checks"] for iss in c["issues"])
+              lines.append(f"- `{e['route']}` — {issues[:240]}")
+          body = "\n".join(lines)
+          existing = subprocess.check_output(
+              ["gh", "issue", "list", "--state", "open", "--search", "Live Canary Failure in:title", "--json", "number", "-q", ".[0].number"],
+              text=True,
+          ).strip()
+          if existing:
+              subprocess.run(["gh", "issue", "comment", existing, "--body", body], check=True)
+          else:
+              subprocess.run(["gh", "issue", "create", "--title", "Live Canary Failure on zeropagelabs.com", "--body", body], check=True)
+          EOF
+      - name: Fail job if Chromium audit failed
+        if: steps.qa.outcome == 'failure'
+        run: exit 1

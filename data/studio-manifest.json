@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "origin": "https://zeropagelabs.com",
+  "qa_defaults": {
+    "viewports": [
+      { "name": "desktop", "width": 1280, "height": 800 },
+      { "name": "mobile", "width": 390, "height": 844 }
+    ],
+    "visual_diff_threshold_pct": 1.5,
+    "max_overflow_px": 1,
+    "timeout_ms": 20000,
+    "settle_ms": 450,
+    "ignore_console_substrings": [
+      "googletagmanager.com",
+      "google-analytics.com",
+      "fonts.googleapis.com",
+      "fonts.gstatic.com"
+    ]
+  },
+  "core_routes": [
+    "/",
+    "/experiments/",
+    "/watchfaces/",
+    "/notes/",
+    "/gridcore/",
+    "/thumbwords/",
+    "/chroma-run/"
+  ],
+  "external_sources": {
+    "knots": {
+      "slug": "knots",
+      "source_candidates": [
+        "/Volumes/Extreme SSD/orca/workspaces/knots/cutlassfish",
+        "/Volumes/Extreme SSD/orca/workspaces/knots"
+      ],
+      "target_dir": "experiments/knots",
+      "sync_rules": [
+        { "from": "src", "to": "src", "include": ["*.mjs"], "exclude": ["quiz.mjs", "quiz-rounds.mjs"] },
+        { "from": "knots.css", "to": "knots.css" }
+      ],
+      "forbidden_files": [
+        "src/quiz.mjs",
+        "src/quiz-rounds.mjs",
+        "quiz.html"
+      ],
+      "cache_bust_files": [
+        "index.html",
+        "sheet.html",
+        "physics.html"
+      ],
+      "source_test_cmd": ["node", "--test", "test/*.test.mjs"],
+      "decisions_file": "knowledge/DECISIONS.md",
+      "errors_file": "knowledge/ERRORS.md",
+      "qa_checks": {
+        "wait_selector": "#picker button",
+        "min_selector_count": { "#picker button": 62 },
+        "extra_routes": [
+          "/experiments/knots/sheet.html#bowline",
+          "/experiments/knots/physics.html"
+        ],
+        "desktop_fit_selector": ".stage-wrap",
+        "hero_hash": "#carrick"
+      }
+    }
+  },
+  "experiment_overrides": {
+    "maritime": { "settle_ms": 700 },
+    "lexical": { "settle_ms": 700 },
+    "slideways": { "settle_ms": 700 },
+    "slideways-open-road": { "settle_ms": 700 },
+    "mechanical-watch": { "settle_ms": 600 },
+    "splat-yourself": { "settle_ms": 700 },
+    "projection": { "settle_ms": 600 }
+  }
+}

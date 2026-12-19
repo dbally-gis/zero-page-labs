@@ -34,9 +34,14 @@ def content_errors(output: Path, root: Path | None = None) -> list[str]:
     errors = []
     experiments = site_content.load_experiments(root)
     site = site_content.load_site(root)
+    slash_guard = "location.replace(location.pathname+'/'+location.search+location.hash)"
     for page in output.rglob('*.html'):
-        if page.read_text().count('<script src="/src/analytics.js" defer></script>') != 1:
+        html = page.read_text()
+        if html.count('<script src="/src/analytics.js" defer></script>') != 1:
             errors.append(f'Expected one analytics loader in {page.relative_to(output)}')
+        rel = page.relative_to(output)
+        if rel.name == 'index.html' and rel.parent != Path('.') and slash_guard not in html:
+            errors.append(f'Missing trailing-slash canonicalizer in {rel}')
     if not (output / 'privacy.html').exists():
         errors.append('Missing privacy notice')
     home = (output / 'index.html').read_text()
